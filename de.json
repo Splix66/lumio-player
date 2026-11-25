@@ -1,23 +1,30 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-11-18T07:42:41.009Z",
+ "generated": "2026-11-25T07:51:05.254Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-11-15",
+   "week": "2026-11-22",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
-     "title": "How to Make a Killing",
-     "season": ""
+     "title": "Guarding Stars",
+     "season": "",
+     "wd": "Q141189422",
+     "year": 2026
     },
     {
      "rank": 2,
+     "title": "Heartland",
+     "season": ""
+    },
+    {
+     "rank": 3,
      "title": "The Christmas Switch",
      "season": "",
      "wd": "Q137722520",
@@ -25,114 +32,104 @@
      "year": 2026
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "title": "Woodwalkers 2",
+     "season": ""
+    },
+    {
+     "rank": 5,
+     "title": "Dr. Seuss' The Grinch",
+     "season": ""
+    },
+    {
+     "rank": 6,
      "title": "Never Surrender",
      "season": "",
      "wd": "Q141689566",
      "year": 2026
     },
     {
-     "rank": 4,
-     "title": "The Good Lawyer",
-     "season": "",
-     "wd": "Q140696036",
-     "de": "Ein guter Anwalt",
-     "year": 2026
-    },
-    {
-     "rank": 5,
-     "title": "Heartland",
-     "season": ""
-    },
-    {
-     "rank": 6,
-     "title": "A Dog's Perfect Christmas",
-     "season": "",
-     "wd": "Q141567333",
-     "de": "Winstead – Ein Hund feiert Weihnachten",
-     "aka": [
-      "A Dog’s Perfect Christmas",
-      "Winstead - Ein Hund feiert Weihnachten"
-     ],
-     "year": 2026
-    },
-    {
      "rank": 7,
-     "title": "Oskars Kleid",
-     "season": ""
+     "title": "Steps",
+     "season": "",
+     "wd": "Q140324214",
+     "year": 2026
     },
     {
      "rank": 8,
-     "title": "The Unthinkable Daughter",
+     "title": "How to Make a Killing",
      "season": ""
     },
     {
      "rank": 9,
-     "title": "Sinners",
+     "title": "Russell Brand: Open Secret",
      "season": "",
-     "wd": "Q125473145",
-     "de": "Blood & Sinners",
-     "year": 2025
+     "wd": "Q142217878"
     },
     {
      "rank": 10,
-     "title": "Christmas at the Palace",
+     "title": "Oskars Kleid",
      "season": ""
     }
    ],
    "series": [
     {
      "rank": 1,
+     "title": "The Law of Beasts",
+     "season": "The Law of Beasts: Season 1"
+    },
+    {
+     "rank": 2,
+     "title": "The Body",
+     "season": "The Body: Season 1",
+     "wd": "Q137794773"
+    },
+    {
+     "rank": 3,
      "title": "The Empress",
      "season": "The Empress: Season 3",
      "wd": "Q105686533",
      "de": "Die Kaiserin"
     },
     {
-     "rank": 2,
+     "rank": 4,
      "title": "Black Doves",
      "season": "Black Doves: Season 2",
      "wd": "Q123153922"
     },
     {
-     "rank": 3,
-     "title": "Anaesthesia",
-     "season": "Anaesthesia: Season 1"
-    },
-    {
-     "rank": 4,
+     "rank": 5,
      "title": "Lupin",
      "season": "Lupin: Part 4",
      "wd": "Q104082429"
     },
     {
-     "rank": 5,
-     "title": "Taken: Natalee Holloway",
-     "season": "Taken: Natalee Holloway: Season 1"
-    },
-    {
      "rank": 6,
-     "title": "Power",
-     "season": "Power: Season 1",
-     "wd": "Q15072855"
+     "title": "Murder in Galicia",
+     "season": "Murder in Galicia: Limited Series",
+     "wd": "Q142175570",
+     "year": 2026
     },
     {
      "rank": 7,
-     "title": "The Body",
-     "season": "The Body: Season 1",
-     "wd": "Q137794773"
+     "title": "ChiaroScuro",
+     "season": "ChiaroScuro: Season 1"
+    },
+    {
+     "rank": 8,
+     "title": "Matlock",
+     "season": "Matlock: Season 2"
     },
     {
      "rank": 9,
-     "title": "Doozie's Doghouse",
-     "season": "Doozie's Doghouse: Season 1",
-     "wd": "Q141672931"
+     "title": "Anaesthesia",
+     "season": "Anaesthesia: Season 1"
     },
     {
      "rank": 10,
-     "title": "A Couple of Lies",
-     "season": "A Couple of Lies: Limited Series",
-     "wd": "Q137425416"
+     "title": "Power",
+     "season": "Power: Season 1",
+     "wd": "Q15072855"
     }
    ]
   }
