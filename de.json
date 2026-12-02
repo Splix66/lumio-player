@@ -1,30 +1,46 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-11-25T07:51:05.254Z",
+ "generated": "2026-12-02T08:56:58.633Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-11-22",
+   "week": "2026-11-29",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
+     "title": "Spider-Man: Brand New Day",
+     "season": "",
+     "wd": "Q113244935",
+     "year": 2026
+    },
+    {
+     "rank": 2,
      "title": "Guarding Stars",
      "season": "",
      "wd": "Q141189422",
      "year": 2026
     },
     {
-     "rank": 2,
-     "title": "Heartland",
-     "season": ""
+     "rank": 3,
+     "title": "Steps",
+     "season": "",
+     "wd": "Q140324214",
+     "year": 2026
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "title": "The Mosquito Bowl",
+     "season": "",
+     "wd": "Q137826900",
+     "year": 2026
+    },
+    {
+     "rank": 5,
      "title": "The Christmas Switch",
      "season": "",
      "wd": "Q137722520",
@@ -32,104 +48,85 @@
      "year": 2026
     },
     {
-     "rank": 4,
-     "title": "Woodwalkers 2",
-     "season": ""
-    },
-    {
-     "rank": 5,
-     "title": "Dr. Seuss' The Grinch",
-     "season": ""
-    },
-    {
      "rank": 6,
-     "title": "Never Surrender",
+     "title": "The Hunchback, Soul of Paris",
      "season": "",
-     "wd": "Q141689566",
+     "wd": "Q139784580",
+     "de": "Quasimodo, die Seele von Paris",
      "year": 2026
     },
     {
      "rank": 7,
-     "title": "Steps",
-     "season": "",
-     "wd": "Q140324214",
-     "year": 2026
+     "title": "Dr. Seuss' The Grinch",
+     "season": ""
     },
     {
      "rank": 8,
-     "title": "How to Make a Killing",
+     "title": "Woodwalkers 2",
      "season": ""
     },
     {
      "rank": 9,
-     "title": "Russell Brand: Open Secret",
-     "season": "",
-     "wd": "Q142217878"
+     "title": "Heartland",
+     "season": ""
     },
     {
      "rank": 10,
-     "title": "Oskars Kleid",
+     "title": "Tower Heist",
      "season": ""
     }
    ],
    "series": [
     {
      "rank": 1,
-     "title": "The Law of Beasts",
-     "season": "The Law of Beasts: Season 1"
+     "title": "The Trials of Karen Read",
+     "season": "The Trials of Karen Read: Season 1"
     },
     {
      "rank": 2,
+     "title": "From",
+     "season": "From: Season 1",
+     "wd": "Q107072432"
+    },
+    {
+     "rank": 3,
      "title": "The Body",
      "season": "The Body: Season 1",
      "wd": "Q137794773"
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "title": "Salish's 12 Games of Christmas",
+     "season": "Salish's 12 Games of Christmas: Season 1"
+    },
+    {
+     "rank": 5,
      "title": "The Empress",
      "season": "The Empress: Season 3",
      "wd": "Q105686533",
      "de": "Die Kaiserin"
     },
     {
-     "rank": 4,
+     "rank": 6,
+     "title": "The Law of Beasts",
+     "season": "The Law of Beasts: Season 1"
+    },
+    {
+     "rank": 7,
+     "title": "Always on Call",
+     "season": "Always on Call: Season 1"
+    },
+    {
+     "rank": 8,
      "title": "Black Doves",
      "season": "Black Doves: Season 2",
      "wd": "Q123153922"
     },
     {
-     "rank": 5,
+     "rank": 10,
      "title": "Lupin",
      "season": "Lupin: Part 4",
      "wd": "Q104082429"
-    },
-    {
-     "rank": 6,
-     "title": "Murder in Galicia",
-     "season": "Murder in Galicia: Limited Series",
-     "wd": "Q142175570",
-     "year": 2026
-    },
-    {
-     "rank": 7,
-     "title": "ChiaroScuro",
-     "season": "ChiaroScuro: Season 1"
-    },
-    {
-     "rank": 8,
-     "title": "Matlock",
-     "season": "Matlock: Season 2"
-    },
-    {
-     "rank": 9,
-     "title": "Anaesthesia",
-     "season": "Anaesthesia: Season 1"
-    },
-    {
-     "rank": 10,
-     "title": "Power",
-     "season": "Power: Season 1",
-     "wd": "Q15072855"
     }
    ]
   }
