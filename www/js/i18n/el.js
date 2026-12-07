@@ -183,7 +183,7 @@ window.LUMIO_I18N["el"] = {
   "Saison-Design": "Εποχιακό θέμα",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Αυτόματα: Χριστούγεννα από 1 έως 26 Δεκεμβρίου, Παραμονή Πρωτοχρονιάς από 27 Δεκεμβρίου έως 1 Ιανουαρίου.",
   "Aus": "Ανενεργό",
-  "Schnee & Funkeln": "Χιόνι και λάμψη",
+  "Funkeln an Silvester": "Λάμψη την Παραμονή Πρωτοχρονιάς",
   "An": "Ενεργό",
   "Startbildschirm": "Αρχική οθόνη",
   "Karte „Demo ansehen“ bei den Playlists.": "Κάρτα «Δες το demo» στις playlists.",
@@ -1084,5 +1084,14 @@ window.LUMIO_I18N["el"] = {
   "Sender suchen …": "Αναζήτηση καναλιού …",
   "Kein Sender gefunden.": "Δεν βρέθηκε κανάλι.",
   "Keine Sender ausgeblendet. Suche oben einen Sender, um ihn auszublenden.": "Δεν υπάρχουν κρυφά κανάλια. Αναζήτησε ένα κανάλι παραπάνω για να το κρύψεις.",
-  "Film wird vorbereitet …": "Η ταινία προετοιμάζεται …"
+  "Film wird vorbereitet …": "Η ταινία προετοιμάζεται …",
+  "Test-Videos": "Δοκιμαστικά βίντεο",
+  "Aktiv": "Ενεργή",
+  "Hinzufügen": "Προσθήκη",
+  "Auf der Webseite hinzufügen": "Προσθήκη στον ιστότοπο",
+  "Mit dem Handy hinzufügen": "Προσθήκη με το κινητό",
+  "MAC und KEY sind dort schon eingetragen.": "Τα MAC και KEY είναι ήδη συμπληρωμένα εκεί.",
+  "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Σάρωσε τον κωδικό QR – τα MAC και KEY είναι ήδη συμπληρωμένα.",
+  "Wähle, welche Playlist Telvo öffnen soll.": "Διάλεξε ποια playlist θα ανοίξει το Telvo.",
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Η playlist εμφανίζεται και στον ιστότοπο – εκεί μπορείς να την επεξεργαστείς οποιαδήποτε στιγμή."
 };

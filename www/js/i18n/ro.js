@@ -183,7 +183,7 @@ window.LUMIO_I18N["ro"] = {
   "Saison-Design": "Temă de sezon",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automat: Crăciun între 1 și 26 decembrie, Revelion între 27 decembrie și 1 ianuarie.",
   "Aus": "Oprit",
-  "Schnee & Funkeln": "Zăpadă și sclipiri",
+  "Funkeln an Silvester": "Sclipiri de Revelion",
   "An": "Pornit",
   "Startbildschirm": "Ecran de start",
   "Karte „Demo ansehen“ bei den Playlists.": "Cardul „Vezi demo” de pe ecranul listelor.",
@@ -1084,5 +1084,14 @@ window.LUMIO_I18N["ro"] = {
   "Sender suchen …": "Caută canal …",
   "Kein Sender gefunden.": "Niciun canal găsit.",
   "Keine Sender ausgeblendet. Suche oben einen Sender, um ihn auszublenden.": "Niciun canal ascuns. Caută mai sus un canal pentru a-l ascunde.",
-  "Film wird vorbereitet …": "Se pregătește filmul …"
+  "Film wird vorbereitet …": "Se pregătește filmul …",
+  "Test-Videos": "Videoclipuri de test",
+  "Aktiv": "Activă",
+  "Hinzufügen": "Adaugă",
+  "Auf der Webseite hinzufügen": "Adaugă pe site",
+  "Mit dem Handy hinzufügen": "Adaugă cu telefonul",
+  "MAC und KEY sind dort schon eingetragen.": "MAC și KEY sunt deja completate acolo.",
+  "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scanează codul QR – MAC și KEY sunt deja completate.",
+  "Wähle, welche Playlist Telvo öffnen soll.": "Alege ce listă să deschidă Telvo.",
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând."
 };
