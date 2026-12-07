@@ -183,7 +183,7 @@ window.LUMIO_I18N["ro"] = {
   "Saison-Design": "Temă de sezon",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automat: Crăciun între 1 și 26 decembrie, Revelion între 27 decembrie și 1 ianuarie.",
   "Aus": "Oprit",
-  "Schnee & Funkeln": "Zăpadă și sclipiri",
+  "Funkeln an Silvester": "Sclipiri de Revelion",
   "An": "Pornit",
   "Startbildschirm": "Ecran de start",
   "Karte „Demo ansehen“ bei den Playlists.": "Cardul „Vezi demo” de pe ecranul listelor.",

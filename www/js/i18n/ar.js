@@ -183,7 +183,7 @@ window.LUMIO_I18N["ar"] = {
   "Saison-Design": "تصميم المواسم",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "تلقائي: عيد الميلاد من 1 إلى 26 ديسمبر، ورأس السنة من 27 ديسمبر إلى 1 يناير.",
   "Aus": "إيقاف",
-  "Schnee & Funkeln": "ثلج ولمعان",
+  "Funkeln an Silvester": "لمعان ليلة رأس السنة",
   "An": "تشغيل",
   "Startbildschirm": "الشاشة الرئيسية",
   "Karte „Demo ansehen“ bei den Playlists.": "بطاقة “مشاهدة العرض التجريبي” في قوائم التشغيل.",

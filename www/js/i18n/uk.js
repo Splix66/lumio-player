@@ -183,7 +183,7 @@ window.LUMIO_I18N["uk"] = {
   "Saison-Design": "Сезонна тема",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Автоматично: Різдво з 1 по 26 грудня, Новий рік з 27 грудня по 1 січня.",
   "Aus": "Вимк.",
-  "Schnee & Funkeln": "Сніг і блиск",
+  "Funkeln an Silvester": "Блиск на Новий рік",
   "An": "Увімк.",
   "Startbildschirm": "Початковий екран",
   "Karte „Demo ansehen“ bei den Playlists.": "Картка «Дивитися демо» на екрані плейлистів.",

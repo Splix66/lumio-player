@@ -183,7 +183,7 @@ window.LUMIO_I18N["ku"] = {
   "Saison-Design": "Sêwirana demsalê",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Bixweber: Noêl ji 1 heta 26ê Kanûnê, Şeva Sersalê ji 27ê Kanûnê heta 1ê Çileyê.",
   "Aus": "Girtî",
-  "Schnee & Funkeln": "Berf & şirqe",
+  "Funkeln an Silvester": "Şirqe di şeva sersalê de",
   "An": "Vekirî",
   "Startbildschirm": "Dîmena destpêkê",
   "Karte „Demo ansehen“ bei den Playlists.": "Karta „Demo temaşe bike“ li ser playlistan.",

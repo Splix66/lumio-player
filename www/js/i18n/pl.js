@@ -183,7 +183,7 @@ window.LUMIO_I18N["pl"] = {
   "Saison-Design": "Motyw sezonowy",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automatycznie: Boże Narodzenie od 1 do 26 grudnia, Sylwester od 27 grudnia do 1 stycznia.",
   "Aus": "Wył.",
-  "Schnee & Funkeln": "Śnieg i iskry",
+  "Funkeln an Silvester": "Iskry w Sylwestra",
   "An": "Wł.",
   "Startbildschirm": "Ekran startowy",
   "Karte „Demo ansehen“ bei den Playlists.": "Karta „Obejrzyj demo” przy playlistach.",

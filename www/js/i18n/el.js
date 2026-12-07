@@ -183,7 +183,7 @@ window.LUMIO_I18N["el"] = {
   "Saison-Design": "Εποχιακό θέμα",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Αυτόματα: Χριστούγεννα από 1 έως 26 Δεκεμβρίου, Παραμονή Πρωτοχρονιάς από 27 Δεκεμβρίου έως 1 Ιανουαρίου.",
   "Aus": "Ανενεργό",
-  "Schnee & Funkeln": "Χιόνι και λάμψη",
+  "Funkeln an Silvester": "Λάμψη την Παραμονή Πρωτοχρονιάς",
   "An": "Ενεργό",
   "Startbildschirm": "Αρχική οθόνη",
   "Karte „Demo ansehen“ bei den Playlists.": "Κάρτα «Δες το demo» στις playlists.",

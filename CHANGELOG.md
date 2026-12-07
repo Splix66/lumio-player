@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.14 – noch nicht veröffentlicht
+
+- **Kein Schnee mehr an Weihnachten** (Erays Wunsch 07.12.2026: „gefällt mir nicht“). Der Schneefall im Hintergrund ist komplett entfernt – für alle Kunden. Die Weihnachtsfarben bleiben vom 1. bis 26. Dezember; das leichte Funkeln an Silvester bleibt ebenfalls. Der Schalter im Admin-Bereich heißt jetzt „Funkeln an Silvester“ (vorher „Schnee & Funkeln“).
+
 ## 1.15.13 – 2026-11-19 · Startseite, Ausblenden, Filme am PC
 
 - **Direkt auf die Startseite statt auf die Playlist-Auswahl** (Erays Wunsch 18.11.2026): Ist eine Playlist da, öffnet die App sie sofort – auch wenn man die laufende Playlist auf der Webseite durch eine neue ersetzt, beim Start keine Playlist gemerkt ist oder man in den Einstellungen „Playlist löschen“ wählt und noch eine weitere da ist. Die Seite „Welche Playlist möchtest du öffnen?“ erscheint nur noch über Einstellungen → „Playlist wechseln“. Ohne Playlist bleibt es bei der Willkommensseite.

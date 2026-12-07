@@ -183,7 +183,7 @@ window.LUMIO_I18N["hr"] = {
   "Saison-Design": "Sezonski dizajn",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automatski: Božić od 1. do 26. prosinca, Silvestrovo od 27. prosinca do 1. siječnja.",
   "Aus": "Isključeno",
-  "Schnee & Funkeln": "Snijeg i svjetlucanje",
+  "Funkeln an Silvester": "Svjetlucanje na Silvestrovo",
   "An": "Uključeno",
   "Startbildschirm": "Početni zaslon",
   "Karte „Demo ansehen“ bei den Playlists.": "Kartica „Pogledaj demo“ uz playliste.",
