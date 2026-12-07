@@ -183,7 +183,7 @@ window.LUMIO_I18N["it"] = {
   "Saison-Design": "Tema stagionale",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automatico: Natale dal 1° al 26 dicembre, Capodanno dal 27 dicembre al 1° gennaio.",
   "Aus": "Off",
-  "Schnee & Funkeln": "Neve e scintille",
+  "Funkeln an Silvester": "Scintille a Capodanno",
   "An": "On",
   "Startbildschirm": "Schermata iniziale",
   "Karte „Demo ansehen“ bei den Playlists.": "Scheda “Guarda la demo” nelle playlist.",

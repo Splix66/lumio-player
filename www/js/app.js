@@ -589,7 +589,7 @@
 
   /* ---------------- Saison-Designs (Weihnachten, Silvester) ---------------- */
   var SEASONS = {
-    christmas: { name: T('Weihnachten'), greet: 'Frohe Weihnachten', a: '#e63946', b: '#ff8a5c', ink: '#2a0507', dot: '#ffd166', fx: 'snow' },
+    christmas: { name: T('Weihnachten'), greet: 'Frohe Weihnachten', a: '#e63946', b: '#ff8a5c', ink: '#2a0507', dot: '#ffd166', fx: null },
     newyear: { name: T('Silvester'), greet: 'Guten Rutsch', a: '#ffc53d', b: '#ffe9a8', ink: '#261c02', dot: '#ffe27a', fx: 'sparks' }
   };
   var Season = {
@@ -604,7 +604,7 @@
     }
   };
 
-  /* Schneefall bzw. funkelnde Lichter, ganz leicht im Hintergrund */
+  /* Funkelnde Lichter an Silvester, ganz leicht im Hintergrund (Schnee an Weihnachten entfernt – Erays Wunsch 07.12.2026) */
   var Fx = {
     canvas: null, ctx: null, parts: [], kind: null, raf: 0, last: 0,
     set: function (kind) {
@@ -634,7 +634,6 @@
     size: function () { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
     spawn: function (anywhere) {
       var W = window.innerWidth, H = window.innerHeight;
-      if (this.kind === 'snow') return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, r: 1 + Math.random() * 2.4, vy: 0.35 + Math.random() * 0.8, vx: Math.random() * 0.5 - 0.25, ph: Math.random() * 6.28 };
       return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 8, r: 0.8 + Math.random() * 1.7, vy: -(0.2 + Math.random() * 0.5), vx: Math.random() * 0.4 - 0.2, ph: Math.random() * 6.28, warm: Math.random() > 0.5 };
     },
     frame: function (t) {
@@ -652,9 +651,8 @@
         p.x += (p.vx + Math.sin(p.ph) * 0.3) * dt;
         p.y += p.vy * dt;
         if (p.y > H + 10 || p.y < -12 || p.x < -10 || p.x > W + 10) { this.parts[i] = this.spawn(false); continue; }
-        var a;
-        if (this.kind === 'snow') { a = 0.35 + p.r / 6; c.fillStyle = light ? 'rgba(120,140,175,' + a + ')' : 'rgba(255,255,255,' + a + ')'; }
-        else { a = 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 3)); c.fillStyle = p.warm ? 'rgba(255,205,90,' + a + ')' : (light ? 'rgba(200,150,40,' + a + ')' : 'rgba(255,240,205,' + a + ')'); }
+        var a = 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 3));
+        c.fillStyle = p.warm ? 'rgba(255,205,90,' + a + ')' : (light ? 'rgba(200,150,40,' + a + ')' : 'rgba(255,240,205,' + a + ')');
         c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill();
       }
     }
@@ -2269,7 +2267,7 @@
             function () { return Settings.get('season') || 'auto'; },
             function (v) { Settings.set('season', v); Theme.apply(); }, paintSeason),
           seasonInfo,
-          h('h3', { text: T('Schnee & Funkeln') }),
+          h('h3', { text: T('Funkeln an Silvester') }),
           seg([[true, T('An')], [false, T('Aus')]],
             function () { return Settings.get('fx') !== false; },
             function (v) { Settings.set('fx', v); Theme.apply(); })),

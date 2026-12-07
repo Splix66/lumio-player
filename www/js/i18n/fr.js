@@ -183,7 +183,7 @@ window.LUMIO_I18N["fr"] = {
   "Saison-Design": "Thème saisonnier",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automatique : Noël du 1er au 26 décembre, Saint-Sylvestre du 27 décembre au 1er janvier.",
   "Aus": "Désactivé",
-  "Schnee & Funkeln": "Neige et étincelles",
+  "Funkeln an Silvester": "Étincelles à la Saint-Sylvestre",
   "An": "Activé",
   "Startbildschirm": "Écran d’accueil",
   "Karte „Demo ansehen“ bei den Playlists.": "Carte « Voir la démo » dans les playlists.",

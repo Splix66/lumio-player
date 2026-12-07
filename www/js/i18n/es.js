@@ -183,7 +183,7 @@ window.LUMIO_I18N["es"] = {
   "Saison-Design": "Diseño de temporada",
   "Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.": "Automático: Navidad del 1 al 26 de diciembre, Nochevieja del 27 de diciembre al 1 de enero.",
   "Aus": "Desactivado",
-  "Schnee & Funkeln": "Nieve y destellos",
+  "Funkeln an Silvester": "Destellos en Nochevieja",
   "An": "Activado",
   "Startbildschirm": "Pantalla de inicio",
   "Karte „Demo ansehen“ bei den Playlists.": "Tarjeta «Ver demo» en las playlists.",
