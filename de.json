@@ -1,13 +1,13 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-02T08:56:58.633Z",
+ "generated": "2026-12-09T21:24:42.839Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-11-29",
+   "week": "2026-12-06",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
@@ -20,39 +20,42 @@
     },
     {
      "rank": 2,
+     "title": "In a Holidaze",
+     "season": "",
+     "wd": "Q141967110",
+     "year": 2026
+    },
+    {
+     "rank": 3,
+     "title": "Final Destination: Bloodlines",
+     "season": "",
+     "wd": "Q118212751",
+     "aka": [
+      "Final Destination 6"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 4,
+     "title": "The Hunchback, Soul of Paris",
+     "season": "",
+     "wd": "Q139784580",
+     "de": "Quasimodo, die Seele von Paris",
+     "year": 2026
+    },
+    {
+     "rank": 5,
      "title": "Guarding Stars",
      "season": "",
      "wd": "Q141189422",
      "year": 2026
     },
     {
-     "rank": 3,
-     "title": "Steps",
-     "season": "",
-     "wd": "Q140324214",
-     "year": 2026
-    },
-    {
-     "rank": 4,
-     "title": "The Mosquito Bowl",
-     "season": "",
-     "wd": "Q137826900",
-     "year": 2026
-    },
-    {
-     "rank": 5,
+     "rank": 6,
      "title": "The Christmas Switch",
      "season": "",
      "wd": "Q137722520",
      "de": "Nur bis Weihnachten",
-     "year": 2026
-    },
-    {
-     "rank": 6,
-     "title": "The Hunchback, Soul of Paris",
-     "season": "",
-     "wd": "Q139784580",
-     "de": "Quasimodo, die Seele von Paris",
      "year": 2026
     },
     {
@@ -62,71 +65,74 @@
     },
     {
      "rank": 8,
-     "title": "Woodwalkers 2",
-     "season": ""
+     "title": "The Polar Express",
+     "season": "",
+     "wd": "Q862197",
+     "de": "Der Polarexpress",
+     "aka": [
+      "Polar Express",
+      "Polarexpress"
+     ],
+     "year": 2004
     },
     {
      "rank": 9,
-     "title": "Heartland",
-     "season": ""
+     "title": "The Mosquito Bowl",
+     "season": "",
+     "wd": "Q137826900",
+     "year": 2026
     },
     {
      "rank": 10,
-     "title": "Tower Heist",
-     "season": ""
+     "title": "Steps",
+     "season": "",
+     "wd": "Q140324214",
+     "year": 2026
     }
    ],
    "series": [
     {
      "rank": 1,
-     "title": "The Trials of Karen Read",
-     "season": "The Trials of Karen Read: Season 1"
+     "title": "Trinity",
+     "season": "Trinity: Season 1",
+     "wd": "Q136031855"
     },
     {
      "rank": 2,
+     "title": "Pride and Prejudice",
+     "season": "Pride and Prejudice: Limited Series"
+    },
+    {
+     "rank": 3,
+     "title": "Salish's 12 Games of Christmas",
+     "season": "Salish's 12 Games of Christmas: Season 1"
+    },
+    {
+     "rank": 4,
      "title": "From",
      "season": "From: Season 1",
      "wd": "Q107072432"
     },
     {
-     "rank": 3,
+     "rank": 6,
+     "title": "Toos: The Van der Valk Kidnapping",
+     "season": "Toos: The Van der Valk Kidnapping: Limited Series"
+    },
+    {
+     "rank": 8,
      "title": "The Body",
      "season": "The Body: Season 1",
      "wd": "Q137794773"
     },
     {
-     "rank": 4,
-     "title": "Salish's 12 Games of Christmas",
-     "season": "Salish's 12 Games of Christmas: Season 1"
-    },
-    {
-     "rank": 5,
-     "title": "The Empress",
-     "season": "The Empress: Season 3",
-     "wd": "Q105686533",
-     "de": "Die Kaiserin"
-    },
-    {
-     "rank": 6,
-     "title": "The Law of Beasts",
-     "season": "The Law of Beasts: Season 1"
-    },
-    {
-     "rank": 7,
-     "title": "Always on Call",
-     "season": "Always on Call: Season 1"
-    },
-    {
-     "rank": 8,
-     "title": "Black Doves",
-     "season": "Black Doves: Season 2",
-     "wd": "Q123153922"
+     "rank": 9,
+     "title": "The Trials of Karen Read",
+     "season": "The Trials of Karen Read: Season 1"
     },
     {
      "rank": 10,
-     "title": "Lupin",
-     "season": "Lupin: Part 4",
-     "wd": "Q104082429"
+     "title": "Always on Call",
+     "season": "Always on Call: Season 1"
     }
    ]
   }
