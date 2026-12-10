@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Willkommensseite am Handy: Statuszeichen nicht mehr übereinander** (Erays Frage 10.12.2026): Die drei Zeichen oben (WLAN, Player, Playlist) sollen überall nur als Symbol erscheinen. Ältere Regeln für schmale Bildschirme gaben ihren Beschriftungen wieder eine Schriftgröße – die drei Texte lagen dann übereinander. Jetzt überall nur die Symbole, direkt neben dem Logo (am Handy hochkant vorher in einer eigenen Zeile darunter).
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

@@ -4074,6 +4074,14 @@ body.kbd .guide .gd-prog.f:focus, body.is-tv .guide .gd-prog.f:focus, body.kbd .
 .wl-chip.is-ok { color: #34d399; }
 .wl-chip.is-warn { color: #fbbf24; }
 .wl-chip.is-off { color: #ff5b73; }
+/* Statuszeichen nur als Symbol – auf jedem Gerät. Ältere Regeln für schmale Bildschirme (Handy hoch, html:not(.tv) …)
+   wiegen mehr und gaben dem Text wieder eine Schriftgröße: die drei Texte lagen dann übereinander (Erays Frage 10.12.2026). */
+html .wl .wl-top .wl-chip { font-size: 0; width: 1.9rem; margin: 0 .06rem; padding: 0; }
+html .wl .wl-top .wl-chip i { display: none; }
+html .wl .wl-top .wl-chip .i { display: block; width: 1.25rem; height: 1.25rem; margin: 0; }
+/* … und immer direkt neben dem Logo, auch am Handy hochkant (dort standen sie vorher in einer eigenen Zeile darunter) */
+html .wl .wl-top { flex-wrap: nowrap; }
+html .wl .wl-top .wl-status { -webkit-box-ordinal-group: 1; order: 0; flex: 1 1 auto; width: auto; flex-wrap: nowrap; justify-content: flex-start; margin: 0 .6rem 0 1rem; }
 .wl-title { font-family: var(--font-menu); }
 .wl .wl-btn.wl-primary, .wl .wl-primary { background: #7c3aed; color: #fff; }
 .wl .lang-btn, .wl .wl-help { background: var(--glass); box-shadow: var(--glass-shadow); }
