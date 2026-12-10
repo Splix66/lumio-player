@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -2863,6 +2863,12 @@
       }
       var list = this.candidates();
       if (!cur || list.indexOf(cur) < 0) { if (list[0]) this.focus(list[0]); return; }
+      // Suche offen: Pfeile bleiben in Suchfeld und Treffern. Vorher zählten die Kacheln der Seite dahinter mit – zwischen
+      // zwei Abschnitten (Überschrift dazwischen) lag oft eine davon näher, die Markierung sprang hinaus und die Suche ging zu
+      // (Erays Box, 10.12.2026: „man konnte die Suchliste nicht runter“)
+      if (QuickSearch.isOpen && QuickSearch.contains(cur)) {
+        list = list.filter(function (el) { return QuickSearch.contains(el); });
+      }
       // Leiste waagrecht oben (Fernseher, PC, Handy hoch)? Am Handy quer steht sie senkrecht am Rand – dann gelten die
       // beiden Regeln unten nicht: Rechts führt aus der Leiste in den Inhalt, Links zurück (1.15.11)
       var barEl = $('.topnav'), barR = barEl && barEl.getBoundingClientRect(), barFlat = !barR || !(barR.height > barR.width);
@@ -6063,6 +6069,8 @@
       if (!keepFocus) Nav.focus(this.btn);
     },
     toggle: function (anchor) { if (this.isOpen) this.close(); else this.open(anchor); },
+    // Gehört das Element zur offenen Suche (Feld, Bereichswahl, Treffer, Lupe)?
+    contains: function (el) { return !!el && ((this.el && this.el.contains(el)) || (this.pop && this.pop.contains(el)) || (this.btn && this.btn.contains(el))); },
     paintScope: function () {
       var self = this;
       clear(self.scopeEl);
@@ -6075,7 +6083,8 @@
       var self = this, pop = self.pop, q = norm(self.input.value.trim());
       if (q.length < 2) { clear(pop).appendChild(h('p', { class: 'hint qs-hint', text: T('Gib mindestens zwei Buchstaben ein. Rechts wählst du, wo gesucht wird.') })); return; }
       clear(pop).appendChild(loader());
-      var kinds = ['live', 'movie', 'series'], labels = [T('Sender'), T('Filme'), T('Serien')];
+      // Filme und Serien zuerst, Sender zuletzt (Erays Wunsch 10.12.2026: viele Sender-Treffer drängten Filme und Serien nach unten)
+      var kinds = ['movie', 'series', 'live'], labels = [T('Filme'), T('Serien'), T('Sender')];
       if (self.scope !== 'all') { labels = [labels[kinds.indexOf(self.scope)]]; kinds = [self.scope]; }
       Promise.all(kinds.map(function (k) { return allItems(k).catch(function () { return []; }); })).then(function (lists) {
         if (!self.isOpen || norm(self.input.value.trim()) !== q) return;
@@ -10703,7 +10712,7 @@
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
     CatPrefs: CatPrefs, visibleCats: visibleCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
-    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
+    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG

@@ -448,4 +448,39 @@
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
   });
+  // Erays Box, 10.12.2026: In der Suche kam man mit „Runter“ nicht durch die Treffer (Sprung in die Seite dahinter, Suche ging zu);
+  // dazu sein Wunsch: Filme und Serien zuerst, Sender zuletzt
+  t(G, 'Suche: Filme, Serien, dann Sender – und „Runter“ läuft durch alle Treffer, ohne die Suche zu verlassen', function () {
+    var app = document.getElementById('app'), Q = D.QuickSearch, keepTv = D.Platform.tv;
+    app.hidden = false; D.Platform.tv = true;
+    function cleanup() { try { if (Q.isOpen) Q.close(true); } catch (e) {} app.hidden = true; D.Platform.tv = keepTv; }
+    function secs() { return Array.prototype.map.call(Q.pop.querySelectorAll('.qs-sec'), function (x) { return x.className.replace(/.*k-/, ''); }); }
+    return withShell(function () {
+      D.Shell.show('live');
+      return wait(300).then(function () {
+        Q.open();
+        Q.input.value = 'ic';   // Demo: Serie „Open Movie Classics“, Sender „Demo Science-Fiction“
+        Q.run();
+        return wait(600);
+      }).then(function () {
+        eq(secs(), ['series', 'live'], 'Serien vor Sendern');
+        Q.input.value = 'te';   // Demo: Filme „Sintel“, „Tears of Steel“, „Apple Testbild“, Sender „Demo Test-Bild“
+        Q.run();
+        return wait(600);
+      }).then(function () {
+        eq(secs(), ['movie', 'live'], 'Filme vor Sendern');
+        var items = Q.pop.querySelectorAll('.qs-item');
+        ok(items.length > 3, 'Treffer da: ' + items.length);
+        D.Nav.focus(items[0]);
+        for (var i = 1; i < items.length; i++) {
+          D.Nav.move('down');
+          if (document.activeElement !== items[i]) break;
+        }
+        eq(i, items.length, 'mit Runter bis zum letzten Treffer (hängt bei Nr. ' + i + ')');
+        ok(Q.isOpen, 'Suche ist noch offen');
+        D.Nav.move('down');
+        ok(Q.contains(document.activeElement) && Q.isOpen, 'am Ende bleibt die Markierung in der Suche');
+      });
+    }).then(cleanup, function (e) { cleanup(); throw e; });
+  });
 })();
