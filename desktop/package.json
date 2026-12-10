@@ -24,7 +24,12 @@
     "directories": { "output": "dist" },
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }],
-      "icon": "icon.png"
+      "icon": "icon.png",
+      "signExts": [".dll"],
+      "signtoolOptions": {
+        "sign": "./sign.js",
+        "signingHashAlgorithms": ["sha256"]
+      }
     },
     "nsis": {
       "oneClick": false,

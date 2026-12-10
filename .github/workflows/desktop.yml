@@ -19,6 +19,9 @@ jobs:
         # nicht frei, der Mac-Bau brach dann ab. Die .dmg ist „universal“ (Intel + Apple Silicon) – das geht auch hier.
         os: [windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
+    env:
+      # "ja", sobald die SSL.com-Zugangsdaten unter Settings → Secrets hinterlegt sind
+      SIGNIEREN: ${{ secrets.ES_USERNAME != '' && 'ja' || 'nein' }}
     defaults:
       run:
         shell: bash
@@ -45,13 +48,59 @@ jobs:
           cp -R www desktop/app
           cp assets/icon-only.png desktop/icon.png
 
+      # Signieren (nur Windows, nur wenn die SSL.com-Zugangsdaten als Secrets hinterlegt sind).
+      # Ohne Secrets wird wie bisher unsigniert gebaut.
+      - name: Java für Signier-Werkzeug einrichten
+        if: runner.os == 'Windows' && env.SIGNIEREN == 'ja'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Signier-Werkzeug (SSL.com CodeSignTool) holen
+        if: runner.os == 'Windows' && env.SIGNIEREN == 'ja'
+        shell: pwsh
+        run: |
+          $ziel = Join-Path $env:RUNNER_TEMP 'codesigntool'
+          Invoke-WebRequest 'https://github.com/SSLcom/CodeSignTool/releases/download/v1.3.2/CodeSignTool-v1.3.2-windows.zip' -OutFile "$ziel.zip"
+          Expand-Archive "$ziel.zip" -DestinationPath $ziel -Force
+          # Ordner finden, in dem jar/ liegt (je nach Zip mit oder ohne Unterordner)
+          $dir = (Get-ChildItem $ziel -Recurse -Directory -Filter jar | Select-Object -First 1).Parent.FullName
+          New-Item -ItemType Directory -Force "$dir/conf" | Out-Null
+          Set-Content "$dir/conf/code_sign_tool.properties" -Encoding ascii -Value @(
+            'CLIENT_ID=kaXTRACNijSWsFdRKg_KAfD3fqrBlzMbWs6TwWHwAn8',
+            'OAUTH2_ENDPOINT=https://login.ssl.com/oauth2/token',
+            'CSC_API_ENDPOINT=https://cs.ssl.com',
+            'TSA_URL=http://ts.ssl.com',
+            'TSA_LEGACY_URL=http://ts.ssl.com/legacy')
+          "CODESIGNTOOL_DIR=$dir" >> $env:GITHUB_ENV
+
       - name: PC-App bauen
         working-directory: desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          ES_USERNAME: ${{ secrets.ES_USERNAME }}
+          ES_PASSWORD: ${{ secrets.ES_PASSWORD }}
+          ES_CREDENTIAL_ID: ${{ secrets.ES_CREDENTIAL_ID }}
+          ES_TOTP_SECRET: ${{ secrets.ES_TOTP_SECRET }}
         run: |
           npm install
           npx electron-builder --publish never
+
+      - name: Signatur prüfen
+        if: runner.os == 'Windows' && env.SIGNIEREN == 'ja'
+        shell: pwsh
+        working-directory: desktop/dist
+        run: |
+          $dateien = @('telvo-player-setup.exe', 'win-unpacked/Telvo Player.exe') +
+            (Get-ChildItem win-unpacked/resources/app.asar.unpacked -Recurse -Filter *.exe | ForEach-Object FullName)
+          $fehler = 0
+          foreach ($d in $dateien) {
+            $s = Get-AuthenticodeSignature $d
+            Write-Host "$($s.Status)  $($s.SignerCertificate.Subject)  $d"
+            if ($s.Status -ne 'Valid') { $fehler++ }
+          }
+          if ($fehler) { throw "$fehler Datei(en) nicht gültig signiert" }
 
       - name: Ergebnis sichern
         uses: actions/upload-artifact@v5
