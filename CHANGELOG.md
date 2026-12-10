@@ -1,5 +1,10 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **TV-Player: kein ungewolltes Pausieren mehr** (Box-Test 19.11.2026, PEAQ PGB 4000): Ist die Bedienleiste ausgeblendet, holt der erste Druck sie nur hervor. Ein schnelles zweites OK direkt danach (unter einer halben Sekunde) oder ein gehaltenes OK drückt jetzt nicht mehr sofort „Pause“. Gehaltenes Hoch/Runter (schnell umschalten) und Rechts/Links (spulen) bleiben wie bisher.
+- **Live TV: nach dem TV-Player steht die Markierung auf dem zuletzt geschauten Sender** (Box-Test 19.11.2026): Wer im Vollbild weit umgeschaltet hatte (z. B. vom ersten an den letzten Sender einer langen Kategorie), landete beim Zurück wieder auf dem anfangs gewählten Sender, während die Vorschau schon den neuen zeigte. Ursache: Die Liste zeichnet 60 Sender auf einmal, die Zeile des neuen Senders war noch nicht da. Jetzt wird sie bei Bedarf nachgezeichnet und markiert.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

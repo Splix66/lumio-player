@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -5475,6 +5475,18 @@
       var onv = function () { if (document.hidden) return; document.removeEventListener('visibilitychange', onv); setTimeout(go, 50); };
       document.addEventListener('visibilitychange', onv);
     };
+    /* Zeile eines Senders in der gerade gezeigten Liste – auch wenn sie noch nicht gezeichnet ist (die Liste zeichnet
+       60 Zeilen auf einmal). Box-Test 19.11.2026: Nach dem Umschalten im TV-Player ans Ende der Kategorie (1197 → 1270)
+       blieb der Fokus auf dem ersten Sender stehen, weil die Zeile von 1270 noch gar nicht da war. */
+    if (kind === 'live') el._focusChan = function (id) {
+      if (!shown || !shown.list || !chunker || id == null) return null;
+      var l = shown.list, at = -1;
+      for (var k = 0; k < l.length; k++) if (String(l[k].id) === String(id)) { at = k; break; }
+      if (at < 0) return null;
+      chunker.upTo(at);
+      var box = $('.chan-list', items);
+      return box ? box.querySelector('[data-idx="' + at + '"]') : null;
+    };
     // Zahlen hinter Sprachen und Kategorien: bei einer Sprache alle Einträge dieser Sprache, sonst je Kategorie
     onLocalChange(el, function () { paintCounts(); });
     function paintCounts() {
@@ -8430,8 +8442,11 @@
         if (live && v && v._afterNative && (!top || top.name === 'shell')) v._afterNative();
         // Live: im TV-Player umgeschaltet → in der Senderliste auf dem zuletzt geschauten Sender landen (nicht auf dem anfangs gewählten)
         if (live && cur && cur.id != null) setTimeout(function () {
-          var row = $('.chan[data-cid="' + String(cur.id).replace(/"/g, '') + '"]');
-          if (row && (!Screens.top() || Screens.top().name === 'shell')) Nav.focus(row);
+          if (Screens.top() && Screens.top().name !== 'shell') return;
+          var v2 = Shell.view && Shell.view.firstChild;
+          // Zeile notfalls erst zeichnen lassen (Sender weiter hinten in einer langen Kategorie)
+          var row = (v2 && v2._focusChan && v2._focusChan(cur.id)) || $('.chan[data-cid="' + String(cur.id).replace(/"/g, '') + '"]');
+          if (row) Nav.focus(row);
         }, 120);
       }, function (e) { self.active = false; throw e; });
     }

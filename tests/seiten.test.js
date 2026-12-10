@@ -448,4 +448,35 @@
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
   });
+
+  // Box-Test 19.11.2026 (PEAQ PGB 4000): Im TV-Player ans Ende der Kategorie umgeschaltet → nach dem Schließen stand der Fokus
+  // noch auf dem ersten Sender, weil die Zeile des zuletzt geschauten noch nicht gezeichnet war (60 Zeilen auf einmal)
+  t(G, 'Live TV: nach dem TV-Player steht der Fokus auf dem zuletzt geschauten Sender – auch weit hinten in der Liste', function () {
+    var C = D.config, keepPage = C.pageSize, N = D.NativePlayer, keepPlugin = N.plugin, prof = 'tst-seiten-fokus', app = document.getElementById('app');
+    C.pageSize = 2;   // nur 2 Zeilen auf einmal zeichnen: so liegen die Demo-Sender „weit hinten“
+    app.hidden = false;   // nur Sichtbares lässt sich fokussieren
+    function cleanup() { C.pageSize = keepPage; N.plugin = keepPlugin; N.active = false; app.hidden = true; try { if (D.Player.el) D.Player.close(); } catch (e) {} D.Store.del('recent.' + prof); D.Store.del('last.' + prof); }
+    return withShell(function () {
+      D.Shell.show('live');
+      return wait(400).then(function () {
+        var view = D.Shell.view.firstChild, drawn = {};
+        ok(view && view._focusChan, 'Live TV kann eine Senderzeile nachzeichnen');
+        Array.prototype.forEach.call(view.querySelectorAll('.chan[data-cid]'), function (r) { drawn[r.getAttribute('data-cid')] = true; });
+        var far = null;
+        for (var i = 0; i < 6 && !far; i++) if (!drawn['d' + i] && view._focusChan('d' + i)) far = 'd' + i;
+        ok(far, 'ein noch nicht gezeichneter Sender wird bei Bedarf gezeichnet');
+        // Seite neu öffnen: wieder nur 2 Zeilen gezeichnet
+        D.Shell.show('movie'); D.Shell.show('live');
+        return wait(400).then(function () {
+          ok(!D.Shell.view.firstChild.querySelector('.chan[data-cid="' + far + '"]'), 'Zeile von ' + far + ' ist vor dem Player noch nicht gezeichnet');
+          N.plugin = function () { return { play: function () { return Promise.resolve({ index: 1, visited: [0, 1] }); } }; };
+          var list = [{ kind: 'live', id: 'zz-start', name: 'Start', num: 1 }, { kind: 'live', id: far, name: 'Zuletzt', num: 2 }];
+          return N.play(list[0], { list: list, index: 0 });
+        }).then(function () { return wait(300); }).then(function () {
+          var a = document.activeElement;
+          eq(a && a.getAttribute('data-cid'), far, 'Fokus auf dem zuletzt geschauten Sender');
+        });
+      });
+    }, { id: prof, type: 'demo', name: 'Demo' }).then(cleanup, function (e) { cleanup(); throw e; });
+  });
 })();

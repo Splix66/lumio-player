@@ -1838,6 +1838,10 @@ public class PlayerActivity extends Activity {
     /* Bedienleiste sichtbar (auch während sie sich gerade aus- oder einblendet). isControllerFullyVisible() ist in
        dieser Phase false – dann wurde RECHTS als „+30 s spulen“ abgefangen statt zum nächsten Knopf (⏭) zu springen. */
     private boolean osd = false;
+    /* Wann eine Taste die Bedienleiste zuletzt eingeblendet hat (Zeit wie KeyEvent.getEventTime()). Box-Test 19.11.2026:
+       Der erste Druck holt nur die Leiste (Markierung auf „Pause“), ein schnelles zweites OK pausierte dann ungewollt. */
+    private long osdKeyAt = -1;
+    private static final long OSD_OK_GUARD_MS = 500;
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent ev) {
@@ -1856,6 +1860,18 @@ public class PlayerActivity extends Activity {
             consumedKey = -1;
             return true;
         }
+        // Gehaltenes OK, dessen erster Druck schon verarbeitet wurde (z. B. die Leiste geholt hat): die Wiederholungen
+        // schlucken – sonst drückt das weiter gehaltene OK sofort „Pause“. Nur OK: Gehaltenes Hoch/Runter schaltet weiter
+        // schnell um, gehaltenes Rechts/Links spult weiter.
+        if (ev.getAction() == KeyEvent.ACTION_DOWN && ev.getRepeatCount() > 0 && k == consumedKey
+                && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) return true;
+        // Leiste gerade erst per Taste eingeblendet: ein schnelles zweites OK löst noch nichts aus (kein ungewolltes Pausieren)
+        if (ev.getAction() == KeyEvent.ACTION_DOWN && osd && osdKeyAt >= 0
+                && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)
+                && ev.getEventTime() - osdKeyAt < OSD_OK_GUARD_MS) {
+            consumedKey = k;
+            return true;
+        }
         if (ev.getAction() == KeyEvent.ACTION_DOWN && view != null && handleKey(k)) {
             consumedKey = k;
             return true;
@@ -1864,6 +1880,7 @@ public class PlayerActivity extends Activity {
         // darum kommt die Taste sonst nirgends an)
         if (ev.getAction() == KeyEvent.ACTION_DOWN && view != null && !osd && isNavKey(k)) {
             view.showController();
+            osdKeyAt = ev.getEventTime();
             consumedKey = k;
             return true;
         }
