@@ -494,10 +494,18 @@
     $('edNote').textContent = tr(editing ? 'Favoriten und „Weiterschauen“ bleiben in der App erhalten.' : 'Die Playlist erscheint nach etwa 30 Sekunden in der App.');
     $('saveBtn').textContent = tr(editing ? 'Änderungen speichern' : 'Zum Gerät senden');
   }
+  /* Vorschlag für den Namen einer neuen Playlist (wie in der App, 1.15.15): „Meine Playlist“, sonst „… 2“, „… 3“. */
+  function suggestName() {
+    var base = tr('Meine Playlist'), used = {};
+    (items || []).forEach(function (x) { if (x && x.name) used[String(x.name).trim().toLowerCase()] = 1; });
+    if (!used[base.toLowerCase()]) return base;
+    for (var i = 2; i < 100; i++) if (!used[(base + ' ' + i).toLowerCase()]) return base + ' ' + i;
+    return base;
+  }
   function openEditor(it) {
     editing = it || null;
     say($('edMsg'), '');
-    $('name').value = it ? it.name : '';
+    $('name').value = it ? it.name : suggestName();
     $('url').value = it && it.type === 'm3u' ? it.url || '' : '';
     $('server').value = it && it.type === 'xtream' ? it.server || '' : '';
     $('user').value = it && it.type === 'xtream' ? it.username || '' : '';
@@ -520,6 +528,8 @@
     if (items) render();
   }
   $('newBtn').addEventListener('click', function () { openEditor(null); });
+  // Vorgeschlagenen Namen beim Antippen ganz markieren – Tippen ersetzt ihn
+  $('name').addEventListener('focus', function () { var n = this; setTimeout(function () { try { n.select(); } catch (e) {} }, 0); });
   $('cancelBtn').addEventListener('click', closeEditor);
 
   $('editor').addEventListener('submit', function (e) {
@@ -537,7 +547,7 @@
       body.p_username = $('user').value.trim(); body.p_password = $('pass').value;
     }
     // leerer Name beim Bearbeiten = alten Namen behalten (der Server macht das auch so); nur neue bekommen einen Standardnamen
-    if (!body.p_name) body.p_name = editing ? editing.name : body.p_type === 'xtream' ? (body.p_username || 'Xtream') : tr('Meine Playlist');
+    if (!body.p_name) body.p_name = editing ? editing.name : suggestName();
     var fn = 'add_playlist';
     if (editing) { fn = 'update_playlist'; body.p_id = editing.id; }
     var btn = $('saveBtn');

@@ -1,5 +1,10 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Name der Playlist ist schon ausgefüllt** (Erays Wunsch 10.12.2026): Beim Hinzufügen steht im Feld „Name“ gleich „Meine Playlist“ (gibt es den Namen schon: „Meine Playlist 2“, „… 3“ usw.). Man kann direkt weitermachen; wer will, ändert ihn – beim Antippen ist der Name ganz markiert, Tippen ersetzt ihn. Gilt in der App und auf der Webseite. Ein leer gelassenes Feld bekommt denselben Vorschlag (vorher in der App der Benutzername).
+- **Datenschutz-Erklärung angepasst:** Der Schalter „Auch auf der Webseite verwalten“ wird dort nicht mehr erwähnt – es gibt ihn seit 1.15.14 nicht mehr.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

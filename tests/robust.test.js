@@ -122,6 +122,19 @@
     }
   });
 
+  // 1.15.15: Name beim Hinzufügen schon ausgefüllt (Erays Wunsch 10.12.2026)
+  t(G, 'Neue Playlist: Namensvorschlag „Meine Playlist“, bei Gleichstand mit Nummer', function () {
+    var base = D.Profiles.suggestName([]);   // „Meine Playlist“ in der eingestellten Sprache
+    eq(D.Profiles.suggestName(['Wohnzimmer', 'Demo']), base, 'andere Namen stören nicht');
+    eq(D.Profiles.suggestName([base]), base + ' 2', 'zweite');
+    eq(D.Profiles.suggestName([base, base + ' 2', base.toUpperCase() + ' 3']), base + ' 4', 'Groß/klein egal, nächste freie Nummer');
+    var before = D.Store.get('profiles', []);
+    try {
+      D.Store.set('profiles', [{ id: 'a', type: 'm3u', name: base, url: 'http://x/a.m3u' }]);
+      eq(D.Profiles.suggestName(), base + ' 2', 'ohne Liste: nimmt die Playlists auf dem Gerät');
+    } finally { D.Store.set('profiles', before); }
+  });
+
   t(G, 'Online-Dienst: sicherer Weg mit Token, sonst bisheriger Weg mit KEY', function () {
     var realRpc = D.Cloud.rpc, mode = D.Cloud.mode, sent = [];
     D.Cloud.rpc = function (fn, body) { sent.push(fn + ':' + (body.p_token ? 'token' : '') + (body.p_key ? 'key' : '')); return Promise.resolve({ ok: true }); };

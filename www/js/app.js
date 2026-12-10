@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -1613,6 +1613,15 @@
       Store.set('profiles', list);
     },
     add: function (p) { var l = this.list(); p.id = p.id || newId(); l.push(p); this.save(l); return p; },
+    /* Vorschlag für den Namen einer neuen Playlist (Erays Wunsch 10.12.2026: nicht jedes Mal selbst einen Namen tippen müssen).
+       „Meine Playlist“, bei Gleichstand „Meine Playlist 2“, „… 3“ usw. Das Feld ist damit vorausgefüllt und bleibt änderbar. */
+    suggestName: function (taken) {
+      var base = T('Meine Playlist'), used = {};
+      (taken || this.list().map(function (p) { return p && p.name; })).forEach(function (n) { if (n) used[String(n).trim().toLowerCase()] = 1; });
+      if (!used[base.toLowerCase()]) return base;
+      for (var i = 2; i < 100; i++) if (!used[(base + ' ' + i).toLowerCase()]) return base + ' ' + i;
+      return base;
+    },
     /* Reparatur für Geräte mit doppelten Kennungen (Fehler bis 1.13.0): jede weitere Playlist mit derselben Kennung
        bekommt eine eigene. Ihre bisher gemeinsam genutzten Daten (Favoriten, Verlauf) bleiben bei der ersten. */
     fixIds: function () {
@@ -4055,6 +4064,9 @@
     var mode = 'xtream';
     var err = h('div', { class: 'error' });
     var fName = inputField(T('Name (frei wählbar)'), T('z. B. Wohnzimmer'), 'text');
+    // Name ist schon ausgefüllt – man kann gleich weitermachen. Beim Antippen wird er ganz markiert, Tippen ersetzt ihn.
+    fName.input.value = Profiles.suggestName();
+    fName.input.addEventListener('focus', function () { var i = fName.input; setTimeout(function () { try { i.select(); } catch (e) {} }, 0); });
     var fServer = inputField(T('Server-Adresse'), 'http://beispiel.de:8080', 'url');
     var fUser = inputField(T('Benutzername'), '', 'text');
     var fPass = inputField(T('Passwort'), '', 'password');
@@ -4114,7 +4126,7 @@
         if (xl) { p = { type: 'xtream', server: xl.server, username: xl.username, password: xl.password }; toast(T('Als Xtream-Zugang erkannt – mit Kategorien, Serien und EPG')); }
         else { p = { type: 'm3u', url: u }; if (eu) p.epgUrl = eu; }
       }
-      p.name = name || (p.type === 'xtream' ? p.username : T('Meine Playlist'));
+      p.name = name || Profiles.suggestName();
       p.cloud = true;
       if (Profiles.full()) { err.textContent = T('Maximal {0} Playlists pro Gerät.', MAX_PLAYLISTS); return; }
       saveBtn.disabled = true; saveBtn.textContent = T('Verbinde …');
