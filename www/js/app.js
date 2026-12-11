@@ -3907,10 +3907,10 @@
       var status = WelcomeStatus.el();
       // „Aktualisieren“: sofort beim Online-Dienst nachsehen, ob eine Playlist von der Webseite da ist
       // (sonst prüft die App alle 30 Sekunden von selbst). Kommt eine an, öffnet Cloud.apply sie direkt.
-      // Oben rechts nur als Zeichen (Erays Wunsch 11.12.2026); beim Prüfen dreht es sich
-      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-help wl-refresh f', title: T('Aktualisieren'), 'aria-label': T('Aktualisieren'), onclick: function () {
+      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-small f', onclick: function () {
         if (refreshBtn.classList.contains('is-busy')) return;
-        refreshBtn.classList.add('is-busy'); refreshBtn.title = T('Wird geprüft …');
+        var label = refreshBtn.querySelector('span');
+        refreshBtn.classList.add('is-busy'); label.textContent = T('Wird geprüft …');
         var tries = 0;
         function run() {
           // läuft gerade ein automatischer Abgleich: kurz warten statt doppelt fragen
@@ -3918,12 +3918,12 @@
           return Cloud.sync();
         }
         run().then(function (r) {
-          refreshBtn.classList.remove('is-busy'); refreshBtn.title = T('Aktualisieren');
+          refreshBtn.classList.remove('is-busy'); label.textContent = T('Aktualisieren');
           WelcomeStatus.paint();
           if (!r) toast(navigator.onLine === false ? T('Kein Internet') : T('Online-Dienst nicht erreichbar'), 3000);
           else if (!r.added || !r.added.length) toast(T('Noch keine Playlist gefunden.'), 3000);
         });
-      } }, icon('refresh')) : null;
+      } }, icon('refresh'), h('span', { text: T('Aktualisieren') })) : null;
       // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“.
       var host = CONFIG.portalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -3989,8 +3989,6 @@
           h('div', { class: 'brand' }, brandMark(), wordmark()),
           status,
           h('div', { class: 'wl-tools' },
-            h('button', { class: 'wl-help wl-demo f', onclick: startDemo, title: T('Demo ansehen'), 'aria-label': T('Demo ansehen') }, icon('play')),
-            refreshBtn,
             h('button', { class: 'wl-help f', title: T('Hilfe'), 'aria-label': T('Hilfe'), onclick: showWelcomeHelp }, icon('help')),
             langButton())),
         h('div', { class: 'wl-main' },
@@ -4009,7 +4007,10 @@
             h('div', { class: 'wl-or', 'aria-hidden': 'true' }, h('span', { text: T('oder') })),
             h('section', { class: 'wl-login' },
               h('div', { class: 'wl-seg', role: 'tablist' }, h('span', { class: 'wl-seg-thumb', 'aria-hidden': 'true' }), tX, tM),
-              xBox, mBox, err, goBtn)),
+              xBox, mBox, err, goBtn,
+              h('div', { class: 'wl-row' },
+                h('button', { class: 'wl-small f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo ansehen') })),
+                refreshBtn))),
           h('p', { class: 'wl-legal', text: T('Diese App enthält keine Sender oder Inhalte. Du brauchst eine eigene Playlist (M3U-Link oder Xtream-Zugang).') })));
       // Fernseher/PC: Markierung auf „Xtream Codes“ (nicht ins Feld – sonst öffnet am Fernseher sofort die Tastatur).
       // Handy/Tablet: nichts vorwählen, sonst springt die Seite.

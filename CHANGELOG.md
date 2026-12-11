@@ -3,7 +3,7 @@
 ## 1.15.16 – noch nicht veröffentlicht
 
 - **Fernseher/Box: Tastatur erst mit OK** (Erays Box, 11.12.2026): Fährt die Markierung nur über ein Eingabefeld, bleibt die Bildschirmtastatur zu. Erst OK (oder ein Klick) öffnet sie. Gilt für alle Felder der App. Am Handy und PC bleibt alles wie bisher.
-- **Willkommensseite aufgeräumt:** keine doppelte Schrift mehr (die Überschrift über den Feldern ist weg, der Platzhalter sagt, was hinein gehört). Die Auswahl Xtream Codes / M3U-Link steht jetzt mittig als Schiebeschalter. Demo und Aktualisieren sind nur noch Zeichen oben neben Hilfe und Sprache. MAC und KEY stehen in auffälligen, hellen Kacheln. Kein Leuchten mehr an Feldern und am Anmelde-Knopf.
+- **Willkommensseite aufgeräumt:** keine doppelte Schrift mehr (die Überschrift über den Feldern ist weg, der Platzhalter sagt, was hinein gehört). Die Auswahl Xtream Codes / M3U-Link steht jetzt mittig als Schiebeschalter. Demo und Aktualisieren bleiben unten. MAC und KEY stehen in auffälligen, hellen Kacheln. Kein Leuchten mehr an Feldern und am Anmelde-Knopf.
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 

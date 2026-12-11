@@ -256,8 +256,7 @@
       // aufgeräumt (Erays Wünsche 11.12.2026): keine Überschrift über den Feldern, Demo/Aktualisieren oben als Zeichen
       eq(page.querySelectorAll('.wl-lbl').length, 0, 'keine Feld-Überschriften – der Platzhalter reicht');
       eq(page.querySelector('.wl-xt input[type=password]').placeholder, 'Passwort', 'Passwortfeld sagt „Passwort“');
-      ok(page.querySelector('.wl-tools .wl-demo'), 'Demo oben neben Hilfe');
-      ok(!page.querySelector('.wl-row, .wl-small'), 'unten keine Knopfzeile mehr');
+      eq(page.querySelectorAll('.wl-login .wl-row .wl-small').length >= 1, true, 'Demo (und Aktualisieren) unten unter „Anmelden“');
       ok(page.querySelector('.wl-seg .wl-seg-thumb'), 'Xtream/M3U als Schiebeschalter');
       // leer absenden: Hinweis statt Anmeldeversuch
       page.querySelector('.wl-go').click();
