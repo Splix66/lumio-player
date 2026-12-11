@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Kurdisch (Kurmandschi). Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ku"] = {
+  "Alle {0}": "Hemû ({0})",
+  "Filme anzeigen": "Fîlman nîşan bide",
+  "Serien anzeigen": "Rêzefîlman nîşan bide",
+  "Alle {0} Sender anzeigen": "Hemû {0} kanalan nîşan bide",
   "Kategorien nach Sprache ordnen": "Kategoriyan li gorî zimên rêz bike",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Kategoriyên bi koda welat (DE, TR …) di bin alan de kom dike",
   "Vorheriger Titel": "Sernavê berê",

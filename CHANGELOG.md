@@ -16,6 +16,7 @@
 - **Dünne Scroll-Leiste**: erscheint in Kategorien, Senderliste, Filmen und Serien nur beim Scrollen und verschwindet danach wieder.
 - **Flaggen-Gruppen nur noch auf Wunsch**: Einstellungen → Inhalte & Listen → „Kategorien nach Sprache ordnen“ (standardmäßig aus).
 - **Auswahl-Fläche ohne Leuchten**: Die Fläche gleitet weich zum nächsten Eintrag und passt sich dessen Größe an – kein lila Schein mehr (auch nicht unter dem Vorschaufenster), weniger Rechenarbeit auf Fire TV.
+- **Suchfenster kompakt und aufgeräumt** (Erays Wunsch 11.12.2026: „sah billig aus“): bei „Alle“ je Art nur eine Reihe – Filme und Serien als 5 kleine Poster plus „Alle …“, Sender als 3 Zeilen mit laufender Sendung (roter Punkt) plus „Alle … Sender anzeigen“. Feste Höhe, Trennlinien, kein Leuchten; am Fernseher mittig und breit. Oben Reihenfolge Alle · Filme · Serien · Live TV. „Runter“ aus dem Suchfeld springt zum ersten Treffer.
 - **Suche: Filme und Serien zuerst, Sender zuletzt** (Erays Wunsch 10.12.2026): Viele Sender-Treffer standen bisher ganz oben und schoben Filme und Serien nach unten. Jetzt kommen Filme, dann Serien, dann Sender.
 - **Suche mit der Fernbedienung repariert** (Erays Box, 10.12.2026: „konnte die Suchliste nicht runter“): Mit den Pfeiltasten springt die Markierung nicht mehr auf Kacheln der Seite hinter der Suche (dann ging die Suche zu), sondern bleibt in Suchfeld und Treffern – man kommt mit „Runter“ durch alle Abschnitte.
 

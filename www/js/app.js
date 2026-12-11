@@ -6015,7 +6015,8 @@
       self.input = h('input', { class: 'f', type: 'search', placeholder: T('Sender, Filme oder Serien suchen …'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': T('Suche') });
       self.input.addEventListener('input', function () { clearTimeout(self.timer); self.timer = setTimeout(function () { self.run(); }, 350); });
       self.input.addEventListener('keydown', function (e) {
-        if (e.keyCode === 13) { var f = self.pop.querySelector('.f'); if (f) { e.preventDefault(); e.stopPropagation(); Nav.focus(f); } }
+        // OK oder Runter: zum ersten Treffer (nicht zum geometrisch nächsten – der lag oft mitten in der Reihe)
+        if (e.keyCode === 13 || e.keyCode === 40) { var f = self.pop.querySelector('.f'); if (f) { e.preventDefault(); e.stopPropagation(); Nav.focus(f); } }
       });
       // Rechts im Feld: wo gesucht wird (Alle, Live TV, Filme, Serien)
       self.scopeEl = h('span', { class: 'qs-scope', role: 'radiogroup', 'aria-label': T('Suchen in') });
@@ -6061,6 +6062,8 @@
         st.right = ps.right = rr + 'px'; st.width = ps.width = sw + 'px';
         st.top = top2 + 'px'; ps.top = (top2 + hh + 8) + 'px';
         if (W <= 960) { st.left = ps.left = '12px'; st.right = ps.right = '12px'; st.width = ps.width = 'auto'; }
+        // Großer Bildschirm (Fernseher, PC): Suchfeld und Treffer mittig und breit – Platz für eine Reihe Poster
+        else if (W >= 1100) { var cw = Math.min(52 * rem, W - 24); st.right = ps.right = 'auto'; st.left = ps.left = ((W - cw) / 2) + 'px'; st.width = ps.width = cw + 'px'; }
       }
     },
     open: function (anchor) {
@@ -6091,7 +6094,8 @@
     paintScope: function () {
       var self = this;
       clear(self.scopeEl);
-      [['all', T('Alle'), 'grid'], ['live', T('Live TV'), 'live'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series']].forEach(function (o) {
+      // Reihenfolge wie die Treffer: Filme, Serien, dann Live TV (Erays Wunsch 11.12.2026)
+      [['all', T('Alle'), 'grid'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series'], ['live', T('Live TV'), 'live']].forEach(function (o) {
         self.scopeEl.appendChild(h('button', { class: 'qs-sc f k-' + o[0] + (self.scope === o[0] ? ' is-on' : ''), type: 'button', role: 'radio', 'aria-checked': self.scope === o[0] ? 'true' : 'false', title: o[1],
           onclick: function () { self.scope = o[0]; self.paintScope(); self.run(); Nav.focus(self.input); } }, icon(o[2]), h('span', { text: o[1] })));
       });
@@ -6117,15 +6121,28 @@
           all = all.map(function (x, k) { return [x._n.indexOf(q) === 0 ? 0 : wordRe.test(x._n) ? 1 : 2, k, x]; })
             .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
           total += all.length;
-          var hits = all.slice(0, 12), kind = kinds[i];
-          var sec = h('section', { class: 'qs-sec k-' + kind }, h('h3', null, icon(kind), h('span', { text: labels[i] }), h('small', { text: String(all.length) })));
+          // Kompakt (Erays Wunsch 11.12.2026): bei „Alle“ je Art nur eine Reihe – Filme/Serien 5 Bilder, Sender 3 Zeilen –
+          // und „Alle … anzeigen“; wählt man eine Art, stehen ihre Treffer vollständig (bis 60) im Fenster
+          var kind = kinds[i], wide = self.scope === 'all', max = wide ? (kind === 'live' ? 3 : 5) : 60;
+          var hits = all.slice(0, max);
+          var more = wide && all.length > max ? function () { self.scope = kind; self.paintScope(); self.run(); } : null;
+          var sec = h('section', { class: 'qs-sec k-' + kind }, h('h3', null, h('span', { text: labels[i] }), h('small', { text: String(all.length) })));
+          var box = h('div', { class: kind === 'live' ? 'qs-list' : 'qs-row' + (wide ? '' : ' is-wrap') });
           hits.forEach(function (it, j) {
-            var thumb = kind === 'live' ? logoBox(it) : h('span', { class: 'qs-poster' }, posterArt(it));
-            sec.appendChild(h('button', { class: 'qs-item f', title: it.name, onclick: function () {
-              self.close();
-              if (kind === 'live') playItem(it, { list: hits, index: j }); else openItem(it);
-            } }, thumb, h('span', { class: 'qs-name', text: it.name })));
+            var go = function () { self.close(); if (kind === 'live') playItem(it, { list: hits, index: j }); else openItem(it); };
+            if (kind === 'live') {
+              var now = epgNowOf(it);
+              box.appendChild(h('button', { class: 'qs-item qs-ch f', title: it.name, onclick: go }, logoBox(it),
+                h('span', { class: 'qs-txt' }, h('span', { class: 'qs-name', text: it.name }),
+                  now && now.title ? h('small', { class: 'qs-now' }, h('i', { class: 'qs-dot' }), h('span', { text: now.title })) : null)));
+            } else {
+              box.appendChild(h('button', { class: 'qs-item qs-pc f', title: it.name, onclick: go }, h('span', { class: 'qs-poster' }, posterArt(it)),
+                h('span', { class: 'qs-name', text: it.name }), it.year ? h('small', { class: 'qs-year', text: String(it.year).slice(0, 4) }) : null));
+            }
           });
+          if (more && kind !== 'live') box.appendChild(h('button', { class: 'qs-item qs-more f', onclick: more }, h('b', { text: T('Alle {0}', all.length) }), h('small', { text: kind === 'movie' ? T('Filme anzeigen') : T('Serien anzeigen') })));
+          sec.appendChild(box);
+          if (more && kind === 'live') sec.appendChild(h('button', { class: 'qs-item qs-alink f', onclick: more }, h('span', { text: T('Alle {0} Sender anzeigen', all.length) }), icon('next')));
           pop.appendChild(sec);
         });
         if (!total) pop.appendChild(h('p', { class: 'hint qs-hint', text: T('Nichts gefunden') }));

@@ -500,14 +500,14 @@
         return wait(600);
       }).then(function () {
         eq(secs(), ['movie', 'live'], 'Filme vor Sendern');
-        var items = Q.pop.querySelectorAll('.qs-item');
-        ok(items.length > 3, 'Treffer da: ' + items.length);
-        D.Nav.focus(items[0]);
-        for (var i = 1; i < items.length; i++) {
-          D.Nav.move('down');
-          if (document.activeElement !== items[i]) break;
-        }
-        eq(i, items.length, 'mit Runter bis zum letzten Treffer (hängt bei Nr. ' + i + ')');
+        // Seit 11.12.2026: Filme als Poster-Reihe (links/rechts), darunter die Sender (runter)
+        var posters = Q.pop.querySelectorAll('.qs-sec.k-movie .qs-item'), chans = Q.pop.querySelectorAll('.qs-sec.k-live .qs-item');
+        eq(posters.length, 3, 'drei Film-Poster in einer Reihe');
+        ok(chans.length >= 1, 'Sender darunter');
+        D.Nav.focus(posters[0]);
+        D.Nav.move('right'); eq(document.activeElement, posters[1], 'rechts → nächstes Poster');
+        D.Nav.move('right'); eq(document.activeElement, posters[2], 'rechts → drittes Poster');
+        D.Nav.move('down'); eq(document.activeElement, chans[0], 'runter → Sender');
         ok(Q.isOpen, 'Suche ist noch offen');
         D.Nav.move('down');
         ok(Q.contains(document.activeElement) && Q.isOpen, 'am Ende bleibt die Markierung in der Suche');

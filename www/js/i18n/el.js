@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Griechisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["el"] = {
+  "Alle {0}": "Όλα ({0})",
+  "Filme anzeigen": "Εμφάνιση ταινιών",
+  "Serien anzeigen": "Εμφάνιση σειρών",
+  "Alle {0} Sender anzeigen": "Εμφάνιση όλων των καναλιών ({0})",
   "Kategorien nach Sprache ordnen": "Ταξινόμηση κατηγοριών ανά γλώσσα",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Ομαδοποιεί κατηγορίες με κωδικό χώρας (DE, TR …) κάτω από σημαίες",
   "Vorheriger Titel": "Προηγούμενος τίτλος",

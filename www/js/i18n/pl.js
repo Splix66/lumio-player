@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Polnisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["pl"] = {
+  "Alle {0}": "Wszystkie ({0})",
+  "Filme anzeigen": "Pokaż filmy",
+  "Serien anzeigen": "Pokaż seriale",
+  "Alle {0} Sender anzeigen": "Pokaż wszystkie kanały ({0})",
   "Kategorien nach Sprache ordnen": "Sortuj kategorie według języka",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupuje kategorie z kodem kraju (DE, TR …) pod flagami",
   "Vorheriger Titel": "Poprzedni tytuł",

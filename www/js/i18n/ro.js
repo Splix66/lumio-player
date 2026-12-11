@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Rumänisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ro"] = {
+  "Alle {0}": "Toate ({0})",
+  "Filme anzeigen": "Arată filmele",
+  "Serien anzeigen": "Arată serialele",
+  "Alle {0} Sender anzeigen": "Arată toate cele {0} canale",
   "Kategorien nach Sprache ordnen": "Sortează categoriile după limbă",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupează categoriile cu cod de țară (DE, TR …) sub steaguri",
   "Vorheriger Titel": "Titlul anterior",

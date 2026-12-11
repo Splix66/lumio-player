@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Italienisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["it"] = {
+  "Alle {0}": "Tutti ({0})",
+  "Filme anzeigen": "Mostra film",
+  "Serien anzeigen": "Mostra serie",
+  "Alle {0} Sender anzeigen": "Mostra tutti i {0} canali",
   "Kategorien nach Sprache ordnen": "Ordina le categorie per lingua",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Raggruppa le categorie con codice paese (DE, TR …) sotto le bandiere",
   "Vorheriger Titel": "Titolo precedente",

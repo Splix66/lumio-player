@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Arabisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ar"] = {
+  "Alle {0}": "الكل ({0})",
+  "Filme anzeigen": "عرض الأفلام",
+  "Serien anzeigen": "عرض المسلسلات",
+  "Alle {0} Sender anzeigen": "عرض كل القنوات ({0})",
   "Kategorien nach Sprache ordnen": "ترتيب الفئات حسب اللغة",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "يجمع الفئات ذات رمز الدولة (DE، TR …) تحت الأعلام",
   "Vorheriger Titel": "العنوان السابق",

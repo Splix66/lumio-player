@@ -1,6 +1,10 @@
 /* Telvo Player – Übersetzung: Bosnisch / Kroatisch / Serbisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["hr"] = {
+  "Alle {0}": "Sve ({0})",
+  "Filme anzeigen": "Prikaži filmove",
+  "Serien anzeigen": "Prikaži serije",
+  "Alle {0} Sender anzeigen": "Prikaži sve kanale ({0})",
   "Kategorien nach Sprache ordnen": "Razvrstaj kategorije po jeziku",
   "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupira kategorije s oznakom zemlje (DE, TR …) pod zastave",
   "Vorheriger Titel": "Prethodni naslov",
