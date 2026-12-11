@@ -761,3 +761,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .brand span:nth-child(2) { font-weight: 700; color: #fff; letter-spacing: -.02em; }
 .brand span:last-child { font-weight: 500; color: #c9b8fb; margin-left: -.55rem; letter-spacing: -.01em; }
 .foot-brand .brand { font-size: 1.25rem; }
+
+/* Hintergrund genau wie in der App 1.15.15 (Erays Wunsch 11.12.2026): lila Schein oben links, leicht blau unten rechts */
+html, body { background: #15141f; }
+body::before { background: radial-gradient(70% 90% at 0% 0%, rgba(139, 92, 246, .24), transparent 62%), radial-gradient(60% 80% at 100% 100%, rgba(79, 157, 255, .13), transparent 60%); }

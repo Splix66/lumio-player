@@ -3,6 +3,7 @@
 ## Webseite – noch nicht veröffentlicht
 
 - **Webseite und Verwaltung im Stil der App 1.15.15** (Erays Wunsch 11.12.2026): kein lila Leuchten mehr (Knöpfe, Eingabefelder, Reiter, Hinweise), gewählter Reiter als helle Glas-Pille wie in der App, Fokus als klarer heller Rand; neues Bild der App oben auf der Startseite (Live TV im neuen Aussehen). Gilt für Startseite, Verwaltung, Datenschutz, Impressum, Nutzungsbedingungen und 404-Seite.
+- **Hintergrund der Startseite genau wie in der App** (Erays Wunsch 11.12.2026): lila Schein oben links, leicht blau unten rechts (vorher lilaner).
 - **Name „TelvoPlayer“ als ein Wort** (Erays Wahl 11.12.2026): „Telvo“ weiß und fett, „Player“ in Hell-Lila, etwas größer – auf allen Seiten (Verwaltung: „TelvoAdmin“).
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
