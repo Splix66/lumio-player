@@ -4869,13 +4869,3 @@ html body .fh-meta .meta > .m-fsk, html body .fh-meta .meta > .m-q { box-shadow:
 :root[data-theme="light"] body .meta > .m-fsk, :root[data-theme="light"] body .meta > .m-q { color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .5); }
 @media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .meta > span { font-size: .82rem; } html:not(.tv) body .meta > .m-fsk, html:not(.tv) body .meta > .m-q { font-size: .7rem; } }
 
-/* ---------- Knöpfe auf Film-/Serienseite nach Erays Entwurf (11.12.2026) ----------
-   Rund bleiben (Eray: „lass rund“); Abspielen weiß, die anderen nur umrandet; Herz quadratisch am Ende. */
-html body .detail .detail-info .row .btn { border-radius: 999px; height: 3rem; padding: 0 1.25rem; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .32); color: #fff; font-weight: 600; }
-html body .detail .detail-info .row .btn.primary { background: #fff; color: #120f1a; box-shadow: none; font-weight: 700; }
-html body .detail .detail-info .row .btn.fav-heart { width: 3rem; padding: 0; justify-content: center; }
-html body .detail .detail-info .row .btn.fav-heart.is-fav .i { color: #ff3b30; }
-html body.kbd .detail .detail-info .row .btn.f:focus, html body.is-tv .detail .detail-info .row .btn.f:focus { box-shadow: 0 0 0 .16rem #15131f, 0 0 0 .32rem rgba(255, 255, 255, .9); transform: none; }
-html body.kbd .detail .detail-info .row .btn:not(.primary).f:focus, html body.is-tv .detail .detail-info .row .btn:not(.primary).f:focus { background: rgba(255, 255, 255, .1); }
-@media (hover: hover) { html body .detail .detail-info .row .btn:not(.primary):hover { background: rgba(255, 255, 255, .08); } }
-@media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .detail .detail-info .row .btn { height: 2.4rem; padding: 0 .9rem; font-size: .82rem; } html:not(.tv) body .detail .detail-info .row .btn.fav-heart { width: 2.4rem; } }
