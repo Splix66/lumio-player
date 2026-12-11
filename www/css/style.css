@@ -4569,3 +4569,29 @@ html body.kbd .qs-item.qs-alink.f:focus, html body.is-tv .qs-item.qs-alink.f:foc
   html:not(.tv) body .qs-item.qs-more { height: 6.8rem; }
 }
 html body .qs:focus-within { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), 0 1.2rem 2.6rem -1rem rgba(0, 0, 0, .7); }
+/* Handy quer: Suchfenster deutlich kleiner (Erays Rückmeldung 11.12.2026 „auf Handy zu groß“) */
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .qs { height: 2.5rem; padding: 0 .4rem 0 .8rem; }
+  html:not(.tv) body .qs input { font-size: .9rem; }
+  html:not(.tv) body .qs > .i { width: 1rem; height: 1rem; }
+  html:not(.tv) body .qs-sc { padding: .25rem .6rem; font-size: .78rem; }
+  html:not(.tv) body .qs-pop { padding: .5rem .7rem .6rem; border-radius: 1rem; }
+  html:not(.tv) body .qs-sec + .qs-sec { margin-top: .5rem; padding-top: .45rem; }
+  html:not(.tv) body .qs-sec h3 { padding-bottom: .35rem; font-size: .66rem; }
+  html:not(.tv) body .qs-row { gap: .4rem; }
+  html:not(.tv) body .qs-item.qs-pc, html:not(.tv) body .qs-item.qs-more { width: 3.6rem; padding: .2rem; }
+  html:not(.tv) body .qs-pc .qs-poster .art { height: 5rem; border-radius: .4rem; }
+  html:not(.tv) body .qs-item.qs-more { height: 5.4rem; }
+  html:not(.tv) body .qs-more b { font-size: .8rem; }
+  html:not(.tv) body .qs-more small { font-size: .62rem; }
+  html:not(.tv) body .qs-pc .qs-name { margin-top: .2rem; font-size: .7rem; }
+  html:not(.tv) body .qs-pc .qs-year { font-size: .62rem; }
+  html:not(.tv) body .qs-item.qs-ch { padding: .25rem .4rem; }
+  html:not(.tv) body .qs-ch .logo-box { width: 2.6rem; height: 1.7rem; margin-right: .6rem; }
+  html:not(.tv) body .qs-ch .qs-name { font-size: .82rem; }
+  html:not(.tv) body .qs-ch .qs-now { font-size: .68rem; }
+  html:not(.tv) body .qs-item.qs-alink { font-size: .78rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .qs, html:not(.tv) body .qs-pop { max-width: 34rem; margin-left: auto; margin-right: auto; }
+}
