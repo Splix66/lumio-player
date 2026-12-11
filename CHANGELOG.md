@@ -7,6 +7,9 @@
 - **Logo überall etwa 20 % größer** (Erays Wunsch 11.12.2026): Leiste oben, Willkommensseite, Playlist wechseln, Bildschirmschoner, Ladebildschirm.
 - **Kategorie-Menü links an derselben Stelle** (Erays Wunsch 11.12.2026): In Live TV, Filme und Serien hat das Menü jetzt dieselbe Breite, denselben Abstand und dieselben Zeilen – beim Wechsel zwischen den Seiten springt es nicht mehr (Fernseher und Handy quer nachgemessen).
 - **Kategorie-Menü als schlichte Liste** (Erays Wunsch 11.12.2026): Kategorien stehen von Anfang an so wie beim Anbieter – Namen voll ausgeschrieben, mit Smileys und Flaggen-Zeichen. Die Spalte passt sich dem längsten Namen an (gleiche Schriftgröße). Gewählt: weiße Schrift mit lila Strich; feine Trennlinien zwischen den Zeilen (Erays Wahl).
+- **Ruhigere Schrift im Kategorie-Menü**: so groß wie die Sendernamen (vorher größer).
+- **Senderliste mit feinen Trennlinien** wie das Kategorie-Menü.
+- **Dünne Scroll-Leiste**: erscheint in Kategorien, Senderliste, Filmen und Serien nur beim Scrollen und verschwindet danach wieder.
 - **Flaggen-Gruppen nur noch auf Wunsch**: Einstellungen → Inhalte & Listen → „Kategorien nach Sprache ordnen“ (standardmäßig aus).
 - **Auswahl-Fläche ohne Leuchten**: Die Fläche gleitet weich zum nächsten Eintrag und passt sich dessen Größe an – kein lila Schein mehr (auch nicht unter dem Vorschaufenster), weniger Rechenarbeit auf Fire TV.
 

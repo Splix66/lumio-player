@@ -8491,6 +8491,19 @@
      Glasfläche weich zum nächsten Eintrag und schimmert in dessen Farbe. Gilt für die Knöpfe oben rechts, Kategorien,
      Einstellungs-Bereiche, Senderliste, Suchtreffer und Auswahllisten. Die Fläche liegt im selben Behälter wie die
      Einträge (scrollt also mit) und wird beim ersten Fokus angelegt; nur bei Bedienung mit Tasten/Fernbedienung. */
+  /* Dünne Scroll-Leiste (Erays Wunsch 11.12.2026): erscheint nur, solange eine Liste gerade scrollt
+     (Kategorien, Senderliste, Filme/Serien …), und verschwindet kurz danach wieder. Ein Lauscher für alle Listen. */
+  var ScrollHint = {
+    init: function () {
+      document.addEventListener('scroll', function (e) {
+        var el = e.target;
+        if (!el || el === document || !el.classList) return;
+        el.classList.add('is-scrolling');
+        clearTimeout(el._sbT);
+        el._sbT = setTimeout(function () { el.classList.remove('is-scrolling'); }, 900);
+      }, true);
+    }
+  };
   var Glide = {
     SEL: '.mv-side .cat, .section .cats .cat, .st-side .st-sec, .chan, .qs-item, .ch-opt',
     init: function () {
@@ -10661,6 +10674,7 @@
     // Fire TV: Video-Ebene der Amazon-WebView gleich belegen, damit die Live-TV-Vorschau ein Bild zeigt (siehe AwvHold)
     AwvHold.start();
     Glide.init();
+    ScrollHint.init();
     var hiddenAt = 0;
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { hiddenAt = Date.now(); return; }

@@ -4468,3 +4468,29 @@ html body .section .cats .cat + .cat::after, html body .mv-side .cat + .cat::aft
   html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { margin-bottom: 0; }
   html:not(.tv) body .section .cats .cat + .cat::after, html:not(.tv) body .mv-side .cat + .cat::after { left: .6rem; right: .6rem; }
 }
+
+/* ---------- Schrift im Kategorie-Menü so groß wie die Sendernamen (Erays Wahl 11.12.2026) ---------- */
+html body .section .cats .cat, html body .mv-side .cat { font-size: 1rem; min-height: 2.6rem; }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { font-size: .88rem; min-height: 0; }
+}
+
+/* ---------- Senderliste: dieselben feinen Trennlinien wie im Kategorie-Menü ---------- */
+html body .chan-list > .chan { position: relative; margin-bottom: 0; border-radius: .6rem; }
+html body .chan-list > .chan + .chan::before {
+  content: ""; position: absolute; left: .8rem; right: .8rem; top: 0; height: 1px; background: rgba(255, 255, 255, .07); pointer-events: none; }
+:root[data-theme="light"] body .chan-list > .chan + .chan::before { background: rgba(0, 0, 0, .08); }
+
+/* ---------- Dünne Scroll-Leiste, nur sichtbar während des Scrollens (ScrollHint in app.js) ---------- */
+html body .cats, html body .mv-side, html body .items, html body .lp-epg, html body .page {
+  scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html body .cats.is-scrolling, html body .mv-side.is-scrolling, html body .items.is-scrolling, html body .lp-epg.is-scrolling, html body .page.is-scrolling {
+  scrollbar-color: rgba(255, 255, 255, .32) transparent; }
+/* ältere Android-WebViews (Fire TV, Boxen) kennen nur diese Schreibweise */
+html body .cats::-webkit-scrollbar, html body .mv-side::-webkit-scrollbar, html body .items::-webkit-scrollbar, html body .lp-epg::-webkit-scrollbar, html body .page::-webkit-scrollbar { width: 4px; height: 4px; }
+html body .cats::-webkit-scrollbar-track, html body .mv-side::-webkit-scrollbar-track, html body .items::-webkit-scrollbar-track, html body .lp-epg::-webkit-scrollbar-track, html body .page::-webkit-scrollbar-track { background: transparent; }
+html body .cats::-webkit-scrollbar-thumb, html body .mv-side::-webkit-scrollbar-thumb, html body .items::-webkit-scrollbar-thumb, html body .lp-epg::-webkit-scrollbar-thumb, html body .page::-webkit-scrollbar-thumb { background: transparent; border-radius: 9px; }
+html body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .32); }
+:root[data-theme="light"] body .is-scrolling { scrollbar-color: rgba(0, 0, 0, .3) transparent; }
+:root[data-theme="light"] body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .3); }
+html body .cats::-webkit-scrollbar-button, html body .mv-side::-webkit-scrollbar-button, html body .items::-webkit-scrollbar-button, html body .lp-epg::-webkit-scrollbar-button, html body .page::-webkit-scrollbar-button { display: none; height: 0; }
