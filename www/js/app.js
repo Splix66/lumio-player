@@ -4516,10 +4516,11 @@
       return m;
     }, function () { delete CatLangs[k]; return {}; }));
   }
+  var QsItem = new WeakMap();   // Suchtreffer-Knopf → Titel (kein Feld am Element)
   function langTags(box, kind) {
     catLangMap(kind).then(function (m) {
       $all('.qs-pc', box).forEach(function (b) {
-        var it = b._it; if (!it || $('.qs-lang', b)) return;
+        var it = QsItem.get(b); if (!it || $('.qs-lang', b)) return;
         var code = m[String(it.catId)];
         if (!code) { var r = langOf(it.name); if (r && r.g && r.g !== '_') code = String(r.g).toUpperCase(); }
         if (code) $('.qs-poster', b).appendChild(h('span', { class: 'qs-lang', text: code }));
@@ -6404,14 +6405,14 @@
             } else {
               var pc = h('button', { class: 'qs-item qs-pc f', title: it.name, onclick: go }, h('span', { class: 'qs-poster' }, posterArt(it, rateTag(it))),
                 h('span', { class: 'qs-name', text: it.name }), it.year ? h('small', { class: 'qs-year', text: String(it.year).slice(0, 4) }) : null);
-              pc._it = it;
+              QsItem.set(pc, it);
               box.appendChild(pc);
             }
           });
           if (kind !== 'live') langTags(box, kind);
           if (self.wantKey && kind !== 'live') {
             var wk = self.wantKey, hitEl = null;
-            $all('.qs-pc', box).forEach(function (b) { if (b._it && kind + ':' + b._it.id === wk) hitEl = b; });
+            $all('.qs-pc', box).forEach(function (b) { var bi = QsItem.get(b); if (bi && kind + ':' + bi.id === wk) hitEl = b; });
             if (hitEl) { self.wantKey = null; setTimeout(function () { if (self.isOpen) Nav.focus(hitEl); }, 40); }
           }
           if (more && kind !== 'live') box.appendChild(h('button', { class: 'qs-item qs-more f', onclick: more }, h('b', { text: T('Alle {0}', all.length) }), h('small', { text: kind === 'movie' ? T('Filme anzeigen') : T('Serien anzeigen') })));

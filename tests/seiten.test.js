@@ -574,10 +574,14 @@
         var posters = Q.pop.querySelectorAll('.qs-sec.k-movie .qs-item'), chans = Q.pop.querySelectorAll('.qs-sec.k-live .qs-item');
         eq(posters.length, 3, 'drei Film-Poster in einer Reihe');
         ok(chans.length >= 1, 'Sender darunter');
+        // Die Testseite lädt style.css nicht: Poster stünden untereinander, „rechts“ wäre dann Zufall der Textbreite.
+        // Darum hier die Reihe wie in der App (style.css: .qs-sec.k-movie … als Reihe) nachbauen.
+        posters[0].parentNode.style.display = 'flex';
+        [].forEach.call(posters, function (x) { x.style.cssText = 'display:block;width:90px;height:150px;flex:none'; });
         D.Nav.focus(posters[0]);
-        D.Nav.move('right'); eq(document.activeElement, posters[1], 'rechts → nächstes Poster');
-        D.Nav.move('right'); eq(document.activeElement, posters[2], 'rechts → drittes Poster');
-        D.Nav.move('down'); eq(document.activeElement, chans[0], 'runter → Sender');
+        D.Nav.move('right'); ok(document.activeElement === posters[1], 'rechts → nächstes Poster');
+        D.Nav.move('right'); ok(document.activeElement === posters[2], 'rechts → drittes Poster');
+        D.Nav.move('down'); ok(document.activeElement === chans[0], 'runter → Sender');
         ok(Q.isOpen, 'Suche ist noch offen');
         D.Nav.move('down');
         ok(Q.contains(document.activeElement) && Q.isOpen, 'am Ende bleibt die Markierung in der Suche');
