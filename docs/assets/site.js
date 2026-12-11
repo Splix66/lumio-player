@@ -231,18 +231,45 @@
   var TABS = { home: ['tabHome', 'viewHome', ''], main: ['tabMain', 'viewMain', '#playlist'], dl: ['tabDl', 'viewDl', '#download'], help: ['tabHelp', 'viewHelp', '#hilfe'] };
   var HASH = { '#start': 'home', '#playlist': 'main', '#download': 'dl', '#hilfe': 'help' };
   var curTab = 'home';
-  function showTab(which, keepScroll) {
+  /* Eine Seite (Erays Wunsch 11.12.2026): alle Bereiche stehen untereinander. Das Menü scrollt weich zum Bereich,
+     beim Scrollen wird der Bereich im Menü markiert, der gerade zu sehen ist. */
+  function markTab(which) {
     curTab = TABS[which] ? which : 'home';
     Object.keys(TABS).forEach(function (k) {
       if (k === curTab) $(TABS[k][0]).setAttribute('aria-current', 'page'); else $(TABS[k][0]).removeAttribute('aria-current');
-      $(TABS[k][1]).hidden = k !== curTab;
     });
+  }
+  var spyPause = 0;
+  function showTab(which, keepScroll) {
+    markTab(which);
+    Object.keys(TABS).forEach(function (k) { $(TABS[k][1]).hidden = false; });
     if (curTab === 'dl') { renderDownloads(); loadReleases(); }
-    if (!keepScroll) try { window.scrollTo(0, 0); } catch (e) {}
+    if (!keepScroll || curTab !== 'home') {
+      spyPause = Date.now();
+      var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try {
+        if (curTab === 'home') window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        else $(TABS[curTab][1]).scrollIntoView({ behavior: keepScroll ? 'auto' : (smooth ? 'smooth' : 'auto'), block: 'start' });
+      } catch (e) {}
+    }
     // Adresse merken, damit man z. B. …/lumio-player/#download direkt weitergeben kann
     var h = TABS[curTab][2];
     if (location.hash !== h) try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
   }
+  // Beim Scrollen: Bereich in der Mitte des Bildschirms im Menü markieren (Adresse ohne neuen Verlaufseintrag)
+  function spy() {
+    if (Date.now() - spyPause < 900) return;
+    var mid = window.innerHeight * 0.35, best = 'home';
+    ['main', 'dl', 'help'].forEach(function (k) { var r = $(TABS[k][1]).getBoundingClientRect(); if (r.top <= mid) best = k; });
+    if (best !== curTab) {
+      markTab(best);
+      if (best === 'dl') { renderDownloads(); loadReleases(); }
+      var h = TABS[best][2];
+      try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
+    }
+  }
+  var spyT = 0;
+  window.addEventListener('scroll', function () { if (!spyT) spyT = setTimeout(function () { spyT = 0; spy(); }, 120); }, { passive: true });
   // Bereich wechseln und dabei einen Eintrag im Verlauf anlegen – so führt der Zurück-Knopf
   // des Handys/Browsers zum vorherigen Bereich statt aus der Seite heraus.
   function goTab(which) {
