@@ -1119,5 +1119,7 @@ window.LUMIO_I18N["ro"] = {
   "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Titluri populare pe Prime Video, Disney+ și alte servicii: date de la TMDB (themoviedb.org). Acest produs folosește API-ul TMDB, dar nu este susținut sau certificat de TMDB.",
   "Mehr": "Mai mult",
   "Weniger": "Mai puțin",
-  "läuft gerade": "acum"
+  "läuft gerade": "acum",
+  "OK = springen": "OK = sari aici",
+  "OK = springen · Zurück = abbrechen": "OK = sari aici · Înapoi = anulează"
 };

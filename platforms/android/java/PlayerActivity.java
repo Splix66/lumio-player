@@ -635,7 +635,7 @@ public class PlayerActivity extends Activity {
 
     /* Einfache Symbole, selbst gezeichnet (keine Bilddateien nötig) */
     static class Ico extends View {
-        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6;
+        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8;
         static final int RED = 0xFFFF3B30;   // gemerkt – dasselbe Rot wie in der App
         int kind;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -670,6 +670,18 @@ public class PlayerActivity extends Activity {
                 p.setStyle(Paint.Style.FILL);
                 path.moveTo(x + s * .02f, y + s * .2f); path.lineTo(x + s * .32f, y + s * .26f); path.lineTo(x + s * .1f, y + s * .48f); path.close();
                 cv.drawPath(path, p);
+            } else if (kind == REW10 || kind == FWD10) {
+                // runder Pfeil mit „10“ (wie in der App): zurück = Pfeil oben links, vor = oben rechts
+                boolean fwd = kind == FWD10;
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(s * .085f);
+                r.set(x + s * .08f, y + s * .1f, x + s * .92f, y + s * .94f);
+                if (fwd) cv.drawArc(r, -60, 300, false, p); else cv.drawArc(r, -120, -300, false, p);
+                p.setStyle(Paint.Style.FILL);
+                float ax = fwd ? x + s * .72f : x + s * .28f, ay = y + s * .14f, d = fwd ? -1f : 1f;
+                path.moveTo(ax + d * s * .2f, ay); path.lineTo(ax - d * s * .02f, ay - s * .14f); path.lineTo(ax - d * s * .02f, ay + s * .14f); path.close();
+                cv.drawPath(path, p);
+                p.setTextSize(s * .36f); p.setTextAlign(Paint.Align.CENTER); p.setFakeBoldText(true);
+                cv.drawText("10", cx, y + s * .52f + s * .13f, p);
             } else if (kind == HEART || kind == HEART_FILL) {
                 // Herz: leer (nur Umriss) = nicht gemerkt, rot gefüllt = gemerkt
                 path.moveTo(x + s * .5f, y + s * .86f);
@@ -734,7 +746,8 @@ public class PlayerActivity extends Activity {
         st.addState(new int[] {}, off);
         b.setBackground(st);
         final Ico ic = new Ico(this, ico);
-        b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(15), dp(15)));
+        int isz = ico == Ico.REW10 || ico == Ico.FWD10 ? dp(22) : dp(15);
+        b.addView(ic, new android.widget.LinearLayout.LayoutParams(isz, isz));
         final TextView t = round ? null : text(13, Color.WHITE, true);
         if (t != null) {
             t.setText(label);
@@ -884,7 +897,10 @@ public class PlayerActivity extends Activity {
             paintPause();
             view.showController();
         });
+        // Filme/Folgen: 10 Sek. zurück · Pause · 10 Sek. vor (Erays Wunsch 11.12.2026: „10 Sek. vor und zurück unten, zum Drücken“)
+        if (!live) addToRow(roundA(Ico.REW10, mt("rew10", "10 Sekunden zurück"), () -> seekNow(-10000)));
         addToRow(aPause);
+        if (!live) addToRow(roundA(Ico.FWD10, mt("fwd10", "10 Sekunden vor"), () -> seekNow(10000)));
         if (live && urls.size() > 1) addToRow(pillA(Ico.LIST, mt("channels", "Senderliste"), false, () -> openList(0)));
         if (live) { aRecentBtn = pillA(Ico.RECENT, mt("recent", "Zuletzt gesehen"), false, () -> openList(1)); addToRow(aRecentBtn); }
         if (favOk) { aFavBtn = roundA(Ico.HEART, mt("fav", "Merken"), this::toggleFav); addToRow(aFavBtn); }
@@ -1054,7 +1070,7 @@ public class PlayerActivity extends Activity {
 
     private void paintBar() {
         if (player == null || live || aBarRow == null) return;
-        long d = player.getDuration(), pos = player.getCurrentPosition();
+        long d = player.getDuration(), pos = scrubTo >= 0 ? scrubTo : player.getCurrentPosition();
         if (d == C.TIME_UNSET || d <= 0) { aBarRow.setVisibility(View.INVISIBLE); return; }
         aBarRow.setVisibility(View.VISIBLE);
         aStart.setText(clockTime(pos));
@@ -1825,8 +1841,13 @@ public class PlayerActivity extends Activity {
     /* Spulen mit Links/Rechts (Erays Frage 11.12.2026: „warum kann man nicht vor- und zurückspulen?“): Vorher blendete der
        erste Sprung die Bedienleiste ein – danach wanderte Links/Rechts durch die Knöpfe, statt weiter zu spulen. Jetzt
        bleibt die Leiste zu; eine kurze Anzeige zeigt die neue Zeit. Gedrückt halten wird schneller (wie in der App). */
+    /* Erays Wunsch 11.12.2026: „mit Fernbedienung links rechts spulen und dann bestätigen“. Links/Rechts wählt nur die
+       Stelle (Zeitleiste unten zeigt sie, mehrmals drücken = schneller), OK springt hin, Zurück bricht ab. Ohne Eingabe
+       bricht es nach 10 Sek. ab. Die Knöpfe ±10 in der Leiste und die Spul-Tasten springen dagegen sofort. */
     private int seekN = 0;
     private long seekLastAt = 0;
+    private long scrubTo = -1;
+    private final Runnable scrubGiveUp = () -> cancelScrub();
     private void seekBy(long ms) {
         if (player == null || live) return;
         long now = android.os.SystemClock.uptimeMillis();
@@ -1834,12 +1855,53 @@ public class PlayerActivity extends Activity {
         seekLastAt = now;
         long mult = seekN >= 14 ? 6 : seekN >= 6 ? 3 : 1;
         long dur = player.getDuration();
-        long to = Math.max(0, player.getCurrentPosition() + ms * mult);
+        if (dur == C.TIME_UNSET || dur <= 0) return;
+        long base = scrubTo >= 0 ? scrubTo : player.getCurrentPosition();
+        scrubTo = Math.max(0, Math.min(base + ms * mult, dur - 1000));
+        showScrub(scrubTo - player.getCurrentPosition());
+    }
+    /* Gewählte Stelle zeigen: dieselbe Ebene wie beim Öffnen, ohne Knöpfe; darüber der Abstand und der Hinweis */
+    private void showScrub(long diff) {
+        if (osdA == null) return;
+        handler.removeCallbacks(hidePeek);
+        handler.removeCallbacks(scrubGiveUp);
+        handler.postDelayed(scrubGiveUp, 10000);
+        if (status != null) status.setVisibility(View.GONE);
+        if (!osd) { aRow.setVisibility(View.INVISIBLE); peek = true; }
+        paintOsdA();
+        aMeta.setText((diff < 0 ? "\u2212" : "+") + clockOf(Math.abs(diff)) + "   \u00B7   " + mt("seekOk", "OK = springen \u00B7 Zurück = abbrechen"));
+        aMeta.setTextColor(0xFFD8C8FF);
+        aMeta.setVisibility(View.VISIBLE);
+        osdA.setVisibility(View.VISIBLE);
+        osdA.bringToFront();
+    }
+    private void endScrubUi() {
+        handler.removeCallbacks(scrubGiveUp);
+        if (aMeta != null) aMeta.setTextColor(0xFFD6D6DE);
+        if (peek && !osd && osdA != null) { osdA.setVisibility(View.GONE); peek = false; }
+        else paintOsdA();
+    }
+    private void commitScrub() {
+        long to = scrubTo;
+        scrubTo = -1;
+        if (player != null && to >= 0) player.seekTo(to);
+        endScrubUi();
+    }
+    private void cancelScrub() {
+        if (scrubTo < 0) return;
+        scrubTo = -1;
+        endScrubUi();
+    }
+    /* Knopf ±10 Sek. oder Spul-Taste: sofort springen */
+    private void seekNow(long ms) {
+        if (player == null || live) return;
+        cancelScrub();
+        long dur = player.getDuration();
+        long to = Math.max(0, player.getCurrentPosition() + ms);
         if (dur != C.TIME_UNSET && dur > 0) to = Math.min(to, dur - 1000);
         player.seekTo(to);
-        showStatus((ms < 0 ? "\u23EA  " : "\u23E9  ") + clockOf(to) + (dur != C.TIME_UNSET && dur > 0 ? "  /  " + clockOf(dur) : ""));
-        handler.removeCallbacks(hideStatus);
-        handler.postDelayed(hideStatus, 1500);
+        paintBar();
+        if (osd && view != null) view.showController();
     }
     private static String clockOf(long ms) {
         long s = Math.max(0, ms / 1000), h = s / 3600, m = (s % 3600) / 60, sec = s % 60;
@@ -1918,9 +1980,18 @@ public class PlayerActivity extends Activity {
             if (k == KeyEvent.KEYCODE_LAST_CHANNEL) { if (lastIdx >= 0) jumpTo(lastIdx); return true; }
             if (k == KeyEvent.KEYCODE_CHANNEL_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
             if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
-        } else if (!controls) {
-            if (k == KeyEvent.KEYCODE_DPAD_RIGHT || k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) { seekBy(10000); return true; }   // 10 s wie in der App (Stil A)
-            if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_MEDIA_REWIND) { seekBy(-10000); return true; }
+        } else {
+            if (k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) { seekNow(30000); return true; }
+            if (k == KeyEvent.KEYCODE_MEDIA_REWIND) { seekNow(-15000); return true; }
+            if (scrubTo >= 0) {
+                if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { seekBy(10000); return true; }
+                if (k == KeyEvent.KEYCODE_DPAD_LEFT) { seekBy(-10000); return true; }
+                if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) { commitScrub(); return true; }
+                if (k != KeyEvent.KEYCODE_BACK) cancelScrub();
+            } else if (!controls) {
+                if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { seekBy(10000); return true; }   // erst Stelle wählen, OK springt
+                if (k == KeyEvent.KEYCODE_DPAD_LEFT) { seekBy(-10000); return true; }
+            }
         }
         if (k == KeyEvent.KEYCODE_INFO || k == KeyEvent.KEYCODE_GUIDE) { showInfo(); return true; }
         return false;
@@ -1928,6 +1999,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (scrubTo >= 0) { cancelScrub(); return; }
         if (listOpen()) { closeList(); if (view != null) view.showController(); return; }
         if (menuOpen()) {
             // erst die Auswahl schließen, dann das Menü

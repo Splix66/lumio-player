@@ -6,7 +6,8 @@
 - **Bewertung auf dem Cover:** „★ 7,4“ oben rechts auf jedem Cover, dunkel hinterlegt und immer lesbar; darunter steht nur noch das Jahr.
 - **Suche zeigt die Sprache:** Filme und Serien in der Suche tragen links oben DE, TR, EN … – aus der Kategorie des Anbieters (sonst aus dem Titel).
 - **Zurück aus einem Film landet wieder in der Suche** – mit denselben Treffern, die Markierung steht auf dem gewählten Film.
-- **Spulen im TV-Player repariert** (Fire TV, Box): Links/Rechts spult je 10 Sekunden (gedrückt halten wird schneller). Vorher blendete der erste Sprung die Knöpfe ein, danach wanderte Links/Rechts durch die Knöpfe statt weiter zu spulen.
+- **Spulen neu (Erays Wunsch 11.12.2026):** Mit der Fernbedienung wählt Links/Rechts erst nur die Stelle (Zeitleiste unten, „OK = springen“), **OK springt hin**, Zurück bricht ab; ohne Eingabe bricht es nach 10 Sekunden ab. Mehrmals drücken wird schneller. Gilt im TV-Player (Fire TV, Box) und im App-Player.
+- **10 Sek. zurück / vor stehen unten** als eigene Knöpfe (zurück · Pause · vor), ein Druck springt sofort. In der Mitte (Handy, Tablet) bleibt nur Pause. Vorher hing das Spulen im TV-Player nach dem ersten Sprung.
 - **Keine Sport-Zeichen mehr:** kein Fußball vor Sport-Kategorien, und ⚽ 🏆 🏀 … aus den Kategorie-Namen des Anbieters entfernt (Flaggen bleiben).
 - **„Ähnliche Titel“ entfernt** (Erays Wunsch): Die Leiste unter Film- und Serienseiten gibt es nicht mehr.
 

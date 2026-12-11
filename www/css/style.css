@@ -5092,3 +5092,7 @@ html body .player.is-mini .mini-ui, html body .player.is-mini .mini-ui .mini-ope
 .art .art-rate { position: absolute; top: .4rem; right: .4rem; z-index: 2; display: inline-flex; align-items: center; gap: .22rem; padding: .14rem .42rem .14rem .36rem; border-radius: .45rem; background: rgba(10, 9, 16, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); color: #fff; font-size: .7rem; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .art .art-rate i { font-style: normal; color: #ffc53d; font-size: .9em; }
 body.lite .art .art-rate { background: rgb(14, 12, 20); }
+
+/* 1.15.18 – Spulen: unten 10 Sek. zurück/vor als eigene Knöpfe; Fernbedienung zeigt erst die Stelle, OK springt */
+html body .seek-time .seek-ok { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 600; color: #d8c8ff; letter-spacing: .01em; text-align: center; white-space: nowrap; }
+html body .player .osd.pa .cbtn.pa-skip .i { width: 1.45rem; height: 1.45rem; }

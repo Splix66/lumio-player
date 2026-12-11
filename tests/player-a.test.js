@@ -31,14 +31,16 @@
     }, function () { D.Recent.push({ kind: 'live', id: 'demo-x', name: 'Vorher' }); });
   });
 
-  t(G, 'Handy/Tablet/PC: in der Mitte Sender zurück · Pause · Sender vor; bei Filmen 10 Sek. zurück · Pause · 10 Sek. vor', function () {
+  t(G, 'Handy/Tablet/PC: in der Mitte Sender zurück · Pause · Sender vor; bei Filmen nur Pause, 10 Sek. zurück/vor unten', function () {
     return withPlayer('live', false, function (P) {
       eq(keys(P.ctrls), ['prev', 'cplay', 'next']);
       ok(!P.ctrlLeft.querySelector('[data-c="play"]'), 'unten kein zweiter Pause-Knopf');
     }).then(function () {
       return withPlayer('movie', false, function (P) {
-        eq(keys(P.ctrls), ['rew', 'cplay', 'fwd']);
-        eq(P.ctrls.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
+        // Erays Wunsch 11.12.2026: 10 Sek. zurück/vor stehen unten, in der Mitte nur Pause
+        eq(keys(P.ctrls), ['cplay']);
+        ok(keys(P.ctrlLeft).slice(0, 2).join() === 'rew,fwd', keys(P.ctrlLeft).join());
+        eq(P.ctrlLeft.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
       });
     });
   });
@@ -165,5 +167,38 @@
     var keep = window.telvoDesktop;
     delete window.telvoDesktop;
     try { ok(!D.Remux.ok(), 'kein Dienst'); } finally { if (keep !== undefined) window.telvoDesktop = keep; }
+  });
+  // Erays Wunsch 11.12.2026: „mit Fernbedienung links rechts spulen und dann bestätigen“
+  t(G, 'Film am Fernseher: unten 10 Sek. zurück · Pause · 10 Sek. vor; Links/Rechts zeigt erst die Stelle, OK springt, Zurück bricht ab', function () {
+    return withPlayer('movie', true, function (P) {
+      ok(keys(P.ctrlLeft).slice(0, 3).join() === 'rew,play,fwd', keys(P.ctrlLeft).join());
+      var jumped = [], cancelled = 0, oCommit = P.commitTo, oCancel = P.cancelScrub, keep = { canSeek: P.canSeek, dur: P.dur, ct: P.ct, commitTo: P.commitTo, cancelScrub: P.cancelScrub };
+      function restore() { Object.keys(keep).forEach(function (k) { P[k] = keep[k]; }); }
+      P.canSeek = function () { return true; }; P.dur = function () { return 600; }; P.ct = function () { return 100; };
+      P.commitTo = function (x) { jumped.push(x); return oCommit.call(this, x); };
+      P.cancelScrub = function () { cancelled++; return oCancel.call(this); };
+      return Promise.resolve().then(function () {
+        P.err.style.display = 'none';   // ohne Netz im Test: Fehlermeldung des Demo-Streams weg
+        P.hideOsd();
+        ok(P.handleKey(37), 'Links wird verarbeitet');
+        P.handleKey(37);
+        ok(P.scrubT === 80 && P.scrubWait, 'Stelle 2×10 Sek. zurück gewählt: ' + P.scrubT);
+        ok(/OK/.test(P.seekTime.textContent), 'Hinweis „OK = springen“: ' + P.seekTime.textContent);
+        return wait(1500).then(function () {
+          ok(jumped.length === 0, 'springt nicht von selbst');
+          ok(P.handleKey(13), 'OK wird verarbeitet');
+          ok(jumped.length === 1 && jumped[0] === 80, 'OK springt an die Stelle: ' + jumped.join());
+          ok(P.scrubT == null, 'Vorschau weg');
+          P.err.style.display = 'none';
+          P.hideOsd();
+          P.handleKey(39);
+          ok(P.scrubT === 110, 'rechts: ' + P.scrubT);
+          P.cancelScrub();
+          ok(P.scrubT == null && jumped.length === 1 && cancelled === 1, 'abbrechen springt nicht');
+          P.seek(10);
+          ok(jumped.length === 2 && jumped[1] === 110, 'Knopf +10 springt sofort: ' + jumped.join());
+        });
+      }).then(restore, function (e) { restore(); throw e; });
+    });
   });
 })();

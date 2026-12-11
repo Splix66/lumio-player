@@ -1119,5 +1119,7 @@ window.LUMIO_I18N["ku"] = {
   "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Sernavên populer li Prime Video, Disney+ û karûbarên din: daneyên ji TMDB (themoviedb.org). Ev berhem API-ya TMDB bi kar tîne, lê ji aliyê TMDB ve nayê piştgirîkirin an pejirandin.",
   "Mehr": "Zêdetir",
   "Weniger": "Kêmtir",
-  "läuft gerade": "niha"
+  "läuft gerade": "niha",
+  "OK = springen": "OK = biçe vir",
+  "OK = springen · Zurück = abbrechen": "OK = biçe vir · Vegere = betal bike"
 };

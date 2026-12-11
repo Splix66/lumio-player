@@ -8770,6 +8770,7 @@
           fit: T('Original'), zoom: T('Zoom'), fill: T('Strecken'), normal: T('Normal'),
           // Bedienung im Stil A (1.15.12)
           pause: T('Pause'), play: T('Abspielen'), channels: T('Senderliste'), recent: T('Zuletzt gesehen'), settingsA: T('Einstellungen'),
+          rew10: T('10 Sekunden zurück'), fwd10: T('10 Sekunden vor'), seekOk: T('OK = springen · Zurück = abbrechen'),
           nextUp: T('Als Nächstes'), film: T('Film'), series: T('Serie'), now: T('Jetzt'), left: T('noch {0} Min.'),
           // „Zuletzt gesehen“ im TV-Player: Stellen der zuletzt geschauten Sender in der mitgegebenen Liste
           recentIdx: live ? Recent.list().map(function (r) { for (var q = 0; q < list.length; q++) if (String(list[q].id) === String(r.id)) return q; return -1; }).filter(function (q) { return q >= 0; }).slice(0, 6) : [],
@@ -10223,21 +10224,23 @@
       var paused = v.paused;
       // Mitte (nur Handy, Tablet, PC – am Fernseher per CSS aus): durchsichtig, nur kurz sichtbar
       var cPlay = cbtn('cplay', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); }, 'pc-big');
+      // Filme/Folgen: in der Mitte nur Pause – 10 Sek. zurück/vor stehen unten als eigene Knöpfe (Erays Wunsch 11.12.2026)
       if (self.isVod()) {
-        self.ctrls.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }));
         self.ctrls.appendChild(cPlay);
-        self.ctrls.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }));
       } else {
         self.ctrls.appendChild(cbtn('prev', 'skipPrev', T('Vorheriger Sender'), function () { self.zapBy(-1); }));
         self.ctrls.appendChild(cPlay);
         self.ctrls.appendChild(cbtn('next', 'skipNext', T('Nächster Sender'), function () { self.zapBy(1); }));
       }
       // Unten links: am Fernseher zuerst Pause (dort gibt es keine Mitte zum Antippen)
+      var vod = self.isVod();
+      if (vod) self.ctrlLeft.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pa-ic pa-skip'));
       if (Platform.tv) {
         var pb = pill('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); });
         pb.setAttribute('data-autofocus', '');
         self.ctrlLeft.appendChild(pb);
       }
+      if (vod) self.ctrlLeft.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pa-ic pa-skip'));
       var live = it && it.kind === 'live';
       if (live && self.ctx && self.ctx.list && self.ctx.list.length > 1) self.ctrlLeft.appendChild(pill('list', 'playlist', T('Senderliste'), function () { self.openChannels(); }));
       if (live && prevRecent(it)) self.ctrlLeft.appendChild(pill('recent', 'history', T('Zuletzt gesehen'), function () { self.openRecent(); }));
@@ -10418,12 +10421,20 @@
     },
 
     togglePlay: function () { if (this.video.paused) this.playSafe(); else this.video.pause(); this.showOsd(); },
-    seek: function (s) { this.scrubBy(s); },
+    /* Knopf (±10 Sek.) und Spul-Tasten der Fernbedienung: sofort springen. Umgepackte Filme starten dafür neu –
+       dort weiter mit kurzer Vorschau, damit mehrmaliges Drücken nicht jedes Mal neu lädt. */
+    seek: function (s) {
+      if (!this.canSeek()) return;
+      if (this.remux) { this.scrubBy(s); return; }
+      var base = this.scrubT != null ? this.scrubT : this.ct();
+      this.commitTo(Math.max(0, Math.min(this.dur() - 1, base + s)));
+    },
     canSeek: function () { var d = this.dur(); return !!(this.isVod() && this.video && d && isFinite(d)); },
 
-    /* ---------- Spulen mit Vorschau (wie bei YouTube) ----------
-       Pfeiltasten/Buttons verschieben erst nur die Vorschau. Nach einer kurzen
-       Pause springt das Video an die gewählte Stelle. Mehrmals drücken = schneller. */
+    /* ---------- Spulen mit Vorschau ----------
+       Links/Rechts der Fernbedienung (focusBar) verschiebt nur die Stelle auf der Zeitleiste; erst OK springt dorthin,
+       Zurück bricht ab (Erays Wunsch 11.12.2026: „spulen … und dann bestätigen“). Ohne Eingabe bricht es nach 10 Sek. ab.
+       Ohne focusBar (umgepackte Filme) springt es nach einer kurzen Pause selbst. Mehrmals drücken = schneller. */
     scrubBy: function (s, focusBar) {
       var self = this, v = self.video;
       if (!self.canSeek()) return;
@@ -10434,14 +10445,16 @@
       self.scrubT = Math.max(0, Math.min(self.dur() - 1, base + s * mult));
       self.showOsd(true);
       if (focusBar && self.bar.classList.contains('f')) Nav.focus(self.bar);
+      self.scrubWait = !!focusBar;
       self.preview(self.scrubT);
       clearTimeout(self.scrubTimer);
-      self.scrubTimer = setTimeout(function () { if (self.scrubT != null) self.commitTo(self.scrubT); }, 1000);
+      if (focusBar) self.scrubTimer = setTimeout(function () { if (self.scrubT != null) { self.cancelScrub(); self.showOsd(); } }, 10000);
+      else self.scrubTimer = setTimeout(function () { if (self.scrubT != null) self.commitTo(self.scrubT); }, 1000);
     },
     commitTo: function (t) {
       var v = this.video;
       clearTimeout(this.scrubTimer);
-      this.scrubT = null; this.scrubN = 0;
+      this.scrubT = null; this.scrubN = 0; this.scrubWait = false;
       if (this.remux) {
         // umgepackter Film: an der gewählten Stelle neu starten (das umgepackte Video selbst lässt sich nicht spulen)
         var d = this.dur();
@@ -10455,7 +10468,7 @@
     },
     cancelScrub: function () {
       clearTimeout(this.scrubTimer);
-      this.scrubT = null; this.scrubN = 0;
+      this.scrubT = null; this.scrubN = 0; this.scrubWait = false;
       this.hidePreview();
       this.paintProgress();
       this.showOsd();
@@ -10463,7 +10476,10 @@
     preview: function (t) {
       var self = this, d = self.video && self.dur();
       if (!d || !isFinite(d) || !self.seekTime) return;
-      self.seekTime.textContent = fmtTime(t);
+      clear(self.seekTime);
+      self.seekTime.appendChild(document.createTextNode(fmtTime(t)));
+      // Fernbedienung: Hinweis, dass OK erst springt
+      if (self.scrubWait && self.scrubT != null) self.seekTime.appendChild(h('span', { class: 'seek-ok', text: T('OK = springen') }));
       self.seekTime.classList.remove('is-hidden');
       var w = self.bar.offsetWidth, pw = self.seekTime.offsetWidth || 0;
       self.seekTime.style.left = Math.max(pw / 2, Math.min(w - pw / 2, t / d * w)) + 'px';
@@ -10620,6 +10636,12 @@
       if (k === KEY.CH_UP) { self.zapBy(-1); return true; }
       if (k === KEY.CH_DOWN) { self.zapBy(1); return true; }
       if (errOpen) return false;
+      // Stelle mit der Fernbedienung gewählt: Links/Rechts wählt weiter, OK springt (egal, wo die Markierung steht)
+      if (self.scrubWait && self.scrubT != null && self.isVod()) {
+        if (k === KEY.LEFT) { self.scrubBy(-10, true); return true; }
+        if (k === KEY.RIGHT) { self.scrubBy(10, true); return true; }
+        if (k === KEY.ENTER) { self.commitTo(self.scrubT); return true; }
+      }
       // Direkt nach dem Umschalten sind die Knöpfe unsichtbar (nur oben links Sender) – Hoch/Runter schaltet weiter
       if (self.item.kind === 'live' && self.el && self.el.classList.contains('is-zapping') && (k === KEY.UP || k === KEY.DOWN)) {
         self.zapBy(k === KEY.UP ? -1 : 1); return true;
