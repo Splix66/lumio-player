@@ -4851,3 +4851,31 @@ html body .sn-info small { display: block; margin-top: .15rem; color: var(--mute
 html body .sn-info p { margin: .45rem 0 0; color: rgba(255, 255, 255, .78); font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 :root[data-theme="light"] body .meta .m-fsk { color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .4); }
 :root[data-theme="light"] body .meta .m-q { color: var(--text); background: rgba(0, 0, 0, .08); }
+
+/* ---------- Infozeile Film/Serie nach Erays Entwurf (11.12.2026) ----------
+   „★ 7,4 · 2010 · 15 Min. · Animation, Fantasy   [FSK 12] [4K]  DE / EN“ – Text ohne Kästchen, Schilder nur umrandet */
+html body .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 0; }
+html body .meta > span { margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; color: rgba(255, 255, 255, .88); font-size: 1rem; font-weight: 500; }
+html body .meta > span:not(.m-fsk):not(.m-q):not(.m-lang) + span:not(.m-fsk):not(.m-q):not(.m-lang)::before { content: "·"; margin: 0 .7rem; color: rgba(255, 255, 255, .45); font-weight: 700; }
+html body .meta > .rate { display: inline-flex; align-items: center; gap: .35rem; }
+html body .meta .rate .rate-star { font-style: normal; color: #ffc53d; }
+html body .meta .rate b { color: #ffc53d; font-weight: 700; }
+html body .meta > .m-fsk, html body .meta > .m-q { margin-left: .8rem; padding: .18rem .6rem; border-radius: .45rem; background: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+html body .meta > .m-fsk + .m-q { margin-left: .5rem; }
+html body .meta > .m-lang { margin-left: .9rem; color: rgba(255, 255, 255, .85); font-weight: 500; letter-spacing: .02em; }
+html body .fh-meta .meta > span { background: none; box-shadow: none; }
+html body .fh-meta .meta > .m-fsk, html body .fh-meta .meta > .m-q { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
+:root[data-theme="light"] body .meta > span { color: var(--text-2); }
+:root[data-theme="light"] body .meta > .m-fsk, :root[data-theme="light"] body .meta > .m-q { color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .5); }
+@media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .meta > span { font-size: .82rem; } html:not(.tv) body .meta > .m-fsk, html:not(.tv) body .meta > .m-q { font-size: .7rem; } }
+
+/* ---------- Knöpfe auf Film-/Serienseite nach Erays Entwurf (11.12.2026) ----------
+   Abgerundete Rechtecke statt Pillen; Abspielen weiß, die anderen nur umrandet; Herz quadratisch am Ende. */
+html body .detail .detail-info .row .btn { border-radius: .6rem; height: 3rem; padding: 0 1.25rem; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .32); color: #fff; font-weight: 600; }
+html body .detail .detail-info .row .btn.primary { background: #fff; color: #120f1a; box-shadow: none; font-weight: 700; }
+html body .detail .detail-info .row .btn.fav-heart { width: 3rem; padding: 0; justify-content: center; }
+html body .detail .detail-info .row .btn.fav-heart.is-fav .i { color: #ff3b30; }
+html body.kbd .detail .detail-info .row .btn.f:focus, html body.is-tv .detail .detail-info .row .btn.f:focus { box-shadow: 0 0 0 .16rem #15131f, 0 0 0 .32rem rgba(255, 255, 255, .9); transform: none; }
+html body.kbd .detail .detail-info .row .btn:not(.primary).f:focus, html body.is-tv .detail .detail-info .row .btn:not(.primary).f:focus { background: rgba(255, 255, 255, .1); }
+@media (hover: hover) { html body .detail .detail-info .row .btn:not(.primary):hover { background: rgba(255, 255, 255, .08); } }
+@media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .detail .detail-info .row .btn { height: 2.4rem; padding: 0 .9rem; font-size: .82rem; } html:not(.tv) body .detail .detail-info .row .btn.fav-heart { width: 2.4rem; } }

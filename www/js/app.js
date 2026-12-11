@@ -8067,7 +8067,11 @@
   }
   function metaLine(d) {
     var m = h('div', { class: 'meta' });
-    if (d.rating && Number(d.rating) > 0) m.appendChild(h('span', { class: 'rate', text: '★ ' + Number(d.rating).toFixed(1) }));
+    if (d.rating && Number(d.rating) > 0) {
+      var rt = Number(d.rating).toFixed(1);
+      try { rt = Number(d.rating).toLocaleString(Lang.cur || 'de', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) {}
+      m.appendChild(h('span', { class: 'rate' }, h('i', { class: 'rate-star', text: '★' }), h('b', { text: rt })));
+    }
     if (d.year) m.appendChild(h('span', { text: d.year }));
     var du = fmtDur(d.duration);
     if (du) m.appendChild(h('span', { text: du }));
@@ -8075,8 +8079,8 @@
     // Zusatzangaben vom Anbieter (11.12.2026): Freigabe, Bildqualität, Tonsprachen, Land
     if (d.fsk) m.appendChild(h('span', { class: 'm-fsk', title: T('Altersfreigabe'), text: d.fsk }));
     if (d.quality) m.appendChild(h('span', { class: 'm-q', text: d.quality }));
-    if (d.langs && d.langs.length) m.appendChild(h('span', { class: 'm-lang', title: T('Tonsprachen') }, icon('vol'), h('b', { text: d.langs.join(' · ') })));
-    if (d.country) m.appendChild(h('span', { class: 'm-land', text: d.country }));
+    // Erays Entwurf 11.12.2026: Text mit Punkten, dann umrandete Schilder (FSK, Qualität), dann Sprachen „DE / EN“ – Land nicht in der Zeile
+    if (d.langs && d.langs.length) m.appendChild(h('span', { class: 'm-lang', title: T('Tonsprachen'), text: d.langs.join(' / ') }));
     return m;
   }
   /* Merken: überall dasselbe Herz, nie als Wort (Erays Wunsch 17.11.2026) – leer = nicht gemerkt, rot gefüllt = gemerkt */
@@ -8220,8 +8224,8 @@
       }
       var tb = trailerButton(item.name, item.trailer) || (infoDone ? trailerSearchButton(item) : null);
       if (tb) actions.appendChild(tb);
-      actions.appendChild(favButton(item));
       actions.appendChild(laterButton(item));
+      actions.appendChild(favButton(item));   // Erays Entwurf 11.12.2026: Herz zuletzt
       // „Als gesehen markieren“ entfernt (Erays Wunsch 11.12.2026: unnötige Option) – „Gesehen“ entsteht beim Anschauen
     }
     paintActions();
@@ -8286,7 +8290,7 @@
     var f = detailFrame(item);
     var seasonsBar = h('div', { class: 'seasons' });
     var epBox = h('div', { class: 'episodes' }, loader());
-    var favB = favButton(item), actions = h('div', { class: 'row' }, favB, laterButton(item));
+    var favB = favButton(item), laterB = laterButton(item), actions = h('div', { class: 'row' }, laterB, favB);
     var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
     f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(fold.el);
     f.panel.appendChild(seasonsBar); f.panel.appendChild(epBox);
@@ -8399,7 +8403,7 @@
       var cr = d && creditsBox(d); if (cr) f.info.appendChild(cr);
       if (d && d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       var tb = (d && trailerButton(item.name, d.trailer)) || trailerSearchButton({ name: item.name, year: (d && d.year) || item.year });
-      if (tb) actions.insertBefore(tb, favB);   // vor „Merken“
+      if (tb) actions.insertBefore(tb, laterB);   // vor „Später ansehen“
       seasons = (d && d.seasons) || [];
       if (!seasons.length) { clear(epBox).appendChild(stateBox(T('Keine Folgen gefunden'), null)); return; }
       var track = h('div', { class: 'sn-track' });
