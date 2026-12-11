@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## Webseite – noch nicht veröffentlicht
+
+- **Webseite und Verwaltung im Stil der App 1.15.15** (Erays Wunsch 11.12.2026): kein lila Leuchten mehr (Knöpfe, Eingabefelder, Reiter, Hinweise), gewählter Reiter als helle Glas-Pille wie in der App, Fokus als klarer heller Rand; neues Bild der App oben auf der Startseite (Live TV im neuen Aussehen). Gilt für Startseite, Verwaltung, Datenschutz, Impressum, Nutzungsbedingungen und 404-Seite.
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.
