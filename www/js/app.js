@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.18',
+    version: '1.15.19',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -2839,7 +2839,7 @@
       if (!Dialog.open && Player.mini && Player.el) all = all.concat($all('.mini-ui .f', Player.el));
       return all.filter(function (el) {
         if (el.disabled) return false;
-        if (el.closest && el.closest('.is-hidden, .is-off')) return false;
+        if (el.closest && el.closest('.is-hidden, .is-off, .is-behind')) return false;
         var r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0;
       });
@@ -3022,7 +3022,9 @@
       if (typeof StatusTip !== 'undefined') StatusTip.hide();
       opts = opts || {};
       var cur = this.top();
-      if (cur) { cur.lastFocus = document.activeElement; if (!opts.overlay) cur.el.classList.add('is-off'); }
+      /* behind (Vollbild-Player): die Seite darunter bleibt aufgebaut und wird nur unsichtbar. Mit display:none musste
+         Live TV beim Zurück alles neu aufbauen und die laufenden Sendungen neu holen (Erays Box, 12.12.2026: „zurück dauert länger“). */
+      if (cur) { cur.lastFocus = document.activeElement; if (!opts.overlay) cur.el.classList.add(opts.behind ? 'is-behind' : 'is-off'); }
       el.classList.add('screen');
       $('#screens').appendChild(el);
       var s = { name: name, el: el, onLeave: opts.onLeave, onBack: opts.onBack, onShow: opts.onShow, overlay: !!opts.overlay };
@@ -3040,7 +3042,7 @@
       var prev = this.top();
       this.mark();
       if (prev) {
-        prev.el.classList.remove('is-off');
+        prev.el.classList.remove('is-off', 'is-behind');
         if (prev.onShow && !s.overlay) prev.onShow();
         var f = prev.lastFocus;
         setTimeout(function () { if (f && document.body.contains(f)) Nav.focus(f); else Nav.focusFirst(prev.el); }, 20);
@@ -3170,16 +3172,48 @@
   }
 
   /* Programmdaten (EPG) pro Sender, kurz zwischengespeichert */
+  /* Programmdaten eines Senders aufräumen: nach Zeit sortieren, Doppelte und kaputte Einträge weg, Überlappungen
+     abschneiden (manche Anbieter liefern dieselbe Sendung zweimal oder Zeiten, die sich überschneiden – im TV-Programm
+     lagen die Kästen dann übereinander; Erays Box, 12.12.2026). */
+  function epgClean(list) {
+    var out = [], seen = {};
+    (list || []).filter(function (e) { return e && isFinite(e.start) && isFinite(e.end) && e.end > e.start && e.end - e.start < 86400; })
+      .sort(function (a, b) { return a.start - b.start || b.end - a.end; })
+      .forEach(function (e) {
+        var k = e.start + '|' + e.title;
+        if (seen[k]) return;
+        seen[k] = 1;
+        var last = out[out.length - 1];
+        if (last && e.start < last.end) {
+          if (e.start - last.start < 60) return;                       // fängt (fast) gleich an: doppelt
+          out[out.length - 1] = { title: last.title, desc: last.desc, start: last.start, end: e.start };   // vorherige endet, wo die nächste beginnt
+        }
+        out.push(e);
+      });
+    return out;
+  }
+
+  /* Laufende Sendungen (Xtream, Demo): je Sender aus dem Netz, im Gerät gemerkt (IndexedDB) – nach dem App-Start und beim
+     Kategorie-Wechsel sofort da. Gültig, bis die laufende Sendung endet (höchstens 30 Min.); ohne Daten 5 Min. */
   var EpgCache = {
-    data: {},
+    data: {}, saveT: null, restored: false,
+    fresh: function (c) {
+      if (!c) return false;
+      var age = Date.now() - c.at;
+      if (!c.list) return age < 60000;                 // wird gerade geladen
+      if (!c.list.length) return age < 300000;
+      var t = Date.now() / 1000, cur = null;
+      for (var i = 0; i < c.list.length; i++) if (c.list[i].start <= t && c.list[i].end > t) { cur = c.list[i]; break; }
+      return cur ? age < 1800000 : age < 600000;
+    },
     get: function (item) {
-      var k = pid() + ':' + item.id, c = this.data[k];
-      if (c && Date.now() - c.at < 180000) return c.pr;
+      var k = pid() + ':' + item.id, c = this.data[k], self = this;
+      if (this.fresh(c)) return c.pr;
       c = { at: Date.now(), list: null };
-      c.pr = App.provider.epg(item, 6).then(function (l) { c.list = l || []; return c.list; }, function () { c.list = []; return c.list; });
+      c.pr = App.provider.epg(item, 6).then(function (l) { c.list = epgClean(l); self.later(); return c.list; }, function () { c.list = []; return c.list; });
       this.data[k] = c;
       var keys = Object.keys(this.data);
-      if (keys.length > 300) { var d = this.data; keys.sort(function (a, b) { return d[a].at - d[b].at; }).slice(0, keys.length - 250).forEach(function (x) { delete d[x]; }); }
+      if (keys.length > 1500) { var d = this.data; keys.sort(function (a, b) { return d[a].at - d[b].at; }).slice(0, keys.length - 1200).forEach(function (x) { delete d[x]; }); }
       return c.pr;
     },
     now: function (item) {
@@ -3187,7 +3221,73 @@
       if (!c || !c.list) return null;
       var t = Date.now() / 1000;
       return c.list.filter(function (e) { return e.start <= t && e.end > t; })[0] || null;
+    },
+    // gesammelt speichern (alle paar Sekunden höchstens einmal), ohne Beschreibungen
+    later: function () {
+      var self = this;
+      if (this.saveT) return;
+      this.saveT = setTimeout(function () {
+        self.saveT = null;
+        var t = Date.now() / 1000, out = {}, n = 0, d = self.data;
+        Object.keys(d).forEach(function (k) {
+          var c = d[k];
+          if (!c.list || !c.list.length || n >= 1200) return;
+          var l = c.list.filter(function (e) { return e.end > t; }).map(function (e) { return { title: e.title, start: e.start, end: e.end }; });
+          if (l.length) { out[k] = [c.at, l]; n++; }
+        });
+        EpgStore.set('now.v1', out);
+      }, 4000);
+    },
+    restore: function () {
+      var self = this;
+      if (this.restored) return Promise.resolve();
+      this.restored = true;
+      return EpgStore.get('now.v1').then(function (o) {
+        if (!o) return;
+        var t = Date.now() / 1000;
+        Object.keys(o).forEach(function (k) {
+          if (self.data[k]) return;
+          var l = (o[k][1] || []).filter(function (e) { return e.end > t; });
+          if (!l.length) return;
+          var c = { at: o[k][0], list: l };
+          c.pr = Promise.resolve(l);
+          self.data[k] = c;
+        });
+        $all('.chan[data-cid]').forEach(paintNow);
+      }).catch(function () {});
     }
+  };
+
+  /* Laufende Sendungen im Voraus holen (Erays Wunsch 12.12.2026: „kann das nicht am Anfang laden, damit es nicht laggt“):
+     die gewählte Kategorie ganz, dazu die nächsten Kategorien, Favoriten und Zuletzt gesehen – im Hintergrund, höchstens
+     4 Anfragen gleichzeitig. Was neu dazukommt, kommt nach vorn; fertige Zeilen werden gleich gefüllt. */
+  var EpgPre = {
+    q: [], busy: 0, MAX: 4,
+    add: function (list, front, max) {
+      if (!list || !list.length || !App.provider || App.provider.epgNow || !App.provider.epg) return;
+      var p = pid(), d = EpgCache.data;
+      var add = list.slice(0, max || 300).filter(function (it) { return it && it.id != null && !EpgCache.fresh(d[p + ':' + it.id]); });
+      this.q = front ? add.concat(this.q) : this.q.concat(add);
+      if (this.q.length > 800) this.q.length = 800;
+      this.pump();
+    },
+    pump: function () {
+      var self = this;
+      while (self.busy < self.MAX && self.q.length) {
+        var it = self.q.shift();
+        if (EpgCache.fresh(EpgCache.data[pid() + ':' + it.id])) continue;
+        self.busy++;
+        (function (item) {
+          EpgCache.get(item).then(done, done);
+          function done() {
+            self.busy--;
+            $all('.chan[data-cid="' + String(item.id).replace(/["\\]/g, '') + '"]').forEach(paintNow);
+            setTimeout(function () { self.pump(); }, 0);
+          }
+        })(it);
+      }
+    },
+    clear: function () { this.q = []; }
   };
 
   /* Laufende Sendung eines Senders: aus dem Programmführer der Playlist (M3U) oder aus dem Zwischenspeicher (Xtream) */
@@ -3238,7 +3338,7 @@
     var queue = [], busy = 0, obs = null, timer = null;
     var needFetch = !(App.provider && App.provider.epgNow);
     function pump() {
-      while (busy < 3 && queue.length) {
+      while (busy < 4 && queue.length) {
         var r = queue.shift();
         if (!r._vis || r._nowDone || !document.body.contains(r)) continue;
         r._nowDone = true; busy++;
@@ -4320,11 +4420,26 @@
     App.profile = p;
     App.provider = makeProvider(p);
     Store.set('active', p.id);
+    EpgCache.restore().then(function () { setTimeout(prefetchNow, 2500); });
     if (isNew || p.type === 'demo') { Shell.open(); Expiry.check(); return; }
     // Kurz prüfen, ob der Zugang noch funktioniert – die Startseite erscheint trotzdem sofort
     App.provider.login().catch(function (e) { toast(T('Hinweis: {0}', e.message), 4000); });
     Shell.open();
     Expiry.check();
+  }
+  /* Nach dem Start im Hintergrund: laufende Sendungen für Zuletzt gesehen, Favoriten und die Kategorie des zuletzt
+     geschauten Senders (sonst die erste) – Live TV zeigt sie dann sofort */
+  function prefetchNow() {
+    var prov = App.provider;
+    if (!prov || prov.epgNow || !prov.epg) return;
+    EpgPre.add(Recent.list().concat(Favs.list('live')), false, 80);
+    var r = Recent.list()[0];
+    Promise.resolve(prov.categories('live')).then(function (cats) {
+      if (App.provider !== prov) return;
+      var id = r && r.catId != null ? String(r.catId) : (cats && cats[0] ? cats[0].id : null);
+      if (id == null) return;
+      return prov.items('live', id).then(function (l) { if (App.provider === prov) EpgPre.add(ChanHide.filter(l), false, 200); });
+    }).catch(function () {});
   }
 
   /* ==========================================================
@@ -5763,6 +5878,17 @@
       for (var i = 0; i < cats.children.length; i++) if (cats.children[i].classList.contains('is-on')) return cats.children[i];
       return null;
     }
+    // Live TV: nächste Kategorie der Liste im Voraus (nur die ersten Sender)
+    function prefetchNext(cat) {
+      var btns = $all('.cat', cats), at = -1;
+      for (var i = 0; i < btns.length; i++) if (btns[i]._cat && btns[i]._cat.id === cat.id) { at = i; break; }
+      var nx = at >= 0 && btns[at + 1] && btns[at + 1]._cat;
+      if (nx && !nx.ic && !nx.action && nx.id !== '__all' && !Parental.blocked(kind, nx)) catPrefetch(nx, false);
+    }
+    function catPrefetch(c, front) {
+      if (kind !== 'live' || !App.provider || App.provider.epgNow) return;
+      App.provider.items('live', c.id).then(function (l) { EpgPre.add(ChanHide.filter(l), front, 40); }, function () {});
+    }
     function catBtn(c) {
       var locked = !c.ic && c.id !== '__all' && Parental.isLocked(kind, c);
       var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : '') + (c.action ? ' cat-action' : ''), title: c.full || c.name },
@@ -5770,6 +5896,11 @@
         h('span', { class: 'cat-name', text: c.name }), h('span', { class: 'lc-n', text: c.local ? String(c.local().length) : '' }));
       b._cat = c;
       b.addEventListener('click', function () { if (c.action) c.action(); else selectCat(c, true); });
+      // Live TV: Markierung bleibt kurz auf einer Kategorie → ihre ersten Sender schon holen (bevor OK gedrückt wird)
+      if (kind === 'live' && !c.ic && !c.action && c.id !== '__all' && !locked) {
+        var ft = null;
+        b.addEventListener('focus', function () { clearTimeout(ft); ft = setTimeout(function () { if (document.activeElement === b) catPrefetch(c, true); }, 350); });
+      }
       return b;
     }
     function langBtn(g) {
@@ -5830,7 +5961,12 @@
         if (my !== req) return;
         if (kind === 'live' && !cat.local) list = ChanHide.filter(list);
         if (kind === 'live' && cat.id !== '__recent') list = sortChannels(list);
-        if (kind === 'live') shown = { list: list, name: cat.name };
+        if (kind === 'live') {
+          shown = { list: list, name: cat.name };
+          // laufende Sendungen der ganzen Kategorie gleich mit holen (vorne in der Warteschlange), dann die nächste Kategorie
+          EpgPre.add(list, true, 300);
+          if (!cat.local) setTimeout(function () { if (my === req) prefetchNext(cat); }, 1500);
+        }
         // „Alle Filme/Serien“: die neuesten zuerst
         if (cat.id === '__all' && kind !== 'live' && some(list, function (x) { return Number(x.added) > 0; })) list = list.slice().sort(byAdded);
         clear(items);
@@ -6090,10 +6226,11 @@
       });
     }
     function progBtn(ch, i, e) {
-      var x = xOf(e.start), w = Math.max(xOf(e.end) - x - 4, 2 * PPM);
+      // am Ende der Zeitleiste abschneiden (sonst ragten lange Sendungen über das Raster hinaus)
+      var x = xOf(e.start), w = Math.max(Math.min(xOf(e.end), width) - x - 4, 2 * PPM);
       var on = Reminders.has(ch, e);
       var b = h('button', { class: 'gd-prog f' + (on ? ' is-rem' : ''), 'data-idx': i, style: 'left:' + x + 'px;width:' + w + 'px', title: e.title + ' · ' + fmtClock(e.start) + ' – ' + fmtClock(e.end) },
-        h('b', { text: e.title }), h('small', { text: fmtClock(e.start) + ' – ' + fmtClock(e.end) }), h('span', { class: 'gd-bar' }, h('i')), icon('bell'));
+        h('span', { class: 'gd-txt' }, h('b', { text: e.title }), h('small', { text: fmtClock(e.start) + ' – ' + fmtClock(e.end) })), h('span', { class: 'gd-bar' }, h('i')), icon('bell'));
       b._e = e;
       b.onclick = function () {
         var t = Date.now() / 1000;
@@ -6112,18 +6249,50 @@
       var progs = h('div', { class: 'gd-progs', style: 'width:' + width + 'px' }, h('span', { class: 'gd-wait', text: '…' }));
       var r = h('div', { class: 'gd-row' }, cell, progs);
       r._ch = ch; r._i = i; r._progs = progs;
+      // laufende/nächste Sendungen schon bekannt (Live TV)? Sofort zeigen – der Rest kommt gleich dazu
+      var known = EpgCache.data[pid() + ':' + ch.id];
+      if (known && known.list && known.list.length) fill(r, known.list, true);
       if (obs) obs.observe(r); else if (i < 12) { r._vis = true; queue.push(r); pump(); }
       return r;
     }
-    function fill(r, list) {
+    function fill(r, list, early) {
+      // Markierung in dieser Zeile? Nach dem Neuzeichnen auf dieselbe Sendung (bzw. dieselbe Uhrzeit) zurück
+      var a = document.activeElement, had = a && r._progs.contains(a) && a._e ? a._e.start : null;
       clear(r._progs);
-      var shown = (list || []).filter(function (e) { return e.end > t0 && e.start < t1; });
-      if (!shown.length) { r._progs.appendChild(h('span', { class: 'gd-empty', text: T('Keine Programmdaten') })); return; }
-      shown.forEach(function (e) { r._progs.appendChild(progBtn(r._ch, r._i, e)); });
+      var shown = epgClean(list).filter(function (e) { return e.end > t0 && e.start < t1; });
+      if (!shown.length) { r._progs.appendChild(h('span', { class: early ? 'gd-wait' : 'gd-empty', text: early ? '…' : T('Keine Programmdaten') })); return; }
+      var best = null;
+      shown.forEach(function (e) {
+        var b = progBtn(r._ch, r._i, e);
+        r._progs.appendChild(b);
+        if (had != null && e.start <= had + 60 && e.end > had) best = b;
+      });
+      if (had != null) Nav.focus(best || $('.gd-prog', r._progs) || $('.gd-ch', r));
       paintNow();
+      slideText();
     }
+    /* Sendungen, die links schon angefangen haben: Titel und Zeit bleiben sichtbar (rutschen mit nach rechts),
+       statt abgeschnitten hinter der Senderspalte zu verschwinden */
+    var slideReq = 0;
+    function slideText() {
+      if (slideReq) return;
+      slideReq = requestAnimationFrame(function () {
+        slideReq = 0;
+        var sl = body.scrollLeft, top = body.scrollTop, bh = body.clientHeight;
+        $all('.gd-row', rows).forEach(function (r) {
+          var y = r.offsetTop - top;
+          if (y < -r.offsetHeight || y > bh) return;
+          $all('.gd-prog', r._progs).forEach(function (b) {
+            var over = sl - b.offsetLeft, txt = b.firstChild;
+            var dx = over > 0 ? Math.min(over, Math.max(0, b.offsetWidth - 4.5 * rem)) : 0;
+            if (txt._dx !== dx) { txt._dx = dx; txt.style.marginLeft = dx ? dx + 'px' : ''; }
+          });
+        });
+      });
+    }
+    body.addEventListener('scroll', slideText, { passive: true });
     function pump() {
-      while (busy < 3 && queue.length) {
+      while (busy < 5 && queue.length) {
         var r = queue.shift();
         if (!r._vis || r._loaded || !document.body.contains(r)) continue;
         r._loaded = true; busy++;
@@ -9209,6 +9378,7 @@
     screenOpts: function () {
       var self = this;
       return {
+        behind: true,
         onLeave: function () { self.teardown(); },
         // Zurück bei Live TV: Sender läuft klein weiter
         onBack: function () {
@@ -9286,10 +9456,12 @@
       self.applyAspect();
       var prev = Screens.top();
       if (prev) {
-        prev.el.classList.remove('is-off');
+        prev.el.classList.remove('is-off', 'is-behind');
         if (prev.onShow) prev.onShow();
         var f = prev.lastFocus;
-        setTimeout(function () { if (f && document.body.contains(f)) Nav.focus(f); else Nav.focusFirst(prev.el); self.place(); }, 20);
+        // Fokus sofort zurück (die Seite ist noch aufgebaut) – nicht erst nach einer Pause
+        if (f && document.body.contains(f)) Nav.focus(f);
+        setTimeout(function () { if (!(f && document.body.contains(f))) Nav.focusFirst(prev.el); self.place(); }, 20);
       }
       self.lastPlace = '';
       self.place();
@@ -11114,7 +11286,7 @@
     CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, fskOf: fskOf, qualityOf: qualityOf, langsOf: langsOf, seasonMeta: seasonMeta, countryOf: countryOf, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible, askExit: askExit,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, catName: catName, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
-    Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
+    Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, epgClean: epgClean, EpgCache: EpgCache, EpgPre: EpgPre, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG
   };
 

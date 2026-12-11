@@ -5099,3 +5099,12 @@ html body .player .osd.pa .cbtn.pa-skip .i { width: 1.45rem; height: 1.45rem; }
 /* Beim Spulen: Beschreibung ausblenden, damit die Zeit-Blase frei steht; „10“ in den Knöpfen gut lesbar */
 html body .player .osd.pa:has(.bar.is-scrub) .pa-desc { visibility: hidden; }
 html body .player .osd.pa .cbtn.pa-skip .i { width: 1.75rem; height: 1.75rem; }
+
+/* 1.15.19 – Seite unter dem Vollbild-Player bleibt aufgebaut (nur unsichtbar): Zurück zur Vorschau geht sofort */
+.screen.is-behind { visibility: hidden; }
+/* 1.15.19 – TV-Programm: Text rutscht bei angefangenen Sendungen mit; Jetzt-Linie dünner mit Punkt oben; runde Markierung */
+html body .guide .gd-txt { display: flex; flex-direction: column; min-width: 0; }
+html body .guide .gd-txt b, html body .guide .gd-txt small { display: block; }
+html body .guide .gd-now { width: 2px; opacity: .75; box-shadow: none; }
+html body .guide .gd-now::before { content: ''; position: absolute; top: 0; left: 50%; width: .6rem; height: .6rem; margin-left: -.3rem; border-radius: 50%; background: #c084fc; }
+html body.kbd .guide .gd-ch.f:focus, html body.is-tv .guide .gd-ch.f:focus { border-radius: .7rem; }

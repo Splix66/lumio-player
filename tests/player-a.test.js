@@ -211,4 +211,13 @@
       ok(P.video.volume === 1 && !P.video.muted, 'voll und mit Ton: ' + P.video.volume + ' ' + P.video.muted);
     }).then(function () { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); }, function (e) { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); throw e; });
   });
+  // Erays Box, 12.12.2026: „OK zum Vergrößern klappt flott, aber zurück zum Menü dauert länger“
+  t(G, 'Vollbild-Player: Seite darunter bleibt aufgebaut (nur unsichtbar), Zurück macht sie sofort wieder sichtbar', function () {
+    var under = D.Screens.top();
+    return withPlayer('movie', true, function (P) {
+      ok(under && under.el.classList.contains('is-behind') && !under.el.classList.contains('is-off'), 'darunter: is-behind statt display:none');
+    }).then(function () {
+      ok(!under.el.classList.contains('is-behind') && !under.el.classList.contains('is-off'), 'nach dem Schließen wieder sichtbar');
+    });
+  });
 })();
