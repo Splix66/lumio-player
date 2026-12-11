@@ -4407,3 +4407,14 @@ html body .reload-screen .brand-mark { width: 3.35rem; height: 3.35rem; }
   html:not(.tv) body .ln-head .brand-mark { width: 2.3rem; height: 2.3rem; }
   html:not(.tv) body .sv-brand .brand-mark { width: 2.4rem; height: 2.4rem; }
 }
+
+/* ---------- Kategorie-Menü links: in Live TV, Filme und Serien an genau derselben Stelle (Erays Wunsch 11.12.2026) ----------
+   Gleiche Breite, gleicher Abstand nach oben und links, gleiche Zeilen – beim Wechsel zwischen den Seiten springt nichts. */
+html body .section .cats, html body .mv-side { width: 18rem; padding-top: .3rem; padding-left: var(--pad); padding-right: 1rem; }
+html body .mv-body { margin-top: .5rem; }
+html body .mv-side .cat, html body .section .cats .cat { padding-left: .8rem; padding-right: .7rem; }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats, html:not(.tv) body .mv-side { width: 10.5rem; padding: 0 .5rem 1.5rem var(--pad); }
+  html:not(.tv) body .mv-body { margin-top: .54rem; }
+  html:not(.tv) body .mv-side .cat, html:not(.tv) body .section .cats .cat { padding-top: .5rem; padding-bottom: .5rem; margin-bottom: .15rem; }
+}
