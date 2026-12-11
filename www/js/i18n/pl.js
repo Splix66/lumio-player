@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Polnisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["pl"] = {
+  "Telvo beenden?": "Zamknąć Telvo?",
+  "Bis zum nächsten Mal!": "Do zobaczenia!",
   "Alle {0}": "Wszystkie ({0})",
   "Filme anzeigen": "Pokaż filmy",
   "Serien anzeigen": "Pokaż seriale",

@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Ukrainisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["uk"] = {
+  "Telvo beenden?": "Вийти з Telvo?",
+  "Bis zum nächsten Mal!": "До зустрічі!",
   "Alle {0}": "Усі ({0})",
   "Filme anzeigen": "Показати фільми",
   "Serien anzeigen": "Показати серіали",

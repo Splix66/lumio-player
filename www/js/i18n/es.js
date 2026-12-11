@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Spanisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["es"] = {
+  "Telvo beenden?": "¿Salir de Telvo?",
+  "Bis zum nächsten Mal!": "¡Hasta la próxima!",
   "Alle {0}": "Todos ({0})",
   "Filme anzeigen": "Ver películas",
   "Serien anzeigen": "Ver series",

@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Französisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["fr"] = {
+  "Telvo beenden?": "Quitter Telvo ?",
+  "Bis zum nächsten Mal!": "À bientôt !",
   "Alle {0}": "Tous ({0})",
   "Filme anzeigen": "Afficher les films",
   "Serien anzeigen": "Afficher les séries",

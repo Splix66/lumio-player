@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Kurdisch (Kurmandschi). Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ku"] = {
+  "Telvo beenden?": "Ji Telvo derkeve?",
+  "Bis zum nächsten Mal!": "Heta carek din!",
   "Alle {0}": "Hemû ({0})",
   "Filme anzeigen": "Fîlman nîşan bide",
   "Serien anzeigen": "Rêzefîlman nîşan bide",

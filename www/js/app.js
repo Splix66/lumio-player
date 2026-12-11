@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -2692,6 +2692,7 @@
       var self = this;
       self.prevFocus = document.activeElement;
       clear(layer);
+      layer.className = cls ? 'is-' + cls : '';
       var row = h('div', { class: 'row' });
       var first = null;
       buttons.forEach(function (b) {
@@ -2708,7 +2709,7 @@
     },
     close: function () {
       var layer = $('#dialog-layer'), app = $('#app');
-      clear(layer); this.open = false;
+      clear(layer); this.open = false; layer.className = '';
       if (app && layer.parentNode !== app) app.appendChild(layer);
       if (this.prevFocus && document.body.contains(this.prevFocus)) Nav.focus(this.prevFocus);
     }
@@ -2943,7 +2944,11 @@
   function askExit() {
     // Im normalen Browser lässt sich ein Tab nicht per Skript schließen – „Beenden“ täte nichts, also gar nicht anbieten
     if (!Platform.tizen && !Platform.webos && !Platform.capacitor && !/Electron/.test(UA)) return;
-    Dialog.show(T('App beenden?'), null, [{ label: T('Abbrechen'), focus: true }, { label: T('Beenden'), primary: true, action: exitApp }]);   // Fokus auf „Abbrechen“: ein versehentliches OK beendet nicht
+    // Premium-Abschied statt kleinem Fenster (Erays Wunsch 11.12.2026): ganze Fläche ruhig abgedunkelt, Logo, zwei große Knöpfe.
+    // Fokus auf „Weiterschauen“: ein versehentliches OK beendet nicht.
+    Dialog.show(T('Telvo beenden?'), T('Bis zum nächsten Mal!'), [{ label: T('Weiterschauen'), focus: true }, { label: T('Beenden'), action: exitApp }], 'exit-sheet');
+    var d = $('#dialog-layer .dialog.exit-sheet');
+    if (d) { var lg = h('span', { class: 'ex-logo', 'aria-hidden': 'true' }); lg.innerHTML = LOGO_SVG; d.insertBefore(lg, d.firstChild); }
   }
   function exitApp() {
     try {
@@ -10834,7 +10839,7 @@
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, askExit: askExit, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,

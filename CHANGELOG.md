@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – noch nicht veröffentlicht
+
+- **„Telvo beenden?“ als ruhiger Abschied** (Erays Wunsch 11.12.2026: „finde ich nicht schön wenn’s aufploppt“): ganze Fläche weich abgedunkelt und unscharf, Logo, „Bis zum nächsten Mal!“, zwei große runde Knöpfe „Weiterschauen“ (vorgewählt) und „Beenden“; blendet sanft ein statt aufzuploppen.
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

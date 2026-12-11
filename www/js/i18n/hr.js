@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Bosnisch / Kroatisch / Serbisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["hr"] = {
+  "Telvo beenden?": "Izaći iz Telva?",
+  "Bis zum nächsten Mal!": "Do sljedećeg puta!",
   "Alle {0}": "Sve ({0})",
   "Filme anzeigen": "Prikaži filmove",
   "Serien anzeigen": "Prikaži serije",

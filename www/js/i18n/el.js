@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Griechisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["el"] = {
+  "Telvo beenden?": "Έξοδος από το Telvo;",
+  "Bis zum nächsten Mal!": "Τα λέμε σύντομα!",
   "Alle {0}": "Όλα ({0})",
   "Filme anzeigen": "Εμφάνιση ταινιών",
   "Serien anzeigen": "Εμφάνιση σειρών",

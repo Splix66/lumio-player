@@ -664,4 +664,23 @@
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
   });
+
+  t(G, '„Telvo beenden?“: ruhiger Abschied mit Logo, „Weiterschauen“ vorgewählt (Erays Wunsch 11.12.2026)', function () {
+    var keep = D.Platform.capacitor, app = document.getElementById('app'), keepHidden = app.hidden;
+    app.hidden = false;   // im Testfenster ist die App sonst versteckt – dann lässt sich nichts markieren
+    try {
+      D.Platform.capacitor = true;
+      D.askExit();
+      var layer = document.getElementById('dialog-layer'), d = layer.querySelector('.dialog.exit-sheet');
+      ok(layer.classList.contains('is-exit-sheet'), 'ganze Fläche als Abschied');
+      ok(d && d.querySelector('.ex-logo svg'), 'mit Logo');
+      var btns = d.querySelectorAll('.btn');
+      eq(btns.length, 2, 'zwei Knöpfe');
+      return wait(80).then(function () {
+        eq(document.activeElement, btns[0], '„Weiterschauen“ ist vorgewählt – ein versehentliches OK beendet nicht');
+        D.Dialog.close();
+        ok(!layer.classList.contains('is-exit-sheet'), 'nach dem Schließen wieder normal');
+      }).then(function () { app.hidden = keepHidden; }, function (e) { app.hidden = keepHidden; throw e; });
+    } finally { D.Platform.capacitor = keep; }
+  });
 })();

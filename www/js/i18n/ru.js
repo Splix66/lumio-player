@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Russisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ru"] = {
+  "Telvo beenden?": "Выйти из Telvo?",
+  "Bis zum nächsten Mal!": "До встречи!",
   "Alle {0}": "Все ({0})",
   "Filme anzeigen": "Показать фильмы",
   "Serien anzeigen": "Показать сериалы",
