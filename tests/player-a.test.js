@@ -201,4 +201,13 @@
       }).then(restore, function (e) { restore(); throw e; });
     });
   });
+  // Erays Wunsch 11.12.2026: „Ton-Leiste weg, immer ans Gerät anpassen, immer am lautesten“
+  t(G, 'Handy/PC: keine Lautstärke-Leiste, kein Ton-Knopf unten; Player spielt immer laut und mit Ton', function () {
+    var keepM = D.Settings.get('muted'), keepV = D.Settings.get('volume');
+    D.Settings.set('muted', true); D.Settings.set('volume', 0.2);
+    return withPlayer('movie', false, function (P) {
+      ok(!P.el.querySelector('.vol-range') && !P.el.querySelector('.osd [data-c="mute"]'), 'keine Leiste, kein Ton-Knopf');
+      ok(P.video.volume === 1 && !P.video.muted, 'voll und mit Ton: ' + P.video.volume + ' ' + P.video.muted);
+    }).then(function () { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); }, function (e) { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); throw e; });
+  });
 })();

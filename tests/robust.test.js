@@ -592,14 +592,14 @@
     var P = D.Player, before = D.Settings.data.muted, painted = 0;
     try {
       D.Settings.data.muted = false;
-      var fake = { autoMuted: true, video: { muted: true }, paintVol: function () { painted++; } };
+      var fake = { autoMuted: true, userMuted: false, video: { muted: true }, paintVol: function () { painted++; } };
       P.restoreSound.call(fake);
       ok(!fake.video.muted, 'Ton wieder an (eigene Einstellung: Ton an)');
       ok(!fake.autoMuted, 'Wächter-Stummschaltung aufgehoben');
       eq(painted, 1, 'Ton-Knopf neu gezeichnet');
       // eigene Einstellung „stumm“ bleibt stumm
       D.Settings.data.muted = true;
-      fake = { autoMuted: true, video: { muted: true }, paintVol: function () {} };
+      fake = { autoMuted: true, userMuted: true, video: { muted: true }, paintVol: function () {} };
       P.restoreSound.call(fake);
       ok(fake.video.muted, 'selbst stumm geschaltet: bleibt stumm');
       // ohne Wächter-Stummschaltung nichts anfassen (z. B. Ton gerade per Knopf aus)

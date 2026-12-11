@@ -9177,9 +9177,7 @@
       self.el.addEventListener('wheel', function (e) {
         if (self.mini) return;
         if (self.trackPanel && self.trackPanel.contains(e.target)) { clearTimeout(self.hideTimer); return; }
-        e.preventDefault();
-        self.setVolume(self.video.volume + (e.deltaY < 0 ? 0.05 : -0.05));
-        self.showOsd();
+        self.showOsd();   // Mausrad ändert die Lautstärke nicht mehr (immer voll, Lautstärke am Gerät)
       }, { passive: false });
 
       self.bindVideo(video);
@@ -10670,44 +10668,16 @@
       var d = this.dur();
       if (this.item && this.isVod() && v && d && isFinite(d)) Resume.set(this.item, this.ct(), d);
     },
-    /* Lautstärke: Ton an/aus und Regler, Einstellung wird gespeichert */
+    /* Lautstärke (Erays Wunsch 11.12.2026: „Ton-Leiste weg, immer ans Gerät anpassen, immer am lautesten“): kein Regler,
+       kein Ton-Knopf unten. Der Player spielt immer mit voller Lautstärke und mit Ton; leiser/lauter macht das Gerät
+       (Fernbedienung, Tasten am Handy, Lautstärke am PC). „Ton an/aus“ im Rad gilt nur bis zum Schließen. */
     volumeUi: function () {
-      var self = this, v = Settings.get('volume');
-      if (typeof v !== 'number') v = 1;
-      if (Platform.tv) v = 1;   // Fernseher / Android-Box: Lautstärke regelt die Fernbedienung – hier kein Regler
-      self.video.volume = v;
-      self.video.muted = !!Settings.get('muted');
-      self.muteBtn = h('button', { class: 'cbtn f', 'data-c': 'mute', title: T('Ton an/aus'), 'aria-label': T('Ton an/aus'), onclick: function () { self.setMuted(!self.video.muted); } });
-      // iPhone/iPad: Safari lässt die Lautstärke nicht per Regler ändern – dort nur Ton an/aus (Lautstärke über die Tasten)
-      if (Platform.tv || Platform.ios) { self.range = null; self.paintVol(); return h('div', { class: 'vol is-tv-vol' }, self.muteBtn); }
-      self.range = h('input', { class: 'f vol-range', type: 'range', min: '0', max: '100', step: '5', value: String(Math.round(v * 100)), 'aria-label': T('Lautstärke') });
-      self.range.addEventListener('input', function () { self.setVolume(Number(self.range.value) / 100); self.showOsd(); });
+      var self = this;
+      self.video.volume = 1;
+      self.video.muted = false; self.userMuted = false;
+      self.muteBtn = null; self.range = null;
       self.paintVol();
-      var wrap = h('div', { class: 'vol' }, self.muteBtn, self.range);
-      // Großer Tippbereich: auch knapp neben dem Regler tippen/klicken stellt die Lautstärke ein
-      function at(x) {
-        var r = self.range.getBoundingClientRect();
-        if (!r.width) return;
-        self.setVolume((x - r.left) / r.width);
-        self.showOsd();
-      }
-      function point(e) { return e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX; }
-      function start(e) {
-        if (self.muteBtn.contains(e.target)) return;
-        e.preventDefault();
-        at(point(e));
-        var touch = e.type === 'touchstart';
-        function move(ev) { ev.preventDefault(); at(point(ev)); }
-        function end() {
-          document.removeEventListener(touch ? 'touchmove' : 'mousemove', move);
-          document.removeEventListener(touch ? 'touchend' : 'mouseup', end);
-        }
-        document.addEventListener(touch ? 'touchmove' : 'mousemove', move, { passive: false });
-        document.addEventListener(touch ? 'touchend' : 'mouseup', end);
-      }
-      wrap.addEventListener('mousedown', start);
-      wrap.addEventListener('touchstart', start, { passive: false });
-      return wrap;
+      return null;
     },
     setVolume: function (v) {
       v = Math.max(0, Math.min(1, Math.round(v * 100) / 100));
@@ -10721,13 +10691,12 @@
     restoreSound: function () {
       if (!this.autoMuted) return;
       this.autoMuted = false;
-      if (this.video) { this.video.muted = !!Settings.get('muted'); this.paintVol(); }
+      if (this.video) { this.video.muted = !!this.userMuted; this.paintVol(); }
     },
     setMuted: function (m) {
-      // Ton wieder an, aber die gespeicherte Lautstärke ist 0 → auf eine hörbare Stärke springen
-      if (!m && this.video.volume === 0) { this.video.volume = 0.5; Settings.set('volume', 0.5); }
-      this.video.muted = m;
-      Settings.set('muted', m);
+      // Ton wieder an: immer volle Lautstärke (leiser/lauter macht das Gerät)
+      if (!m) this.video.volume = 1;
+      this.video.muted = m; this.userMuted = m;   // nur für diese Wiedergabe – beim nächsten Öffnen wieder mit Ton
       this.paintVol();
       if (!this.mini) this.showOsd();
     },
