@@ -1822,13 +1822,28 @@ public class PlayerActivity extends Activity {
         jumpTo(i);
     }
 
+    /* Spulen mit Links/Rechts (Erays Frage 11.12.2026: „warum kann man nicht vor- und zurückspulen?“): Vorher blendete der
+       erste Sprung die Bedienleiste ein – danach wanderte Links/Rechts durch die Knöpfe, statt weiter zu spulen. Jetzt
+       bleibt die Leiste zu; eine kurze Anzeige zeigt die neue Zeit. Gedrückt halten wird schneller (wie in der App). */
+    private int seekN = 0;
+    private long seekLastAt = 0;
     private void seekBy(long ms) {
         if (player == null || live) return;
+        long now = android.os.SystemClock.uptimeMillis();
+        seekN = now - seekLastAt < 1200 ? seekN + 1 : 0;
+        seekLastAt = now;
+        long mult = seekN >= 14 ? 6 : seekN >= 6 ? 3 : 1;
         long dur = player.getDuration();
-        long to = Math.max(0, player.getCurrentPosition() + ms);
+        long to = Math.max(0, player.getCurrentPosition() + ms * mult);
         if (dur != C.TIME_UNSET && dur > 0) to = Math.min(to, dur - 1000);
         player.seekTo(to);
-        view.showController();
+        showStatus((ms < 0 ? "\u23EA  " : "\u23E9  ") + clockOf(to) + (dur != C.TIME_UNSET && dur > 0 ? "  /  " + clockOf(dur) : ""));
+        handler.removeCallbacks(hideStatus);
+        handler.postDelayed(hideStatus, 1500);
+    }
+    private static String clockOf(long ms) {
+        long s = Math.max(0, ms / 1000), h = s / 3600, m = (s % 3600) / 60, sec = s % 60;
+        return h > 0 ? String.format(java.util.Locale.ROOT, "%d:%02d:%02d", h, m, sec) : String.format(java.util.Locale.ROOT, "%d:%02d", m, sec);
     }
 
     /* Taste, deren Drücken der Player selbst verarbeitet hat (Umschalten, Spulen, Ziffern). Auch das Loslassen

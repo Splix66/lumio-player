@@ -1,5 +1,15 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.18 – noch nicht veröffentlicht
+
+- **Filme und Serien: „Neu hinzugefügt“ ganz oben** (Erays Wunsch 11.12.2026): die 60 zuletzt beim Anbieter dazugekommenen Titel; beim Öffnen von Filme/Serien ist diese Liste gewählt. Nur bei Xtream-Zugängen (M3U liefert kein Datum).
+- **Bewertung auf dem Cover:** „★ 7,4“ oben rechts auf jedem Cover, dunkel hinterlegt und immer lesbar; darunter steht nur noch das Jahr.
+- **Suche zeigt die Sprache:** Filme und Serien in der Suche tragen links oben DE, TR, EN … – aus der Kategorie des Anbieters (sonst aus dem Titel).
+- **Zurück aus einem Film landet wieder in der Suche** – mit denselben Treffern, die Markierung steht auf dem gewählten Film.
+- **Spulen im TV-Player repariert** (Fire TV, Box): Links/Rechts spult je 10 Sekunden (gedrückt halten wird schneller). Vorher blendete der erste Sprung die Knöpfe ein, danach wanderte Links/Rechts durch die Knöpfe statt weiter zu spulen.
+- **Keine Sport-Zeichen mehr:** kein Fußball vor Sport-Kategorien, und ⚽ 🏆 🏀 … aus den Kategorie-Namen des Anbieters entfernt (Flaggen bleiben).
+- **„Ähnliche Titel“ entfernt** (Erays Wunsch): Die Leiste unter Film- und Serienseiten gibt es nicht mehr.
+
 ## 1.15.17 – 2026-12-11 · Live TV besser lesbar, Menü passender, Webseite fertig
 
 - **Live TV besser lesbar** (Erays Wunsch 11.12.2026: „ältere Leute können links nicht gut lesen“): Kategorien und Sender haben dieselbe Schriftgröße, dieselbe Schriftstärke und dieselbe Zeilenhöhe – größer als bisher. Kategorien sind hell statt grau, und Kategorien und Sender stehen Zeile für Zeile auf gleicher Höhe nebeneinander (nicht mehr versetzt). Am Handy bleibt alles kompakt.
