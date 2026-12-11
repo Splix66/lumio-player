@@ -4391,3 +4391,19 @@ body.kbd .ntab.k-home.f:focus .i-homeFill, body.is-tv .ntab.k-home.f:focus .i-ho
 @media (max-width: 960px) and (orientation: portrait) {
   html:not(.tv) .ntab.k-home .ntab-label, html:not(.tv) .ntab.k-favs .ntab-label { display: inline-flex; }
 }
+
+/* ---------- Logo überall etwa 20 % größer (Erays Wunsch 11.12.2026) ---------- */
+html body .nb-left .brand-mark { width: 2.55rem; height: 2.55rem; }
+html body .wl .brand-mark, html body .pl-page .brand-mark { width: 2.7rem; height: 2.7rem; }
+html body .profiles-top .brand-mark, html body .ln-head .brand-mark { width: 2.9rem; height: 2.9rem; }
+html body .sv-brand .brand-mark { width: 3.85rem; height: 3.85rem; }
+html body .reload-screen .brand-mark { width: 3.35rem; height: 3.35rem; }
+@media (max-width: 960px) and (orientation: portrait) {
+  html:not(.tv) body .nb-left .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .nb-left .brand-mark { width: 2.15rem; height: 2.15rem; }
+  html:not(.tv) body .wl .brand-mark { width: 2.2rem; height: 2.2rem; }
+  html:not(.tv) body .ln-head .brand-mark { width: 2.3rem; height: 2.3rem; }
+  html:not(.tv) body .sv-brand .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
