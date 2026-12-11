@@ -2914,9 +2914,13 @@
       /* Links/Rechts zwischen Kategorien und Liste (Erays Wunsch 11.12.2026): man landet immer dort, wo man hinübergegangen
          ist – Links aus der Liste auf der gewählten Kategorie, Rechts zurück auf dem zuletzt gewählten Sender bzw. Cover. */
       var inList = cur.closest && (cur.closest('.section-live .items') || cur.closest('.mv-main'));
+      // Kategorie, von der aus man nach rechts gegangen ist (Erays Box, 12.12.2026: unten eine Kategorie gewählt, in den
+      // Kategorien nach oben, rechts, links – landete wieder unten auf der gewählten statt oben, wo man zuletzt war)
+      if (dir === 'right' && cur.closest && (cur.closest('.section-live .cats') || cur.closest('.mv-side'))) this._catFrom = cur;
       if (dir === 'left' && inList) {
         var side = cur.closest('.section-live') ? $('.section-live .cats') : $('.mv-side');
-        var onCat = side && $('.cat.is-on', side);
+        var cf = this._catFrom;
+        var onCat = side && ((cf && side.contains(cf) && list.indexOf(cf) >= 0) ? cf : $('.cat.is-on', side));
         var pl = this.pick(cur, list, dir);
         // nur wenn Links sowieso aus der Liste hinausführt (nicht z. B. vom zweiten Cover zum ersten)
         if (onCat && list.indexOf(onCat) >= 0 && (!pl || side.contains(pl.el))) { this._back = cur; this.focus(onCat); return true; }
@@ -3333,13 +3337,14 @@
   /* Sender als Zeile (Senderliste): Nummer, Logo, Name, laufende Sendung mit kleinem Fortschrittsbalken */
   function channelRow(item, onClick, onFocus) {
     var playing = Player.item && Player.item.kind === 'live' && String(Player.item.id) === String(item.id);
+    // Logo ganz links, Sendernummer ganz rechts (Erays Wunsch 12.12.2026)
     var row = h('button', { class: 'chan f' + (playing ? ' is-playing' : ''), 'data-cid': item.id, onclick: onClick },
-      h('span', { class: 'num', text: item.num ? String(item.num) : '' }),
       logoBox(item),
       h('span', { class: 'ch-txt' }, h('span', { class: 'name', text: item.name }),
         h('span', { class: 'now' }, h('span', { class: 'now-t' }), h('span', { class: 'now-bar' }, h('i')))),
       item.archive ? h('span', { class: 'arch', title: T('Verpasste Sendungen verfügbar') }, icon('archive')) : null,
-      Favs.has(item) ? h('span', { class: 'fav', title: T('Favorit') }, icon('heartFill')) : null);
+      Favs.has(item) ? h('span', { class: 'fav', title: T('Favorit') }, icon('heartFill')) : null,
+      h('span', { class: 'num', text: item.num ? String(item.num) : '' }));
     if (onFocus) {
       row.addEventListener('focus', function () { onFocus(item); });
       row.addEventListener('mouseenter', function () { onFocus(item); });
@@ -3704,7 +3709,7 @@
     function inGroup(g, id) { if (id === '__grp:' + g.key) return grpCat(g); for (var i = 0; i < g.cats.length; i++) if (g.cats[i].id === id) return g.cats[i]; return null; }
     function row(c, label) {
       var real = String(c.id || '').charAt(0) !== '_';
-      var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : ''), title: c.full || label, onclick: function () { selectCat(c, true); } },
+      var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : ''), title: c.full || label, onclick: function () { Nav._catFrom = b; selectCat(c, true); } },
         c.ic ? icon(c.ic) : real && Parental.isLocked(kind, c) ? h('span', { class: 'cat-ic cat-ic-lock' }, icon('lock')) : real ? catIcon(c.full || c.name) : null,
         h('span', { class: 'cat-name', text: label }), h('span', { class: 'lc-n' }));
       b._cat = c;
@@ -5931,7 +5936,7 @@
         c.ic ? icon(c.ic) : locked ? h('span', { class: 'cat-ic cat-ic-lock' }, icon('lock')) : catIcon(c.full || c.name),
         h('span', { class: 'cat-name', text: c.name }), h('span', { class: 'lc-n', text: c.local ? String(c.local().length) : '' }));
       b._cat = c;
-      b.addEventListener('click', function () { if (c.action) c.action(); else selectCat(c, true); });
+      b.addEventListener('click', function () { Nav._catFrom = b; if (c.action) c.action(); else selectCat(c, true); });
       // Live TV: Markierung bleibt kurz auf einer Kategorie → ihre ersten Sender schon holen (bevor OK gedrückt wird)
       if (kind === 'live' && !c.ic && !c.action && c.id !== '__all' && !locked) {
         var ft = null;
@@ -6282,7 +6287,7 @@
     }
     function row(ch, i) {
       var cell = h('button', { class: 'gd-ch f', 'data-idx': i, title: ch.name, onclick: function () { playChannel(ch, channels); } },
-        h('span', { class: 'gd-num', text: ch.num ? String(ch.num) : '' }), logoBox(ch), h('span', { class: 'gd-name', text: ch.name }));
+        logoBox(ch), h('span', { class: 'gd-name', text: ch.name }), h('span', { class: 'gd-num', text: ch.num ? String(ch.num) : '' }));
       var progs = h('div', { class: 'gd-progs', style: 'width:' + width + 'px' }, h('span', { class: 'gd-wait', text: '…' }));
       var r = h('div', { class: 'gd-row' }, cell, progs);
       r._ch = ch; r._i = i; r._progs = progs;
