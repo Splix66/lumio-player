@@ -5096,3 +5096,6 @@ body.lite .art .art-rate { background: rgb(14, 12, 20); }
 /* 1.15.18 – Spulen: unten 10 Sek. zurück/vor als eigene Knöpfe; Fernbedienung zeigt erst die Stelle, OK springt */
 html body .seek-time .seek-ok { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 600; color: #d8c8ff; letter-spacing: .01em; text-align: center; white-space: nowrap; }
 html body .player .osd.pa .cbtn.pa-skip .i { width: 1.45rem; height: 1.45rem; }
+/* Beim Spulen: Beschreibung ausblenden, damit die Zeit-Blase frei steht; „10“ in den Knöpfen gut lesbar */
+html body .player .osd.pa:has(.bar.is-scrub) .pa-desc { visibility: hidden; }
+html body .player .osd.pa .cbtn.pa-skip .i { width: 1.75rem; height: 1.75rem; }
