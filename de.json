@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-11T17:32:35.216Z",
+ "generated": "2026-12-11T20:06:00.114Z",
  "services": [
   {
    "id": "netflix",
@@ -16,14 +16,16 @@
      "title": "Spider-Man: Brand New Day",
      "season": "",
      "wd": "Q113244935",
-     "year": 2026
+     "year": 2026,
+     "tmdb": 969681
     },
     {
      "rank": 2,
      "title": "In a Holidaze",
      "season": "",
      "wd": "Q141967110",
-     "year": 2026
+     "year": 2026,
+     "tmdb": 1588626
     },
     {
      "rank": 3,
@@ -48,7 +50,8 @@
      "title": "Guarding Stars",
      "season": "",
      "wd": "Q141189422",
-     "year": 2026
+     "year": 2026,
+     "tmdb": 1551025
     },
     {
      "rank": 6,
@@ -80,7 +83,8 @@
      "title": "The Mosquito Bowl",
      "season": "",
      "wd": "Q137826900",
-     "year": 2026
+     "year": 2026,
+     "tmdb": 1458300
     },
     {
      "rank": 10,
@@ -98,28 +102,43 @@
      "rank": 1,
      "title": "Trinity",
      "season": "Trinity: Season 1",
-     "wd": "Q136031855"
+     "wd": "Q136031855",
+     "tmdb": 294607,
+     "year": 2026
     },
     {
      "rank": 2,
      "title": "Pride and Prejudice",
-     "season": "Pride and Prejudice: Limited Series"
+     "season": "Pride and Prejudice: Limited Series",
+     "tmdb": 288672,
+     "de": "Stolz und Vorurteil",
+     "year": 2026
     },
     {
      "rank": 3,
      "title": "Salish's 12 Games of Christmas",
-     "season": "Salish's 12 Games of Christmas: Season 1"
+     "season": "Salish's 12 Games of Christmas: Season 1",
+     "tmdb": 341600,
+     "year": 2026
     },
     {
      "rank": 4,
      "title": "From",
      "season": "From: Season 1",
-     "wd": "Q107072432"
+     "wd": "Q107072432",
+     "tmdb": 124364,
+     "year": 2022
     },
     {
      "rank": 6,
      "title": "Toos: The Van der Valk Kidnapping",
-     "season": "Toos: The Van der Valk Kidnapping: Limited Series"
+     "season": "Toos: The Van der Valk Kidnapping: Limited Series",
+     "tmdb": 302837,
+     "de": "Die Entführung von Toos van der Valk",
+     "year": 2026,
+     "aka": [
+      "Toos: De van der valk ontvoering"
+     ]
     },
     {
      "rank": 8,
@@ -130,12 +149,21 @@
     {
      "rank": 9,
      "title": "The Trials of Karen Read",
-     "season": "The Trials of Karen Read: Season 1"
+     "season": "The Trials of Karen Read: Season 1",
+     "tmdb": 340615,
+     "de": "Der Fall Karen Read",
+     "year": 2026
     },
     {
      "rank": 10,
      "title": "Always on Call",
-     "season": "Always on Call: Season 1"
+     "season": "Always on Call: Season 1",
+     "tmdb": 338930,
+     "de": "Die Notaufnahme",
+     "year": 2026,
+     "aka": [
+      "Legevakta"
+     ]
     }
    ]
   },
