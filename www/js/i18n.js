@@ -1101,7 +1101,14 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC and KEY are already filled in there.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'Scan the QR code – MAC and KEY are already filled in.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Choose which playlist Telvo should open.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.',
+    "Mit dem Handy": "With your phone",
+    "Direkt hier anmelden": "Sign in right here",
+    "oder": "or",
+    "Anmelden & loslegen": "Sign in & start",
+    "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Scan, add your playlist on the website – it appears here automatically.",
+    "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Rather add it on the website? The playlist then appears here automatically.",
+    "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Simply enter your login details under “Sign in right here”."
   },
 
   /* ---------------- Türkçe ---------------- */
@@ -2200,6 +2207,13 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC ve KEY orada zaten girili.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'QR kodu tara – MAC ve KEY zaten girili.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Telvo’nun hangi listeyi açacağını seç.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.',
+    "Mit dem Handy": "Telefonla",
+    "Direkt hier anmelden": "Doğrudan burada giriş yap",
+    "oder": "veya",
+    "Anmelden & loslegen": "Giriş yap ve başla",
+    "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Tara, listeni web sitesinde ekle – burada otomatik görünür.",
+    "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Web sitesinde eklemeyi mi tercih edersin? Liste burada otomatik görünür.",
+    "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Giriş bilgilerini „Doğrudan burada giriş yap“ altına gir."
   }
 };

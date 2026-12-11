@@ -1,5 +1,11 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Neue Willkommensseite** (Erays Entwurf 11.12.2026): „Willkommen bei Telvo.“ links oben, MAC-Adresse und KEY rechts daneben – nur Schrift, ohne die dunklen Felder. Darunter zwei Wege: links ein großer QR-Code (Einrichten per Handy/Webseite), rechts „Direkt hier anmelden“ mit Server-Adresse, Benutzername und Passwort bzw. M3U-Link, Knopf „Anmelden & loslegen“, dazu „Demo ansehen“ und „Aktualisieren“. Die Schritte 1–2–3 entfallen. Am Handy (hoch und quer) kein QR-Code – das eigene Handy kann sich nicht selbst scannen –, dort steht die Anmeldung vorn und der Weg über die Webseite daneben bzw. darunter.
+- **MAC und KEY kopieren** (außer am Fernseher): Kopier-Knopf direkt daneben, und auch ein Tipp/Klick auf die Angabe selbst kopiert; kurz grüner Haken.
+- Lädt der QR-Code nicht (z. B. offline), verschwindet auch sein Rahmen statt eines leeren Punkts.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

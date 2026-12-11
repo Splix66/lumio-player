@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -1877,14 +1877,16 @@
   }
   function qrBox(text, cls) {
     var box = h('button', { class: 'qr f' + (cls ? ' ' + cls : ''), title: T('Webseite öffnen'), 'aria-label': T('Webseite öffnen'), onclick: function () { openExternal(text); } });
+    // Ohne QR-Code (Bibliothek nicht ladbar, z. B. offline) auch den Rahmen der Willkommensseite ausblenden – sonst bleibt ein leerer Punkt
+    function hide() { box.style.display = 'none'; var fr = box.parentNode; if (fr && fr.classList && fr.classList.contains('wl-qr-frame')) fr.style.display = 'none'; }
     loadQrLib().then(function (qrcode) {
-      if (!qrcode) { box.style.display = 'none'; return; }
+      if (!qrcode) { hide(); return; }
       try {
         var qr = qrcode(0, 'M');
         qr.addData(text);
         qr.make();
         box.appendChild(h('img', { src: qr.createDataURL(6, 2), alt: 'QR-Code' }));
-      } catch (e) { box.style.display = 'none'; }
+      } catch (e) { hide(); }
     });
     return box;
   }
@@ -3894,7 +3896,7 @@
       [T('Wo finde ich MAC und KEY?'), T('Hier auf dieser Seite. Später auch unter „Profil“ und unten am Bildschirmrand.')],
       [T('Woher bekomme ich eine Playlist?'), T('Du bekommst sie zusammen mit deinem Zugang – als M3U-Link oder Xtream-Daten. Telvo enthält selbst keine Sender.')],
       [T('Die Playlist erscheint nicht?'), T('Die App prüft alle 30 Sekunden. Stimmen MAC und KEY auf der Webseite genau? Ist das Gerät online?')],
-      [T('Kein Handy zur Hand?'), T('„Playlist hinzufügen“ wählen und die Daten direkt hier eingeben.')]
+      [T('Kein Handy zur Hand?'), T('Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.')]
     ];
     var body = h('div', { class: 'wl-faq' });
     qa.forEach(function (x) { body.appendChild(h('div', { class: 'wl-faq-item' }, h('b', { text: x[0] }), h('p', { text: x[1] }))); });
@@ -3916,21 +3918,34 @@
     if (!list.length) {
       // Willkommensseite (noch keine Playlist): eigenes Premium-Design, Klassen „wl-…“ in css/style.css.
       // MAC, KEY und QR-Code kommen wie bisher aus Device / qrBox – nichts Festes eingebaut.
+      /* Neues Aussehen (Erays Entwurf 11.12.2026): Titel links oben, MAC und KEY rechts daneben – nur Schrift, ohne die
+         dunklen Felder. Darunter zwei Wege: links groß der QR-Code (Einrichten per Handy/Webseite), rechts „Direkt hier
+         anmelden“ mit Server, Benutzername, Passwort bzw. M3U-Link. Am Handy kein QR-Code (das eigene Handy kann sich
+         nicht selbst scannen): Anmelden zuerst, darunter der Weg über die Webseite.
+         Kopieren (nicht am Fernseher): Knopf neben MAC/KEY, und ein Tipp auf die Angabe selbst kopiert ebenfalls. */
       function idTile(label, value, copyLabel) {
-        return h('div', { class: 'wl-id' },
+        var btn = copyBtn(value, copyLabel), tile;
+        function copied() {
+          if (!btn) return;
+          tile.classList.add('is-copied'); clear(btn).appendChild(icon('check'));
+          clearTimeout(tile._t);
+          tile._t = setTimeout(function () { tile.classList.remove('is-copied'); clear(btn).appendChild(icon('copy')); }, 1600);
+        }
+        if (btn) btn.addEventListener('click', copied);
+        tile = h('div', { class: 'wl-id' + (btn ? ' can-copy' : ''), onclick: btn ? function () { copyText(value); copied(); } : null },
           h('span', { class: 'wl-id-label', text: label }),
-          h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), copyBtn(value, copyLabel)));
+          h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), btn));
+        return tile;
       }
-      function step(n, title, sub) {
-        return h('li', { class: 'wl-step' }, h('span', { class: 'wl-step-n', text: String(n) }),
-          h('span', { class: 'wl-step-t' }, h('b', { text: title }), h('small', { text: sub })));
+      function field(label, ico, input, extra) {
+        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-lbl', text: label }),
+          h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
       }
+      function inp(type, ph) { return h('input', { class: 'f', type: type, placeholder: ph || '', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }); }
       var status = WelcomeStatus.el();
-      // Handy/Tablet: nicht vorwählen – sonst springt die Seite beim Öffnen nach unten zum Knopf
-      var touchOnly = !Platform.tv && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       // „Aktualisieren“: sofort beim Online-Dienst nachsehen, ob eine Playlist von der Webseite da ist
       // (sonst prüft die App alle 30 Sekunden von selbst). Kommt eine an, öffnet Cloud.apply sie direkt.
-      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-btn wl-ghost f', onclick: function () {
+      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-small f', onclick: function () {
         if (refreshBtn.classList.contains('is-busy')) return;
         var label = refreshBtn.querySelector('span');
         refreshBtn.classList.add('is-busy'); label.textContent = T('Wird geprüft …');
@@ -3947,39 +3962,98 @@
           else if (!r.added || !r.added.length) toast(T('Noch keine Playlist gefunden.'), 3000);
         });
       } }, icon('refresh'), h('span', { text: T('Aktualisieren') })) : null;
-      // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“ – dort öffnet ein Tipp die Seite,
-      // und die alte Adresse (…/lumio-player) muss niemand lesen.
+      // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“.
       var host = CONFIG.portalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      var welcome = h('div', { class: 'profiles is-empty wl' },
+
+      // ---- Direkt anmelden (gleiche Prüfung wie „Playlist hinzufügen“) ----
+      var mode = 'xtream';
+      var iServer = inp('url', 'http://server.beispiel.de:8080'), iUser = inp('text', T('Benutzername')), iPass = inp('password', '••••••••');
+      var iUrl = inp('url', 'http://…/playlist.m3u');
+      var eye = h('button', { class: 'wl-eye f', type: 'button', title: T('Passwort anzeigen'), 'aria-label': T('Passwort anzeigen'), onclick: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var show = iPass.type === 'password';
+        iPass.type = show ? 'text' : 'password';
+        clear(eye).appendChild(icon(show ? 'eyeOff' : 'eye'));
+        var l = show ? T('Passwort verbergen') : T('Passwort anzeigen');
+        eye.title = l; eye.setAttribute('aria-label', l);
+      } }, icon('eye'));
+      var err = h('div', { class: 'wl-err', role: 'alert' });
+      var goBtn = h('button', { class: 'wl-go f', onclick: login }, h('span', { text: T('Anmelden & loslegen') }), icon('arrowR'));
+      var xBox = h('div', { class: 'wl-xt' },
+        field(T('Server-Adresse'), 'device', iServer),
+        h('div', { class: 'wl-two' }, field(T('Benutzername'), 'profile', iUser), field(T('Passwort'), 'lock', iPass, eye)));
+      var mBox = h('div', { class: 'wl-m3u', style: 'display:none' }, field(T('M3U-Link'), 'playlist', iUrl));
+      var tX = h('button', { class: 'f is-on', type: 'button', onclick: function () { setMode('xtream'); } }, T('Xtream Codes'));
+      var tM = h('button', { class: 'f', type: 'button', onclick: function () { setMode('m3u'); } }, T('M3U-Link'));
+      function setMode(m) {
+        mode = m;
+        tX.classList.toggle('is-on', m === 'xtream'); tM.classList.toggle('is-on', m === 'm3u');
+        xBox.style.display = m === 'xtream' ? '' : 'none'; mBox.style.display = m === 'm3u' ? '' : 'none';
+        err.textContent = '';
+      }
+      [iPass, iUrl].forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.keyCode === 13 && !goBtn.disabled) login(); }); });
+      function login() {
+        err.textContent = '';
+        var p;
+        if (mode === 'xtream') {
+          var link = parseXtreamLink(iServer.value);
+          p = link ? { type: 'xtream', server: link.server, username: link.username, password: link.password }
+            : { type: 'xtream', server: normalizeServer(iServer.value), username: iUser.value.trim(), password: iPass.value };
+          if (!p.server || !p.username || !p.password) { err.textContent = T('Bitte Server, Benutzername und Passwort ausfüllen.'); return; }
+        } else {
+          var u = iUrl.value.trim();
+          if (!/^https?:\/\//i.test(u)) { err.textContent = T('Bitte einen gültigen Link (http:// oder https://) eingeben.'); return; }
+          var xl = parseXtreamLink(u);
+          if (xl) { p = { type: 'xtream', server: xl.server, username: xl.username, password: xl.password }; toast(T('Als Xtream-Zugang erkannt – mit Kategorien, Serien und EPG')); }
+          else p = { type: 'm3u', url: u };
+        }
+        // Name vorschlagen wie im Formular „Playlist hinzufügen“ (Profiles.suggestName, sobald vorhanden)
+        p.name = typeof Profiles.suggestName === 'function' ? Profiles.suggestName() : (p.type === 'xtream' ? p.username : T('Meine Playlist'));
+        p.cloud = true;
+        goBtn.disabled = true; goBtn.firstChild.textContent = T('Verbinde …');
+        makeProvider(p).login().then(function () {
+          var saved = Profiles.add(p);
+          Cloud.upload();
+          activateProfile(saved, true);
+        }, function (e) {
+          err.textContent = e.message || T('Verbindung fehlgeschlagen.');
+          goBtn.disabled = false; goBtn.firstChild.textContent = T('Anmelden & loslegen');
+        });
+      }
+
+      var welcome = h('div', { class: 'profiles is-empty wl wl-v2' },
         h('div', { class: 'wl-top' },
           h('div', { class: 'brand' }, brandMark(), wordmark()),
-          status,   // mittig zwischen Logo und Knöpfen
+          status,
           h('div', { class: 'wl-tools' },
             h('button', { class: 'wl-help f', title: T('Hilfe'), 'aria-label': T('Hilfe'), onclick: showWelcomeHelp }, icon('help')),
             langButton())),
         h('div', { class: 'wl-main' },
           h('div', { class: 'wl-head' },
-            h('h1', { class: 'wl-title', text: T('Willkommen bei Telvo.') }),
-            h('p', { class: 'wl-sub', text: T('Dein Entertainment. Alles an einem Ort.') })),
+            h('div', { class: 'wl-head-txt' },
+              h('h1', { class: 'wl-title', text: T('Willkommen bei Telvo.') }),
+              h('p', { class: 'wl-sub', text: T('Dein Entertainment. Alles an einem Ort.') })),
+            h('div', { class: 'wl-ids' }, idTile(T('MAC-Adresse'), Device.mac(), 'MAC'), idTile('KEY', Device.key(), 'KEY'))),
           h('div', { class: 'wl-card' },
-            h('ol', { class: 'wl-steps', 'aria-label': T('Einrichtung') },
-              step(1, T('QR-Code scannen'), T('Mit dem Handy – MAC und KEY sind schon eingetragen.')),
-              step(2, T('Playlist eintragen'), T('M3U-Link oder Xtream-Zugang')),
-              step(3, T('Loslegen'), T('Erscheint hier automatisch'))),
-            // QR-Code in der Mitte – das Wichtigste auf dieser Seite
-            h('div', { class: 'wl-qr' },
+            h('section', { class: 'wl-qrside' },
+              h('div', { class: 'wl-kicker', text: T('Mit dem Handy') }),
               h('div', { class: 'wl-qr-frame' }, qrBox(Device.portalLink(), 'wl-qrcode')),
-              h('p', { class: 'wl-qr-title', text: T('Mit dem Handy einrichten') }),
+              h('p', { class: 'wl-hint wl-hint-qr', text: T('Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.') }),
+              h('p', { class: 'wl-hint wl-hint-web', text: T('Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.') }),
               h('button', { class: 'wl-link f', title: T('Webseite öffnen'), onclick: function () { openExternal(Device.portalLink()); } }, icon('globe'), h('span', { text: Platform.tv ? host : T('Webseite öffnen') }))),
-            // rechts: MAC, KEY und die Knöpfe untereinander
-            h('div', { class: 'wl-side' },
-              idTile(T('MAC-Adresse'), Device.mac(), 'MAC'),
-              idTile('KEY', Device.key(), 'KEY'),
-              h('div', { class: 'wl-actions' },
-                h('button', { class: 'wl-btn wl-primary f', onclick: showAddProfile, 'data-autofocus': touchOnly ? null : true }, icon('plus'), h('span', { text: T('Playlist hinzufügen') })),
-                h('button', { class: 'wl-btn wl-ghost f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo') })),
+            h('div', { class: 'wl-or', 'aria-hidden': 'true' }, h('span', { text: T('oder') })),
+            h('section', { class: 'wl-login' },
+              h('div', { class: 'wl-kicker', text: T('Direkt hier anmelden') }),
+              h('div', { class: 'wl-seg' }, tX, tM),
+              xBox, mBox, err, goBtn,
+              h('div', { class: 'wl-row' },
+                h('button', { class: 'wl-small f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo ansehen') })),
                 refreshBtn))),
           h('p', { class: 'wl-legal', text: T('Diese App enthält keine Sender oder Inhalte. Du brauchst eine eigene Playlist (M3U-Link oder Xtream-Zugang).') })));
+      // Fernseher/PC: Markierung auf „Xtream Codes“ (nicht ins Feld – sonst öffnet am Fernseher sofort die Tastatur).
+      // Handy/Tablet: nichts vorwählen, sonst springt die Seite.
+      var touchOnly = !Platform.tv && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      if (!touchOnly) tX.setAttribute('data-autofocus', 'true');
       WelcomeStatus.start(welcome);
       Screens.reset('profiles', welcome);
       return;

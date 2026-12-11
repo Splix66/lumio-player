@@ -1093,5 +1093,12 @@ window.LUMIO_I18N["ru"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC и KEY там уже указаны.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Отсканируйте QR-код – MAC и KEY уже указаны.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Выберите, какой плейлист откроет Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время.",
+  "Mit dem Handy": "С телефона",
+  "Direkt hier anmelden": "Войти прямо здесь",
+  "oder": "или",
+  "Anmelden & loslegen": "Войти и начать",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Отсканируйте код и добавьте плейлист на сайте – он появится здесь автоматически.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Хотите добавить на сайте? Тогда плейлист появится здесь автоматически.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Просто введите данные для входа в разделе «Войти прямо здесь»."
 };

@@ -1093,5 +1093,12 @@ window.LUMIO_I18N["el"] = {
   "MAC und KEY sind dort schon eingetragen.": "Τα MAC και KEY είναι ήδη συμπληρωμένα εκεί.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Σάρωσε τον κωδικό QR – τα MAC και KEY είναι ήδη συμπληρωμένα.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Διάλεξε ποια playlist θα ανοίξει το Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Η playlist εμφανίζεται και στον ιστότοπο – εκεί μπορείς να την επεξεργαστείς οποιαδήποτε στιγμή."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Η playlist εμφανίζεται και στον ιστότοπο – εκεί μπορείς να την επεξεργαστείς οποιαδήποτε στιγμή.",
+  "Mit dem Handy": "Με το κινητό",
+  "Direkt hier anmelden": "Σύνδεση απευθείας εδώ",
+  "oder": "ή",
+  "Anmelden & loslegen": "Σύνδεση και έναρξη",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Σάρωσε και πρόσθεσε τη λίστα σου στον ιστότοπο – εμφανίζεται εδώ αυτόματα.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Προτιμάς να την προσθέσεις στον ιστότοπο; Η λίστα θα εμφανιστεί εδώ αυτόματα.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Απλώς βάλε τα στοιχεία σύνδεσης στο «Σύνδεση απευθείας εδώ»."
 };

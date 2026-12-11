@@ -1093,5 +1093,12 @@ window.LUMIO_I18N["ku"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC û KEY li wir jixwe hatine nivîsandin.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Koda QR bixwîne – MAC û KEY jixwe hatine nivîsandin.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Hilbijêre ka Telvo kîjan playlistê veke.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî.",
+  "Mit dem Handy": "Bi telefonê",
+  "Direkt hier anmelden": "Rasterast li vir têkeve",
+  "oder": "an",
+  "Anmelden & loslegen": "Têkeve û dest pê bike",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Skan bike, lîsteya xwe li malperê zêde bike – ew ê li vir bixweber xuya bibe.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Tu dixwazî li malperê zêde bikî? Wê demê lîste li vir bixweber xuya dibe.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Agahiyên têketinê li bin „Rasterast li vir têkeve“ binivîse."
 };

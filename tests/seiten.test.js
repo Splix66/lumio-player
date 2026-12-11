@@ -237,6 +237,42 @@
     } finally { P.save(keepList); if (keepActive) D.Store.set('active', keepActive); else D.Store.del('active'); D.Screens.reset('leer', document.createElement('div'), {}); }
   });
 
+  // Erays Entwurf 11.12.2026: Willkommensseite mit MAC/KEY neben dem Titel, großem QR-Code und „Direkt hier anmelden“
+  t(G, 'Willkommensseite: MAC/KEY im Kopf, QR-Code und Anmelden auf einer Seite, Kopieren nur außerhalb des Fernsehers', function () {
+    var P = D.Profiles, keepList = P.list(), keepActive = D.Store.get('active', null), keepTv = D.Platform.tv;
+    function done() { P.save(keepList); if (keepActive) D.Store.set('active', keepActive); else D.Store.del('active'); D.Platform.tv = keepTv; D.Screens.reset('leer', document.createElement('div'), {}); }
+    try {
+      P.save([]); D.Store.del('active');
+      D.Platform.tv = false;
+      D.showProfiles();
+      var page = document.querySelector('.wl.wl-v2');
+      ok(page, 'neue Willkommensseite ist da');
+      eq(page.querySelectorAll('.wl-head .wl-ids .wl-id').length, 2, 'MAC und KEY stehen im Kopf');
+      ok(!page.querySelector('.wl-steps'), 'keine Schritte 1–2–3 mehr');
+      ok(page.querySelector('.wl-qrside .wl-qr-frame'), 'QR-Code-Bereich');
+      ok(page.querySelector('.wl-login .wl-go'), 'Knopf „Anmelden & loslegen“');
+      eq(page.querySelectorAll('.wl-ids .copy-btn').length, 2, 'Kopier-Knöpfe neben MAC und KEY');
+      ok(page.querySelector('.wl-ids .wl-id.can-copy'), 'Antippen der Angabe kopiert');
+      // leer absenden: Hinweis statt Anmeldeversuch
+      page.querySelector('.wl-go').click();
+      ok(/Server, Benutzername und Passwort/.test(page.querySelector('.wl-err').textContent) || page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei leeren Feldern');
+      eq(P.list().length, 0, 'keine Playlist angelegt');
+      // M3U: ungültiger Link
+      page.querySelectorAll('.wl-seg button')[1].click();
+      ok(page.querySelector('.wl-m3u').style.display === '' && page.querySelector('.wl-xt').style.display === 'none', 'Umschalten auf M3U-Link');
+      page.querySelector('.wl-m3u input').value = 'kein-link';
+      page.querySelector('.wl-go').click();
+      ok(page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei ungültigem Link');
+      // Fernseher: kein Kopieren, Markierung auf „Xtream Codes“ (nicht im Feld – sonst öffnet die Tastatur)
+      D.Platform.tv = true;
+      D.showProfiles();
+      var tv = document.querySelector('.wl.wl-v2');
+      eq(tv.querySelectorAll('.copy-btn').length, 0, 'am Fernseher keine Kopier-Knöpfe');
+      ok(!tv.querySelector('.wl-id.can-copy'), 'am Fernseher kein Kopieren per Klick');
+      ok(tv.querySelector('.wl-seg button').hasAttribute('data-autofocus'), 'Fernseher: „Xtream Codes“ vorgewählt');
+    } finally { done(); }
+  });
+
   t(G, 'Profil: QR-Code zum Scannen mit dem Handy steht wieder bei „Dieses Gerät“', function () {
     return withShell(function () {
       D.openProfile();

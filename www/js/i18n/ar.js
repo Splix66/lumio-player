@@ -1093,5 +1093,12 @@ window.LUMIO_I18N["ar"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC و KEY مُدخلان هناك مسبقًا.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "امسح رمز QR – MAC و KEY مُدخلان مسبقًا.",
   "Wähle, welche Playlist Telvo öffnen soll.": "اختر قائمة التشغيل التي يفتحها Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "تظهر قائمة التشغيل أيضًا على الموقع – يمكنك تعديلها هناك في أي وقت."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "تظهر قائمة التشغيل أيضًا على الموقع – يمكنك تعديلها هناك في أي وقت.",
+  "Mit dem Handy": "بالهاتف",
+  "Direkt hier anmelden": "سجّل الدخول هنا مباشرة",
+  "oder": "أو",
+  "Anmelden & loslegen": "سجّل الدخول وابدأ",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "امسح الرمز وأضف قائمتك على الموقع – ستظهر هنا تلقائيًا.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "تفضّل إضافتها على الموقع؟ ستظهر القائمة هنا تلقائيًا.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "أدخل بيانات الدخول في «سجّل الدخول هنا مباشرة»."
 };
