@@ -1,5 +1,11 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – noch nicht veröffentlicht
+
+- **Live TV schlanker** (Erays Wünsche 11.12.2026): Die Kategorienspalte ist schmal und fest. Vorher richtete sie sich nach dem längsten Namen und wurde bei manchen Anbietern riesig, dadurch war der Player klein. Die Senderzeilen sind flacher, Sendername und laufende Sendung stehen nebeneinander, der Fortschritt ist eine feine Linie. Der laufende Sender hat nur noch den grünen Punkt und sieht nicht mehr aus wie markiert. Das Vorschaufenster ist dadurch deutlich größer.
+- **Sender wählen: erst Vorschau, dann Vollbild:** OK auf einem Sender spielt ihn rechts im Vorschaufenster, man bleibt in der Liste und kann weiterschauen, was läuft. Ein zweites OK auf denselben Sender öffnet das Vollbild. Ohne Vorschaufenster (Handy) oder mit ausgeschalteter Live-Vorschau wie bisher sofort groß.
+- **Links/Rechts landet dort, wo man herkam:** Links aus der Sender- oder Coverliste führt auf die gewählte Kategorie, Rechts zurück auf den Sender bzw. das Cover, von dem man kam (Live TV, Filme, Serien).
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

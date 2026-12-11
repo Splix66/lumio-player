@@ -664,4 +664,25 @@
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
   });
+
+  t(G, 'Live TV: Links aus der Senderliste landet auf der gewählten Kategorie, Rechts wieder auf demselben Sender (Erays Wunsch 11.12.2026)', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var scr = document.createElement('div'); scr.className = 'section section-live';
+    scr.style.cssText = 'position:fixed;left:0;top:0;width:1200px;height:800px';
+    function b(cls, css) { var x = document.createElement('button'); x.className = cls + ' f'; x.style.cssText = 'position:absolute;' + css; return x; }
+    var cats = document.createElement('div'); cats.className = 'cats'; cats.style.cssText = 'position:absolute;left:0;top:0;width:300px;height:800px';
+    var items = document.createElement('div'); items.className = 'items'; items.style.cssText = 'position:absolute;left:320px;top:0;width:400px;height:800px';
+    var c1 = b('cat', 'left:0;top:0;width:280px;height:50px'), c2 = b('cat is-on', 'left:0;top:60px;width:280px;height:50px'), c5 = b('cat', 'left:0;top:420px;width:280px;height:50px');
+    cats.appendChild(c1); cats.appendChild(c2); cats.appendChild(c5);
+    var ch = []; for (var k = 0; k < 8; k++) { var x = b('chan', 'left:0;top:' + (k * 60) + 'px;width:380px;height:56px'); items.appendChild(x); ch.push(x); }
+    scr.appendChild(cats); scr.appendChild(items); app.hidden = false;
+    D.Screens.reset('probe', scr, {});
+    try {
+      D.Nav.focus(ch[7]);
+      D.Nav.move('left');
+      ok(document.activeElement === c2, 'Links: gewählte Kategorie (nicht die auf gleicher Höhe)');
+      D.Nav.move('right');
+      ok(document.activeElement === ch[7], 'Rechts: zurück auf denselben Sender');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
 })();

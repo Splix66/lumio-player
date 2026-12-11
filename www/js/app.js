@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -2798,6 +2798,20 @@
       if (barFlat && (dir === 'left' || dir === 'right') && cur.closest && cur.closest('.topnav')) {
         list = list.filter(function (el) { return !!(el.closest && el.closest('.topnav')); });
       }
+      /* Links/Rechts zwischen Kategorien und Liste (Erays Wunsch 11.12.2026): man landet immer dort, wo man hinübergegangen
+         ist – Links aus der Liste auf der gewählten Kategorie, Rechts zurück auf dem zuletzt gewählten Sender bzw. Cover. */
+      var inList = cur.closest && (cur.closest('.section-live .items') || cur.closest('.mv-main'));
+      if (dir === 'left' && inList) {
+        var side = cur.closest('.section-live') ? $('.section-live .cats') : $('.mv-side');
+        var onCat = side && $('.cat.is-on', side);
+        var pl = this.pick(cur, list, dir);
+        // nur wenn Links sowieso aus der Liste hinausführt (nicht z. B. vom zweiten Cover zum ersten)
+        if (onCat && list.indexOf(onCat) >= 0 && (!pl || side.contains(pl.el))) { this._back = cur; this.focus(onCat); return true; }
+      }
+      if (dir === 'right' && cur.closest && (cur.closest('.section-live .cats') || cur.closest('.mv-side')) && cur.classList.contains('is-on')) {
+        var bk = this._back;
+        if (bk && document.body.contains(bk) && list.indexOf(bk) >= 0) { this.focus(bk); return true; }
+      }
       // Filme/Serien: von den Kategorien links geht es mit Rechts direkt zu den Covern (nicht hoch zur Top 10)
       if (dir === 'right' && cur.closest && cur.closest('.mv-side')) {
         var inMain = list.filter(function (el) { return el.closest && el.closest('.mv-main'); });
@@ -5473,6 +5487,20 @@
       { id: '__recent', name: T('Zuletzt gesehen'), ic: 'history', local: function () { return Recent.list(); } }
     ];
     var groups = null, curGroup = null, activeId = null, req = 0, counts = null, chunker = null, nowLoader = null, visCats = null, autoDone = false;
+    /* Sender gewählt (Erays Wunsch 11.12.2026): zuerst im Vorschaufenster rechts – man bleibt in der Liste und sieht, was
+       läuft. Erst ein zweites OK auf denselben Sender öffnet das Vollbild. Ohne sichtbares Vorschaufenster (Handy),
+       mit ausgeschalteter Live-Vorschau oder externem Player wie bisher sofort groß. */
+    function chooseChannel(it, ctx) {
+      var slot = panel && $('.mini-slot-box', panel.el);
+      var inPreview = Player.el && Player.mini && Player.item && Player.item.kind === 'live' && String(Player.item.id) === String(it.id);
+      if (inPreview || !slot || !slot.offsetWidth || !autoPreviewOk() || Settings.get('livePreview') === false || extPlayerOn()) { playItem(it, ctx); return; }
+      parentalGate(it, ctx, function (c) {
+        panel.show(it);
+        if (Player.el && Player.mini && Player.item && Player.item.kind === 'live') Player.switchTo(it, c);
+        else { if (Player.el) Player.close(); Player.open(it, c, { mini: true }); }
+        $all('.chan[data-cid]', el).forEach(function (r) { r.classList.toggle('is-playing', r.getAttribute('data-cid') === String(it.id)); });
+      });
+    }
     /* Live TV öffnen: im Vorschaufenster rechts läuft sofort etwas – der zuletzt gesehene Sender, sonst der erste der Liste.
        Nur wenn noch nichts läuft, das Fenster sichtbar ist (nicht auf dem Handy) und der eingebaute Player spielt. */
     function autoPreview(list) {
@@ -5638,7 +5666,7 @@
         if (kind === 'live' && panel && !autoDone && !cat.local && cat.id !== '__radio') { autoDone = true; setTimeout(function () { if (my === req) autoPreview(list); }, 500); }
         var rc = chunker = renderChunked(box, items, list, function (it, i) {
           if (kind !== 'live') return posterCard(it, function () { openItem(it); });
-          var row = channelRow(it, function () { playItem(it, { list: list, index: i }); }, panel ? panel.show : null);
+          var row = channelRow(it, function () { chooseChannel(it, { list: list, index: i }); }, panel ? panel.show : null);
           nowLoader.watch(row, i);
           return row;
         });
@@ -5718,7 +5746,7 @@
     var epg = h('div', { class: 'lp-epg' });
     var el = h('aside', { class: 'live-panel' }, box,
       // Mit dem TV-Player (Fire TV, Android-Boxen) öffnet OK den Sender sofort im Vollbild – dann passt der alte Hinweis nicht
-      h('p', { class: 'lp-hint', text: NativePlayer.use({ kind: 'live' }) ? T('OK öffnet den Sender im Vollbild.') : T('Denselben Sender noch einmal wählen öffnet das Vollbild.') }), name, arch, epg);
+      h('p', { class: 'lp-hint', text: T('Denselben Sender noch einmal wählen öffnet das Vollbild.') }), name, arch, epg);
     var cur = null, timer = null;
     function show(item) {
       if (!item || (cur && cur.id === item.id)) return;
