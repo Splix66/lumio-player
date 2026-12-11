@@ -4824,3 +4824,37 @@ body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus {
   html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
   html:not(.tv) .hm3 .hm-livep { height: auto; }
 }
+
+/* ---------- Menüleiste oben größer (Erays Wunsch 11.12.2026) ----------
+   Fernseher und PC: Reiter, Knöpfe, Logo, Uhr und Statuszeichen etwa ein Fünftel größer, die Leiste etwas höher.
+   Handy behält seine kompakte Leiste (eigene Regeln weiter oben). */
+/* Fernseher: immer (die Box meldet oft nur 960 Bildpunkte Breite) */
+html.tv:root { --head-h: 5.6rem; }
+html.tv body .nb-tabs { padding: .3rem; }
+html.tv body .ntab { height: 3.15rem; padding: 0 1.8rem; font-size: 1.28rem; }
+html.tv body .ntab + .ntab { margin-left: .25rem; }
+html.tv body .nbtn { width: 3.3rem; height: 3.3rem; }
+html.tv body .nbtn + .nbtn { margin-left: .7rem; }
+html.tv body .nbtn .i { width: 1.55rem; height: 1.55rem; }
+html.tv body .nb-left .brand-mark { width: 3.05rem; height: 3.05rem; }
+html.tv body .nb-left > * + * { margin-left: 1.35rem; }
+html.tv body .nb-time { font-size: 1.75rem; }
+html.tv body .nb-date { font-size: .8rem; }
+html.tv body .nb-st { width: 2.25rem; height: 2.25rem; }
+html.tv body .nb-st .i { width: 1.45rem; height: 1.45rem; }
+/* PC und Tablet quer */
+@media (min-width: 961px) and (min-height: 541px) {
+  html:root { --head-h: 5.6rem; }
+  html body .nb-tabs { padding: .3rem; }
+  html body .ntab { height: 3.15rem; padding: 0 1.8rem; font-size: 1.28rem; }
+  html body .ntab + .ntab { margin-left: .25rem; }
+  html body .nbtn { width: 3.3rem; height: 3.3rem; }
+  html body .nbtn + .nbtn { margin-left: .7rem; }
+  html body .nbtn .i { width: 1.55rem; height: 1.55rem; }
+  html body .nb-left .brand-mark { width: 3.05rem; height: 3.05rem; }
+  html body .nb-left > * + * { margin-left: 1.35rem; }
+  html body .nb-time { font-size: 1.75rem; }
+  html body .nb-date { font-size: .8rem; }
+  html body .nb-st { width: 2.25rem; height: 2.25rem; }
+  html body .nb-st .i { width: 1.45rem; height: 1.45rem; }
+}
