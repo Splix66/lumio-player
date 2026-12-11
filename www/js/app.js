@@ -4201,7 +4201,9 @@
       var tabs = h('nav', { class: 'nb-tabs', 'aria-label': T('Hauptmenü') });
       [['home', T('Start'), 'home'], ['live', T('Live TV'), 'live'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series'], ['favs', T('Favoriten'), 'heart']].forEach(function (it) {
         var b = h('button', { class: 'ntab f k-' + it[0] + (it[0] === 'home' ? ' tab-home' : ''), 'data-tab': it[0], title: it[1], 'aria-label': it[1], onclick: function () { self.show(it[0], true); } },
-          icon(it[2]), h('span', { class: 'ntab-label', 'data-t': it[1], text: it[1] }));
+          // Start und Favoriten nur als Zeichen (Erays Wunsch 11.12.2026): Haus bzw. Herz, gefüllt wenn gewählt/markiert
+          icon(it[2]), it[0] === 'home' ? icon('homeFill') : it[0] === 'favs' ? icon('heartFill') : null,
+          h('span', { class: 'ntab-label', 'data-t': it[1], text: it[1] }));
         self.buttons[it[0]] = b;
         tabs.appendChild(b);
       });

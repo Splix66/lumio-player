@@ -4352,3 +4352,42 @@ body.kbd .pl-del.f:focus, body.is-tv .pl-del.f:focus { outline: none; box-shadow
   html:not(.tv) .pl-tools { height: 2.9rem; }
   html:not(.tv) .pl-phone { margin-top: .8rem; }
 }
+
+/* ---------- Leiste oben, Feinschliff (Erays Wünsche 11.12.2026) ----------
+   1. Uhr und Datum als ruhiger Block, senkrecht mittig (das Datum hing vorher unter der Leiste).
+   2. Reiter-Leiste genau so hoch wie die runden Knöpfe rechts.
+   3. Start und Favoriten nur als Zeichen: Haus und Herz. Gewählt (oder markiert): gefüllt – das Herz rot, bis man woanders hingeht. */
+.nb-clock { display: flex; flex-direction: column; justify-content: center; }
+.nb-date { position: static; margin-top: .22rem; line-height: 1; }
+.nb-tabs { padding: .22rem; }
+.ntab { height: 2.29rem; }
+.ntab.k-home, .ntab.k-favs { padding: 0 1.05rem; }
+.ntab.k-home .ntab-label, .ntab.k-favs .ntab-label { display: none; }
+.ntab.k-home .i, .ntab.k-favs .i { display: block; width: 1.3rem; height: 1.3rem; }
+.ntab.k-home .i-homeFill, .ntab.k-favs .i-heartFill { display: none; }
+.ntab.k-home.is-on .i-home, .ntab.k-favs.is-on .i-heart { display: none; }
+.ntab.k-home.is-on .i-homeFill, .ntab.k-favs.is-on .i-heartFill { display: block; }
+.ntab.k-favs.is-on .i-heartFill { color: #ff4d6d; }
+body.kbd .ntab.k-favs.f:focus .i-heart, body.is-tv .ntab.k-favs.f:focus .i-heart { display: none; }
+body.kbd .ntab.k-favs.f:focus .i-heartFill, body.is-tv .ntab.k-favs.f:focus .i-heartFill { display: block; color: #ff4d6d; }
+body.kbd .ntab.k-home.f:focus .i-home, body.is-tv .ntab.k-home.f:focus .i-home { display: none; }
+body.kbd .ntab.k-home.f:focus .i-homeFill, body.is-tv .ntab.k-home.f:focus .i-homeFill { display: block; }
+@media (hover: hover) {
+  .ntab.k-favs:hover .i-heart { display: none; }
+  .ntab.k-favs:hover .i-heartFill { display: block; color: #ff4d6d; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) .nb-tabs { padding: .18rem; }
+  html:not(.tv) .ntab { height: 1.94rem; }
+  html:not(.tv) .ntab.k-home, html:not(.tv) .ntab.k-favs { padding: 0 .8rem; }
+  html:not(.tv) .ntab.k-home .i, html:not(.tv) .ntab.k-favs .i { width: 1.1rem; height: 1.1rem; }
+  html:not(.tv) .ntab.k-home .i-home, html:not(.tv) .ntab.k-favs .i-heart { display: block; }
+  html:not(.tv) .ntab.k-home.is-on .i-home, html:not(.tv) .ntab.k-favs.is-on .i-heart { display: none; }
+  html:not(.tv) .ntab.k-home.is-on .i-homeFill, html:not(.tv) .ntab.k-favs.is-on .i-heartFill { display: block; }
+  html:not(.tv) .nb-time { font-size: 1.05rem; }
+  html:not(.tv) .nb-date { font-size: .6rem; margin-top: .15rem; }
+}
+/* Handy hoch (Reiter unten): dort bleibt die Beschriftung, nur das gefüllte Zeichen nicht doppelt zeigen */
+@media (max-width: 960px) and (orientation: portrait) {
+  html:not(.tv) .ntab.k-home .ntab-label, html:not(.tv) .ntab.k-favs .ntab-label { display: inline-flex; }
+}

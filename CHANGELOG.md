@@ -3,6 +3,7 @@
 ## 1.15.15 – noch nicht veröffentlicht
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.
+- **Leiste oben, Feinschliff** (Erays Wünsche 11.12.2026): Uhr und Datum stehen als Block senkrecht mittig; die Reiter-Leiste ist genau so hoch wie die runden Knöpfe rechts; „Start“ ist nur noch ein Haus, „Favoriten“ nur noch ein Herz – gewählt bzw. markiert gefüllt, das Herz rot, bis man woanders hingeht.
 
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
