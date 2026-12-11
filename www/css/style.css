@@ -4502,3 +4502,17 @@ html body .section .cats .cat.is-on::before, html body .mv-side .cat.is-on::befo
 html body .section .cats .cat.is-on + .cat::after, html body .mv-side .cat.is-on + .cat::after { display: none; }
 :root[data-theme="light"] body .section .cats .cat.is-on, :root[data-theme="light"] body .mv-side .cat.is-on { background: rgba(109, 61, 240, .1); color: var(--text); }
 :root[data-theme="light"] body .section .cats .cat.is-on .lc-n, :root[data-theme="light"] body .mv-side .cat.is-on .lc-n { color: #6d3df0; }
+
+/* ---------- Live TV rechts: „Jetzt“ ohne Kasten, roter Live-Punkt, darunter „Als Nächstes“ (Erays Wunsch 11.12.2026) ---------- */
+html body .section-live .lp-now { background: none; box-shadow: none; border-radius: 0; padding: .2rem 0 0; }
+html body .section-live .lp-tag { display: inline-flex; align-items: center; gap: .45rem; background: none; padding: 0; margin: 0 0 .35rem; border-radius: 0;
+  font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; vertical-align: baseline; }
+html body .section-live .lp-tag::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #ef4444; flex: none; }
+html body .section-live .lp-now b { display: block; font-size: 1.2rem; }
+html body .section-live .lp-now .lp-time { display: block; margin-top: .25rem; color: var(--muted); }
+html body .section-live .lp-next-h { margin: 1.3rem 0 .2rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+html body .section-live .lp-next { margin-top: 0; }
+html body .section-live .lp-next li { border-bottom-color: rgba(255, 255, 255, .07); }
+:root[data-theme="light"] body .section-live .lp-tag { color: var(--text); }
+:root[data-theme="light"] body .section-live .lp-next li { border-bottom-color: rgba(0, 0, 0, .08); }
+html body .section-live .lp-next .lp-rem { padding-left: 0; }

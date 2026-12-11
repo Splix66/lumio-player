@@ -5726,6 +5726,7 @@
         $all('.chan[data-cid]').forEach(function (r) { if (r.getAttribute('data-cid') === String(item.id)) paintNow(r); });
       }
       if (next.length) {
+        epg.appendChild(h('h4', { class: 'lp-next-h', text: T('Als Nächstes') }));
         var ul = h('ul', { class: 'lp-next' });
         next.forEach(function (e) {
           var on = Reminders.has(item, e);
