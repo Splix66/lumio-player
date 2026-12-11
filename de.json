@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-09T21:24:42.839Z",
+ "generated": "2026-12-11T17:32:35.216Z",
  "services": [
   {
    "id": "netflix",
@@ -87,6 +87,9 @@
      "title": "Steps",
      "season": "",
      "wd": "Q140324214",
+     "aka": [
+      "Steps (2026)"
+     ],
      "year": 2026
     }
    ],
@@ -133,6 +136,913 @@
      "rank": 10,
      "title": "Always on Call",
      "season": "Always on Call: Season 1"
+    }
+   ]
+  },
+  {
+   "id": "prime",
+   "name": "Prime Video",
+   "period": "popular",
+   "date": "2026-12-11",
+   "source": "TMDB (Beliebtheit)",
+   "separate": true,
+   "movies": [
+    {
+     "rank": 1,
+     "title": "Geklaute Weihnachten",
+     "season": "",
+     "tmdb": 1137888,
+     "aka": [
+      "The Man with the Bag"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 2,
+     "title": "Dune: Part Two",
+     "season": "",
+     "tmdb": 693134,
+     "year": 2024
+    },
+    {
+     "rank": 3,
+     "title": "Krieg der Welten",
+     "season": "",
+     "tmdb": 755898,
+     "aka": [
+      "War of the Worlds"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 4,
+     "title": "Der Astronaut – Project Hail Mary",
+     "season": "",
+     "tmdb": 687163,
+     "aka": [
+      "Project Hail Mary"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 5,
+     "title": "Dune",
+     "season": "",
+     "tmdb": 438631,
+     "year": 2021
+    },
+    {
+     "rank": 6,
+     "title": "Inception",
+     "season": "",
+     "tmdb": 27205,
+     "year": 2010
+    },
+    {
+     "rank": 7,
+     "title": "The Dark Knight",
+     "season": "",
+     "tmdb": 155,
+     "year": 2008
+    },
+    {
+     "rank": 8,
+     "title": "Harry Potter und der Stein der Weisen",
+     "season": "",
+     "tmdb": 671,
+     "aka": [
+      "Harry Potter and the Philosopher's Stone"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 9,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 10,
+     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "season": "",
+     "tmdb": 122,
+     "aka": [
+      "The Lord of the Rings: The Return of the King"
+     ],
+     "year": 2003
+    }
+   ],
+   "series": [
+    {
+     "rank": 1,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 2,
+     "title": "The Mentalist",
+     "season": "",
+     "tmdb": 5920,
+     "year": 2008
+    },
+    {
+     "rank": 3,
+     "title": "Supernatural",
+     "season": "",
+     "tmdb": 1622,
+     "year": 2005
+    },
+    {
+     "rank": 4,
+     "title": "Pokémon",
+     "season": "",
+     "tmdb": 60572,
+     "aka": [
+      "ポケットモンスター"
+     ],
+     "year": 1997
+    },
+    {
+     "rank": 5,
+     "title": "Der Herr der Ringe: Die Ringe der Macht",
+     "season": "",
+     "tmdb": 84773,
+     "aka": [
+      "The Lord of the Rings: The Rings of Power"
+     ],
+     "year": 2022
+    },
+    {
+     "rank": 6,
+     "title": "Two and a Half Men",
+     "season": "",
+     "tmdb": 2691,
+     "year": 2003
+    },
+    {
+     "rank": 7,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
+     ],
+     "year": 2005
+    },
+    {
+     "rank": 8,
+     "title": "Tatort",
+     "season": "",
+     "tmdb": 3034,
+     "year": 1970
+    },
+    {
+     "rank": 9,
+     "title": "Vampire Diaries",
+     "season": "",
+     "tmdb": 18165,
+     "aka": [
+      "The Vampire Diaries"
+     ],
+     "year": 2009
+    },
+    {
+     "rank": 10,
+     "title": "Dr. House",
+     "season": "",
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
+    }
+   ]
+  },
+  {
+   "id": "disney",
+   "name": "Disney+",
+   "period": "popular",
+   "date": "2026-12-11",
+   "source": "TMDB (Beliebtheit)",
+   "separate": true,
+   "movies": [
+    {
+     "rank": 1,
+     "title": "Kevin - Allein zu Haus",
+     "season": "",
+     "tmdb": 771,
+     "aka": [
+      "Home Alone"
+     ],
+     "year": 1990
+    },
+    {
+     "rank": 2,
+     "title": "Marvel's The Avengers",
+     "season": "",
+     "tmdb": 24428,
+     "aka": [
+      "The Avengers"
+     ],
+     "year": 2012
+    },
+    {
+     "rank": 3,
+     "title": "Avengers: Infinity War",
+     "season": "",
+     "tmdb": 299536,
+     "year": 2018
+    },
+    {
+     "rank": 4,
+     "title": "Avengers: Endgame",
+     "season": "",
+     "tmdb": 299534,
+     "year": 2019
+    },
+    {
+     "rank": 5,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 6,
+     "title": "Fight Club",
+     "season": "",
+     "tmdb": 550,
+     "year": 1999
+    },
+    {
+     "rank": 7,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
+    },
+    {
+     "rank": 8,
+     "title": "Kevin - Allein in New York",
+     "season": "",
+     "tmdb": 772,
+     "aka": [
+      "Home Alone 2: Lost in New York"
+     ],
+     "year": 1992
+    },
+    {
+     "rank": 9,
+     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "season": "",
+     "tmdb": 122,
+     "aka": [
+      "The Lord of the Rings: The Return of the King"
+     ],
+     "year": 2003
+    },
+    {
+     "rank": 10,
+     "title": "Zoomania 2",
+     "season": "",
+     "tmdb": 1084242,
+     "aka": [
+      "Zootopia 2"
+     ],
+     "year": 2025
+    }
+   ],
+   "series": [
+    {
+     "rank": 1,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 2,
+     "title": "Navy CIS",
+     "season": "",
+     "tmdb": 4614,
+     "aka": [
+      "NCIS"
+     ],
+     "year": 2003
+    },
+    {
+     "rank": 3,
+     "title": "Die Simpsons",
+     "season": "",
+     "tmdb": 456,
+     "aka": [
+      "The Simpsons"
+     ],
+     "year": 1989
+    },
+    {
+     "rank": 4,
+     "title": "The Walking Dead",
+     "season": "",
+     "tmdb": 1402,
+     "year": 2010
+    },
+    {
+     "rank": 5,
+     "title": "Tracker",
+     "season": "",
+     "tmdb": 211288,
+     "year": 2024
+    },
+    {
+     "rank": 6,
+     "title": "Sturm der Liebe",
+     "season": "",
+     "tmdb": 45789,
+     "year": 2005
+    },
+    {
+     "rank": 7,
+     "title": "Family Guy",
+     "season": "",
+     "tmdb": 1434,
+     "year": 1999
+    },
+    {
+     "rank": 8,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
+    },
+    {
+     "rank": 9,
+     "title": "Grey's Anatomy",
+     "season": "",
+     "tmdb": 1416,
+     "year": 2005
+    },
+    {
+     "rank": 10,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "id": "wow",
+   "name": "WOW",
+   "period": "popular",
+   "date": "2026-12-11",
+   "source": "TMDB (Beliebtheit)",
+   "separate": true,
+   "movies": [
+    {
+     "rank": 1,
+     "title": "Liebe braucht keine Ferien",
+     "season": "",
+     "tmdb": 1581,
+     "aka": [
+      "The Holiday"
+     ],
+     "year": 2006
+    },
+    {
+     "rank": 2,
+     "title": "Der Grinch",
+     "season": "",
+     "tmdb": 8871,
+     "aka": [
+      "How the Grinch Stole Christmas"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 3,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
+    },
+    {
+     "rank": 4,
+     "title": "Michael",
+     "season": "",
+     "tmdb": 936075,
+     "year": 2026
+    },
+    {
+     "rank": 5,
+     "title": "Der Super Mario Galaxy Film",
+     "season": "",
+     "tmdb": 1226863,
+     "aka": [
+      "The Super Mario Galaxy Movie"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 6,
+     "title": "Shadow Chase - Im Netz der Diebe",
+     "season": "",
+     "tmdb": 1419406,
+     "aka": [
+      "捕风追影"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 7,
+     "title": "Drachenzähmen leicht gemacht",
+     "season": "",
+     "tmdb": 10191,
+     "aka": [
+      "How to Train Your Dragon"
+     ],
+     "year": 2010
+    },
+    {
+     "rank": 8,
+     "title": "Mission: Impossible – The Final Reckoning",
+     "season": "",
+     "tmdb": 575265,
+     "aka": [
+      "Mission: Impossible - The Final Reckoning"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 9,
+     "title": "Der Soldat James Ryan",
+     "season": "",
+     "tmdb": 857,
+     "aka": [
+      "Saving Private Ryan"
+     ],
+     "year": 1998
+    },
+    {
+     "rank": 10,
+     "title": "Gladiator",
+     "season": "",
+     "tmdb": 98,
+     "year": 2000
+    }
+   ],
+   "series": [
+    {
+     "rank": 1,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 2,
+     "title": "Navy CIS",
+     "season": "",
+     "tmdb": 4614,
+     "aka": [
+      "NCIS"
+     ],
+     "year": 2003
+    },
+    {
+     "rank": 3,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 4,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 5,
+     "title": "Two and a Half Men",
+     "season": "",
+     "tmdb": 2691,
+     "year": 2003
+    },
+    {
+     "rank": 6,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
+     ],
+     "year": 2005
+    },
+    {
+     "rank": 7,
+     "title": "The Blacklist",
+     "season": "",
+     "tmdb": 46952,
+     "year": 2013
+    },
+    {
+     "rank": 8,
+     "title": "Chicago Fire",
+     "season": "",
+     "tmdb": 44006,
+     "year": 2012
+    },
+    {
+     "rank": 9,
+     "title": "Teen Titans Go!",
+     "season": "",
+     "tmdb": 45140,
+     "year": 2013
+    },
+    {
+     "rank": 10,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
+    }
+   ]
+  },
+  {
+   "id": "paramount",
+   "name": "Paramount+",
+   "period": "popular",
+   "date": "2026-12-11",
+   "source": "TMDB (Beliebtheit)",
+   "separate": true,
+   "movies": [
+    {
+     "rank": 1,
+     "title": "Der Pate",
+     "season": "",
+     "tmdb": 238,
+     "aka": [
+      "The Godfather"
+     ],
+     "year": 1972
+    },
+    {
+     "rank": 2,
+     "title": "Pulp Fiction",
+     "season": "",
+     "tmdb": 680,
+     "year": 1994
+    },
+    {
+     "rank": 3,
+     "title": "Avatar Aang: Der Herr der Elemente",
+     "season": "",
+     "tmdb": 980431,
+     "aka": [
+      "Avatar Aang: The Last Airbender"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 4,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
+    },
+    {
+     "rank": 5,
+     "title": "Der Pate - Teil II",
+     "season": "",
+     "tmdb": 240,
+     "aka": [
+      "The Godfather Part II"
+     ],
+     "year": 1974
+    },
+    {
+     "rank": 6,
+     "title": "X",
+     "season": "",
+     "tmdb": 760104,
+     "year": 2022
+    },
+    {
+     "rank": 7,
+     "title": "Top Gun: Maverick",
+     "season": "",
+     "tmdb": 361743,
+     "year": 2022
+    },
+    {
+     "rank": 8,
+     "title": "Léon - Der Profi",
+     "season": "",
+     "tmdb": 101,
+     "aka": [
+      "Léon"
+     ],
+     "year": 1994
+    },
+    {
+     "rank": 9,
+     "title": "Mission: Impossible – The Final Reckoning",
+     "season": "",
+     "tmdb": 575265,
+     "aka": [
+      "Mission: Impossible - The Final Reckoning"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "Der Soldat James Ryan",
+     "season": "",
+     "tmdb": 857,
+     "aka": [
+      "Saving Private Ryan"
+     ],
+     "year": 1998
+    }
+   ],
+   "series": [
+    {
+     "rank": 1,
+     "title": "Navy CIS",
+     "season": "",
+     "tmdb": 4614,
+     "aka": [
+      "NCIS"
+     ],
+     "year": 2003
+    },
+    {
+     "rank": 2,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
+    },
+    {
+     "rank": 3,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 4,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
+    },
+    {
+     "rank": 5,
+     "title": "Marshals - A Yellowstone Story",
+     "season": "",
+     "tmdb": 290856,
+     "aka": [
+      "Marshals"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 6,
+     "title": "Frasier",
+     "season": "",
+     "tmdb": 3452,
+     "year": 1993
+    },
+    {
+     "rank": 7,
+     "title": "Scrubs – Die Anfänger",
+     "season": "",
+     "tmdb": 4556,
+     "aka": [
+      "Scrubs"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 8,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 9,
+     "title": "MobLand: Familie bis aufs Blut",
+     "season": "",
+     "tmdb": 247718,
+     "aka": [
+      "MobLand"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "South Park",
+     "season": "",
+     "tmdb": 2190,
+     "year": 1997
+    }
+   ]
+  },
+  {
+   "id": "rtlplus",
+   "name": "RTL+",
+   "period": "popular",
+   "date": "2026-12-11",
+   "source": "TMDB (Beliebtheit)",
+   "separate": true,
+   "movies": [
+    {
+     "rank": 1,
+     "title": "Dune: Part Two",
+     "season": "",
+     "tmdb": 693134,
+     "year": 2024
+    },
+    {
+     "rank": 2,
+     "title": "Dune",
+     "season": "",
+     "tmdb": 438631,
+     "year": 2021
+    },
+    {
+     "rank": 3,
+     "title": "Interstellar",
+     "season": "",
+     "tmdb": 157336,
+     "year": 2014
+    },
+    {
+     "rank": 4,
+     "title": "Die Verurteilten",
+     "season": "",
+     "tmdb": 278,
+     "aka": [
+      "The Shawshank Redemption"
+     ],
+     "year": 1994
+    },
+    {
+     "rank": 5,
+     "title": "Inception",
+     "season": "",
+     "tmdb": 27205,
+     "year": 2010
+    },
+    {
+     "rank": 6,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 7,
+     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "season": "",
+     "tmdb": 122,
+     "aka": [
+      "The Lord of the Rings: The Return of the King"
+     ],
+     "year": 2003
+    },
+    {
+     "rank": 8,
+     "title": "Parasite",
+     "season": "",
+     "tmdb": 496243,
+     "aka": [
+      "기생충"
+     ],
+     "year": 2019
+    },
+    {
+     "rank": 9,
+     "title": "Der Herr der Ringe - Die zwei Türme",
+     "season": "",
+     "tmdb": 121,
+     "aka": [
+      "The Lord of the Rings: The Two Towers"
+     ],
+     "year": 2002
+    },
+    {
+     "rank": 10,
+     "title": "Sieben",
+     "season": "",
+     "tmdb": 807,
+     "aka": [
+      "Se7en"
+     ],
+     "year": 1995
+    }
+   ],
+   "series": [
+    {
+     "rank": 1,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 2,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 3,
+     "title": "Gute Zeiten, schlechte Zeiten",
+     "season": "",
+     "tmdb": 13945,
+     "year": 1992
+    },
+    {
+     "rank": 4,
+     "title": "Pokémon",
+     "season": "",
+     "tmdb": 60572,
+     "aka": [
+      "ポケットモンスター"
+     ],
+     "year": 1997
+    },
+    {
+     "rank": 5,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 6,
+     "title": "Two and a Half Men",
+     "season": "",
+     "tmdb": 2691,
+     "year": 2003
+    },
+    {
+     "rank": 7,
+     "title": "Shameless - Nicht ganz nüchtern",
+     "season": "",
+     "tmdb": 34307,
+     "aka": [
+      "Shameless"
+     ],
+     "year": 2011
+    },
+    {
+     "rank": 8,
+     "title": "Chicago P.D.",
+     "season": "",
+     "tmdb": 58841,
+     "year": 2014
+    },
+    {
+     "rank": 9,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
+    },
+    {
+     "rank": 10,
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "season": "",
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
     }
    ]
   }
