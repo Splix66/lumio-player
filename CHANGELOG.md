@@ -1,5 +1,10 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – noch nicht veröffentlicht
+
+- **Startseite: Hoch geht ganz nach oben** (Erays Box, 11.12.2026): Wer mit Hoch zurückgeht, sieht die Seite wieder ganz oben. Vorher blieb sie ein Stück verschoben, und das nächste Hoch sprang schon in die Menüleiste.
+- **„Ähnliche Titel“: Rechts läuft durch die Leiste** (Fernseher): Vorher sprang Rechts nach dem zweiten Cover auf „Abspielen“ und die Knöpfe hinter der Leiste. Am Ende der Leiste bleibt die Markierung jetzt stehen; raus geht es mit Hoch.
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

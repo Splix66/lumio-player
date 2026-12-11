@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -2831,8 +2831,18 @@
         var below = this.pick(cur, list.filter(function (el) { return !(el.closest && el.closest('.topnav')); }), dir);
         if (below) { this.focus(below.el); return true; }
       }
+      // „Ähnliche Titel“ als Schublade (Fernseher): sie liegt über den Knöpfen der Seite – Links/Rechts/Runter bleiben in
+      // der Schublade, sonst sprang Rechts auf „Abspielen“ dahinter (Erays Box, 11.12.2026). Raus nur mit Hoch.
+      var dr = cur.closest && cur.closest('.d-similar.is-drawer');
+      if (dr && dir !== 'up') list = list.filter(function (el) { return dr.contains(el); });
       var hit = this.pick(cur, list, dir);
-      if (hit) this.focus(hit.el);
+      if (hit) {
+        // aus dem Inhalt hoch in die Menüleiste: Seite ganz nach oben rollen
+        if (dir === 'up' && hit.el.closest && hit.el.closest('.topnav') && !(cur.closest && cur.closest('.topnav'))) {
+          for (var sp = scrollParent(cur); sp; sp = scrollParent(sp)) sp.scrollTop = 0;
+        }
+        this.focus(hit.el);
+      }
       // TV-Programm: „Hoch“ am oberen Rand schließt das Programm und führt in die Leiste (Reiter Live TV)
       if (!hit && dir === 'up' && !Dialog.open) {
         var tp = Screens.top();
@@ -2865,7 +2875,13 @@
       var sticky = p._stickyTop && !(el.closest && el.closest('.chipbar-wrap')) ? p._stickyTop() : 0;
       var top = pad + sticky;
       if (drawer && !drawer.contains(p)) { /* senkrecht nichts tun */ }
-      else if (r.top < pr.top + top) p.scrollTop -= (pr.top + top - r.top);
+      else if (r.top < pr.top + top) {
+        // Nach oben: passt das Element auch ganz oben auf die Seite, ganz nach oben rollen – sonst blieb die Startseite
+        // ein Stück verschoben stehen und das nächste „Hoch“ sprang schon in die Menüleiste (Erays Box, 11.12.2026)
+        var inTop = r.top - pr.top + p.scrollTop;
+        if (inTop + r.height + pad <= p.clientHeight) p.scrollTop = 0;
+        else p.scrollTop -= (pr.top + top - r.top);
+      }
       else if (r.bottom > pr.bottom - pad) p.scrollTop += (r.bottom - pr.bottom + pad);
       var stickyL = p._stickyLeft && !(el.closest && el.closest('.gd-ch')) ? p._stickyLeft() : 0;
       if (r.left < pr.left + pad + stickyL) p.scrollLeft -= (pr.left + pad + stickyL - r.left);

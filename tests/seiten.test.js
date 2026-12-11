@@ -664,4 +664,39 @@
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
   });
+
+  // Erays Box, 11.12.2026: „Ähnliche Titel“ – Rechts sprang auf „Abspielen“ hinter der Schublade
+  t(G, 'Ähnliche Titel (Schublade): Rechts bleibt in der Leiste, springt nicht auf Knöpfe dahinter', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var scr = document.createElement('div');
+    scr.style.cssText = 'position:fixed;left:0;top:0;width:1200px;height:800px';
+    function btn(css, txt) { var b = document.createElement('button'); b.className = 'f'; b.textContent = txt; b.style.cssText = 'position:absolute;' + css; return b; }
+    var play = btn('left:200px;top:300px;width:200px;height:60px', 'Abspielen');
+    var dr = document.createElement('div'); dr.className = 'd-similar is-drawer'; dr.style.cssText = 'position:absolute;left:0;top:200px;width:1200px;height:500px;margin:0;padding:0;transform:none';
+    var p1 = btn('left:0;top:0;width:240px;height:400px', 'A'), p2 = btn('left:260px;top:0;width:240px;height:400px', 'B');
+    dr.appendChild(p1); dr.appendChild(p2); scr.appendChild(play); scr.appendChild(dr);
+    app.hidden = false;
+    D.Screens.reset('probe', scr, {});
+    try {
+      D.Nav.focus(p1);
+      D.Nav.move('right');
+      ok(document.activeElement === p2, 'Rechts: nächstes Cover (nicht „Abspielen“ dahinter)');
+      D.Nav.move('right');
+      ok(document.activeElement === p2, 'am Ende der Leiste: stehen bleiben');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
+
+  t(G, 'Hoch: passt das Element ganz oben auf die Seite, rollt die Seite ganz nach oben (Startseite, 11.12.2026)', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var sc = document.createElement('div'); sc.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:400px;overflow-y:auto';
+    var inner = document.createElement('div'); inner.style.cssText = 'position:relative;height:2000px';
+    var el = document.createElement('button'); el.className = 'f'; el.style.cssText = 'position:absolute;top:150px;left:10px;width:100px;height:60px';
+    inner.appendChild(el); sc.appendChild(inner); app.hidden = false;
+    D.Screens.reset('probe', sc, {});
+    try {
+      sc.scrollTop = 300;
+      D.Nav.focus(el);
+      eq(sc.scrollTop, 0, 'ganz oben – nichts mehr abgeschnitten');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
 })();
