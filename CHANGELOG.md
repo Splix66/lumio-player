@@ -2,7 +2,7 @@
 
 ## 1.15.16 – noch nicht veröffentlicht
 
-- **„Telvo beenden?“ als ruhiger Abschied** (Erays Wunsch 11.12.2026: „finde ich nicht schön wenn’s aufploppt“): ganze Fläche weich abgedunkelt und unscharf, Logo, „Bis zum nächsten Mal!“, zwei große runde Knöpfe „Weiterschauen“ (vorgewählt) und „Beenden“; blendet sanft ein statt aufzuploppen.
+- **„Telvo beenden?“ als ruhiger Abschied** (Erays Wunsch 11.12.2026: „finde ich nicht schön wenn’s aufploppt“): ganze Fläche weich abgedunkelt und unscharf, Logo, „Bis zum nächsten Mal!“, zwei große runde Knöpfe „Weiterschauen“ (vorgewählt) und „Beenden“ (rot, damit man es nicht aus Versehen drückt); blendet sanft ein statt aufzuploppen.
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 

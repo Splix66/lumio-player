@@ -676,6 +676,7 @@
       ok(d && d.querySelector('.ex-logo svg'), 'mit Logo');
       var btns = d.querySelectorAll('.btn');
       eq(btns.length, 2, 'zwei Knöpfe');
+      ok(btns[1].classList.contains('danger'), '„Beenden“ ist rot');
       return wait(80).then(function () {
         eq(document.activeElement, btns[0], '„Weiterschauen“ ist vorgewählt – ein versehentliches OK beendet nicht');
         D.Dialog.close();

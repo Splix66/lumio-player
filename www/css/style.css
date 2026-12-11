@@ -4838,7 +4838,10 @@ html body .dialog.exit-sheet .row { justify-content: center; gap: 1rem; margin-t
 html body .dialog.exit-sheet .row .btn { min-width: 13rem; height: 3.4rem; border-radius: 999px; font-size: 1.1rem; font-weight: 700; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
 html body .dialog.exit-sheet .row .btn:first-child { background: #fff; color: #120f1a; box-shadow: none; }
 html body.kbd .dialog.exit-sheet .row .btn.f:focus, html body.is-tv .dialog.exit-sheet .row .btn.f:focus { transform: scale(1.04); box-shadow: 0 0 0 .18rem #0b0a12, 0 0 0 .36rem rgba(255, 255, 255, .9); }
-html body.kbd .dialog.exit-sheet .row .btn:not(:first-child).f:focus, html body.is-tv .dialog.exit-sheet .row .btn:not(:first-child).f:focus { background: rgba(255, 255, 255, .14); }
+/* „Beenden“ rot – soll man nicht aus Versehen drücken (Erays Wunsch 11.12.2026) */
+html body .dialog.exit-sheet .row .btn.danger { color: #ff8a8a; box-shadow: inset 0 0 0 1.5px rgba(255, 99, 99, .55); }
+html body.kbd .dialog.exit-sheet .row .btn.danger.f:focus, html body.is-tv .dialog.exit-sheet .row .btn.danger.f:focus { background: #e5484d; color: #fff; box-shadow: 0 0 0 .18rem #0b0a12, 0 0 0 .36rem rgba(255, 120, 120, .9); }
+@media (hover: hover) { html body .dialog.exit-sheet .row .btn.danger:hover { background: #e5484d; color: #fff; box-shadow: none; } }
 html body .dialog.exit-sheet .row .btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
 @keyframes exFade { from { opacity: 0; } }
 @keyframes exIn { from { opacity: 0; transform: translateY(.8rem) scale(.98); } }

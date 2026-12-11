@@ -2705,7 +2705,9 @@
       Array.prototype.forEach.call(row.children, function (x) { if (x._focus) first = x; });
       layer.appendChild(h('div', { class: 'dialog' + (cls ? ' ' + cls : ''), role: 'dialog' }, h('h3', { text: title }), text ? h('p', { text: text }) : null, row));
       self.open = true;
-      setTimeout(function () { Nav.focus(first); }, 30);
+      // sofort und nach dem Aufbau noch einmal: auf langsamen Boxen landete die Markierung sonst kurz woanders
+      Nav.focus(first);
+      setTimeout(function () { if (self.open && layer.contains(first)) Nav.focus(first); }, 30);
     },
     close: function () {
       var layer = $('#dialog-layer'), app = $('#app');
@@ -2946,7 +2948,7 @@
     if (!Platform.tizen && !Platform.webos && !Platform.capacitor && !/Electron/.test(UA)) return;
     // Premium-Abschied statt kleinem Fenster (Erays Wunsch 11.12.2026): ganze Fläche ruhig abgedunkelt, Logo, zwei große Knöpfe.
     // Fokus auf „Weiterschauen“: ein versehentliches OK beendet nicht.
-    Dialog.show(T('Telvo beenden?'), T('Bis zum nächsten Mal!'), [{ label: T('Weiterschauen'), focus: true }, { label: T('Beenden'), action: exitApp }], 'exit-sheet');
+    Dialog.show(T('Telvo beenden?'), T('Bis zum nächsten Mal!'), [{ label: T('Weiterschauen'), focus: true }, { label: T('Beenden'), danger: true, action: exitApp }], 'exit-sheet');
     var d = $('#dialog-layer .dialog.exit-sheet');
     if (d) { var lg = h('span', { class: 'ex-logo', 'aria-hidden': 'true' }); lg.innerHTML = LOGO_SVG; d.insertBefore(lg, d.firstChild); }
   }
