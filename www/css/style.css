@@ -173,10 +173,7 @@ body.kbd .f:focus, body.is-tv .f:focus {
 .brand-mark svg { width: 100%; height: 100%; overflow: visible; }
 .brand-mark .play { fill: url(#telvo-logo-grad); }
 .brand-mark .star { display: none; }
-:root[data-season] .brand-mark .star { display: inline; fill: var(--season-dot); filter: drop-shadow(0 0 .3rem var(--season-dot)); transform-box: fill-box; transform-origin: center; }
-:root[data-season="newyear"] .brand-mark .star { animation: twinkle 1.6s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: .55; transform: scale(.78) rotate(20deg); } }
-.fx { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
 
 /* ---------- MAC + KEY ---------- */
 .mac-tag { display: inline-flex; align-items: center; padding: .42rem .8rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: .78rem; color: var(--muted); white-space: nowrap; }

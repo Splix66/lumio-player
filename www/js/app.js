@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -565,21 +565,11 @@
       root.setAttribute('data-theme', light ? 'light' : 'dark');
       root.setAttribute('data-poster', Settings.get('posterSize') || 'm');
       if (Platform.tv) root.classList.add('tv');
-      var season = Season.current(), se = season ? SEASONS[season] : null;
-      var vars = ['--accent', '--accent-2', '--accent-ink', '--season-dot'];
-      if (se) {
-        root.setAttribute('data-season', season);
-        root.style.setProperty('--season-dot', se.dot);
-        root.style.setProperty('--accent', se.a);
-        root.style.setProperty('--accent-2', se.b);
-        root.style.setProperty('--accent-ink', se.ink);
-      } else {
-        root.removeAttribute('data-season');
-        vars.forEach(function (k) { root.style.removeProperty(k); });
-      }
+      // Saison-Designs (Weihnachten, Silvester) gibt es nicht mehr (Erays Wunsch 11.12.2026): immer das Telvo-Violett
+      root.removeAttribute('data-season');
+      ['--accent', '--accent-2', '--accent-ink', '--season-dot'].forEach(function (k) { root.style.removeProperty(k); });
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', '#15141f');
-      Fx.set(se ? se.fx : null);
     },
     watch: function () {
       var self = this;
@@ -587,76 +577,7 @@
     }
   };
 
-  /* ---------------- Saison-Designs (Weihnachten, Silvester) ---------------- */
-  var SEASONS = {
-    christmas: { name: T('Weihnachten'), greet: 'Frohe Weihnachten', a: '#e63946', b: '#ff8a5c', ink: '#2a0507', dot: '#ffd166', fx: null },
-    newyear: { name: T('Silvester'), greet: 'Guten Rutsch', a: '#ffc53d', b: '#ffe9a8', ink: '#261c02', dot: '#ffe27a', fx: 'sparks' }
-  };
-  var Season = {
-    current: function () {
-      var s = Settings.get('season') || 'auto';
-      if (s === 'off') return null;
-      if (s !== 'auto') return SEASONS[s] ? s : null;
-      var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-      if (m === 12 && day <= 26) return 'christmas';
-      if ((m === 12 && day >= 27) || (m === 1 && day <= 1)) return 'newyear';
-      return null;
-    }
-  };
-
-  /* Funkelnde Lichter an Silvester, ganz leicht im Hintergrund (Schnee an Weihnachten entfernt – Erays Wunsch 07.12.2026) */
-  var Fx = {
-    canvas: null, ctx: null, parts: [], kind: null, raf: 0, last: 0,
-    set: function (kind) {
-      var self = this;
-      if (Settings.get('fx') === false) kind = null;
-      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) kind = null; } catch (e) {}
-      if (!window.requestAnimationFrame) kind = null;
-      if (kind === self.kind) return;
-      self.kind = kind;
-      self.parts = [];
-      if (self.raf) cancelAnimationFrame(self.raf);
-      self.raf = 0;
-      if (!kind) { if (self.canvas) self.canvas.style.display = 'none'; return; }
-      if (!self.canvas) {
-        self.canvas = h('canvas', { class: 'fx', 'aria-hidden': 'true' });
-        document.body.appendChild(self.canvas);
-        self.ctx = self.canvas.getContext('2d');
-        window.addEventListener('resize', function () { self.size(); });
-      }
-      self.canvas.style.display = '';
-      self.size();
-      var n = Platform.tv ? 34 : 48;
-      for (var i = 0; i < n; i++) self.parts.push(self.spawn(true));
-      var loop = function (t) { self.frame(t); if (self.kind) self.raf = requestAnimationFrame(loop); };
-      self.raf = requestAnimationFrame(loop);
-    },
-    size: function () { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
-    spawn: function (anywhere) {
-      var W = window.innerWidth, H = window.innerHeight;
-      return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 8, r: 0.8 + Math.random() * 1.7, vy: -(0.2 + Math.random() * 0.5), vx: Math.random() * 0.4 - 0.2, ph: Math.random() * 6.28, warm: Math.random() > 0.5 };
-    },
-    frame: function (t) {
-      if (Platform.tv && t - this.last < 33) return;
-      var dt = this.last ? Math.min(3, (t - this.last) / 16.7) : 1;
-      this.last = t;
-      var c = this.ctx, W = this.canvas.width, H = this.canvas.height;
-      c.clearRect(0, 0, W, H);
-      var top = Screens.top();
-      if (top && top.name === 'player') return;
-      var light = document.documentElement.getAttribute('data-theme') === 'light';
-      for (var i = 0; i < this.parts.length; i++) {
-        var p = this.parts[i];
-        p.ph += 0.02 * dt;
-        p.x += (p.vx + Math.sin(p.ph) * 0.3) * dt;
-        p.y += p.vy * dt;
-        if (p.y > H + 10 || p.y < -12 || p.x < -10 || p.x > W + 10) { this.parts[i] = this.spawn(false); continue; }
-        var a = 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 3));
-        c.fillStyle = p.warm ? 'rgba(255,205,90,' + a + ')' : (light ? 'rgba(200,150,40,' + a + ')' : 'rgba(255,240,205,' + a + ')');
-        c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill();
-      }
-    }
-  };
+  /* Saison-Designs (Weihnachten, Silvester mit Funkeln) wurden entfernt – Erays Wunsch 11.12.2026: keine Feiertags-Effekte. */
 
   /* ---------------- Netzwerk ---------------- */
   function fetchWithTimeout(url, ms) {
@@ -1902,9 +1823,8 @@
     });
     function paint() { var t = Settings.get('theme') || 'dark'; btns.forEach(function (x) { x[1].classList.toggle('is-on', x[0] === t); }); }
     paint();
-    var s = Season.current();
     return h('div', { class: 'panel' }, h('h3', null, icon('sun'), T('Darstellung')), seg,
-      h('p', { class: 'hint', text: s ? T('Gerade läuft das {0}-Design. Danach gilt wieder das Telvo-Violett.', T(SEASONS[s].name)) : T('Automatisch richtet sich nach deinem Gerät. Fernseher bleiben dunkel.') }));
+      h('p', { class: 'hint', text: T('Automatisch richtet sich nach deinem Gerät. Fernseher bleiben dunkel.') }));
   }
 
   /* Hintergrund für Startseite und Playlists: dezenter Lichtschein und ein großes, kaum sichtbares Play-Zeichen.
@@ -2244,9 +2164,6 @@
         paint();
         return row;
       }
-      var seasonInfo = h('p', { class: 'hint' });
-      function paintSeason() { var s = Season.current(); seasonInfo.textContent = T('Gerade aktiv: {0}', s ? T('{0}-Design', T(SEASONS[s].name)) : T('normales Design')); }
-      paintSeason();
       var kv = h('div', { class: 'kv' });
       function row(k, v) { kv.appendChild(h('span', { text: k })); kv.appendChild(h('b', { text: String(v) })); }
       row(T('Version'), CONFIG.version);
@@ -2260,17 +2177,6 @@
         h('div', { class: 'admin-head' },
           h('button', { class: 'btn f ghost', onclick: goBack, 'data-autofocus': true }, icon('back'), T('Zurück')),
           h('h1', { text: T('Admin-Bereich') })),
-        h('div', { class: 'panel' },
-          h('h3', { text: T('Saison-Design') }),
-          h('p', { class: 'hint', text: T('Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.') }),
-          seg([['auto', T('Automatisch')], ['christmas', T('Weihnachten')], ['newyear', T('Silvester')], ['off', T('Aus')]],
-            function () { return Settings.get('season') || 'auto'; },
-            function (v) { Settings.set('season', v); Theme.apply(); }, paintSeason),
-          seasonInfo,
-          h('h3', { text: T('Funkeln an Silvester') }),
-          seg([[true, T('An')], [false, T('Aus')]],
-            function () { return Settings.get('fx') !== false; },
-            function (v) { Settings.set('fx', v); Theme.apply(); })),
         h('div', { class: 'panel' }, h('h3', { text: T('Geräte-Info') }), kv),
         h('div', { class: 'panel' },
           h('h3', { text: T('Sicherheit') }),
@@ -7710,9 +7616,7 @@
     var tLang = choiceTile('globe', T('Sprache'), function () { return langsSorted().map(function (l) { return [l[0], l[1], null, flagFor(l[0])]; }); },
       function () { return Lang.cur; }, function (v) { if (v !== Lang.cur) Lang.set(v); }, null, null, T('Sprache der App'));
     tLang.classList.add('st-lang');
-    var season = Season.current();
-    var tTheme = choiceTile('sun', T('Farben'), THEMES, function () { return Settings.get('theme') || 'dark'; }, function (v) { Settings.set('theme', v); Theme.apply(); },
-      season ? T('Gerade läuft das {0}-Design. Danach gilt wieder das Telvo-Violett.', T(SEASONS[season].name)) : null);
+    var tTheme = choiceTile('sun', T('Farben'), THEMES, function () { return Settings.get('theme') || 'dark'; }, function (v) { Settings.set('theme', v); Theme.apply(); });
     var tSky = tile('cloudSun', T('Wetter neben der Uhr'), function () { var l = Sky.loc(); return l ? l.name : T('Aus – nur Tageszeit'); }, function () { Sky.pick(paint); });
     var tPoster = choiceTile('grid', T('Größe der Cover bei Filmen und Serien'), POSTERS, function () { return Settings.get('posterSize') || 'm'; }, function (v) { Settings.set('posterSize', v); Theme.apply(); });
     var SAVERS = [[0, T('Aus')], [5, T('{0} Min.', 5)], [10, T('{0} Min.', 10)], [15, T('{0} Min.', 15)], [30, T('{0} Min.', 30)]];

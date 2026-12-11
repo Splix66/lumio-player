@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Keine Feiertags-Designs mehr** (Erays Wunsch 11.12.2026): Weihnachtsfarben, Silvester-Funkeln und das kleine Sternchen am Logo sind entfernt – die App sieht das ganze Jahr gleich aus (Telvo-Violett). Im Admin-Bereich entfallen „Saison-Design“ und „Funkeln an Silvester“.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).
