@@ -22,10 +22,10 @@
         eq(Array.prototype.map.call(secs, function (b) { return b.getAttribute('data-sec'); }), ['profile', 'general', 'play', 'content', 'users', 'devices', 'advanced', 'help'], 'Bereiche in dieser Reihenfolge');
         Array.prototype.forEach.call(secs, function (b) { b.click(); by[b.getAttribute('data-sec')] = texts(view, '.st-row .st-txt b'); });
         var all = [].concat.apply([], Object.keys(by).map(function (k) { return by[k]; }));
-        ['Jetzt aktualisieren', 'Zwischenspeicher leeren', 'Schlaf-Timer', 'Zeitformat', 'Bildqualität', 'Vorschau auf Film- und Serienseiten', 'Tipps im Bildschirmschoner',
+        ['Jetzt aktualisieren', 'Zwischenspeicher leeren', 'Schlaf-Timer', 'Zeitformat', 'Bildqualität', 'Vorschau auf Film- und Serienseiten', 'Tipps im Bildschirmschoner', 'Bildschirmschoner',
           'Problem melden', 'Feedback geben', 'Farben', 'Wetter neben der Uhr'].forEach(function (x) { ok(all.indexOf(x) < 0, '„' + x + '“ ist weg'); });
         ok(by.general.indexOf('Sprache') >= 0 && by.general.indexOf('App beim Start') >= 0, 'Allgemein: Sprache, App beim Start');
-        ok(by.general.indexOf('Größe der Cover bei Filmen und Serien') >= 0 && by.general.indexOf('Bildschirmschoner') >= 0, 'Allgemein enthält Cover-Größe und Bildschirmschoner: ' + by.general.join(', '));
+        ok(by.general.indexOf('Größe der Cover bei Filmen und Serien') >= 0, 'Allgemein enthält Cover-Größe: ' + by.general.join(', '));
         ok(by.play.indexOf('Vorschau bei Live TV') >= 0 && by.play.indexOf('Untertitel') >= 0, 'Wiedergabe: ' + by.play.join(', '));
         ok(by.help.indexOf('Nachricht an den Support') >= 0, 'Hilfe: Nachricht an den Support – ' + by.help.join(', '));
         ok(by.advanced.indexOf('Fehlerberichte senden') >= 0 && by.advanced.indexOf('Schaust du noch?') >= 0, 'Erweitert: ' + by.advanced.join(', '));
@@ -447,5 +447,15 @@
     } finally {
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
+  });
+
+  t(G, 'Bildschirmschoner ist komplett aus (Erays Wunsch 11.12.2026): startet auch nach langer Pause nicht', function () {
+    var S = D.Saver, keep = D.StillWatching.last;
+    try {
+      D.StillWatching.last = Date.now() - 3 * 3600000;   // drei Stunden ohne Bedienung
+      S.check();
+      ok(!S.el, 'kein Bildschirmschoner zu sehen');
+      ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
+    } finally { D.StillWatching.last = keep; }
   });
 })();

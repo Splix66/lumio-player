@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -6251,7 +6251,9 @@
       }, true);
       setInterval(function () { self.check(); }, 15000);
     },
+    off: true,   // komplett aus (Erays Wunsch 11.12.2026)
     check: function () {
+      if (this.off) return;
       if (this.el) { this.tick(); return; }
       var m = this.mins();
       if (!m || document.hidden || Dialog.open || StillWatching.playing()) return;
@@ -7780,7 +7782,7 @@
     // Vorschau auf Film- und Serienseiten, Tipps im Bildschirmschoner. „Darstellung“ steckt in „Allgemein“.
     var el = sidePage('settings st-page', T('Einstellungen'), 'settings', [
       { id: 'profile', ic: 'profile', c: 'violet', name: T('Profil'), hint: T('Deine aktive Playlist und wie lange sie noch läuft.'), body: profileBody },
-      { id: 'general', ic: 'home', c: 'violet', name: T('Allgemein'), hint: T('Grundlegende Einstellungen für dein Telvo-Erlebnis.'), body: grid([tLang, tStart, tUpdChk, tPoster, tSaver]) },
+      { id: 'general', ic: 'home', c: 'violet', name: T('Allgemein'), hint: T('Grundlegende Einstellungen für dein Telvo-Erlebnis.'), body: grid([tLang, tStart, tUpdChk, tPoster]) },
       { id: 'play', ic: 'play', c: 'violet', name: T('Wiedergabe'), hint: T('Player, Klang, Untertitel und Vorschau.'), body: grid([tEng, tSound, tSub, tNext, tPrev]) },
       { id: 'content', ic: 'series', c: 'violet', name: T('Inhalte & Listen'), hint: T('Playlists, Kategorien und Sender.'), body: grid([tAdd, tPl, tAuto, tSort, tHideL, tHideM, tHideS, tHideCh]) },
       { id: 'users', ic: 'lock', c: 'violet', name: T('Benutzer & Sicherheit'), hint: T('Wer schaut, Kindersicherung und Verlauf.'), body: grid([tPersons, tPar, tHis]) },
@@ -10680,7 +10682,7 @@
     Cloud.start();
     StillWatching.start();
     Reminders.start();
-    Saver.start();
+    // Bildschirmschoner komplett aus (Erays Wunsch 11.12.2026) – Saver.start() wird nicht mehr aufgerufen, auch nicht über die Einstellungen
     // Startbild mit Namen (index.html) ausblenden – die erste Seite steht jetzt
     var bootEl = document.getElementById('boot');
     if (bootEl) setTimeout(function () { bootEl.classList.add('is-out'); setTimeout(function () { if (bootEl.parentNode) bootEl.parentNode.removeChild(bootEl); }, 500); }, 350);
