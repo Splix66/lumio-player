@@ -186,6 +186,7 @@
         ok(/OK/.test(P.seekTime.textContent), 'Hinweis „OK = springen“: ' + P.seekTime.textContent);
         return wait(1500).then(function () {
           ok(jumped.length === 0, 'springt nicht von selbst');
+          P.err.style.display = 'none';   // der Demo-Stream kann ohne Netz in der Wartezeit wieder einen Fehler zeigen
           ok(P.handleKey(13), 'OK wird verarbeitet');
           ok(jumped.length === 1 && jumped[0] === 80, 'OK springt an die Stelle: ' + jumped.join());
           ok(P.scrubT == null, 'Vorschau weg');
