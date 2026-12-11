@@ -2,7 +2,7 @@
 
 ## 1.15.16 – noch nicht veröffentlicht
 
-- **Menüleiste oben größer** (Erays Wunsch 11.12.2026): Am Fernseher und PC sind Reiter, Knöpfe, Logo, Uhr und Statuszeichen etwa ein Fünftel größer. Am Handy bleibt die Leiste kompakt.
+- **Menüleiste oben größer** (Erays Wunsch 11.12.2026): Am Fernseher und PC sind Reiter, Knöpfe, Logo, Uhr und Statuszeichen etwa ein Fünftel größer. Am Handy bleibt die Leiste kompakt. Die Markierung dort ist ruhiger: helles Glas mit feinem weißem Rand statt einer ganz weißen Fläche.
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
