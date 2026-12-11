@@ -5009,35 +5009,36 @@ html body .section-live .chan.is-playing::after { width: .45rem; height: .45rem;
 /* ---------- Menüleiste oben größer (Erays Wunsch 11.12.2026) ----------
    Fernseher und PC: Reiter, Knöpfe, Logo, Uhr und Statuszeichen etwa ein Fünftel größer, die Leiste etwas höher.
    Handy behält seine kompakte Leiste (eigene Regeln weiter oben). */
-/* Fernseher: immer (die Box meldet oft nur 960 Bildpunkte Breite) */
-html.tv:root { --head-h: 5.6rem; }
-html.tv body .nb-tabs { padding: .3rem; }
-html.tv body .ntab { height: 3.15rem; padding: 0 1.8rem; font-size: 1.28rem; }
-html.tv body .ntab + .ntab { margin-left: .25rem; }
-html.tv body .nbtn { width: 3.3rem; height: 3.3rem; }
-html.tv body .nbtn + .nbtn { margin-left: .7rem; }
-html.tv body .nbtn .i { width: 1.55rem; height: 1.55rem; }
-html.tv body .nb-left .brand-mark { width: 3.05rem; height: 3.05rem; }
-html.tv body .nb-left > * + * { margin-left: 1.35rem; }
-html.tv body .nb-time { font-size: 1.75rem; }
-html.tv body .nb-date { font-size: .8rem; }
-html.tv body .nb-st { width: 2.25rem; height: 2.25rem; }
-html.tv body .nb-st .i { width: 1.45rem; height: 1.45rem; }
+/* Fernseher: immer (die Box meldet oft nur 960 Bildpunkte Breite). Seit 1.15.17 etwas kleiner als in 1.15.16
+   (Eray: „zu groß, kleiner, passender“) – etwa 8 % größer als vor 1.15.16. */
+html.tv:root { --head-h: 5rem; }
+html.tv body .nb-tabs { padding: .26rem; }
+html.tv body .ntab { height: 2.75rem; padding: 0 1.5rem; font-size: 1.12rem; }
+html.tv body .ntab + .ntab { margin-left: .2rem; }
+html.tv body .nbtn { width: 2.95rem; height: 2.95rem; }
+html.tv body .nbtn + .nbtn { margin-left: .6rem; }
+html.tv body .nbtn .i { width: 1.38rem; height: 1.38rem; }
+html.tv body .nb-left .brand-mark { width: 2.75rem; height: 2.75rem; }
+html.tv body .nb-left > * + * { margin-left: 1.2rem; }
+html.tv body .nb-time { font-size: 1.58rem; }
+html.tv body .nb-date { font-size: .72rem; }
+html.tv body .nb-st { width: 2.05rem; height: 2.05rem; }
+html.tv body .nb-st .i { width: 1.32rem; height: 1.32rem; }
 /* PC und Tablet quer */
 @media (min-width: 961px) and (min-height: 541px) {
-  html:root { --head-h: 5.6rem; }
-  html body .nb-tabs { padding: .3rem; }
-  html body .ntab { height: 3.15rem; padding: 0 1.8rem; font-size: 1.28rem; }
-  html body .ntab + .ntab { margin-left: .25rem; }
-  html body .nbtn { width: 3.3rem; height: 3.3rem; }
-  html body .nbtn + .nbtn { margin-left: .7rem; }
-  html body .nbtn .i { width: 1.55rem; height: 1.55rem; }
-  html body .nb-left .brand-mark { width: 3.05rem; height: 3.05rem; }
-  html body .nb-left > * + * { margin-left: 1.35rem; }
-  html body .nb-time { font-size: 1.75rem; }
-  html body .nb-date { font-size: .8rem; }
-  html body .nb-st { width: 2.25rem; height: 2.25rem; }
-  html body .nb-st .i { width: 1.45rem; height: 1.45rem; }
+  html:root { --head-h: 5rem; }
+  html body .nb-tabs { padding: .26rem; }
+  html body .ntab { height: 2.75rem; padding: 0 1.5rem; font-size: 1.12rem; }
+  html body .ntab + .ntab { margin-left: .2rem; }
+  html body .nbtn { width: 2.95rem; height: 2.95rem; }
+  html body .nbtn + .nbtn { margin-left: .6rem; }
+  html body .nbtn .i { width: 1.38rem; height: 1.38rem; }
+  html body .nb-left .brand-mark { width: 2.75rem; height: 2.75rem; }
+  html body .nb-left > * + * { margin-left: 1.2rem; }
+  html body .nb-time { font-size: 1.58rem; }
+  html body .nb-date { font-size: .72rem; }
+  html body .nb-st { width: 2.05rem; height: 2.05rem; }
+  html body .nb-st .i { width: 1.32rem; height: 1.32rem; }
 }
 /* Markierung in der Menüleiste ruhiger (Erays Wunsch 11.12.2026: „wird komisch voll weiß“): kein weißer Vollkreis mehr,
    sondern helles Glas mit feinem weißem Rand innen – die Fläche wächst dabei nicht über den Knopf hinaus.
@@ -5045,3 +5046,41 @@ html.tv body .nb-st .i { width: 1.45rem; height: 1.45rem; }
 html body.kbd .ntab.f:focus, html body.is-tv .ntab.f:focus,
 html body.kbd .nbtn.f:focus, html body.is-tv .nbtn.f:focus { background: rgba(255, 255, 255, .3); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .95); transform: none; }
 html body.lite.is-tv .nbtn.f:focus, html body.lite.kbd .nbtn.f:focus, html body.lite.is-tv .ntab.f:focus, html body.lite.kbd .ntab.f:focus { background: rgba(255, 255, 255, .3); }
+
+/* ---------- Live TV besser lesbar (Erays Wunsch 11.12.2026: „ältere Leute können links nicht gut lesen“) ----------
+   Kategorien und Sender gleich groß und gleich kräftig: dieselbe Schrift (Größe und Stärke), dieselbe Zeilenhöhe.
+   Kategorien heller statt grau. Spalten dafür etwas breiter. Handy behält seine kompakten Regeln. */
+@media (min-width: 961px) and (min-height: 541px) {
+  html body .section-live .cats { width: 20rem; max-width: 20rem; }
+  html body .section-live .items { flex: 0 0 27rem; }
+  html body .section-live .cats .cat { min-height: 3.3rem; font-size: 1.05rem; font-weight: 600; color: rgba(255, 255, 255, .9); }
+  html body .section-live .cats .cat .lc-n { font-size: .85rem; opacity: .6; }
+  html body .section-live .chan { height: 3.3rem; }
+  html body .section-live .chan .name { font-size: 1.05rem; font-weight: 600; max-width: 60%; }
+  html body .section-live .chan .now { font-size: .86rem; color: rgba(255, 255, 255, .7); }
+  html body .section-live .chan .num { width: 1.7rem; font-size: .8rem; }
+  html body .section-live .chan .logo-box { width: 2.8rem; height: 1.95rem; }
+  html body .section-live .chan .now-bar { left: 5.6rem; }
+}
+html.tv body .section-live .cats { width: 20rem; max-width: 20rem; }
+html.tv body .section-live .items { flex: 0 0 27rem; }
+html.tv body .section-live .cats .cat { min-height: 3.3rem; font-size: 1.05rem; font-weight: 600; color: rgba(255, 255, 255, .9); }
+html.tv body .section-live .cats .cat .lc-n { font-size: .85rem; opacity: .6; }
+html.tv body .section-live .chan { height: 3.3rem; }
+html.tv body .section-live .chan .name { font-size: 1.05rem; font-weight: 600; max-width: 60%; }
+html.tv body .section-live .chan .now { font-size: .86rem; color: rgba(255, 255, 255, .7); }
+html.tv body .section-live .chan .num { width: 1.7rem; font-size: .8rem; }
+html.tv body .section-live .chan .logo-box { width: 2.8rem; height: 1.95rem; }
+html.tv body .section-live .chan .now-bar { left: 5.6rem; }
+/* Kategorien und Sender auf gleicher Höhe nebeneinander (Erays Wunsch 11.12.2026: „nicht versetzt“): die Überschrift der
+   Senderliste hat eine feste Höhe, die Kategorien rücken genau um diese Höhe nach unten – erste Kategorie und erster Sender
+   stehen in einer Linie, jede weitere Zeile ebenso (gleiche Zeilenhöhe). */
+html body .section-live .items > .sec-cap { box-sizing: border-box; height: 2.7rem; margin-top: 0; margin-bottom: 0; }
+html body .section-live .cats { padding-top: 3rem; }
+@media (max-width: 960px) and (orientation: portrait), (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section-live .items > .sec-cap { height: auto; }
+  html:not(.tv) body .section-live .cats { padding-top: 0; }
+}
+/* Markierung am laufenden Vorschau-Player mit runden Ecken wie der Player selbst (Erays Hinweis 11.12.2026: „eckige Kanten“).
+   Die Fläche zum Öffnen hatte keine Rundung – der weiße Rand innen lief an den Ecken eckig aus. */
+html body .player.is-mini .mini-ui, html body .player.is-mini .mini-ui .mini-open { border-radius: inherit; }
