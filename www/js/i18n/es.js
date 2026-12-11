@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Spanisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["es"] = {
+  "Kategorien nach Sprache ordnen": "Ordenar categorías por idioma",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Agrupa las categorías con código de país (DE, TR …) bajo banderas",
   "Vorheriger Titel": "Título anterior",
   "Nächster Titel": "Título siguiente",
   "Nicht in deiner Playlist": "No está en tu lista",

@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Ukrainisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["uk"] = {
+  "Kategorien nach Sprache ordnen": "Сортувати категорії за мовою",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Об’єднує категорії з кодом країни (DE, TR …) під прапорами",
   "Vorheriger Titel": "Попередній",
   "Nächster Titel": "Наступний",
   "Nicht in deiner Playlist": "Немає у вашому плейлисті",

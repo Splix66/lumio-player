@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Arabisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ar"] = {
+  "Kategorien nach Sprache ordnen": "ترتيب الفئات حسب اللغة",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "يجمع الفئات ذات رمز الدولة (DE، TR …) تحت الأعلام",
   "Vorheriger Titel": "العنوان السابق",
   "Nächster Titel": "العنوان التالي",
   "Nicht in deiner Playlist": "غير موجود في قائمة التشغيل",

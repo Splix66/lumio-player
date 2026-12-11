@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Rumänisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ro"] = {
+  "Kategorien nach Sprache ordnen": "Sortează categoriile după limbă",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupează categoriile cu cod de țară (DE, TR …) sub steaguri",
   "Vorheriger Titel": "Titlul anterior",
   "Nächster Titel": "Titlul următor",
   "Nicht in deiner Playlist": "Nu e în playlistul tău",

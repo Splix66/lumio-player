@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Bosnisch / Kroatisch / Serbisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["hr"] = {
+  "Kategorien nach Sprache ordnen": "Razvrstaj kategorije po jeziku",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupira kategorije s oznakom zemlje (DE, TR …) pod zastave",
   "Vorheriger Titel": "Prethodni naslov",
   "Nächster Titel": "Sljedeći naslov",
   "Nicht in deiner Playlist": "Nije u tvojoj playlisti",

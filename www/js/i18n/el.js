@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Griechisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["el"] = {
+  "Kategorien nach Sprache ordnen": "Ταξινόμηση κατηγοριών ανά γλώσσα",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Ομαδοποιεί κατηγορίες με κωδικό χώρας (DE, TR …) κάτω από σημαίες",
   "Vorheriger Titel": "Προηγούμενος τίτλος",
   "Nächster Titel": "Επόμενος τίτλος",
   "Nicht in deiner Playlist": "Δεν υπάρχει στη λίστα σου",

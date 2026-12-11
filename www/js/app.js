@@ -5151,6 +5151,8 @@
   }
   /* Teilt die Kategorien in Sprachen auf – oder null, wenn sich das nicht lohnt */
   function groupCats(list) {
+    // Seit 1.15.15 aus: Kategorien stehen wie beim Anbieter (Erays Wunsch 11.12.2026). Einschalten unter Einstellungen → Inhalte & Listen.
+    if (Settings.get('catGroups') !== true) return null;
     var groups = [], byKey = {}, tagged = 0;
     (list || []).forEach(function (c) {
       var r = langOf(c.name), key = r ? r.g : '_';
@@ -7698,6 +7700,8 @@
     // Profil: der frühere Knopf oben rechts ist seit 1.15.10 hier (Mein Zugang, Benutzer, Dieses Gerät)
     var tHelp = tile('help', T('Hilfe'), T('Antworten auf häufige Fragen'), showWelcomeHelp);
     var tPersons = tile('users', T('Benutzer'), function () { var l = Persons.list(); return l.length > 1 ? T('{0} Benutzer', l.length) + ' · ' + Persons.cur().name : T('Nur ein Benutzer'); }, function () { showPersons(paint); });
+    var tCatGrp = switchTile('globe', T('Kategorien nach Sprache ordnen'), T('Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen'),
+      function () { return Settings.get('catGroups') === true; }, function (v) { Settings.set('catGroups', v); });
     var tPrev = switchTile('pip', T('Vorschau bei Live TV'), T('Beim Öffnen läuft der letzte Sender klein rechts'),
       function () { return Settings.get('livePreview') !== false; }, function (v) { Settings.set('livePreview', v); });
     var tHero = switchTile('movie', T('Vorschau auf Film- und Serienseiten'), T('Spielt nach kurzer Zeit stumm einen Ausschnitt im Hintergrund'),
@@ -7784,7 +7788,7 @@
       { id: 'profile', ic: 'profile', c: 'violet', name: T('Profil'), hint: T('Deine aktive Playlist und wie lange sie noch läuft.'), body: profileBody },
       { id: 'general', ic: 'home', c: 'violet', name: T('Allgemein'), hint: T('Grundlegende Einstellungen für dein Telvo-Erlebnis.'), body: grid([tLang, tStart, tUpdChk, tPoster, tSaver]) },
       { id: 'play', ic: 'play', c: 'violet', name: T('Wiedergabe'), hint: T('Player, Klang, Untertitel und Vorschau.'), body: grid([tEng, tSound, tSub, tNext, tPrev]) },
-      { id: 'content', ic: 'series', c: 'violet', name: T('Inhalte & Listen'), hint: T('Playlists, Kategorien und Sender.'), body: grid([tAdd, tPl, tAuto, tSort, tHideL, tHideM, tHideS, tHideCh]) },
+      { id: 'content', ic: 'series', c: 'violet', name: T('Inhalte & Listen'), hint: T('Playlists, Kategorien und Sender.'), body: grid([tAdd, tPl, tAuto, tSort, tCatGrp, tHideL, tHideM, tHideS, tHideCh]) },
       { id: 'users', ic: 'lock', c: 'violet', name: T('Benutzer & Sicherheit'), hint: T('Wer schaut, Kindersicherung und Verlauf.'), body: grid([tPersons, tPar, tHis]) },
       { id: 'devices', ic: 'device', c: 'violet', name: T('Geräte & Verbindungen'), hint: T('Gerätetyp, Verbindung, Sicherung und externe Player.'), body: grid([tDev, tSpeed, tBackup, tExt]) },
       { id: 'advanced', ic: 'sliders', c: 'violet', name: T('Erweitert'), hint: T('Stream-Format, Programmführer und Fehlerberichte.'), body: grid([tFmt, tShift, tIdle, tErrRep]) },
@@ -8507,8 +8511,17 @@
       if (!g || g.parentNode !== box) {
         g = h('span', { class: 'f-glider', 'aria-hidden': 'true' });
         box.appendChild(g); box._glider = g; box.classList.add('gl-on'); fresh = true;
+        // Liste ändert danach noch ihre Größe (Zahlen nachgeladen, Spalte passt sich dem längsten Namen an):
+        // Fläche ohne Gleiten mitziehen, damit sie immer genau so groß ist wie der Eintrag
+        if (window.ResizeObserver) {
+          var self = this;
+          new ResizeObserver(function () {
+            var cur = box._glCur;
+            if (cur && cur.parentNode === box && g.classList.contains('is-on') && document.activeElement === cur) { g.classList.remove('is-on'); self.to(cur); }
+          }).observe(box);
+        }
       }
-      el._glBox = box;
+      el._glBox = box; box._glCur = el;
       // erstes Mal (oder nach dem Ausblenden) ohne Gleiten an die Stelle setzen – sonst flöge sie von oben links herein
       if (fresh || !g.classList.contains('is-on')) g.style.transition = 'none';
       var cs = getComputedStyle(el);
@@ -10704,7 +10717,7 @@
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,

@@ -448,4 +448,16 @@
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
   });
+
+  t(G, 'Kategorien: von Anfang an wie beim Anbieter (keine Flaggen-Gruppen), Gruppen nur nach Einschalten in den Einstellungen', function () {
+    var S = D.Settings, keep = S.data.catGroups;
+    var list = [{ id: 1, name: 'DE | SPORT ⚽' }, { id: 2, name: 'DE | NEWS' }, { id: 3, name: 'TR | SPOR' }, { id: 4, name: 'TR | ULUSAL' }];
+    try {
+      delete S.data.catGroups;
+      eq(D.groupCats(list), null, 'Standard: keine Gruppen, Namen bleiben unverändert');
+      S.data.catGroups = true;
+      var g = D.groupCats(list);
+      ok(g && g.length === 2, 'eingeschaltet: nach Sprache gruppiert');
+    } finally { if (keep === undefined) delete S.data.catGroups; else S.data.catGroups = keep; }
+  });
 })();

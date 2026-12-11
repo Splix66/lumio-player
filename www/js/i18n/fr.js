@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Französisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["fr"] = {
+  "Kategorien nach Sprache ordnen": "Trier les catégories par langue",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Regroupe les catégories avec un code pays (DE, TR …) sous des drapeaux",
   "Vorheriger Titel": "Titre précédent",
   "Nächster Titel": "Titre suivant",
   "Nicht in deiner Playlist": "Absent de votre playlist",

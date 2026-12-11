@@ -4418,3 +4418,44 @@ html body .mv-side .cat, html body .section .cats .cat { padding-left: .8rem; pa
   html:not(.tv) body .mv-body { margin-top: .54rem; }
   html:not(.tv) body .mv-side .cat, html:not(.tv) body .section .cats .cat { padding-top: .5rem; padding-bottom: .5rem; margin-bottom: .15rem; }
 }
+
+/* ---------- Kategorie-Menü als schlichte Liste, Namen voll ausgeschrieben (Erays Wunsch 11.12.2026) ----------
+   Die Spalte wird so breit wie der längste Name (gleiche Schriftgröße für alle), höchstens etwa ein Drittel des Bildschirms.
+   Gewählt: weiße, fette Schrift und ein lila Strich links – keine Fläche, kein Leuchten. Smileys und Flaggen-Zeichen
+   aus den Kategorienamen der Anbieter werden mit der Farb-Smiley-Schrift des Geräts gezeigt. */
+:root { --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "EmojiOne Color"; }
+html body .section .cats .cat, html body .mv-side .cat, html body .mv-side .cat-name, html body .section .cats .cat-name { font-family: var(--font), var(--font-emoji); }
+html body .section .cats, html body .mv-side { width: max-content; min-width: 15rem; max-width: 34vw; }
+html body .section .cats .cat, html body .mv-side .cat {
+  position: relative; width: 100%; min-height: 2.7rem; margin-bottom: .1rem; border-radius: .6rem;
+  background: transparent; box-shadow: none; font-size: 1.1rem; font-weight: 500; color: rgba(255, 255, 255, .64); }
+html body .section .cats .cat-name, html body .mv-side .cat-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .section .cats .cat .lc-n, html body .mv-side .cat .lc-n { flex: none; margin-left: 1.6rem; opacity: .5; }
+html body .section .cats .cat.is-on, html body .mv-side .cat.is-on { background: transparent; box-shadow: none; color: #fff; font-weight: 700; }
+html body .section .cats .cat.is-on::before, html body .mv-side .cat.is-on::before {
+  content: ""; position: absolute; left: 0; top: .7rem; bottom: .7rem; width: .22rem; border-radius: 9px; background: #a78bfa; }
+html body .section .cats .cat.is-on .i, html body .mv-side .cat.is-on .i { color: inherit; }
+html body .section .cats .cat:hover, html body .mv-side .cat:hover { color: #fff; }
+:root[data-theme="light"] body .section .cats .cat, :root[data-theme="light"] body .mv-side .cat { color: var(--muted); }
+:root[data-theme="light"] body .section .cats .cat.is-on, :root[data-theme="light"] body .mv-side .cat.is-on { color: var(--text); }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats, html:not(.tv) body .mv-side { width: max-content; min-width: 9rem; max-width: 40vw; }
+  html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { min-height: 0; font-size: .92rem; }
+  html:not(.tv) body .section .cats .cat .lc-n, html:not(.tv) body .mv-side .cat .lc-n { margin-left: 1rem; }
+  html:not(.tv) body .section .cats .cat.is-on::before, html:not(.tv) body .mv-side .cat.is-on::before { top: .45rem; bottom: .45rem; }
+}
+
+/* ---------- Auswahl-Fläche ohne Leuchten, weich und flüssig (Erays Wunsch 11.12.2026) ----------
+   Eine ruhige Glasfläche gleitet zum gewählten Eintrag und passt sich dessen Größe und Rundung an.
+   Kein farbiger Schein mehr (der war unschön und kostete auf Fire TV bei jedem Schritt Rechenzeit → Ruckeln):
+   Die Fläche wird nur verschoben (Grafikchip), Breite/Höhe ändern sich nur, wenn der nächste Eintrag anders groß ist. */
+html body .f-glider {
+  background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+  will-change: transform; backface-visibility: hidden;
+  transition: transform .26s cubic-bezier(.25, 1, .5, 1), width .26s cubic-bezier(.25, 1, .5, 1), height .26s cubic-bezier(.25, 1, .5, 1), border-radius .26s ease, opacity .16s ease; }
+:root[data-theme="light"] body .f-glider { background: rgba(0, 0, 0, .07); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+html body .tab-glider.is-focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+body.kbd .chan.f:focus, body.is-tv .chan.f:focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+@media (prefers-reduced-motion: reduce) { html body .f-glider { transition: opacity .16s ease; } }
+/* Vorschaufenster in Live TV: nur feiner Rand, kein lila Schein darunter */
+html body .section-live .mini-slot-box { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
