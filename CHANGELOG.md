@@ -1,6 +1,6 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
-## 1.15.18 – noch nicht veröffentlicht
+## 1.15.18 – 2026-12-12 · Spulen mit OK, Neu hinzugefügt, Bewertung auf dem Cover
 
 - **Filme und Serien: „Neu hinzugefügt“ ganz oben** (Erays Wunsch 11.12.2026): die 60 zuletzt beim Anbieter dazugekommenen Titel; beim Öffnen von Filme/Serien ist diese Liste gewählt. Nur bei Xtream-Zugängen (M3U liefert kein Datum).
 - **Bewertung auf dem Cover:** „★ 7,4“ oben rechts auf jedem Cover, dunkel hinterlegt und immer lesbar; darunter steht nur noch das Jahr.
