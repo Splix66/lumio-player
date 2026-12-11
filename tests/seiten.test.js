@@ -678,11 +678,11 @@
     try {
       D.Platform.tv = true;
       D.Nav.focus(a);
-      eq(document.activeElement, a, 'Feld ist markiert');
+      ok(document.activeElement === a, 'Feld ist markiert');
       ok(a.readOnly, 'nur markiert: gesperrt – keine Tastatur');
       a.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 13, which: 13, key: 'Enter', bubbles: true, cancelable: true }));
       ok(!a.readOnly, 'OK gedrückt: Feld offen – Tastatur kommt');
-      eq(document.activeElement, a, '… und bleibt markiert');
+      ok(document.activeElement === a, '… und bleibt markiert');
       D.Nav.focus(b);
       ok(a.readOnly, 'verlassen: wieder gesperrt');
       D.Platform.tv = false;
