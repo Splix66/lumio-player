@@ -4824,3 +4824,14 @@ body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus {
   html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
   html:not(.tv) .hm3 .hm-livep { height: auto; }
 }
+/* Top 10: jede Reihe in der Farbe ihres Dienstes (Erays Wunsch 11.12.2026) – nur die Farbe, kein Logo.
+   --svc als „r, g, b“: färbt die großen Platz-Zahlen und das Schild vor dem Titel. */
+.hm-t10row[data-svc="netflix"] { --svc: 229, 9, 20; }
+.hm-t10row[data-svc="prime"] { --svc: 0, 168, 225; }
+.hm-t10row[data-svc="disney"] { --svc: 30, 110, 240; }
+.hm-t10row[data-svc="apple"] { --svc: 190, 190, 200; }
+.hm-t10row[data-svc="wow"] { --svc: 190, 70, 255; }
+.hm-t10row[data-svc="paramount"] { --svc: 0, 100, 255; }
+.hm-t10row[data-svc="rtlplus"] { --svc: 255, 50, 80; }
+.hm-t10row[data-svc] .hm-t10 { --k: rgb(var(--svc, 168, 85, 247)); }
+.hm-t10row[data-svc] .hm-rsvc { background: rgba(var(--svc, 168, 85, 247), .9); color: #fff; }

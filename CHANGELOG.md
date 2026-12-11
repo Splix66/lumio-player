@@ -1,5 +1,10 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – noch nicht veröffentlicht
+
+- **Top 10 in den Farben der Dienste** (Erays Wunsch 11.12.2026): Die großen Platz-Zahlen und das Schild vor dem Titel leuchten nicht, sind aber in der Farbe des Dienstes gefärbt (Netflix rot, Prime Video hellblau, Disney+ blau, WOW lila, Paramount+ blau, RTL+ rot). Nur die Farbe, kein Logo.
+- **Netflix-Top-10 findet mehr Titel in der Playlist:** Die tägliche Liste ergänzt fehlende deutsche Titel und Jahre jetzt zusätzlich über TMDB (bisher nur Wikidata). Deutsche Playlists nennen Serien oft deutsch – ohne deutschen Namen fand die App sie nicht, und die Reihe „Netflix Top 10 Serien“ fiel weg.
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

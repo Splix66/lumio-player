@@ -189,6 +189,41 @@ function tmdbList(json, kind) {
   });
   return out;
 }
+/* Netflix-Titel ohne deutschen Namen oder Jahr über TMDB ergänzen (Erays Frage 11.12.2026: „warum keine Netflix-Serien?“ –
+   die App findet einen Titel nur, wenn sein Name in der Playlist vorkommt; deutsche Playlists nennen ihn oft deutsch).
+   Nur ein eindeutiger Treffer: englischer Name genau gleich; mehrere → nur Neuheiten (wie bei Wikidata); sonst nichts. */
+function tmdbPick(results, title, kind, weekYear) {
+  const t = String(title || '').trim().toLowerCase();
+  const same = (results || []).filter((r) => [kind === 'movie' ? r.title : r.name, kind === 'movie' ? r.original_title : r.original_name]
+    .some((n) => String(n || '').trim().toLowerCase() === t));
+  if (same.length === 1) return same[0];
+  if (!same.length || !weekYear) return null;
+  const yr = (r) => Number(String((kind === 'movie' ? r.release_date : r.first_air_date) || '').slice(0, 4)) || 0;
+  const fresh = same.filter((r) => { const y = yr(r); return y >= weekYear - 2 && y <= weekYear + 1; });
+  return fresh.length === 1 ? fresh[0] : null;
+}
+async function tmdbFill(list, kind, key, weekYear) {
+  const path = kind === 'movie' ? 'movie' : 'tv';
+  for (const x of list) {
+    if (x.de && x.year) continue;
+    try {
+      const hit = tmdbPick((await tmdbJson(key, '/search/' + path, { query: x.title, language: 'en-US', include_adult: 'false' })).results, x.title, kind, weekYear);
+      if (!hit) continue;
+      const de = await tmdbJson(key, '/' + path + '/' + hit.id, { language: 'de-DE' });
+      const name = String((kind === 'movie' ? de.title : de.name) || '').trim();
+      const orig = String((kind === 'movie' ? de.original_title : de.original_name) || '').trim();
+      const y = Number(String((kind === 'movie' ? de.release_date : de.first_air_date) || '').slice(0, 4)) || 0;
+      x.tmdb = hit.id;
+      if (!x.de && name && name.toLowerCase() !== x.title.toLowerCase()) x.de = name;
+      if (!x.year && y) x.year = y;
+      const aka = (x.aka || []).slice();
+      if (orig && orig.toLowerCase() !== x.title.toLowerCase() && orig !== x.de && aka.indexOf(orig) < 0) aka.push(orig);
+      if (aka.length) x.aka = aka.slice(0, 4);
+    } catch (e) { console.warn('TMDB: „' + x.title + '“ nicht ergänzt: ' + e.message); }
+    await sleep(250);
+  }
+  return list;
+}
 async function tmdbServices(key) {
   const today = new Date().toISOString().slice(0, 10);
   const ids = providerIds([
@@ -229,6 +264,8 @@ async function main() {
   }];
   const key = String(process.env.TMDB_API_KEY || '').trim();
   if (key) {
+    await tmdbFill(nf.movies, 'movie', key, weekYear);
+    await tmdbFill(nf.series, 'series', key, weekYear);
     try { (await tmdbServices(key)).forEach((x) => services.push(x)); }
     catch (e) { console.warn('TMDB nicht erreichbar – nur Netflix: ' + e.message); }
   } else console.warn('Kein TMDB_API_KEY – nur Netflix.');
@@ -241,4 +278,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error('Fehler: ' + e.message); process.exit(1); });
-module.exports = { parseNetflix: parseNetflix, recent: recent, providerIds: providerIds, tmdbList: tmdbList };
+module.exports = { parseNetflix: parseNetflix, recent: recent, providerIds: providerIds, tmdbList: tmdbList, tmdbPick: tmdbPick };
