@@ -232,6 +232,7 @@ public class PlayerActivity extends Activity {
         if (sleepAt > System.currentTimeMillis()) handler.postDelayed(sleepEnd, sleepAt - System.currentTimeMillis());
         try {
             JSONArray arr = new JSONArray(in.getStringExtra("items"));
+            itemsArr = arr;
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject o = arr.getJSONObject(i);
                 urls.add(o.optString("url", ""));
@@ -329,7 +330,7 @@ public class PlayerActivity extends Activity {
         FrameLayout.LayoutParams ltech = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
         ltech.setMargins(dp(32), dp(20), 0, 0);
         root.addView(aTech, ltech);
-        if (live) handler.postDelayed(techTick, 1000);
+        handler.postDelayed(techTick, 1000);
 
         status = makeLabel(20);
         status.setVisibility(View.GONE);
@@ -347,12 +348,14 @@ public class PlayerActivity extends Activity {
                 handler.removeCallbacks(hideInfo);
                 info.setVisibility(View.GONE);
                 showOsdA();
+                paintFab();
             } else {
                 // Gerade erst umgeschaltet (kurze Anzeige ohne Knöpfe): die läuft selbst ab
                 if (osdA != null && !peek) osdA.setVisibility(View.GONE);
                 if (peek && aRow != null) aRow.setVisibility(View.INVISIBLE);
                 handler.removeCallbacks(osdTick);
                 hideSystemUi();
+                paintFab();
             }
         });
 
@@ -625,7 +628,12 @@ public class PlayerActivity extends Activity {
         this.peek = false;
     };
     private TextView aLive, aClock, aKick, aTitle, aMeta, aStart, aEnd, aNextLbl, aNextVal, aTech;
-    private View aTrack;
+    private View aTrack, aKnob;
+    private JSONArray itemsArr;
+    private TextView aSub, aFps, aQ, aSpeedTxt, aFabTxt;
+    private android.widget.LinearLayout aNextFab, aToolAudio, aToolSubs, aToolFmt, aToolSpeed;
+    private boolean fabBig = false, fabNo = false;
+    private int fabLeft = -1;
     private android.widget.LinearLayout aAudioBtn, aSubsBtn, aFmtBtn;
     private boolean menuDirect = false;
     private View aFill, aRest;
@@ -651,7 +659,7 @@ public class PlayerActivity extends Activity {
 
     /* Einfache Symbole, selbst gezeichnet (keine Bilddateien nötig) */
     static class Ico extends View {
-        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8, SPEAKER = 9, CC = 10, FRAME = 11;
+        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8, SPEAKER = 9, CC = 10, FRAME = 11, SKIP = 12, INFO = 13;
         static final int RED = 0xFFFF3B30;   // gemerkt – dasselbe Rot wie in der App
         int kind;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -686,6 +694,17 @@ public class PlayerActivity extends Activity {
                 p.setStyle(Paint.Style.FILL);
                 path.moveTo(x + s * .02f, y + s * .2f); path.lineTo(x + s * .32f, y + s * .26f); path.lineTo(x + s * .1f, y + s * .48f); path.close();
                 cv.drawPath(path, p);
+            } else if (kind == SKIP) {
+                p.setStyle(Paint.Style.FILL);
+                path.moveTo(x + s * .14f, y + s * .14f); path.lineTo(x + s * .7f, y + s * .5f); path.lineTo(x + s * .14f, y + s * .86f); path.close();
+                cv.drawPath(path, p);
+                r.set(x + s * .74f, y + s * .14f, x + s * .88f, y + s * .86f); cv.drawRoundRect(r, s * .04f, s * .04f, p);
+            } else if (kind == INFO) {
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(s * .09f);
+                cv.drawCircle(cx, cy, s * .42f, p);
+                p.setStyle(Paint.Style.FILL);
+                cv.drawCircle(cx, y + s * .3f, s * .06f, p);
+                r.set(cx - s * .05f, y + s * .42f, cx + s * .05f, y + s * .74f); cv.drawRoundRect(r, s * .03f, s * .03f, p);
             } else if (kind == SPEAKER) {
                 // Lautsprecher mit zwei Schallbögen
                 p.setStyle(Paint.Style.FILL);
@@ -882,107 +901,412 @@ public class PlayerActivity extends Activity {
             FrameLayout.LayoutParams ltc = new FrameLayout.LayoutParams(getResources().getDisplayMetrics().widthPixels * 6 / 10, -2, Gravity.TOP | Gravity.START);
             ltc.setMargins(dp(48), dp(24), 0, 0);
             osdA.addView(topCol, ltc);
-            aTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28);
+            aTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
             aTitle.setMaxLines(1);
             aTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            topCol.addView(kickRow, new android.widget.LinearLayout.LayoutParams(-1, -2));
-            topCol.addView(aTitle, lt2);
+            topCol.addView(aTitle, new android.widget.LinearLayout.LayoutParams(-1, -2));
+            // darunter „S3 E1“ in Lila (Erays Entwurf 12.12.2026), daneben die Bilder pro Sekunde
+            android.widget.LinearLayout subRow = new android.widget.LinearLayout(this);
+            subRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            subRow.setGravity(Gravity.CENTER_VERTICAL);
+            aSub = text(17, 0xFFC084FC, true);
+            aSub.setSingleLine(true);
+            aSub.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            subRow.addView(aSub, new android.widget.LinearLayout.LayoutParams(-2, -2));
+            aFps = text(11, 0xFFD9D5E6, true);
+            aFps.setPadding(dp(7), dp(2), dp(7), dp(2));
+            GradientDrawable fb = new GradientDrawable();
+            fb.setColor(0x8C0A0912);
+            fb.setCornerRadius(dp(6));
+            aFps.setBackground(fb);
+            aFps.setVisibility(View.GONE);
+            android.widget.LinearLayout.LayoutParams lfp = new android.widget.LinearLayout.LayoutParams(-2, -2);
+            lfp.setMarginStart(dp(12));
+            subRow.addView(aFps, lfp);
+            android.widget.LinearLayout.LayoutParams lsr = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            lsr.topMargin = dp(4);
+            topCol.addView(subRow, lsr);
+            // oben rechts: Untertitel · Tonspur · Tempo · Bildformat · Rad
+            android.widget.LinearLayout tools = new android.widget.LinearLayout(this);
+            tools.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            FrameLayout.LayoutParams lto = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+            lto.setMargins(0, dp(24), dp(48), 0);
+            osdA.addView(tools, lto);
+            aToolSubs = vodBtn(Ico.CC, mt("subs", "Untertitel"), 0, 46, 22, () -> openMenuDirect(1));
+            aToolAudio = vodBtn(Ico.SPEAKER, mt("audio", "Tonspur"), 0, 46, 22, () -> openMenuDirect(0));
+            aToolSpeed = vodBtn(-1, mt("speed", "Geschwindigkeit"), 0, 46, 0, () -> openMenuDirect(3));
+            aSpeedTxt = text(15, Color.WHITE, true);
+            aSpeedTxt.setText("1,0x");
+            aToolSpeed.addView(aSpeedTxt);
+            aToolFmt = vodBtn(Ico.FRAME, mt("format", "Bildformat"), 0, 46, 22, () -> openMenuDirect(2));
+            android.widget.LinearLayout gear = vodBtn(Ico.GEAR, mt("settingsA", "Einstellungen"), 0, 46, 22, () -> openMenu(-1));
+            for (android.widget.LinearLayout b : new android.widget.LinearLayout[] { aToolSubs, aToolAudio, aToolSpeed, aToolFmt, gear }) {
+                android.widget.LinearLayout.LayoutParams lpb = new android.widget.LinearLayout.LayoutParams(dp(46), dp(46));
+                if (tools.getChildCount() > 0) lpb.setMarginStart(dp(12));
+                tools.addView(b, lpb);
+            }
         }
         aMeta = text(13, 0xFFD6D6DE, false);
         android.widget.LinearLayout.LayoutParams lm = new android.widget.LinearLayout.LayoutParams(-1, -2);
         lm.topMargin = dp(6);
         col.addView(aMeta, lm);
 
-        aBarRow = new android.widget.LinearLayout(this);
-        aBarRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        aBarRow.setGravity(Gravity.CENTER_VERTICAL);
-        aStart = text(11, 0xFFC9C9D3, false);
-        aEnd = text(11, 0xFFC9C9D3, false);
-        android.widget.LinearLayout track = new android.widget.LinearLayout(this);
-        track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        GradientDrawable tr = new GradientDrawable();
-        tr.setColor(0x2EFFFFFF);
-        tr.setCornerRadius(dp(3));
-        track.setBackground(tr);
-        aFill = new View(this);
-        GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFFA855F7, 0xFFE9D5FF });
-        fl.setCornerRadius(dp(3));
-        aFill.setBackground(fl);
-        aRest = new View(this);
-        track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, -1, 0f));
-        track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, -1, 1f));
-        android.widget.LinearLayout.LayoutParams ls = new android.widget.LinearLayout.LayoutParams(dp(52), -2);
-        aBarRow.addView(aStart, ls);
-        aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(0, dp(4), 1f));
-        aEnd.setGravity(Gravity.END);
-        aBarRow.addView(aEnd, new android.widget.LinearLayout.LayoutParams(dp(60), -2));
-        android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
-        lb.topMargin = dp(14);
-        col.addView(aBarRow, lb);
-        aTrack = track;
-        if (!live) {
-            // Zeitleiste mit der Fernbedienung anwählbar (Erays Wunsch 12.12.2026): Hoch aus den Knöpfen → Leiste,
-            // dann Links/Rechts = Stelle wählen, OK = springen. Gewählt: heller Rahmen, dickere weiße Leiste.
+        if (live) {
+            aBarRow = new android.widget.LinearLayout(this);
+            aBarRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            aBarRow.setGravity(Gravity.CENTER_VERTICAL);
+            aStart = text(11, 0xFFC9C9D3, false);
+            aEnd = text(11, 0xFFC9C9D3, false);
+            android.widget.LinearLayout track = new android.widget.LinearLayout(this);
+            track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            GradientDrawable tr = new GradientDrawable();
+            tr.setColor(0x2EFFFFFF);
+            tr.setCornerRadius(dp(3));
+            track.setBackground(tr);
+            aFill = new View(this);
+            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFFA855F7, 0xFFE9D5FF });
+            fl.setCornerRadius(dp(3));
+            aFill.setBackground(fl);
+            aRest = new View(this);
+            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, -1, 0f));
+            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, -1, 1f));
+            android.widget.LinearLayout.LayoutParams ls = new android.widget.LinearLayout.LayoutParams(dp(52), -2);
+            aBarRow.addView(aStart, ls);
+            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(0, dp(4), 1f));
+            aEnd.setGravity(Gravity.END);
+            aBarRow.addView(aEnd, new android.widget.LinearLayout.LayoutParams(dp(60), -2));
+            android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            lb.topMargin = dp(14);
+            col.addView(aBarRow, lb);
+            aTrack = track;
+            if (!live) {
+                // Zeitleiste mit der Fernbedienung anwählbar (Erays Wunsch 12.12.2026): Hoch aus den Knöpfen → Leiste,
+                // dann Links/Rechts = Stelle wählen, OK = springen. Gewählt: heller Rahmen, dickere weiße Leiste.
+                aBarRow.setFocusable(true);
+                aBarRow.setPadding(dp(10), dp(8), dp(10), dp(8));
+                StateListDrawable bst = new StateListDrawable();
+                GradientDrawable bon = new GradientDrawable();
+                bon.setColor(0x26FFFFFF);
+                bon.setCornerRadius(dp(100));
+                bon.setStroke(dp(2), 0xFFC084FC);
+                bst.addState(new int[] { android.R.attr.state_focused }, bon);
+                bst.addState(new int[] {}, new GradientDrawable());
+                aBarRow.setBackground(bst);
+                aBarRow.setOnFocusChangeListener((v, f) -> {
+                    android.view.ViewGroup.LayoutParams tl = aTrack.getLayoutParams();
+                    tl.height = dp(f ? 8 : 4);
+                    aTrack.setLayoutParams(tl);
+                });
+            }
+
+            android.widget.LinearLayout bottom = new android.widget.LinearLayout(this);
+            bottom.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            bottom.setGravity(Gravity.BOTTOM);
+            android.widget.LinearLayout.LayoutParams lbo = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            lbo.topMargin = dp(16);
+            col.addView(bottom, lbo);
+            aRow = new android.widget.LinearLayout(this);
+            aRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            aRow.setGravity(Gravity.CENTER_VERTICAL);
+            bottom.addView(aRow, new android.widget.LinearLayout.LayoutParams(-2, -2));
+            bottom.addView(new View(this), new android.widget.LinearLayout.LayoutParams(0, 1, 1f));
+            aRight = new android.widget.LinearLayout(this);
+            aRight.setOrientation(android.widget.LinearLayout.VERTICAL);
+            aRight.setGravity(Gravity.END);
+            aNextLbl = text(9, 0xFFB9B9C4, true);
+            aNextLbl.setLetterSpacing(0.1f);
+            aNextVal = text(13, 0xFFE8E8EE, true);
+            aNextVal.setMaxWidth(getResources().getDisplayMetrics().widthPixels * 28 / 100);
+            aRight.addView(aNextLbl);
+            aRight.addView(aNextVal);
+            bottom.addView(aRight, new android.widget.LinearLayout.LayoutParams(-2, -2));
+
+            aPause = pillA(Ico.PAUSE, mt("pause", "Pause"), false, () -> {
+                if (player == null) return;
+                if (player.getPlayWhenReady()) player.pause(); else player.play();
+                paintPause();
+                view.showController();
+            });
+            // Filme/Folgen: 10 Sek. zurück · Pause · 10 Sek. vor (Erays Wunsch 11.12.2026: „10 Sek. vor und zurück unten, zum Drücken“)
+            if (!live) addToRow(roundA(Ico.REW10, mt("rew10", "10 Sekunden zurück"), () -> seekNow(-10000)));
+            addToRow(aPause);
+            if (!live) addToRow(roundA(Ico.FWD10, mt("fwd10", "10 Sekunden vor"), () -> seekNow(10000)));
+            // Filme/Folgen: Tonspur, Untertitel und Bildformat direkt als Knöpfe mit aktuellem Wert (Erays Wunsch 12.12.2026)
+            if (!live) {
+                aAudioBtn = pillA(Ico.SPEAKER, mt("audio", "Tonspur"), false, () -> openMenuDirect(0)); addToRow(aAudioBtn);
+                aSubsBtn = pillA(Ico.CC, mt("subs", "Untertitel"), false, () -> openMenuDirect(1)); addToRow(aSubsBtn);
+                aFmtBtn = pillA(Ico.FRAME, mt("format", "Bildformat"), false, () -> openMenuDirect(2)); addToRow(aFmtBtn);
+            }
+            if (live && urls.size() > 1) addToRow(pillA(Ico.LIST, mt("channels", "Senderliste"), false, () -> openList(0)));
+            if (live) { aRecentBtn = pillA(Ico.RECENT, mt("recent", "Zuletzt gesehen"), false, () -> openList(1)); addToRow(aRecentBtn); }
+            if (favOk) { aFavBtn = roundA(Ico.HEART, mt("fav", "Merken"), this::toggleFav); addToRow(aFavBtn); }
+            addToRow(roundA(Ico.GEAR, mt("settingsA", "Einstellungen"), () -> openMenu(-1)));
+        } else {
+            // ---- Filme/Folgen im neuen Aussehen (Erays Entwurf 12.12.2026) ----
+            // Zeitleiste über die ganze Breite mit weißem Punkt; darunter links die Stelle, Mitte Auflösung, rechts die Länge
+            aBarRow = new android.widget.LinearLayout(this);
+            aBarRow.setOrientation(android.widget.LinearLayout.VERTICAL);
+            android.widget.LinearLayout track = new android.widget.LinearLayout(this);
+            track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            track.setGravity(Gravity.CENTER_VERTICAL);
+            aFill = new View(this);
+            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFF9333EA, 0xFFA855F7 });
+            fl.setCornerRadius(dp(4));
+            aFill.setBackground(fl);
+            aKnob = new View(this);
+            GradientDrawable kn = new GradientDrawable();
+            kn.setShape(GradientDrawable.OVAL);
+            kn.setColor(Color.WHITE);
+            kn.setStroke(dp(3), 0x59A855F7);
+            aKnob.setBackground(kn);
+            aRest = new View(this);
+            GradientDrawable rs = new GradientDrawable();
+            rs.setColor(0x38FFFFFF);
+            rs.setCornerRadius(dp(4));
+            aRest.setBackground(rs);
+            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, dp(5), 0f));
+            android.widget.LinearLayout.LayoutParams lk = new android.widget.LinearLayout.LayoutParams(dp(18), dp(18));
+            lk.setMargins(-dp(9), 0, -dp(9), 0);
+            track.addView(aKnob, lk);
+            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, dp(5), 1f));
+            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(-1, dp(24)));
+            FrameLayout times = new FrameLayout(this);
+            aStart = text(14, Color.WHITE, true);
+            aEnd = text(14, Color.WHITE, true);
+            aQ = text(12, 0x8CFFFFFF, true);
+            times.addView(aStart, new FrameLayout.LayoutParams(-2, -2, Gravity.START | Gravity.CENTER_VERTICAL));
+            times.addView(aQ, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+            times.addView(aEnd, new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
+            android.widget.LinearLayout.LayoutParams ltm = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            ltm.topMargin = dp(4);
+            aBarRow.addView(times, ltm);
+            android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            lb.topMargin = dp(14);
+            col.addView(aBarRow, lb);
+            aTrack = track;
+            // Zeitleiste mit der Fernbedienung anwählbar: Rahmen, Punkt größer; Links/Rechts wählt die Stelle, OK springt
             aBarRow.setFocusable(true);
-            aBarRow.setPadding(dp(10), dp(8), dp(10), dp(8));
+            aBarRow.setPadding(dp(10), dp(4), dp(10), dp(4));
             StateListDrawable bst = new StateListDrawable();
             GradientDrawable bon = new GradientDrawable();
-            bon.setColor(0x26FFFFFF);
-            bon.setCornerRadius(dp(100));
+            bon.setColor(0x1FFFFFFF);
+            bon.setCornerRadius(dp(14));
             bon.setStroke(dp(2), 0xFFC084FC);
             bst.addState(new int[] { android.R.attr.state_focused }, bon);
             bst.addState(new int[] {}, new GradientDrawable());
             aBarRow.setBackground(bst);
-            aBarRow.setOnFocusChangeListener((v, f) -> {
-                android.view.ViewGroup.LayoutParams tl = aTrack.getLayoutParams();
-                tl.height = dp(f ? 8 : 4);
-                aTrack.setLayoutParams(tl);
+            aBarRow.setOnFocusChangeListener((v, f) -> { aKnob.setScaleX(f ? 1.35f : 1f); aKnob.setScaleY(f ? 1.35f : 1f); });
+
+            // unten: links Folgen (Serien) und Details · Mitte ⟲10 · Pause · 10⟳ · rechts frei (dort sitzt „Nächste Folge“)
+            aRow = new android.widget.LinearLayout(this);
+            aRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            aRow.setGravity(Gravity.CENTER_VERTICAL);
+            android.widget.LinearLayout left = new android.widget.LinearLayout(this);
+            left.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            android.widget.LinearLayout mid = new android.widget.LinearLayout(this);
+            mid.setGravity(Gravity.CENTER);
+            aRow.addView(left, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
+            aRow.addView(mid, new android.widget.LinearLayout.LayoutParams(-2, -2));
+            aRow.addView(new View(this), new android.widget.LinearLayout.LayoutParams(0, 1, 1f));
+            android.widget.LinearLayout.LayoutParams lro = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            lro.topMargin = dp(14);
+            col.addView(aRow, lro);
+            aRight = new android.widget.LinearLayout(this);   // bei Filmen ohne Inhalt (nur damit paintOsdA nichts anders machen muss)
+            aRight.setVisibility(View.GONE);
+            if (urls.size() > 1) {
+                android.widget.LinearLayout eps = pillA(Ico.LIST, mt("episodes", "Folgen"), false, () -> openList(0));
+                left.addView(eps, new android.widget.LinearLayout.LayoutParams(-2, dp(40)));
+            }
+            android.widget.LinearLayout det = pillA(Ico.INFO, mt("details", "Details"), false, this::openDetails);
+            android.widget.LinearLayout.LayoutParams ldt = new android.widget.LinearLayout.LayoutParams(-2, dp(40));
+            if (left.getChildCount() > 0) ldt.setMarginStart(dp(12));
+            left.addView(det, ldt);
+            android.widget.LinearLayout rew = vodBtn(Ico.REW10, mt("rew10", "10 Sekunden zurück"), 1, 52, 32, () -> seekNow(-10000));
+            aPause = vodBtn(Ico.PAUSE, mt("pause", "Pause"), 2, 70, 28, () -> {
+                if (player == null) return;
+                if (player.getPlayWhenReady()) player.pause(); else player.play();
+                paintPause();
+                view.showController();
             });
-        }
+            android.widget.LinearLayout fwd = vodBtn(Ico.FWD10, mt("fwd10", "10 Sekunden vor"), 1, 52, 32, () -> seekNow(10000));
+            android.widget.LinearLayout.LayoutParams lmr = new android.widget.LinearLayout.LayoutParams(dp(52), dp(52));
+            mid.addView(rew, lmr);
+            android.widget.LinearLayout.LayoutParams lmp = new android.widget.LinearLayout.LayoutParams(dp(70), dp(70));
+            lmp.setMargins(dp(30), 0, dp(30), 0);
+            mid.addView(aPause, lmp);
+            mid.addView(fwd, new android.widget.LinearLayout.LayoutParams(dp(52), dp(52)));
 
-        android.widget.LinearLayout bottom = new android.widget.LinearLayout(this);
-        bottom.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        bottom.setGravity(Gravity.BOTTOM);
-        android.widget.LinearLayout.LayoutParams lbo = new android.widget.LinearLayout.LayoutParams(-1, -2);
-        lbo.topMargin = dp(16);
-        col.addView(bottom, lbo);
-        aRow = new android.widget.LinearLayout(this);
-        aRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        aRow.setGravity(Gravity.CENTER_VERTICAL);
-        bottom.addView(aRow, new android.widget.LinearLayout.LayoutParams(-2, -2));
-        bottom.addView(new View(this), new android.widget.LinearLayout.LayoutParams(0, 1, 1f));
-        aRight = new android.widget.LinearLayout(this);
-        aRight.setOrientation(android.widget.LinearLayout.VERTICAL);
-        aRight.setGravity(Gravity.END);
-        aNextLbl = text(9, 0xFFB9B9C4, true);
-        aNextLbl.setLetterSpacing(0.1f);
-        aNextVal = text(13, 0xFFE8E8EE, true);
-        aNextVal.setMaxWidth(getResources().getDisplayMetrics().widthPixels * 28 / 100);
-        aRight.addView(aNextLbl);
-        aRight.addView(aNextVal);
-        bottom.addView(aRight, new android.widget.LinearLayout.LayoutParams(-2, -2));
-
-        aPause = pillA(Ico.PAUSE, mt("pause", "Pause"), false, () -> {
-            if (player == null) return;
-            if (player.getPlayWhenReady()) player.pause(); else player.play();
-            paintPause();
-            view.showController();
-        });
-        // Filme/Folgen: 10 Sek. zurück · Pause · 10 Sek. vor (Erays Wunsch 11.12.2026: „10 Sek. vor und zurück unten, zum Drücken“)
-        if (!live) addToRow(roundA(Ico.REW10, mt("rew10", "10 Sekunden zurück"), () -> seekNow(-10000)));
-        addToRow(aPause);
-        if (!live) addToRow(roundA(Ico.FWD10, mt("fwd10", "10 Sekunden vor"), () -> seekNow(10000)));
-        // Filme/Folgen: Tonspur, Untertitel und Bildformat direkt als Knöpfe mit aktuellem Wert (Erays Wunsch 12.12.2026)
-        if (!live) {
-            aAudioBtn = pillA(Ico.SPEAKER, mt("audio", "Tonspur"), false, () -> openMenuDirect(0)); addToRow(aAudioBtn);
-            aSubsBtn = pillA(Ico.CC, mt("subs", "Untertitel"), false, () -> openMenuDirect(1)); addToRow(aSubsBtn);
-            aFmtBtn = pillA(Ico.FRAME, mt("format", "Bildformat"), false, () -> openMenuDirect(2)); addToRow(aFmtBtn);
+            // „Nächste Folge“ unten rechts – liegt auf der Grundebene, damit es kurz vor Ende auch ohne Bedienung sichtbar ist
+            if (urls.size() > 1) {
+                aNextFab = vodBtn(Ico.SKIP, mt("nextEp", "Nächste Folge"), 2, 60, 22, this::playNextEp);
+                aFabTxt = text(16, Color.WHITE, true);
+                aFabTxt.setVisibility(View.GONE);
+                android.widget.LinearLayout.LayoutParams lft = new android.widget.LinearLayout.LayoutParams(-2, -2);
+                lft.setMarginStart(dp(10));
+                aNextFab.addView(aFabTxt, lft);
+                aNextFab.setVisibility(View.GONE);
+                FrameLayout.LayoutParams lnf = new FrameLayout.LayoutParams(-2, dp(60), Gravity.BOTTOM | Gravity.END);
+                lnf.setMargins(0, 0, dp(48), dp(36));
+                root.addView(aNextFab, lnf);
+            }
+            handler.postDelayed(vodTick, 1000);
         }
-        if (live && urls.size() > 1) addToRow(pillA(Ico.LIST, mt("channels", "Senderliste"), false, () -> openList(0)));
-        if (live) { aRecentBtn = pillA(Ico.RECENT, mt("recent", "Zuletzt gesehen"), false, () -> openList(1)); addToRow(aRecentBtn); }
-        if (favOk) { aFavBtn = roundA(Ico.HEART, mt("fav", "Merken"), this::toggleFav); addToRow(aFavBtn); }
-        addToRow(roundA(Ico.GEAR, mt("settingsA", "Einstellungen"), () -> openMenu(-1)));
         root.addView(osdA, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    /* Knöpfe im neuen Film-/Folgen-Player: style 0 = abgerundetes Quadrat mit lila Rand (oben rechts),
+       1 = rund ohne Hintergrund (⟲10, 10⟳), 2 = rund mit lila Ring (Pause, Nächste Folge). Gewählt: weiß. */
+    private android.widget.LinearLayout vodBtn(int ico, String label, int style, int sizeDp, int iconDp, final Runnable onClick) {
+        final android.widget.LinearLayout b = new android.widget.LinearLayout(this);
+        b.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        b.setGravity(Gravity.CENTER);
+        b.setFocusable(true);
+        b.setClickable(true);
+        b.setContentDescription(label);
+        StateListDrawable st = new StateListDrawable();
+        GradientDrawable on = new GradientDrawable();
+        on.setColor(Color.WHITE);
+        on.setCornerRadius(style == 0 ? dp(14) : dp(100));
+        on.setStroke(dp(3), 0xFFC084FC);
+        GradientDrawable off = new GradientDrawable();
+        off.setCornerRadius(style == 0 ? dp(14) : dp(100));
+        if (style == 0) { off.setColor(0x8C100D1C); off.setStroke(dp(1), 0x61C4A7FF); }
+        else if (style == 2) { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
+        else off.setColor(0x00000000);
+        st.addState(new int[] { android.R.attr.state_focused }, on);
+        st.addState(new int[] { android.R.attr.state_pressed }, on);
+        st.addState(new int[] {}, off);
+        b.setBackground(st);
+        final Ico ic = ico >= 0 ? new Ico(this, ico) : null;
+        if (ic != null) b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)));
+        if (style == 2 && ico == Ico.SKIP) b.setPadding(dp(19), 0, dp(19), 0);
+        b.setOnFocusChangeListener((v, f) -> {
+            int c = f ? 0xFF120F1A : Color.WHITE;
+            if (ic != null) ic.setColor(c);
+            for (int i = 0; i < b.getChildCount(); i++) if (b.getChildAt(i) instanceof TextView) ((TextView) b.getChildAt(i)).setTextColor(c);
+        });
+        b.setOnClickListener(v -> onClick.run());
+        if (ico == Ico.PAUSE || ico == Ico.PLAY) { aPauseIco = ic; aPauseTxt = null; }
+        return b;
+    }
+
+    /* Details zum Film bzw. zur Folge (Erays Entwurf 12.12.2026): im Fenster rechts – Titel, Jahr · Genre · Bewertung,
+       Inhalt, Regie, Darsteller. Die Daten gibt die App mit (head, se, meta, plot, director, cast). */
+    private void openDetails() {
+        if (player == null || listLayer == null) return;
+        view.hideController();
+        listPanel.removeAllViews();
+        int i = player.getCurrentMediaItemIndex();
+        JSONObject o = itemsArr != null ? itemsArr.optJSONObject(i) : null;
+        String head = o != null ? o.optString("head", "") : "";
+        listPanel.addView(menuHead(head.length() > 0 ? head : (i < titles.size() ? titles.get(i) : "")));
+        if (o != null) {
+            String ep = o.optString("ep", ""), se = o.optString("se", "");
+            if (ep.length() > 0 || se.length() > 0) detailText((se.length() > 0 ? se + (ep.length() > 0 ? " · " : "") : "") + ep, 18, Color.WHITE, true);
+            String meta = o.optString("meta", "");
+            if (meta.length() > 0) detailText(meta, 13, 0xB3FFFFFF, false);
+            String plot = o.optString("plot", "");
+            if (plot.length() > 0) detailText(plot, 14, 0xD9FFFFFF, false);
+            String dir = o.optString("director", "");
+            if (dir.length() > 0) detailText(mt("director", "Regie") + ": " + dir, 13, 0xCCFFFFFF, false);
+            String cast = o.optString("cast", "");
+            if (cast.length() > 0) {
+                detailText(mt("cast", "Darsteller").toUpperCase(appLocale), 11, 0xFFC4B5FD, true);
+                detailText(cast, 14, Color.WHITE, false);
+            }
+            if (plot.length() == 0 && cast.length() == 0 && meta.length() == 0) detailText(mt("noDetails", "Keine weiteren Angaben vom Anbieter."), 13, 0xB3FFFFFF, false);
+        }
+        View close = menuRow(mt("close", "Schließen"), null, true, null, () -> { closeList(); if (view != null) view.showController(); });
+        listPanel.addView(close);
+        int w = getResources().getDisplayMetrics().widthPixels;
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w * 36 / 100, -2, Gravity.END | Gravity.CENTER_VERTICAL);
+        lp.setMargins(0, dp(28), dp(40), dp(28));
+        listScroll.setLayoutParams(lp);
+        listLayer.setVisibility(View.VISIBLE);
+        listLayer.bringToFront();
+        listFocus = close;
+        close.requestFocus();
+        focusPanelSoon();
+    }
+    private void detailText(String t, int sp, int color, boolean bold) {
+        TextView v = text(sp, color, bold);
+        v.setText(t);
+        v.setSingleLine(false);
+        v.setLineSpacing(0, 1.15f);
+        android.widget.LinearLayout.LayoutParams l = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        l.setMargins(dp(16), dp(8), dp(16), 0);
+        listPanel.addView(v, l);
+    }
+
+    /* Nächste Folge: sofort (Knopf) */
+    private void playNextEp() {
+        fabReset();
+        if (player != null && player.hasNextMediaItem()) { player.seekToNextMediaItem(); player.play(); }
+    }
+    private void fabReset() {
+        fabBig = false; fabLeft = -1; fabNo = false;
+        paintFab();
+    }
+    private void paintFab() {
+        if (aNextFab == null) return;
+        boolean has = player != null && player.hasNextMediaItem();
+        boolean show = has && (osd || fabBig);
+        aNextFab.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (!show) return;
+        String nx = "";
+        if (player != null) {
+            int ni = player.getCurrentMediaItemIndex() + 1;
+            JSONObject o = itemsArr != null ? itemsArr.optJSONObject(ni) : null;
+            if (o != null) nx = o.optString("se", "");
+        }
+        if (fabBig) {
+            aFabTxt.setText((fabLeft >= 0 ? mt("nextIn", "Nächste Folge in {0}").replace("{0}", String.valueOf(fabLeft)) : mt("nextEp", "Nächste Folge")) + (nx.length() > 0 ? " · " + nx : ""));
+            aFabTxt.setVisibility(View.VISIBLE);
+        } else {
+            aFabTxt.setVisibility(View.GONE);
+        }
+        if (fabBgBig != fabBig) { fabBgBig = fabBig; aNextFab.setBackground(fabBg(fabBig)); }
+        aNextFab.bringToFront();
+    }
+    /* Film/Folge: jede Sekunde – kurz vor Ende „Nächste Folge“ groß mit Countdown (10 Sek.), dann weiter */
+    private final Runnable vodTick = new Runnable() {
+        @Override
+        public void run() {
+            if (isFinishing() || live) return;
+            try {
+                if (player != null && aNextFab != null && player.hasNextMediaItem()) {
+                    long d = player.getDuration(), pos = player.getCurrentPosition();
+                    if (d != C.TIME_UNSET && d > 0) {
+                        long rem = (d - pos) / 1000;
+                        if (rem > 45) { if (fabBig || fabNo) { fabBig = false; fabNo = false; fabLeft = -1; restoreFabBg(); } }
+                        else if (rem <= 40 && !fabBig && !fabNo) {
+                            fabBig = true;
+                            boolean auto = getIntent().getBooleanExtra("autoNext", true);
+                            fabLeft = auto ? 10 : -1;
+                            if (!osd) aNextFab.post(() -> aNextFab.requestFocus());
+                        } else if (fabBig && fabLeft > 0 && player.getPlayWhenReady()) {
+                            fabLeft--;
+                            if (fabLeft == 0) { playNextEp(); restoreFabBg(); }
+                        }
+                    }
+                }
+                paintFab();
+            } catch (Throwable ignored) { }
+            handler.postDelayed(this, 1000);
+        }
+    };
+    private boolean fabBgBig = false;
+    private void restoreFabBg() { paintFab(); }
+    /* klein: lila Ring; groß (kurz vor Ende): lila gefüllt; gewählt jeweils weiß */
+    private StateListDrawable fabBg(boolean big) {
+        StateListDrawable st = new StateListDrawable();
+        GradientDrawable on = new GradientDrawable(); on.setColor(Color.WHITE); on.setCornerRadius(dp(100)); on.setStroke(dp(3), 0xFFC084FC);
+        GradientDrawable off = new GradientDrawable(); off.setCornerRadius(dp(100));
+        if (big) { off.setColor(0xFF9333EA); off.setStroke(dp(3), 0x73C484FC); } else { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
+        st.addState(new int[] { android.R.attr.state_focused }, on);
+        st.addState(new int[] { android.R.attr.state_pressed }, on);
+        st.addState(new int[] {}, off);
+        return st;
     }
 
     private android.widget.LinearLayout roundA(int ico, String label, Runnable onClick) {
@@ -1135,7 +1459,17 @@ public class PlayerActivity extends Activity {
             aKick.setTextColor(0xFFC9C9D3);
             aKick.setText((urls.size() > 1 ? mt("series", "Serie") : mt("film", "Film")).toUpperCase(appLocale));
             aKick.setVisibility(View.VISIBLE);
-            aTitle.setText(name);
+            // Titel groß (Serie bzw. Film), darunter „S3 E1 · Name der Folge“ (Erays Entwurf 12.12.2026)
+            JSONObject io = itemsArr != null ? itemsArr.optJSONObject(i) : null;
+            String head = io != null ? io.optString("head", "") : "";
+            aTitle.setText(head.length() > 0 ? head : name);
+            if (aSub != null) {
+                String se = io != null ? io.optString("se", "") : "", ep = io != null ? io.optString("ep", "") : "";
+                String sub = se + (ep.length() > 0 ? (se.length() > 0 ? "  ·  " : "") + ep : "");
+                aSub.setText(sub);
+                aSub.setVisibility(sub.length() > 0 ? View.VISIBLE : View.GONE);
+            }
+            if (aSpeedTxt != null && player != null) aSpeedTxt.setText(String.valueOf(player.getPlaybackParameters().speed).replace(".", ",") + "x");
             aMeta.setVisibility(View.GONE);
             aRight.setVisibility(View.GONE);
             aLogoBox.setVisibility(View.GONE);
@@ -1171,7 +1505,9 @@ public class PlayerActivity extends Activity {
         closeMenu();
         if (view != null) view.showController();
         paintSetBtns();
-        android.widget.LinearLayout b = kind == 0 ? aAudioBtn : kind == 1 ? aSubsBtn : aFmtBtn;
+        android.widget.LinearLayout b = kind == 0 ? (aToolAudio != null ? aToolAudio : aAudioBtn) : kind == 1 ? (aToolSubs != null ? aToolSubs : aSubsBtn)
+            : kind == 3 ? aToolSpeed : (aToolFmt != null ? aToolFmt : aFmtBtn);
+        if (aSpeedTxt != null && player != null) aSpeedTxt.setText(String.valueOf(player.getPlaybackParameters().speed).replace(".", ",") + "x");
         if (b != null && b.getVisibility() == View.VISIBLE) b.requestFocus();
     }
 
@@ -1181,7 +1517,15 @@ public class PlayerActivity extends Activity {
         if (d == C.TIME_UNSET || d <= 0) { aBarRow.setVisibility(View.INVISIBLE); return; }
         aBarRow.setVisibility(View.VISIBLE);
         aStart.setText(clockTime(pos));
-        aEnd.setText("−" + clockTime(d - pos));
+        // neues Aussehen: rechts die ganze Länge, in der Mitte die Auflösung
+        aEnd.setText(aQ != null ? clockTime(d) : "−" + clockTime(d - pos));
+        if (aQ != null) {
+            Format vf = player.getVideoFormat();
+            if (vf != null && vf.height > 0) {
+                int hh = vf.height;
+                aQ.setText((hh >= 2000 ? "4K" : hh >= 1400 ? "1440p" : hh >= 1000 ? "1080p" : hh >= 700 ? "720p" : hh + "p") + "  ·  " + vf.width + "×" + hh);
+            } else aQ.setText("");
+        }
         setBarA(pos / (float) d);
     }
 
@@ -1213,7 +1557,7 @@ public class PlayerActivity extends Activity {
         view.hideController();
         listPanel.removeAllViews();
         int cur = player.getCurrentMediaItemIndex();
-        listPanel.addView(menuHead(kind == 0 ? mt("channels", "Senderliste") : mt("recent", "Zuletzt gesehen")));
+        listPanel.addView(menuHead(kind == 0 ? (live ? mt("channels", "Senderliste") : mt("episodes", "Folgen")) : mt("recent", "Zuletzt gesehen")));
         List<Integer> idx = new ArrayList<>();
         if (kind == 0) { for (int i = 0; i < urls.size(); i++) idx.add(i); }
         else { idx.add(cur); for (Integer r : recentIdx) if (r != cur && !idx.contains(r) && idx.size() < 5) idx.add(r); }
@@ -1976,9 +2320,14 @@ public class PlayerActivity extends Activity {
                         techAt = now;
                     }
                     if (fps.isEmpty() && f.frameRate > 0) fps = "  ·  " + Math.round(f.frameRate) + " fps";
-                    aTech.setText(q + "  ·  " + f.width + "×" + hh + fps);
-                    aTech.setVisibility(View.VISIBLE);
-                    aTech.bringToFront();
+                    if (!live) {
+                        // Film/Folge: fps oben neben „S3 E1“, die Auflösung steht unten (paintBar)
+                        if (aFps != null) { aFps.setText(fps.replace("  ·  ", "")); aFps.setVisibility(fps.length() > 0 ? View.VISIBLE : View.GONE); }
+                    } else {
+                        aTech.setText(q + "  ·  " + f.width + "×" + hh + fps);
+                        aTech.setVisibility(View.VISIBLE);
+                        aTech.bringToFront();
+                    }
                 }
             } catch (Throwable ignored) { }
             handler.postDelayed(this, 1000);
@@ -2122,6 +2471,8 @@ public class PlayerActivity extends Activity {
             if (k == KeyEvent.KEYCODE_CHANNEL_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
             if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
         } else {
+            // „Nächste Folge“ groß (kurz vor Ende): OK startet sie gleich – auch ohne offene Bedienung
+            if (fabBig && aNextFab != null && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) && (!controls || aNextFab.hasFocus())) { playNextEp(); return true; }
             if (k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) { seekNow(30000); return true; }
             if (k == KeyEvent.KEYCODE_MEDIA_REWIND) { seekNow(-15000); return true; }
             if (scrubTo >= 0) {
@@ -2144,6 +2495,7 @@ public class PlayerActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (scrubTo >= 0) { cancelScrub(); return; }
+        if (fabBig && !listOpen() && !menuOpen()) { fabBig = false; fabNo = true; fabLeft = -1; paintFab(); return; }   // „Nächste Folge“ ausblenden
         if (listOpen()) { closeList(); if (view != null) view.showController(); return; }
         if (menuOpen()) {
             if (menuDirect) { backToSetBtn(menuSubKind); return; }

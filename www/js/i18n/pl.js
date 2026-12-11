@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["pl"] = {
   "OK drücken für Vollbild": "Naciśnij OK, aby włączyć pełny ekran",
   "Noch einmal antippen für Vollbild": "Dotknij ponownie, aby włączyć pełny ekran",
   "Folgen": "Odcinki",
-  "Nächste Folge in {0}": "Następny odcinek za {0}"
+  "Nächste Folge in {0}": "Następny odcinek za {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Brak dalszych informacji od dostawcy."
 };

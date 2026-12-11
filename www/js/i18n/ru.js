@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["ru"] = {
   "OK drücken für Vollbild": "Нажмите OK для полноэкранного режима",
   "Noch einmal antippen für Vollbild": "Коснитесь ещё раз для полноэкранного режима",
   "Folgen": "Серии",
-  "Nächste Folge in {0}": "Следующая серия через {0}"
+  "Nächste Folge in {0}": "Следующая серия через {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Других данных от провайдера нет."
 };

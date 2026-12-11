@@ -8924,6 +8924,19 @@
         var title = it.kind === 'episode' ? (it.seriesName ? it.seriesName + ' · ' : '') + 'S' + it.season + ' E' + it.num + ' – ' + it.name
           : (live && it.num ? it.num + '   ' : '') + it.name;
         var o = { url: s.url, alt: s.alt || '', title: title, num: live && it.num != null && it.num !== '' ? String(Number(it.num)) : '' };
+        // Film/Folge im neuen Aussehen (1.15.19): Titel, „S3 E1“, Name der Folge und Angaben für „Details“
+        if (!live) {
+          var isE = it.kind === 'episode';
+          o.head = isE ? (it.seriesName || it.name || '') : (it.name || '');
+          o.se = isE ? 'S' + (it.season || 1) + ' E' + it.num : '';
+          o.ep = isE && it.name && it.name !== it.seriesName && !/^(folge|episode)\s*\d+$/i.test(it.name) ? it.name : '';
+          if (isE) o.name = 'E' + it.num + (o.ep ? ' · ' + o.ep : '');
+          var meta = [it.year ? String(it.year).slice(0, 4) : '', it.genre || '', it.rating ? '★ ' + String(it.rating).replace('.', ',') : ''].filter(Boolean).join(' · ');
+          if (meta) o.meta = meta;
+          if (it.plot) o.plot = String(it.plot).slice(0, 1200);
+          if (it.director) o.director = String(it.director).slice(0, 200);
+          if (it.cast) o.cast = String(it.cast).slice(0, 400);
+        }
         // Sender-Banner im TV-Player: Name, Logo und – soweit schon geladen – laufende und nächste Sendung
         if (live) {
           o.name = it.name || '';
@@ -8982,6 +8995,8 @@
           // Bedienung im Stil A (1.15.12)
           pause: T('Pause'), play: T('Abspielen'), channels: T('Senderliste'), recent: T('Zuletzt gesehen'), settingsA: T('Einstellungen'),
           rew10: T('10 Sekunden zurück'), fwd10: T('10 Sekunden vor'), seekOk: T('OK = springen · Zurück = abbrechen'),
+          episodes: T('Folgen'), details: T('Details'), nextEp: T('Nächste Folge'), nextIn: T('Nächste Folge in {0}'),
+          director: T('Regie'), cast: T('Darsteller'), close: T('Schließen'), noDetails: T('Keine weiteren Angaben vom Anbieter.'),
           nextUp: T('Als Nächstes'), film: T('Film'), series: T('Serie'), now: T('Jetzt'), left: T('noch {0} Min.'),
           // „Zuletzt gesehen“ im TV-Player: Stellen der zuletzt geschauten Sender in der mitgegebenen Liste
           recentIdx: live ? Recent.list().map(function (r) { for (var q = 0; q < list.length; q++) if (String(list[q].id) === String(r.id)) return q; return -1; }).filter(function (q) { return q >= 0; }).slice(0, 6) : [],

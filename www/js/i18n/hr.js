@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["hr"] = {
   "OK drücken für Vollbild": "Pritisni OK za cijeli zaslon",
   "Noch einmal antippen für Vollbild": "Dodirni ponovno za cijeli zaslon",
   "Folgen": "Epizode",
-  "Nächste Folge in {0}": "Sljedeća epizoda za {0}"
+  "Nächste Folge in {0}": "Sljedeća epizoda za {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Pružatelj nema daljnjih podataka."
 };

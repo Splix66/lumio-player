@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["it"] = {
   "OK drücken für Vollbild": "Premi OK per lo schermo intero",
   "Noch einmal antippen für Vollbild": "Tocca di nuovo per lo schermo intero",
   "Folgen": "Episodi",
-  "Nächste Folge in {0}": "Prossimo episodio tra {0}"
+  "Nächste Folge in {0}": "Prossimo episodio tra {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Nessun altro dettaglio dal fornitore."
 };

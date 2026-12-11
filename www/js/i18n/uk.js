@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["uk"] = {
   "OK drücken für Vollbild": "Натисніть OK для повного екрана",
   "Noch einmal antippen für Vollbild": "Торкніться ще раз для повного екрана",
   "Folgen": "Серії",
-  "Nächste Folge in {0}": "Наступна серія через {0}"
+  "Nächste Folge in {0}": "Наступна серія через {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Інших даних від провайдера немає."
 };

@@ -1125,5 +1125,6 @@ window.LUMIO_I18N["el"] = {
   "OK drücken für Vollbild": "Πάτα OK για πλήρη οθόνη",
   "Noch einmal antippen für Vollbild": "Πάτα ξανά για πλήρη οθόνη",
   "Folgen": "Επεισόδια",
-  "Nächste Folge in {0}": "Επόμενο επεισόδιο σε {0}"
+  "Nächste Folge in {0}": "Επόμενο επεισόδιο σε {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Δεν υπάρχουν άλλες πληροφορίες από τον πάροχο."
 };
