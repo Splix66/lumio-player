@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Italienisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["it"] = {
+  "Altersfreigabe": "Classificazione",
+  "Tonsprachen": "Lingue audio",
+  "Regie": "Regia",
+  "Darsteller": "Cast",
+  "Telvo beenden?": "Uscire da Telvo?",
+  "Bis zum nächsten Mal!": "Alla prossima!",
   "Alle {0}": "Tutti ({0})",
   "Filme anzeigen": "Mostra film",
   "Serien anzeigen": "Mostra serie",

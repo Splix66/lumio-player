@@ -731,3 +731,42 @@ body::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 
 /* gewählter Menüpunkt: ruhige Glas-Fläche wie in der Leiste der App (vorher je Punkt eine andere Farbe) */
 .nav a[aria-current="page"], .nav a[aria-current="page"]:hover { background: rgba(255, 255, 255, .24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); color: #fff; }
 .nav a[aria-current="page"] .i { color: #fff; }
+
+/* ==========================================================
+   Neuer Stil wie die App 1.15.15 (Erays Wunsch 11.12.2026): kein lila Leuchten, ruhige Flächen,
+   gewählter Reiter = helle Glas-Pille wie in der Leiste der App, Fokus = klarer heller Rand.
+   ========================================================== */
+button.primary, a.btn, button.primary:hover, a.btn:hover { box-shadow: none; transform: none; }
+button.primary, a.btn { background: #7c4ff0; }
+button.primary:hover, a.btn:hover { background: #8a60f3; }
+button.ghost:hover, .devices button:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); transform: none; }
+input:focus, select:focus, textarea:focus { border-color: rgba(255, 255, 255, .55); box-shadow: none; }
+:focus-visible { outline: 2px solid rgba(255, 255, 255, .8); outline-offset: 2px; }
+.lang-menu button[aria-checked="true"], .seg button[aria-selected="true"], .nav button[aria-selected="true"] {
+  background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .26); color: #fff; }
+.nav button[aria-selected="true"] .i { color: #fff; }
+#toast { box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.pill { color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.steps li::before { box-shadow: none; }
+.faq details[open] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.pl.is-editing, .pl.is-mine { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); }
+.tv-tiles .t1 { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+.keys span { background: rgba(255, 255, 255, .08); }
+.pv-chips b.on, .pv-cap .i.on { background: rgba(255, 255, 255, .22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid rgba(255, 255, 255, .8); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+/* Name „TelvoPlayer“ als ein Wort, „Player“ in Hell-Lila (Erays Wahl 2, 11.12.2026) */
+.brand { font-size: 1.5rem; gap: .6rem; }
+.brand span:nth-child(2) { font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.brand span:last-child { font-weight: 500; color: #c9b8fb; margin-left: -.55rem; letter-spacing: -.01em; }
+.foot-brand .brand { font-size: 1.25rem; }
+
+/* Hintergrund genau wie in der App 1.15.15 (Erays Wunsch 11.12.2026): lila Schein oben links, leicht blau unten rechts */
+html, body { background: #15141f; }
+body::before { background: radial-gradient(70% 90% at 0% 0%, rgba(139, 92, 246, .24), transparent 62%), radial-gradient(60% 80% at 100% 100%, rgba(79, 157, 255, .13), transparent 60%); }
+
+/* Eine Seite (Erays Wunsch 11.12.2026): Bereiche untereinander mit ruhigem Abstand und feiner Trennlinie */
+#viewMain, #viewDl, #viewHelp { margin-top: 5.5rem; padding-top: 4rem; border-top: 1px solid rgba(255, 255, 255, .07); scroll-margin-top: 4.5rem; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -71,6 +71,7 @@
       });
     }
     for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    if ((tag === 'input' || tag === 'textarea') && typeof TvType !== 'undefined' && TvType) TvType.lock(el);
     return el;
   }
   function add(el, c) {
@@ -688,6 +689,48 @@
      Alle liefern dieselbe Struktur, damit die Oberfläche
      nicht wissen muss, woher die Daten kommen.
      ========================================================== */
+  /* Zusatzangaben der Anbieter (Erays Wunsch 11.12.2026): Altersfreigabe, Land, Bildqualität, Tonsprachen, Staffel-Infos.
+     Jeder Anbieter liefert anders – alles ist optional, Unbekanntes bleibt weg. */
+  var LANG3 = { ger: 'DE', deu: 'DE', de: 'DE', eng: 'EN', en: 'EN', tur: 'TR', tr: 'TR', fre: 'FR', fra: 'FR', fr: 'FR', spa: 'ES', es: 'ES', ita: 'IT', it: 'IT',
+    pol: 'PL', pl: 'PL', rus: 'RU', ru: 'RU', ukr: 'UK', uk: 'UK', ara: 'AR', ar: 'AR', gre: 'EL', ell: 'EL', rum: 'RO', ron: 'RO', hrv: 'HR', kur: 'KU', dut: 'NL', nld: 'NL', por: 'PT', jpn: 'JA', kor: 'KO', chi: 'ZH', zho: 'ZH' };
+  function fskOf(i) {
+    var v = String((i && (i.age || i.mpaa_rating || i.certification)) || '').trim();
+    if (!v || /^(0|n\/?a|none|null|-)$/i.test(v)) return '';
+    var m = /^(?:fsk\s*)?(\d{1,2})\+?$/i.exec(v);
+    return m ? 'FSK ' + Number(m[1]) : v.slice(0, 8);
+  }
+  function countryOf(c) {
+    var l = String(c || '').split(/\s*[,\/|]\s*/).filter(Boolean);
+    return l.slice(0, 2).join(', ').slice(0, 40);
+  }
+  function qualityOf(v, name) {
+    var w = Number(v && v.width) || 0, hgt = Number(v && v.height) || 0;
+    if (w >= 3200 || hgt >= 1800) return '4K';
+    if (w >= 1200 || hgt >= 700) return 'HD';
+    if (w || hgt) return 'SD';
+    var n = String(name || '');
+    return /(^|[^a-z0-9])(4k|uhd|2160p?)($|[^a-z0-9])/i.test(n) ? '4K' : /(^|[^a-z0-9])(fhd|1080p?|hd|720p?)($|[^a-z0-9])/i.test(n) ? 'HD' : '';
+  }
+  function langsOf(a) {
+    var list = Array.isArray(a) ? a : a ? [a] : [], out = [];
+    list.forEach(function (x) {
+      var t = x && (x.tags && (x.tags.language || x.tags.LANGUAGE) || x.language || x.lang);
+      var c = LANG3[String(t || '').toLowerCase().trim()];
+      if (c && out.indexOf(c) < 0) out.push(c);
+    });
+    return out;
+  }
+  function dateOf(v) {
+    if (!v) return '';
+    var t = /^\d{9,}$/.test(String(v)) ? new Date(Number(v) * 1000) : new Date(String(v).replace(' ', 'T'));
+    return isNaN(t.getTime()) || t.getFullYear() < 1900 ? '' : t.toISOString().slice(0, 10);
+  }
+  function seasonMeta(list, num) {
+    var s = null;
+    (Array.isArray(list) ? list : []).forEach(function (x) { if (x && String(x.season_number) === String(num)) s = x; });
+    if (!s) return {};
+    return { name: s.name || '', plot: s.overview || '', cover: s.cover_big || s.cover || '', aired: dateOf(s.air_date) };
+  }
   function XtreamProvider(p) {
     var base = normalizeServer(p.server);
     var user = encodeURIComponent(p.username), pass = encodeURIComponent(p.password);
@@ -752,7 +795,17 @@
       var d = new Date((e.start + off) * 1000), two = function (n) { return n < 10 ? '0' + n : '' + n; };
       return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate()) + ':' + two(d.getUTCHours()) + '-' + two(d.getUTCMinutes());
     }
+    // Erwachsenen-Kennzeichen des Anbieters (is_adult) je Kategorie merken – sicherer als nur am Namen (11.12.2026)
+    var adultKey = 'adultcats.' + (p.id || 'x'), adultCats = Store.get(adultKey, {}), adultDirty = false;
+    function noteAdult(kind, s) {
+      if (String(s.is_adult) !== '1') return false;
+      var k = kind + ':' + String(s.category_id);
+      if (!adultCats[k]) { adultCats[k] = 1; adultDirty = true; }
+      return true;
+    }
+    function saveAdult() { if (adultDirty) { adultDirty = false; Store.set(adultKey, adultCats); } }
     function mapItem(kind, s) {
+      noteAdult(kind, s);
       // tv_archive = 1: der Anbieter zeichnet auf (Catch-up), tv_archive_duration = wie viele Tage zurück
       if (kind === 'live') return { kind: 'live', id: String(s.stream_id), name: s.name || T('Kanal'), logo: s.stream_icon, num: s.num, catId: String(s.category_id),
         archive: String(s.tv_archive) === '1' ? Math.max(1, Math.min(30, Number(s.tv_archive_duration) || 1)) : 0,
@@ -785,7 +838,7 @@
       },
       categories: function (kind) {
         return api(ACTIONS[kind][0]).then(function (list) {
-          return asList(list).map(function (c) { return { id: String(c.category_id), name: c.category_name || T('Ohne Name') }; });
+          return asList(list).map(function (c) { var id = String(c.category_id); return { id: id, name: c.category_name || T('Ohne Name'), adult: adultCats[kind + ':' + id] ? 1 : undefined }; });
         });
       },
       /* Listen werden nur einmal geladen und umgewandelt. Liegt die Gesamtliste schon vor,
@@ -796,6 +849,7 @@
         var whole = lists[kind + '|__all'];
         function net() {
           return api(ACTIONS[kind][1], all ? '' : '&category_id=' + encodeURIComponent(catId), true).then(function (list) {
+            setTimeout(saveAdult, 0);
             return asList(list).map(function (s) { return mapItem(kind, s); });
           });
         }
@@ -823,7 +877,8 @@
             poster: i.movie_image || i.cover_big || item.logo,
             backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path,
             trailer: i.youtube_trailer || i.trailer,
-            ext: md.container_extension || item.ext
+            ext: md.container_extension || item.ext,
+            fsk: fskOf(i), country: countryOf(i.country), quality: qualityOf(i.video, item.name), langs: langsOf(i.audio)
           };
         });
       },
@@ -838,14 +893,16 @@
             Object.keys(eps).forEach(function (k) { groups[k] = eps[k]; });
           }
           var seasons = Object.keys(groups).sort(function (a, b) { return Number(a) - Number(b); }).map(function (k) {
+            var sm = seasonMeta(d && d.seasons, k);
             return {
-              num: Number(k),
+              num: Number(k), title: sm.name, plot: sm.plot, cover: sm.cover, aired: sm.aired,
               episodes: (groups[k] || []).map(function (e) {
                 var ei = (e.info && typeof e.info === 'object' && !Array.isArray(e.info)) ? e.info : {};
                 return {
                   kind: 'episode', id: String(e.id), num: Number(e.episode_num) || 0, season: Number(k),
                   name: cleanEpName(e.title, item.name, Number(e.episode_num) || 0), ext: e.container_extension || 'mp4',
                   plot: epPlot(e), duration: ei.duration_secs || ei.duration, seriesId: item.id, seriesName: item.name, logo: ei.movie_image || item.logo,
+                  aired: dateOf(ei.releasedate || ei.release_date || ei.air_date || e.added), quality: qualityOf(ei.video, ''), langs: langsOf(ei.audio),
                   backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path
                 };
               }).sort(function (a, b) { return a.num - b.num; })
@@ -853,7 +910,7 @@
           });
           return {
             plot: i.plot, genre: i.genre, year: (i.releaseDate || i.release_date || '').slice(0, 4), rating: i.rating,
-            cast: i.cast, director: i.director, poster: i.cover || item.logo,
+            cast: i.cast, director: i.director, poster: i.cover || item.logo, fsk: fskOf(i), country: countryOf(i.country),
             backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path,
             trailer: i.youtube_trailer || i.trailer,
             seasons: seasons
@@ -2692,6 +2749,7 @@
       var self = this;
       self.prevFocus = document.activeElement;
       clear(layer);
+      layer.className = cls ? 'is-' + cls : '';
       var row = h('div', { class: 'row' });
       var first = null;
       buttons.forEach(function (b) {
@@ -2704,11 +2762,13 @@
       Array.prototype.forEach.call(row.children, function (x) { if (x._focus) first = x; });
       layer.appendChild(h('div', { class: 'dialog' + (cls ? ' ' + cls : ''), role: 'dialog' }, h('h3', { text: title }), text ? h('p', { text: text }) : null, row));
       self.open = true;
-      setTimeout(function () { Nav.focus(first); }, 30);
+      // sofort und nach dem Aufbau noch einmal: auf langsamen Boxen landete die Markierung sonst kurz woanders
+      Nav.focus(first);
+      setTimeout(function () { if (self.open && layer.contains(first)) Nav.focus(first); }, 30);
     },
     close: function () {
       var layer = $('#dialog-layer'), app = $('#app');
-      clear(layer); this.open = false;
+      clear(layer); this.open = false; layer.className = '';
       if (app && layer.parentNode !== app) app.appendChild(layer);
       if (this.prevFocus && document.body.contains(this.prevFocus)) Nav.focus(this.prevFocus);
     }
@@ -2721,6 +2781,44 @@
      Navigation mit der Fernbedienung (Pfeiltasten)
      Sucht in der gedrückten Richtung das nächstgelegene Element.
      ========================================================== */
+  /* Fernseher/Box: ein Eingabefeld öffnet die Bildschirmtastatur erst mit OK (oder Klick) – nicht schon, wenn die
+     Markierung nur darüberfährt (Erays Box, 11.12.2026). Solange gesperrt, ist das Feld „nur lesen“: dann zeigt Android
+     keine Tastatur. Nach dem Verlassen ist es wieder gesperrt. Tippen auf einer echten Tastatur öffnet es sofort. */
+  var TvType = {
+    textual: function (el) {
+      if (!el || !el.tagName) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName !== 'INPUT') return false;
+      return !/^(range|checkbox|radio|button|submit|reset|color|file|hidden|image)$/i.test(el.type || 'text');
+    },
+    lock: function (el) {
+      if (!Platform.tv || !this.textual(el) || el._tvOpen || el._tvBusy) return;
+      if (el.readOnly && !el._tvLock) return;   // absichtlich „nur lesen“ – nicht anfassen
+      el.readOnly = true; el._tvLock = true;
+    },
+    locked: function (el) { return !!(el && el._tvLock && el.readOnly); },
+    // Tastatur öffnen: Sperre weg, kurz raus und wieder hinein – erst dann zeigt Android die Tastatur
+    open: function (el) {
+      el._tvBusy = true; el._tvLock = false; el.readOnly = false;
+      try { el.blur(); } catch (e) {}
+      el._tvBusy = false; el._tvOpen = true;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      try { var n = el.value.length; el.setSelectionRange(n, n); } catch (e) {}
+    },
+    // echte Tastatur: nur entsperren, das Zeichen landet dann ganz normal im Feld
+    unlock: function (el) { el._tvLock = false; el.readOnly = false; el._tvOpen = true; },
+    init: function () {
+      var self = this;
+      document.addEventListener('focusin', function (e) { self.lock(e.target); }, true);
+      document.addEventListener('focusout', function (e) {
+        var t = e.target;
+        if (!self.textual(t) || t._tvBusy) return;
+        if (t._tvOpen) { t._tvOpen = false; self.lock(t); }
+      }, true);
+      document.addEventListener('click', function (e) { if (self.locked(e.target)) self.open(e.target); }, true);
+    }
+  };
+
   var Nav = {
     root: function () {
       if (Dialog.open) return $('#dialog-layer');
@@ -2739,6 +2837,7 @@
     },
     focus: function (el) {
       if (!el) return;
+      TvType.lock(el);
       try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
       ensureVisible(el);
     },
@@ -2798,6 +2897,20 @@
       if (barFlat && (dir === 'left' || dir === 'right') && cur.closest && cur.closest('.topnav')) {
         list = list.filter(function (el) { return !!(el.closest && el.closest('.topnav')); });
       }
+      /* Links/Rechts zwischen Kategorien und Liste (Erays Wunsch 11.12.2026): man landet immer dort, wo man hinübergegangen
+         ist – Links aus der Liste auf der gewählten Kategorie, Rechts zurück auf dem zuletzt gewählten Sender bzw. Cover. */
+      var inList = cur.closest && (cur.closest('.section-live .items') || cur.closest('.mv-main'));
+      if (dir === 'left' && inList) {
+        var side = cur.closest('.section-live') ? $('.section-live .cats') : $('.mv-side');
+        var onCat = side && $('.cat.is-on', side);
+        var pl = this.pick(cur, list, dir);
+        // nur wenn Links sowieso aus der Liste hinausführt (nicht z. B. vom zweiten Cover zum ersten)
+        if (onCat && list.indexOf(onCat) >= 0 && (!pl || side.contains(pl.el))) { this._back = cur; this.focus(onCat); return true; }
+      }
+      if (dir === 'right' && cur.closest && (cur.closest('.section-live .cats') || cur.closest('.mv-side')) && cur.classList.contains('is-on')) {
+        var bk = this._back;
+        if (bk && document.body.contains(bk) && list.indexOf(bk) >= 0) { this.focus(bk); return true; }
+      }
       // Filme/Serien: von den Kategorien links geht es mit Rechts direkt zu den Covern (nicht hoch zur Top 10)
       if (dir === 'right' && cur.closest && cur.closest('.mv-side')) {
         var inMain = list.filter(function (el) { return el.closest && el.closest('.mv-main'); });
@@ -2831,8 +2944,18 @@
         var below = this.pick(cur, list.filter(function (el) { return !(el.closest && el.closest('.topnav')); }), dir);
         if (below) { this.focus(below.el); return true; }
       }
+      // „Ähnliche Titel“ als Schublade (Fernseher): sie liegt über den Knöpfen der Seite – Links/Rechts/Runter bleiben in
+      // der Schublade, sonst sprang Rechts auf „Abspielen“ dahinter (Erays Box, 11.12.2026). Raus nur mit Hoch.
+      var dr = cur.closest && cur.closest('.d-similar.is-drawer');
+      if (dr && dir !== 'up') list = list.filter(function (el) { return dr.contains(el); });
       var hit = this.pick(cur, list, dir);
-      if (hit) this.focus(hit.el);
+      if (hit) {
+        // aus dem Inhalt hoch in die Menüleiste: Seite ganz nach oben rollen
+        if (dir === 'up' && hit.el.closest && hit.el.closest('.topnav') && !(cur.closest && cur.closest('.topnav'))) {
+          for (var sp = scrollParent(cur); sp; sp = scrollParent(sp)) sp.scrollTop = 0;
+        }
+        this.focus(hit.el);
+      }
       // TV-Programm: „Hoch“ am oberen Rand schließt das Programm und führt in die Leiste (Reiter Live TV)
       if (!hit && dir === 'up' && !Dialog.open) {
         var tp = Screens.top();
@@ -2865,7 +2988,13 @@
       var sticky = p._stickyTop && !(el.closest && el.closest('.chipbar-wrap')) ? p._stickyTop() : 0;
       var top = pad + sticky;
       if (drawer && !drawer.contains(p)) { /* senkrecht nichts tun */ }
-      else if (r.top < pr.top + top) p.scrollTop -= (pr.top + top - r.top);
+      else if (r.top < pr.top + top) {
+        // Nach oben: passt das Element auch ganz oben auf die Seite, ganz nach oben rollen – sonst blieb die Startseite
+        // ein Stück verschoben stehen und das nächste „Hoch“ sprang schon in die Menüleiste (Erays Box, 11.12.2026)
+        var inTop = r.top - pr.top + p.scrollTop;
+        if (inTop + r.height + pad <= p.clientHeight) p.scrollTop = 0;
+        else p.scrollTop -= (pr.top + top - r.top);
+      }
       else if (r.bottom > pr.bottom - pad) p.scrollTop += (r.bottom - pr.bottom + pad);
       var stickyL = p._stickyLeft && !(el.closest && el.closest('.gd-ch')) ? p._stickyLeft() : 0;
       if (r.left < pr.left + pad + stickyL) p.scrollLeft -= (pr.left + pad + stickyL - r.left);
@@ -2943,7 +3072,11 @@
   function askExit() {
     // Im normalen Browser lässt sich ein Tab nicht per Skript schließen – „Beenden“ täte nichts, also gar nicht anbieten
     if (!Platform.tizen && !Platform.webos && !Platform.capacitor && !/Electron/.test(UA)) return;
-    Dialog.show(T('App beenden?'), null, [{ label: T('Abbrechen'), focus: true }, { label: T('Beenden'), primary: true, action: exitApp }]);   // Fokus auf „Abbrechen“: ein versehentliches OK beendet nicht
+    // Premium-Abschied statt kleinem Fenster (Erays Wunsch 11.12.2026): ganze Fläche ruhig abgedunkelt, Logo, zwei große Knöpfe.
+    // Fokus auf „Weiterschauen“: ein versehentliches OK beendet nicht.
+    Dialog.show(T('Telvo beenden?'), T('Bis zum nächsten Mal!'), [{ label: T('Weiterschauen'), focus: true }, { label: T('Beenden'), danger: true, action: exitApp }], 'exit-sheet');
+    var d = $('#dialog-layer .dialog.exit-sheet');
+    if (d) { var lg = h('span', { class: 'ex-logo', 'aria-hidden': 'true' }); lg.innerHTML = LOGO_SVG; d.insertBefore(lg, d.firstChild); }
   }
   function exitApp() {
     try {
@@ -3858,9 +3991,10 @@
           h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), btn));
         return tile;
       }
+      // ohne Überschrift über dem Feld – der Platzhalter sagt schon, was hinein gehört (Erays Wunsch 11.12.2026: „steht unnötig 2 mal“)
       function field(label, ico, input, extra) {
-        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-lbl', text: label }),
-          h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
+        input.setAttribute('aria-label', label);
+        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
       }
       function inp(type, ph) { return h('input', { class: 'f', type: type, placeholder: ph || '', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }); }
       var status = WelcomeStatus.el();
@@ -3888,8 +4022,8 @@
 
       // ---- Direkt anmelden (gleiche Prüfung wie „Playlist hinzufügen“) ----
       var mode = 'xtream';
-      var iServer = inp('url', 'http://server.beispiel.de:8080'), iUser = inp('text', T('Benutzername')), iPass = inp('password', '••••••••');
-      var iUrl = inp('url', 'http://…/playlist.m3u');
+      var iServer = inp('url', T('Server-Adresse')), iUser = inp('text', T('Benutzername')), iPass = inp('password', T('Passwort'));
+      var iUrl = inp('url', T('M3U-Link'));
       var eye = h('button', { class: 'wl-eye f', type: 'button', title: T('Passwort anzeigen'), 'aria-label': T('Passwort anzeigen'), onclick: function (e) {
         if (e && e.preventDefault) e.preventDefault();
         var show = iPass.type === 'password';
@@ -3909,6 +4043,7 @@
       function setMode(m) {
         mode = m;
         tX.classList.toggle('is-on', m === 'xtream'); tM.classList.toggle('is-on', m === 'm3u');
+        if (tX.parentNode) tX.parentNode.classList.toggle('is-m3u', m === 'm3u');
         xBox.style.display = m === 'xtream' ? '' : 'none'; mBox.style.display = m === 'm3u' ? '' : 'none';
         err.textContent = '';
       }
@@ -3964,8 +4099,7 @@
               h('button', { class: 'wl-link f', title: T('Webseite öffnen'), onclick: function () { openExternal(Device.portalLink()); } }, icon('globe'), h('span', { text: Platform.tv ? host : T('Webseite öffnen') }))),
             h('div', { class: 'wl-or', 'aria-hidden': 'true' }, h('span', { text: T('oder') })),
             h('section', { class: 'wl-login' },
-              h('div', { class: 'wl-kicker', text: T('Direkt hier anmelden') }),
-              h('div', { class: 'wl-seg' }, tX, tM),
+              h('div', { class: 'wl-seg', role: 'tablist' }, h('span', { class: 'wl-seg-thumb', 'aria-hidden': 'true' }), tX, tM),
               xBox, mBox, err, goBtn,
               h('div', { class: 'wl-row' },
                 h('button', { class: 'wl-small f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo ansehen') })),
@@ -4440,14 +4574,16 @@
         // Titel in der Sprache der App zuerst (sonst stand z. B. ein türkischer Film mit türkischem Text oben)
         return preferOwnLang(kind, vis, 4);
       }).then(function (pool) {
-        var top = topTen(pool, some(pool, function (x) { return Number(x.added) > 0; })).slice(0, 4);
+        // 12 je Art: das Titelbild lässt Titel aus den Top-10-Reihen darunter weg und braucht dafür Reserve
+        var top = topTen(pool, some(pool, function (x) { return Number(x.added) > 0; })).slice(0, 12);
         if (!Profiles.gone[owner || pid()]) Store.set(self.key(kind, owner), top.map(slim));   // inzwischen gelöscht: nichts mehr speichern
       }).catch(function () {});
     },
-    // abwechselnd Film und Serie
-    load: function () {
+    // abwechselnd Film und Serie; skip: Titel, die schon in den Reihen darunter stehen („kind:id“ → 1)
+    load: function (skip) {
       var self = this;
-      function one(kind) { return self.blocked(kind).then(function (bad) { return self.get(kind).filter(function (x) { return !bad[String(x.catId)]; }); }); }
+      skip = skip || {};
+      function one(kind) { return self.blocked(kind).then(function (bad) { return self.get(kind).filter(function (x) { return !bad[String(x.catId)] && !skip[kind + ':' + x.id]; }); }); }
       return Promise.all([one('movie'), one('series')]).then(function (r) {
         var m = r[0] || [], s = r[1] || [], out = [];
         for (var i = 0; i < 4; i++) { if (m[i]) out.push(m[i]); if (s[i] && i < 2) out.push(s[i]); }
@@ -4796,10 +4932,12 @@
 
     var firstHero = true, disposed = false;
     function paintHero() {
-      HeroPicks.load().then(function (items) {
+      // Oben andere Titel als unten (Erays Wunsch 11.12.2026): nichts, was schon in einer Top-10-Reihe steht – vorher kam das
+      // Titelbild genau aus diesen Reihen und alles stand doppelt. Stattdessen Titel aus der Playlist, die man sonst nicht sieht.
+      var skip = {};
+      ['movie', 'series'].forEach(function (kind) { var m = Top10Match.get(kind); if (m && m.m) Object.keys(m.m).forEach(function (k) { var it = m.m[k]; if (it) skip[kind + ':' + it.id] = 1; }); });
+      HeroPicks.load(skip).then(function (items) {
         if (disposed) return;      // Startseite schon verlassen: kein Titelbild mehr bauen (Timer, Bilder, Anfragen)
-        var t10 = top10Hero(8);
-        if (t10) items = t10;
         var sig = items.map(function (x) { return x.kind + ':' + x.id; }).join(',');
         if (heroSlot.firstChild && heroSlot.firstChild._sig === sig) { heroN = items.length; settle(); return; }   // gleiche Auswahl: nicht neu aufbauen
         var had = heroSlot.firstChild, inside = had && had.contains(document.activeElement);
@@ -4882,10 +5020,13 @@
         if (!force && sig === t10Painted) { settle(); return; }
         t10Painted = sig;
         var foc = document.activeElement, fkey = t10Slot.contains(foc) && foc.getAttribute('data-key');
-        var out = [];
-        svcs.forEach(function (s) {
-          top10Rows(s).forEach(function (r) {
-            if (!r.hits.length) return;      // Reihe ohne Treffer entfällt
+        var out = [], all = [];
+        svcs.forEach(function (s, si) { top10Rows(s).forEach(function (r, ri) { if (r.hits.length) all.push({ s: s, r: r, o: si * 2 + ri }); }); });
+        // Volle Reihen oben, lückenhafte weiter unten (Erays Wunsch 11.12.2026); bei Gleichstand die feste Dienst-Reihenfolge
+        all.sort(function (a, b) { return b.r.hits.length - a.r.hits.length || a.o - b.o; });
+        all.forEach(function (x) {
+          var s = x.s;
+          [x.r].forEach(function (r) {
             // Netflix: offizielle Wochenliste. Prime Video, Disney+ usw.: beliebteste Titel laut TMDB (period „popular“) –
             // das steht im Hinweis dabei, damit niemand es für eine offizielle Rangliste des Dienstes hält.
             var wk = t10Week(s);
@@ -5473,6 +5614,20 @@
       { id: '__recent', name: T('Zuletzt gesehen'), ic: 'history', local: function () { return Recent.list(); } }
     ];
     var groups = null, curGroup = null, activeId = null, req = 0, counts = null, chunker = null, nowLoader = null, visCats = null, autoDone = false;
+    /* Sender gewählt (Erays Wunsch 11.12.2026): zuerst im Vorschaufenster rechts – man bleibt in der Liste und sieht, was
+       läuft. Erst ein zweites OK auf denselben Sender öffnet das Vollbild. Ohne sichtbares Vorschaufenster (Handy),
+       mit ausgeschalteter Live-Vorschau oder externem Player wie bisher sofort groß. */
+    function chooseChannel(it, ctx) {
+      var slot = panel && $('.mini-slot-box', panel.el);
+      var inPreview = Player.el && Player.mini && Player.item && Player.item.kind === 'live' && String(Player.item.id) === String(it.id);
+      if (inPreview || !slot || !slot.offsetWidth || !autoPreviewOk() || Settings.get('livePreview') === false || extPlayerOn()) { playItem(it, ctx); return; }
+      parentalGate(it, ctx, function (c) {
+        panel.show(it);
+        if (Player.el && Player.mini && Player.item && Player.item.kind === 'live') Player.switchTo(it, c);
+        else { if (Player.el) Player.close(); Player.open(it, c, { mini: true }); }
+        $all('.chan[data-cid]', el).forEach(function (r) { r.classList.toggle('is-playing', r.getAttribute('data-cid') === String(it.id)); });
+      });
+    }
     /* Live TV öffnen: im Vorschaufenster rechts läuft sofort etwas – der zuletzt gesehene Sender, sonst der erste der Liste.
        Nur wenn noch nichts läuft, das Fenster sichtbar ist (nicht auf dem Handy) und der eingebaute Player spielt. */
     function autoPreview(list) {
@@ -5638,7 +5793,7 @@
         if (kind === 'live' && panel && !autoDone && !cat.local && cat.id !== '__radio') { autoDone = true; setTimeout(function () { if (my === req) autoPreview(list); }, 500); }
         var rc = chunker = renderChunked(box, items, list, function (it, i) {
           if (kind !== 'live') return posterCard(it, function () { openItem(it); });
-          var row = channelRow(it, function () { playItem(it, { list: list, index: i }); }, panel ? panel.show : null);
+          var row = channelRow(it, function () { chooseChannel(it, { list: list, index: i }); }, panel ? panel.show : null);
           nowLoader.watch(row, i);
           return row;
         });
@@ -5718,7 +5873,7 @@
     var epg = h('div', { class: 'lp-epg' });
     var el = h('aside', { class: 'live-panel' }, box,
       // Mit dem TV-Player (Fire TV, Android-Boxen) öffnet OK den Sender sofort im Vollbild – dann passt der alte Hinweis nicht
-      h('p', { class: 'lp-hint', text: NativePlayer.use({ kind: 'live' }) ? T('OK öffnet den Sender im Vollbild.') : T('Denselben Sender noch einmal wählen öffnet das Vollbild.') }), name, arch, epg);
+      h('p', { class: 'lp-hint', text: T('Denselben Sender noch einmal wählen öffnet das Vollbild.') }), name, arch, epg);
     var cur = null, timer = null;
     function show(item) {
       if (!item || (cur && cur.id === item.id)) return;
@@ -6845,7 +7000,7 @@
     on: function () { return !!Settings.get('parentPin') || Persons.kids(); },
     hash: function (p) { return pinHash('parent:' + p); },
     adult: function () { return Persons.kids() || Settings.get('lockAdult') !== false; },
-    isAdult: function (c) { return ADULT_RE.test(String(c.orig || c.full || c.name || '')); },
+    isAdult: function (c) { return !!c.adult || ADULT_RE.test(String(c.orig || c.full || c.name || '')); },
     isLocked: function (kind, c) { return this.on() && (CatPrefs.is(kind, 'lock', c.id) || (this.adult() && this.isAdult(c))); },
     blocked: function (kind, c) { return (Persons.kids() || !this.unlocked) && this.isLocked(kind, c); },
     // PIN abfragen. keep: true = nur für die Einstellungen, Inhalte bleiben gesperrt
@@ -7945,7 +8100,15 @@
     var panel = h('div', { class: 'detail modal-panel' }, top, main);
     // Mit der Fernbedienung nach oben bis „Schließen“: wieder ganz nach oben scrollen, damit man den Film sieht
     close.addEventListener('focus', function () { if (panel.scrollTop > 0) panel.scrollTop = 0; });
-    var el = h('div', { class: 'modal' }, h('div', { class: 'modal-backdrop', onclick: goBack }), h('div', { class: 'modal-wrap' }, close, panel));
+    /* Das ganze Fenster in den Farben des Films (Erays Wunsch 11.12.2026): das Plakat stark unscharf dahinter, nach unten
+       weich dunkler. Geht ohne Farbberechnung – fremde Bildserver erlauben das Auslesen der Bildfarben meist nicht. */
+    var tint = null;
+    if (item.logo) {
+      var ti = h('i');
+      ti.style.backgroundImage = 'url("' + String(item.logo).replace(/"/g, '%22') + '")';
+      tint = h('div', { class: 'd-tint', 'aria-hidden': 'true' }, ti);
+    }
+    var el = h('div', { class: 'modal' }, h('div', { class: 'modal-backdrop', onclick: goBack }), h('div', { class: 'modal-wrap' + (tint ? ' has-tint' : '') }, tint, close, panel));
     /* Vorschau wie bei Streaming-Diensten: nach kurzer Zeit läuft der Film (bzw. die nächste Folge) stumm im Kopfbild.
        Nur MP4/WebM (MKV kann der Browser nicht), höchstens eine Minute, und sofort Schluss beim Abspielen oder Schließen. */
     var prevV = null, prevTimer = null, prevWatch = null;
@@ -8003,13 +8166,28 @@
     },
     halt: function () { return this.stop ? !!this.stop() : false; }
   };
+  function fmtDay(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return String(iso || '');
+    try { return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString(Lang.cur || 'de', { day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch (e) { return Number(p[2]) + '.' + Number(p[1]) + '.' + p[0]; }
+  }
   function metaLine(d) {
     var m = h('div', { class: 'meta' });
-    if (d.rating && Number(d.rating) > 0) m.appendChild(h('span', { class: 'rate', text: '★ ' + Number(d.rating).toFixed(1) }));
+    if (d.rating && Number(d.rating) > 0) {
+      var rt = Number(d.rating).toFixed(1);
+      try { rt = Number(d.rating).toLocaleString(Lang.cur || 'de', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) {}
+      m.appendChild(h('span', { class: 'rate' }, h('i', { class: 'rate-star', text: '★' }), h('b', { text: rt })));
+    }
     if (d.year) m.appendChild(h('span', { text: d.year }));
     var du = fmtDur(d.duration);
     if (du) m.appendChild(h('span', { text: du }));
     if (d.genre) m.appendChild(h('span', { text: d.genre }));
+    // Zusatzangaben vom Anbieter (11.12.2026): Freigabe, Bildqualität, Tonsprachen, Land
+    if (d.fsk) m.appendChild(h('span', { class: 'm-fsk', title: T('Altersfreigabe'), text: d.fsk }));
+    if (d.quality) m.appendChild(h('span', { class: 'm-q', text: d.quality }));
+    // Erays Entwurf 11.12.2026: Text mit Punkten, dann umrandete Schilder (FSK, Qualität), dann Sprachen „DE / EN“ – Land nicht in der Zeile
+    if (d.langs && d.langs.length) m.appendChild(h('span', { class: 'm-lang', title: T('Tonsprachen'), text: d.langs.join(' / ') }));
     return m;
   }
   /* Merken: überall dasselbe Herz, nie als Wort (Erays Wunsch 17.11.2026) – leer = nicht gemerkt, rot gefüllt = gemerkt */
@@ -8155,7 +8333,7 @@
       if (tb) actions.appendChild(tb);
       actions.appendChild(favButton(item));
       actions.appendChild(laterButton(item));
-      actions.appendChild(seenButton(item, function () { var had = document.activeElement && document.activeElement.getAttribute('data-c'); paintActions(); if (had) Nav.focus($('[data-c="' + had + '"]', actions)); }));
+      // „Als gesehen markieren“ entfernt (Erays Wunsch 11.12.2026: unnötige Option) – „Gesehen“ entsteht beim Anschauen
     }
     paintActions();
     var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
@@ -8174,7 +8352,7 @@
       if (d.plot) plotBox.textContent = d.plot;
       if (d.trailer && trailerId(d.trailer) && canTrailer()) item.trailer = d.trailer;
       infoReady();
-      if (d.director || d.cast) fold.extra(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      var cr = creditsBox(d); if (cr) f.info.appendChild(cr);
       fold.refresh();
       if (d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       f.startPreview(item);
@@ -8187,6 +8365,16 @@
      Beschreibung auf 3 Zeilen gekürzt, Regie/Darsteller versteckt; Knopf „Mehr“ klappt alles auf, „Weniger“ wieder zu.
      Kurzer Text: kein Knopf. refresh() nach jeder Textänderung aufrufen. */
   var FOLD_CHARS = 220;
+  /* Regie und Darsteller immer sichtbar unter der Beschreibung (Erays Wunsch 11.12.2026), je eine Zeile mit Überschrift.
+     Darsteller höchstens 6 Namen, damit die Seite ruhig bleibt. */
+  function creditsBox(d) {
+    var dir = String(d.director || '').trim(), cast = String(d.cast || '').split(/\s*,\s*/).filter(Boolean);
+    if (!dir && !cast.length) return null;
+    var row = function (lab, val) { return h('div', { class: 'cr-row' }, h('span', { class: 'cr-lab', text: lab }), h('span', { class: 'cr-val', text: val })); };
+    return h('div', { class: 'credits-box' },
+      dir ? row(T('Regie'), dir) : null,
+      cast.length ? row(T('Darsteller'), cast.slice(0, 6).join(', ') + (cast.length > 6 ? ' …' : '')) : null);
+  }
   function textFold(plotBox) {
     var box = h('div', { class: 'tfold' }, plotBox), extra = h('div', { class: 'tfold-extra' }), open = false;
     var btn = h('button', { class: 'btn f ghost small tfold-btn', type: 'button', onclick: function () { open = !open; paint(); } });
@@ -8256,6 +8444,15 @@
       curSeason = season;
       $all('.btn[data-s]', seasonsBar).forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-s')) === season.num); });
       clear(epBox);
+      // Staffel-Infos vom Anbieter (Bild, Name, Beschreibung, Erstausstrahlung) – nur wenn vorhanden
+      if (season.plot || season.cover || (season.title && !/^(season|staffel)\s*\d+$/i.test(season.title))) {
+        epBox.appendChild(h('div', { class: 'sn-info' },
+          season.cover ? h('span', { class: 'sn-cover' }, img(season.cover, '')) : null,
+          h('div', { class: 'sn-txt' },
+            h('b', { text: season.title || T('Staffel {0}', season.num) }),
+            season.aired ? h('small', { text: fmtDay(season.aired) }) : null,
+            season.plot ? h('p', { text: season.plot }) : null)));
+      }
       var list = season.episodes, noDur = fakeDur(list), nt = nextTarget();
       if (epCount) epCount.textContent = list.length === 1 ? T('1 Folge') : T('{0} Folgen', list.length);
       list.forEach(function (ep, i) {
@@ -8263,9 +8460,6 @@
         ep.logo = ep.logo || item.logo;
         var r = Resume.get(ep), seen = Seen.has(ep), isNext = !!(nt && nt.resume && nt.ep && String(nt.ep.id) === String(ep.id));
         var dur = noDur ? '' : fmtDur(ep.duration);
-        var mark = h('button', { class: 'ep-mark f' + (seen ? ' is-on' : ''), 'data-k': 'm' + ep.id, title: seen ? T('Als nicht gesehen markieren') : T('Als gesehen markieren'),
-          'aria-label': seen ? T('Als nicht gesehen markieren') : T('Als gesehen markieren'),
-          onclick: function () { Seen.setMany([ep], !seen); refreshAll('m' + ep.id); } }, icon(seen ? 'checkCircle' : 'check'));
         var tag = r ? h('span', { class: 'ep-tag', text: T('Noch {0}', fmtLeft(Math.max(60, r.d - r.t))) })
           : isNext ? h('span', { class: 'ep-tag', text: T('Als Nächstes') }) : null;
         epBox.appendChild(h('div', { class: 'ep-line' + (isNext || r ? ' is-next' : '') + (seen ? ' is-seen' : '') },
@@ -8277,10 +8471,12 @@
               r ? h('span', { class: 'seen' }, h('i', { style: 'width:' + Math.round(r.t / r.d * 100) + '%' })) : null,
               !r && seen ? h('span', { class: 'ep-done', title: T('Gesehen') }, icon('check')) : null),
             h('span', { class: 't' },
-              h('span', { class: 'ep-head' }, h('b', { text: ep.name }), dur ? h('span', { class: 'ep-dur', text: dur }) : null),
+              h('span', { class: 'ep-head' }, h('b', { text: ep.name }), dur ? h('span', { class: 'ep-dur', text: dur }) : null,
+                ep.aired ? h('span', { class: 'ep-aired', text: fmtDay(ep.aired) }) : null,
+                ep.quality ? h('span', { class: 'm-q', text: ep.quality }) : null,
+                ep.langs && ep.langs.length ? h('span', { class: 'm-lang' }, icon('vol'), h('b', { text: ep.langs.join(' · ') })) : null),
               tag,
-              ep.plot ? h('small', { text: ep.plot }) : null)),
-          mark));
+              ep.plot ? h('small', { text: ep.plot }) : null))));
       });
     }
     /* Wo geht es weiter? Angefangene Folge, sonst die erste noch nicht gesehene, sonst Folge 1 */
@@ -8311,6 +8507,7 @@
     App.provider.seriesInfo(item).then(function (d) {
       metaBox.appendChild(metaLine(d || {}));
       if (d && d.plot) { plotBox.textContent = d.plot; fold.refresh(); }
+      var cr = d && creditsBox(d); if (cr) f.info.appendChild(cr);
       if (d && d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       var tb = (d && trailerButton(item.name, d.trailer)) || trailerSearchButton({ name: item.name, year: (d && d.year) || item.year });
       if (tb) actions.insertBefore(tb, favB);   // vor „Merken“
@@ -8327,7 +8524,7 @@
       } }, icon('check'));
       epCount = h('span', { class: 'sn-count' });
       seasonsBar.appendChild(track);
-      seasonsBar.appendChild(h('div', { class: 'sn-side' }, epCount, seasonMark));
+      seasonsBar.appendChild(h('div', { class: 'sn-side' }, epCount));   // ohne „Staffel als gesehen markieren“ (11.12.2026)
       var nt = nextTarget(), startSeason = seasons[0];
       if (nt) seasons.forEach(function (x) { if (x.num === nt.ep.season) startSeason = x; });
       renderEpisodes(startSeason);
@@ -10687,9 +10884,14 @@
     var t = e.target;
     var inInput = t && t.tagName === 'INPUT';
     var isText = inInput || (t && t.tagName === 'TEXTAREA');
+    var tvLocked = TvType.locked(t);
+    // Fernseher: OK auf einem Eingabefeld öffnet erst jetzt die Tastatur (stopPropagation: sonst meldet z. B. das
+    // Passwortfeld schon beim Öffnen an)
+    if (k === 13 && tvLocked) { e.preventDefault(); e.stopPropagation(); TvType.open(t); return; }
+    if (tvLocked && e.key && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) TvType.unlock(t);
     if (dirs[k]) {
       if (inInput && t.type === 'range' && (k === 37 || k === 39)) return;
-      if (isText && (k === 37 || k === 39)) {
+      if (isText && !tvLocked && (k === 37 || k === 39)) {
         var len = t.value.length, pos = t.selectionStart;
         var atEdge = pos === null || (k === 37 && pos === 0) || (k === 39 && pos === len);
         if (!atEdge) return;
@@ -10756,6 +10958,7 @@
     // Schwache Geräte (z. B. Android-Boxen mit 2 GB): teure Effekte wie Unschärfe und Animationen weglassen
     if (Platform.lite) document.body.classList.add('lite');
     document.addEventListener('keydown', onKeyDown, true);
+    TvType.init();
     document.addEventListener('pointerdown', function () { INPUT.mode = 'pointer'; if (!Platform.tv) document.body.classList.remove('kbd'); }, true);
     // Video weiterlaufen lassen, aber beim Verlassen der App den Fortschritt sichern
     document.addEventListener('visibilitychange', function () {
@@ -10830,11 +11033,11 @@
 
   // Für automatische Tests von außen erreichbar
   window.LumioDebug = {
-    parseM3U: parseM3U, catchupUrl: catchupUrl, parseXtreamLink: parseXtreamLink, normalizeServer: normalizeServer, Nav: Nav, Screens: Screens, StillWatching: StillWatching,
+    parseM3U: parseM3U, catchupUrl: catchupUrl, parseXtreamLink: parseXtreamLink, normalizeServer: normalizeServer, Nav: Nav, TvType: TvType, Screens: Screens, StillWatching: StillWatching,
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
-    ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab, HeroPicks: HeroPicks,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, fskOf: fskOf, qualityOf: qualityOf, langsOf: langsOf, seasonMeta: seasonMeta, countryOf: countryOf, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible, askExit: askExit,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,

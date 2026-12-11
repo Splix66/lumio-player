@@ -1,5 +1,33 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – 2026-12-11 · Live TV schlanker, Top 10 in Dienstfarben, Filmseite in Filmfarben
+
+- **Film- und Serienseite in den Farben des Films** (Erays Wunsch 11.12.2026): Hinter dem ganzen Fenster liegt das Plakat stark unscharf, nach unten weich dunkler – kein harter Übergang mehr zwischen Kopfbild und Rest. Das Plakat links ist größer. Auf schwachen Boxen ohne Unschärfe.
+- **Film- und Serienseite: Regie und Darsteller immer sichtbar** (Erays Wunsch 11.12.2026): eigene Zeilen unter der Beschreibung (höchstens 6 Namen), nicht mehr hinter „Mehr“.
+- **„Als gesehen markieren“ entfernt** (Erays Wunsch 11.12.2026): kein Knopf mehr auf der Filmseite, kein Haken-Knopf je Folge und je Staffel. „Gesehen“ entsteht weiter automatisch beim Anschauen und wird angezeigt.
+- **Mehr Angaben vom Anbieter** (Erays Wunsch 11.12.2026): Altersfreigabe als Schild „FSK 12“, Bildqualität (4K/HD), Tonsprachen (z. B. DE · EN) und Produktionsland bei Filmen und Serien – wenn der Anbieter sie liefert. Bei Serien: Datum je Folge, Bild/Name/Beschreibung je Staffel. Erwachsenen-Kennzeichen des Anbieters sperrt die Kategorie (Kindersicherung) zusätzlich zur Erkennung am Namen.
+- **Film-/Serienseite nach Erays Entwurf** (11.12.2026): Infozeile als Text mit Punkten („★ 7,4 · 2010 · 15 Min. · Genre“), dahinter umrandete Schilder „FSK 12“ und „4K“ und die Tonsprachen „DE / EN“ (Land nicht mehr in der Zeile); Bewertung mit Komma.
+- **„Telvo beenden?“ als ruhiger Abschied** (Erays Wunsch 11.12.2026: „finde ich nicht schön wenn’s aufploppt“): ganze Fläche weich abgedunkelt und unscharf, Logo, „Bis zum nächsten Mal!“, zwei große runde Knöpfe „Weiterschauen“ (vorgewählt) und „Beenden“ (rot, damit man es nicht aus Versehen drückt); blendet sanft ein statt aufzuploppen.
+- **Fernseher/Box: Tastatur erst mit OK** (Erays Box, 11.12.2026): Fährt die Markierung nur über ein Eingabefeld, bleibt die Bildschirmtastatur zu. Erst OK (oder ein Klick) öffnet sie. Gilt für alle Felder der App. Am Handy und PC bleibt alles wie bisher.
+- **Willkommensseite aufgeräumt:** keine doppelte Schrift mehr (die Überschrift über den Feldern ist weg, der Platzhalter sagt, was hinein gehört). Die Auswahl Xtream Codes / M3U-Link steht jetzt mittig als Schiebeschalter. Demo und Aktualisieren bleiben unten. MAC und KEY stehen in auffälligen, hellen Kacheln. Kein Leuchten mehr an Feldern und am Anmelde-Knopf.
+- **Startseite: Hoch geht ganz nach oben** (Erays Box, 11.12.2026): Wer mit Hoch zurückgeht, sieht die Seite wieder ganz oben. Vorher blieb sie ein Stück verschoben, und das nächste Hoch sprang schon in die Menüleiste.
+- **„Ähnliche Titel“: Rechts läuft durch die Leiste** (Fernseher): Vorher sprang Rechts nach dem zweiten Cover auf „Abspielen“ und die Knöpfe hinter der Leiste. Am Ende der Leiste bleibt die Markierung jetzt stehen; raus geht es mit Hoch.
+- **Top 10 in den Farben der Dienste** (Erays Wünsche 11.12.2026): Die Platz-Zahlen stehen gefüllt und kompakt unten links neben dem Bild, in der Farbe des Dienstes (Netflix rot, Prime Video hellblau, Disney+ blau, WOW lila, Paramount+ blau, RTL+ rot); das Schild vor dem Titel ebenso. Nur die Farbe, kein Logo.
+- **Volle Top-10-Reihen zuerst:** Reihen, in denen viele Titel aus der Playlist stehen, kommen nach oben; lückenhafte weiter nach unten.
+- **Titelbild oben ohne Doppelte:** Das wechselnde Titelbild zeigt keine Titel mehr, die schon in den Top-10-Reihen darunter stehen, sondern andere aus der Playlist.
+- **Netflix-Top-10 findet mehr Titel in der Playlist:** Die tägliche Liste ergänzt fehlende deutsche Titel und Jahre jetzt zusätzlich über TMDB (bisher nur Wikidata). Deutsche Playlists nennen Serien oft deutsch – ohne deutschen Namen fand die App sie nicht, und die Reihe „Netflix Top 10 Serien“ fiel weg.
+- **Live TV schlanker** (Erays Wünsche 11.12.2026): Die Kategorienspalte ist schmal und fest. Vorher richtete sie sich nach dem längsten Namen und wurde bei manchen Anbietern riesig, dadurch war der Player klein. Die Senderzeilen sind flacher, Sendername und laufende Sendung stehen nebeneinander, der Fortschritt ist eine feine Linie. Der laufende Sender hat nur noch den grünen Punkt und sieht nicht mehr aus wie markiert. Das Vorschaufenster ist dadurch deutlich größer.
+- **Sender wählen: erst Vorschau, dann Vollbild:** OK auf einem Sender spielt ihn rechts im Vorschaufenster, man bleibt in der Liste und kann weiterschauen, was läuft. Ein zweites OK auf denselben Sender öffnet das Vollbild. Ohne Vorschaufenster (Handy) oder mit ausgeschalteter Live-Vorschau wie bisher sofort groß.
+- **Links/Rechts landet dort, wo man herkam:** Links aus der Sender- oder Coverliste führt auf die gewählte Kategorie, Rechts zurück auf den Sender bzw. das Cover, von dem man kam (Live TV, Filme, Serien).
+- **Menüleiste oben größer** (Erays Wunsch 11.12.2026): Am Fernseher und PC sind Reiter, Knöpfe, Logo, Uhr und Statuszeichen etwa ein Fünftel größer. Am Handy bleibt die Leiste kompakt. Die Markierung dort ist ruhiger: helles Glas mit feinem weißem Rand statt einer ganz weißen Fläche.
+
+### Webseite
+
+- **Webseite und Verwaltung im Stil der App 1.15.15** (Erays Wunsch 11.12.2026): kein lila Leuchten mehr (Knöpfe, Eingabefelder, Reiter, Hinweise), gewählter Reiter als helle Glas-Pille wie in der App, Fokus als klarer heller Rand; neues Bild der App oben auf der Startseite (Live TV im neuen Aussehen). Gilt für Startseite, Verwaltung, Datenschutz, Impressum, Nutzungsbedingungen und 404-Seite.
+- **Alles auf einer Seite** (Erays Wunsch 11.12.2026): Start, Playlist hochladen, Download und Hilfe stehen untereinander; das Menü oben scrollt weich zum Bereich und markiert beim Scrollen, wo man gerade ist. Direktlinks wie #download und #hilfe funktionieren weiter.
+- **Hintergrund der Startseite genau wie in der App** (Erays Wunsch 11.12.2026): lila Schein oben links, leicht blau unten rechts (vorher lilaner).
+- **Name „TelvoPlayer“ als ein Wort** (Erays Wahl 11.12.2026): „Telvo“ weiß und fett, „Player“ in Hell-Lila, etwas größer – auf allen Seiten (Verwaltung: „TelvoAdmin“).
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

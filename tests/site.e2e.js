@@ -146,20 +146,26 @@ async function newPage(browser, opts, backend) {
     {
       const { ctx, page, errors } = await newPage(browser);
       await page.goto('about:blank'); await page.goto(base);
-      const cur = () => page.evaluate(() => [['viewHome', 'viewMain', 'viewDl', 'viewHelp'].filter(i => !document.getElementById(i).hidden)[0], document.querySelector('.nav [aria-current=page]').id]);
-      await page.click('#tabDl'); await page.waitForFunction(() => !document.getElementById('viewDl').hidden);
-      await page.click('#tabHelp'); await page.waitForFunction(() => !document.getElementById('viewHelp').hidden, null, { timeout: 3000 }).catch(() => {});
-      check('Menü wechselt Bereich und markiert ihn', JSON.stringify(await cur()) === '["viewHelp","tabHelp"]', JSON.stringify(await cur()));
-      await page.goBack(); await page.waitForTimeout(150);
-      check('Zurück-Knopf führt zum vorherigen Bereich', JSON.stringify(await cur()) === '["viewDl","tabDl"]', page.url());
-      await page.goBack(); await page.waitForTimeout(150);
-      check('Zweimal zurück → Startseite (bleibt auf der Seite)', page.url().startsWith(base) && (await cur())[0] === 'viewHome', page.url());
-      await page.click('button[data-go=dl]'); await page.waitForTimeout(150);
-      check('Knopf „App herunterladen“ öffnet Download', (await cur())[0] === 'viewDl');
+      // Seit 11.12.2026 eine Seite: alle Bereiche sichtbar, das Menü scrollt hin und markiert den Bereich
+      const cur = () => page.evaluate(() => document.querySelector('.nav [aria-current=page]').id);
+      const top = (id) => page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+      check('Alle Bereiche untereinander sichtbar', await page.evaluate(() => ['viewHome', 'viewMain', 'viewDl', 'viewHelp'].every(i => !document.getElementById(i).hidden)));
+      await page.click('#tabDl'); await page.waitForTimeout(1200);
+      check('Menü „Download“ scrollt zum Bereich und markiert ihn', (await cur()) === 'tabDl' && Math.abs(await top('viewDl')) < 250, (await cur()) + ' ' + (await top('viewDl')));
+      check('Adresse zeigt #download', page.url().endsWith('#download'), page.url());
+      await page.click('#tabHelp'); await page.waitForTimeout(1200);
+      check('Menü „Hilfe“ scrollt zum Bereich', (await cur()) === 'tabHelp' && Math.abs(await top('viewHelp')) < 250);
+      await page.click('#tabHome'); await page.waitForTimeout(1200);
+      check('Menü „Start“ führt ganz nach oben', (await page.evaluate(() => window.scrollY)) < 5 && (await cur()) === 'tabHome');
+      await page.evaluate(() => document.getElementById('viewMain').scrollIntoView()); await page.waitForTimeout(1500);
+      check('Beim Scrollen wird der sichtbare Bereich markiert', (await cur()) === 'tabMain', await cur());
+      await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(1300);
+      await page.click('button[data-go=dl]'); await page.waitForTimeout(1200);
+      check('Knopf „App herunterladen“ scrollt zum Download', (await cur()) === 'tabDl');
       await page.waitForTimeout(400);
       check('Download zeigt Version aus GitHub', /9\.9\.9/.test(await page.textContent('#dlList')));
-      await page.goto(base + '#hilfe'); await page.waitForTimeout(150);
-      check('Direktlink #hilfe öffnet Hilfe', (await cur())[0] === 'viewHelp');
+      await page.goto(base + '#hilfe'); await page.waitForTimeout(1200);
+      check('Direktlink #hilfe springt zur Hilfe', (await cur()) === 'tabHelp' && Math.abs(await top('viewHelp')) < 250);
       check('keine Fehler', !errors.length, errors[0]);
       await ctx.close();
     }

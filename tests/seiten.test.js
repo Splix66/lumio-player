@@ -253,6 +253,11 @@
       ok(page.querySelector('.wl-login .wl-go'), 'Knopf „Anmelden & loslegen“');
       eq(page.querySelectorAll('.wl-ids .copy-btn').length, 2, 'Kopier-Knöpfe neben MAC und KEY');
       ok(page.querySelector('.wl-ids .wl-id.can-copy'), 'Antippen der Angabe kopiert');
+      // aufgeräumt (Erays Wünsche 11.12.2026): keine Überschrift über den Feldern, Demo/Aktualisieren oben als Zeichen
+      eq(page.querySelectorAll('.wl-lbl').length, 0, 'keine Feld-Überschriften – der Platzhalter reicht');
+      eq(page.querySelector('.wl-xt input[type=password]').placeholder, 'Passwort', 'Passwortfeld sagt „Passwort“');
+      eq(page.querySelectorAll('.wl-login .wl-row .wl-small').length >= 1, true, 'Demo (und Aktualisieren) unten unter „Anmelden“');
+      ok(page.querySelector('.wl-seg .wl-seg-thumb'), 'Xtream/M3U als Schiebeschalter');
       // leer absenden: Hinweis statt Anmeldeversuch
       page.querySelector('.wl-go').click();
       ok(/Server, Benutzername und Passwort/.test(page.querySelector('.wl-err').textContent) || page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei leeren Feldern');
@@ -663,5 +668,147 @@
       ok(!S.el, 'kein Bildschirmschoner zu sehen');
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
+  });
+
+  t(G, 'Filmseite: Regie und Darsteller sichtbar, kein „Als gesehen markieren“ (Erays Wunsch 11.12.2026)', function () {
+    var it = { kind: 'movie', id: 'tst-cr-1', name: 'Test-Film', url: 'x' };
+    return withShell(function () {
+      var P = D.App.provider, keep = P.movieInfo;
+      P.movieInfo = function () { return Promise.resolve({ plot: 'Kurz.', director: 'Greta Gerwig', cast: 'A, B, C, D, E, F, G, H' }); };
+      D.showMovie(it);
+      return wait(300).then(function () {
+        var box = document.querySelector('.credits-box');
+        ok(box, 'Regie/Darsteller-Block da');
+        ok(/Greta Gerwig/.test(box.textContent), 'Regie steht drin');
+        ok(/A, B, C, D, E, F …/.test(box.textContent), 'höchstens 6 Darsteller: ' + box.textContent);
+        ok(!box.closest('.tfold-extra'), 'nicht hinter „Mehr“ versteckt');
+        ok(!document.querySelector('[data-c="seen"]'), 'kein Knopf „Als gesehen markieren“');
+      }).then(function () { P.movieInfo = keep; }, function (e) { P.movieInfo = keep; throw e; });
+    });
+  });
+
+  t(G, 'Zusatzangaben vom Anbieter: FSK, Qualität, Tonsprachen, Land, Staffel-Infos, Erwachsenen-Kennzeichen', function () {
+    eq(D.fskOf({ age: '12' }), 'FSK 12', 'Alter als Zahl → FSK 12');
+    eq(D.fskOf({ mpaa_rating: 'FSK 16' }), 'FSK 16', 'schon mit FSK');
+    eq(D.fskOf({ age: 'n/a' }), '', 'leer bei n/a');
+    eq(D.fskOf({ mpaa_rating: 'PG-13' }), 'PG-13', 'anderes System bleibt wie geliefert');
+    eq(D.qualityOf({ width: 3840, height: 2160 }), '4K', '4K aus Bildgröße');
+    eq(D.qualityOf({ width: 1920, height: 1080 }), 'HD', 'HD aus Bildgröße');
+    eq(D.qualityOf(null, 'Dune 4K'), '4K', '4K aus dem Namen');
+    eq(D.qualityOf(null, 'Dune'), '', 'ohne Angabe leer');
+    eq(D.langsOf([{ tags: { language: 'ger' } }, { tags: { language: 'eng' } }, { tags: { language: 'deu' } }]), ['DE', 'EN'], 'Tonsprachen ohne Doppelte');
+    eq(D.langsOf({ tags: { language: 'tur' } }), ['TR'], 'eine Tonspur als Objekt');
+    eq(D.countryOf('United States, Germany, France'), 'United States, Germany', 'höchstens zwei Länder');
+    var sm = D.seasonMeta([{ season_number: 2, name: 'Staffel 2: Der Aufbruch', overview: 'Text', cover_big: 'c.jpg', air_date: '2021-03-05' }], '2');
+    eq([sm.name, sm.plot, sm.cover, sm.aired], ['Staffel 2: Der Aufbruch', 'Text', 'c.jpg', '2021-03-05'], 'Staffel-Infos');
+    ok(D.Parental.isAdult({ name: 'Kategorie 7', adult: 1 }), 'Kennzeichen vom Anbieter zählt als Erwachsenen-Kategorie');
+    ok(!D.Parental.isAdult({ name: 'Kategorie 7' }), 'ohne Kennzeichen und harmloser Name: nicht gesperrt');
+  });
+
+  t(G, '„Telvo beenden?“: ruhiger Abschied mit Logo, „Weiterschauen“ vorgewählt (Erays Wunsch 11.12.2026)', function () {
+    var keep = D.Platform.capacitor, app = document.getElementById('app'), keepHidden = app.hidden;
+    app.hidden = false;   // im Testfenster ist die App sonst versteckt – dann lässt sich nichts markieren
+    try {
+      D.Platform.capacitor = true;
+      D.askExit();
+      var layer = document.getElementById('dialog-layer'), d = layer.querySelector('.dialog.exit-sheet');
+      ok(layer.classList.contains('is-exit-sheet'), 'ganze Fläche als Abschied');
+      ok(d && d.querySelector('.ex-logo svg'), 'mit Logo');
+      var btns = d.querySelectorAll('.btn');
+      eq(btns.length, 2, 'zwei Knöpfe');
+      ok(btns[1].classList.contains('danger'), '„Beenden“ ist rot');
+      return wait(80).then(function () {
+        eq(document.activeElement, btns[0], '„Weiterschauen“ ist vorgewählt – ein versehentliches OK beendet nicht');
+        D.Dialog.close();
+        ok(!layer.classList.contains('is-exit-sheet'), 'nach dem Schließen wieder normal');
+      }).then(function () { app.hidden = keepHidden; }, function (e) { app.hidden = keepHidden; throw e; });
+    } finally { D.Platform.capacitor = keep; }
+  });
+
+  t(G, 'Fernseher: Eingabefeld öffnet die Tastatur erst mit OK, nicht schon beim Drüberfahren (Erays Box, 11.12.2026)', function () {
+    var keepTv = D.Platform.tv, app = document.getElementById('app'), keepHidden = app.hidden;
+    var box = document.createElement('div'), a = document.createElement('input'), b = document.createElement('button');
+    b.className = 'f'; a.className = 'f'; box.appendChild(a); box.appendChild(b); app.appendChild(box);
+    app.hidden = false;
+    try {
+      D.Platform.tv = true;
+      D.Nav.focus(a);
+      ok(document.activeElement === a, 'Feld ist markiert');
+      ok(a.readOnly, 'nur markiert: gesperrt – keine Tastatur');
+      a.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 13, which: 13, key: 'Enter', bubbles: true, cancelable: true }));
+      ok(!a.readOnly, 'OK gedrückt: Feld offen – Tastatur kommt');
+      ok(document.activeElement === a, '… und bleibt markiert');
+      D.Nav.focus(b);
+      ok(a.readOnly, 'verlassen: wieder gesperrt');
+      D.Platform.tv = false;
+      var c = document.createElement('input'); box.appendChild(c); D.Nav.focus(c);
+      ok(!c.readOnly, 'Handy/PC: wie bisher sofort tippen');
+    } finally { D.Platform.tv = keepTv; app.hidden = keepHidden; box.parentNode.removeChild(box); }
+  });
+
+  // Erays Box, 11.12.2026: „Ähnliche Titel“ – Rechts sprang auf „Abspielen“ hinter der Schublade
+  t(G, 'Ähnliche Titel (Schublade): Rechts bleibt in der Leiste, springt nicht auf Knöpfe dahinter', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var scr = document.createElement('div');
+    scr.style.cssText = 'position:fixed;left:0;top:0;width:1200px;height:800px';
+    function btn(css, txt) { var b = document.createElement('button'); b.className = 'f'; b.textContent = txt; b.style.cssText = 'position:absolute;' + css; return b; }
+    var play = btn('left:200px;top:300px;width:200px;height:60px', 'Abspielen');
+    var dr = document.createElement('div'); dr.className = 'd-similar is-drawer'; dr.style.cssText = 'position:absolute;left:0;top:200px;width:1200px;height:500px;margin:0;padding:0;transform:none';
+    var p1 = btn('left:0;top:0;width:240px;height:400px', 'A'), p2 = btn('left:260px;top:0;width:240px;height:400px', 'B');
+    dr.appendChild(p1); dr.appendChild(p2); scr.appendChild(play); scr.appendChild(dr);
+    app.hidden = false;
+    D.Screens.reset('probe', scr, {});
+    try {
+      D.Nav.focus(p1);
+      D.Nav.move('right');
+      ok(document.activeElement === p2, 'Rechts: nächstes Cover (nicht „Abspielen“ dahinter)');
+      D.Nav.move('right');
+      ok(document.activeElement === p2, 'am Ende der Leiste: stehen bleiben');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
+
+  t(G, 'Hoch: passt das Element ganz oben auf die Seite, rollt die Seite ganz nach oben (Startseite, 11.12.2026)', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var sc = document.createElement('div'); sc.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:400px;overflow-y:auto';
+    var inner = document.createElement('div'); inner.style.cssText = 'position:relative;height:2000px';
+    var el = document.createElement('button'); el.className = 'f'; el.style.cssText = 'position:absolute;top:150px;left:10px;width:100px;height:60px';
+    inner.appendChild(el); sc.appendChild(inner); app.hidden = false;
+    D.Screens.reset('probe', sc, {});
+    try {
+      sc.scrollTop = 300;
+      D.Nav.focus(el);
+      eq(sc.scrollTop, 0, 'ganz oben – nichts mehr abgeschnitten');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
+
+  t(G, 'Titelbild oben: keine Titel, die schon in den Top-10-Reihen darunter stehen (Erays Wunsch 11.12.2026)', function () {
+    var H = D.HeroPicks, km = H.key('movie'), ks = H.key('series'), keepM = D.Store.get(km, null), keepS = D.Store.get(ks, null);
+    D.Store.set(km, [{ id: 'a', kind: 'movie', name: 'A', catId: 'x' }, { id: 'b', kind: 'movie', name: 'B', catId: 'x' }, { id: 'c', kind: 'movie', name: 'C', catId: 'x' }]);
+    D.Store.set(ks, [{ id: 's', kind: 'series', name: 'S', catId: 'y' }]);
+    return H.load({ 'movie:a': 1, 'series:s': 1 }).then(function (list) {
+      var ids = list.map(function (x) { return x.id; });
+      ok(ids.indexOf('a') < 0 && ids.indexOf('s') < 0, 'doppelte Titel fehlen');
+      ok(ids.indexOf('b') >= 0 && ids.indexOf('c') >= 0, 'andere Titel aus der Playlist rücken nach');
+    }).then(function () { if (keepM) D.Store.set(km, keepM); else D.Store.del(km); if (keepS) D.Store.set(ks, keepS); else D.Store.del(ks); });
+  });
+  t(G, 'Live TV: Links aus der Senderliste landet auf der gewählten Kategorie, Rechts wieder auf demselben Sender (Erays Wunsch 11.12.2026)', function () {
+    var app = document.getElementById('app'), keepHidden = app.hidden;
+    var scr = document.createElement('div'); scr.className = 'section section-live';
+    scr.style.cssText = 'position:fixed;left:0;top:0;width:1200px;height:800px';
+    function b(cls, css) { var x = document.createElement('button'); x.className = cls + ' f'; x.style.cssText = 'position:absolute;' + css; return x; }
+    var cats = document.createElement('div'); cats.className = 'cats'; cats.style.cssText = 'position:absolute;left:0;top:0;width:300px;height:800px';
+    var items = document.createElement('div'); items.className = 'items'; items.style.cssText = 'position:absolute;left:320px;top:0;width:400px;height:800px';
+    var c1 = b('cat', 'left:0;top:0;width:280px;height:50px'), c2 = b('cat is-on', 'left:0;top:60px;width:280px;height:50px'), c5 = b('cat', 'left:0;top:420px;width:280px;height:50px');
+    cats.appendChild(c1); cats.appendChild(c2); cats.appendChild(c5);
+    var ch = []; for (var k = 0; k < 8; k++) { var x = b('chan', 'left:0;top:' + (k * 60) + 'px;width:380px;height:56px'); items.appendChild(x); ch.push(x); }
+    scr.appendChild(cats); scr.appendChild(items); app.hidden = false;
+    D.Screens.reset('probe', scr, {});
+    try {
+      D.Nav.focus(ch[7]);
+      D.Nav.move('left');
+      ok(document.activeElement === c2, 'Links: gewählte Kategorie (nicht die auf gleicher Höhe)');
+      D.Nav.move('right');
+      ok(document.activeElement === ch[7], 'Rechts: zurück auf denselben Sender');
+    } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
   });
 })();
