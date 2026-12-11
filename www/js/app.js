@@ -5961,28 +5961,40 @@
       favTab = 'live';
       for (var i = 0; i < kinds.length; i++) if (Favs.list(kinds[i][0]).length) { favTab = kinds[i][0]; break; }
     }
+    // Filme/Serien: auch „Später ansehen“ gehört hierher (Erays Wunsch 11.12.2026) – viele merken sich wenig als Favorit
+    function favCount(k) { return Favs.list(k).length + (k === 'live' ? 0 : Later.list(k).length); }
     var seg = h('div', { class: 'seg' });
     var body = h('div', { class: 'fav-body' });
     var btns = kinds.map(function (k) {
       var b = h('button', { class: 'btn f k-' + k[0], onclick: function () { favTab = k[0]; paint(); render(); } },
-        icon(k[0]), h('span', { text: k[1] }), h('span', { class: 'count-pill', text: String(Favs.list(k[0]).length) }));
+        icon(k[0]), h('span', { text: k[1] }), h('span', { class: 'count-pill', text: String(favCount(k[0])) }));
       seg.appendChild(b);
       return [k[0], b];
     });
     function paint() { btns.forEach(function (x) { x[1].classList.toggle('is-on', x[0] === favTab); }); }
     function render() {
       clear(body);
-      var list = Favs.list(favTab);
-      if (!list.length) {
+      var list = Favs.list(favTab), later = favTab === 'live' ? [] : Later.list(favTab);
+      if (!list.length && !later.length) {
         body.appendChild(h('div', { class: 'state' }, icon('heart'), h('h3', { text: T('Noch nichts gemerkt') }),
           h('p', { text: T('Wähle bei einem Sender, Film oder einer Serie „Merken“ – dann findest du es hier wieder.') })));
         return;
       }
-      var box = h('div', { class: favTab === 'live' ? 'tile-grid' : 'poster-grid' });
-      list.forEach(function (it, i) {
-        box.appendChild(favTab === 'live' ? chanTile(it, function () { playItem(it, { list: list, index: i }); }) : posterCard(it, function () { openItem(it); }));
-      });
-      body.appendChild(box);
+      var two = later.length > 0;
+      if (list.length) {
+        if (two) body.appendChild(h('h2', { class: 'fav-sec' }, icon('heart'), h('span', { text: T('Favoriten') }), h('small', { text: String(list.length) })));
+        var box = h('div', { class: favTab === 'live' ? 'tile-grid' : 'poster-grid' });
+        list.forEach(function (it, i) {
+          box.appendChild(favTab === 'live' ? chanTile(it, function () { playItem(it, { list: list, index: i }); }) : posterCard(it, function () { openItem(it); }));
+        });
+        body.appendChild(box);
+      }
+      if (two) {
+        body.appendChild(h('h2', { class: 'fav-sec fav-sec-later' }, icon('bookmark'), h('span', { text: T('Später ansehen') }), h('small', { text: String(later.length) })));
+        var lb = h('div', { class: 'poster-grid' });
+        later.forEach(function (it) { lb.appendChild(posterCard(it, function () { openItem(it); })); });
+        body.appendChild(lb);
+      }
     }
     paint(); render();
     return h('div', { class: 'page favs' }, h('div', { class: 'page-head' }, h('h1', { text: T('Favoriten') }), seg), body);
@@ -10732,7 +10744,7 @@
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,

@@ -460,4 +460,23 @@
       ok(g && g.length === 2, 'eingeschaltet: nach Sprache gruppiert');
     } finally { if (keep === undefined) delete S.data.catGroups; else S.data.catGroups = keep; }
   });
+
+  t(G, 'Favoriten: bei Filmen zusätzlich „Später ansehen“ – auch wenn noch kein Favorit gemerkt ist', function () {
+    var it = { kind: 'movie', id: 'tst-later-1', name: 'Test-Film' };
+    return withShell(function () {
+      var had = D.Later.has(it);
+      if (!had) D.Later.toggle(it);
+      try {
+        var keepF = D.Favs.list('movie').slice();
+        var v = D.FavoritesView();
+        var b = Array.prototype.slice.call(v.querySelectorAll('.seg .btn')).filter(function (x) { return /Filme|Films|Movies/.test(x.textContent); })[0];
+        b.click();
+        var txt = v.textContent;
+        ok(/Später ansehen/.test(txt), 'Abschnitt „Später ansehen“ ist da');
+        ok(/Test-Film/.test(txt), 'der Film aus „Später ansehen“ steht drin');
+        ok(!v.querySelector('.state') , 'kein „Noch nichts gemerkt“');
+        eq(D.Favs.list('movie').length, keepF.length, 'Favoriten unverändert');
+      } finally { if (!had) D.Later.toggle(it); }
+    });
+  });
 })();
