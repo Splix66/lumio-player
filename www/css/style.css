@@ -1081,7 +1081,7 @@ body.lite .fh-title { text-shadow: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Startbildschirm im dunklen Modus etwas heller: violetter Lichtschein statt reinem Schwarz */
-:root[data-theme="dark"] .shell.is-launcher { background: radial-gradient(70% 90% at 0% 0%, rgba(139, 92, 246, .24), transparent 62%), radial-gradient(60% 80% at 100% 100%, rgba(79, 157, 255, .13), transparent 60%), #15141f; }
+/* Startseite: eigener fester Hintergrund entfernt (1.15.15) – überall gilt --app-bg auf .screen */
 :root[data-theme="dark"] .shell.is-launcher .statusbar { background: rgba(255, 255, 255, .03); }
 
 
@@ -3656,7 +3656,9 @@ body.kbd .hm-arrow.f:focus, body.is-tv .hm-arrow.f:focus { position: absolute; }
 .screen { background: var(--app-bg); }
 .screen.modal { background: transparent; }
 /* Seiten, die früher einen eigenen Farbverlauf hatten (Start, Live TV, TV-Programm, Einstellungen), zeigen jetzt den gemeinsamen */
-:root[data-theme="dark"] .shell.is-launcher, :root[data-theme="dark"] .section-live, :root[data-theme="dark"] .guide, :root[data-theme="dark"] .st2 { background: none; }
+/* Startseite eingeschlossen (vorher hatte .shell.is-launcher hier „background: none“ – die Startseite war dadurch flach dunkel, Erays Meldung 11.12.2026).
+   Der Hintergrund liegt auf der Leiste+Inhalt-Fläche (.shell) und bleibt beim Seitenwechsel stehen; nur der Inhalt wird neu aufgebaut. */
+:root[data-theme="dark"] .section-live, :root[data-theme="dark"] .guide, :root[data-theme="dark"] .st2 { background: none; }
 /* Seitenleisten liegen direkt auf dem Hintergrund (vorher eigene dunkle Fläche) */
 .mv-side { background: transparent; }
 /* Leisten, unter denen Inhalt durchläuft, decken mit demselben Verlauf ab – so bleibt keine Kante sichtbar */
