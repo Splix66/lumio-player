@@ -4372,3 +4372,9 @@ body.kbd .pl-del.f:focus, body.is-tv .pl-del.f:focus { outline: none; box-shadow
   html:not(.tv) .pl-tools { height: 2.9rem; }
   html:not(.tv) .pl-phone { margin-top: .8rem; }
 }
+
+/* Top-10-Reihen: Dienst als kleines Schild vor dem Titel (Netflix, Prime Video, Disney+ …), seit 1.15.15 */
+.hm-rtitle .hm-rsvc { display: inline-flex; align-items: center; height: 1.6em; padding: 0 .65em; margin-right: .6rem; border-radius: 999px; background: rgba(168, 85, 247, .22); color: #e9dcff; font-size: .62em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.hm-row[data-svc="netflix"] .hm-rsvc { background: rgba(229, 9, 20, .22); color: #ffb3b8; }
+.hm-row[data-svc="prime"] .hm-rsvc { background: rgba(0, 168, 225, .22); color: #a5e4ff; }
+.hm-row[data-svc="disney"] .hm-rsvc { background: rgba(17, 60, 207, .3); color: #b9c8ff; }

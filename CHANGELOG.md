@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Top 10 auch für Prime Video, Disney+, Apple TV+, WOW, Paramount+ und RTL+** (Erays Entscheidung 11.12.2026): Neben der offiziellen Netflix-Liste holt der tägliche Abruf die 10 beliebtesten Filme und Serien je Dienst in Deutschland laut TMDB (themoviedb.org). Auf der Startseite steht der Dienst als Schild vor „Top 10 Filme“ bzw. „Top 10 Serien“; bei TMDB-Reihen sagt der Hinweis „Beliebt in Deutschland · Daten: TMDB“. Wie bisher nur Titel aus der eigenen Playlist. TMDB-Hinweis unter „Open-Source-Lizenzen“. Braucht den GitHub-Schlüssel TMDB_API_KEY; ohne ihn bleibt es bei Netflix.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

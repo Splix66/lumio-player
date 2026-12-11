@@ -314,11 +314,38 @@
       return wait(500).then(function () {
         var el = D.Shell.view.querySelector('.launcher'), t10 = el.querySelectorAll('.hm-t10row');
         eq(t10.length, 1, 'Reihe ohne Treffer (Serien) entfällt');
-        eq(t10[0].querySelector('.hm-rtitle').textContent, 'Top 10 Filme');
+        eq(t10[0].querySelector('.hm-rtitle .hm-rname').textContent, 'Top 10 Filme');
+        eq(t10[0].querySelector('.hm-rtitle .hm-rsvc').textContent, 'Netflix', 'Dienst steht im Titel');
         var info = t10[0].querySelector('.hm-t10info').textContent;
-        ok(info.indexOf('Netflix') >= 0 && info.indexOf('3 von 10') >= 0, 'Hinweis rechts: ' + info);
+        ok(info.indexOf('Deutschland') >= 0 && info.indexOf('3 von 10') >= 0, 'Hinweis rechts: ' + info);
         eq(Array.prototype.map.call(t10[0].querySelectorAll('.t10-n'), function (n) { return n.textContent; }), ['1', '3', '9'], 'nur die Treffer, Plätze nicht doppelt');
         ok(!t10[0].querySelector('.is-missing'), 'keine grauen Kacheln');
+        D.Store.del(M.key('movie')); D.Store.del(M.key('series')); D.Store.del('stats.tst-seiten'); D.Store.del('homeEmpty.tst-seiten');
+        if (keep) D.Store.set('top10.de', keep); else D.Store.del('top10.de');
+      });
+    });
+  });
+
+  // Erays Entscheidung 11.12.2026: Top 10 auch für Prime Video, Disney+ usw. – dort „beliebt laut TMDB“ (keine offizielle Liste)
+  t(G, 'Startseite Top 10: weitere Dienste (Prime Video) mit Dienstnamen im Titel und Hinweis „Daten: TMDB“', function () {
+    var M = D.Top10Match, keep = D.Store.get('top10.de', null);
+    var data = { v: 1, country: 'DE', services: [
+      { id: 'prime', name: 'Prime Video', period: 'popular', date: '2026-12-11', separate: true, movies: [{ rank: 1, title: 'P1' }, { rank: 2, title: 'P2' }], series: [] },
+      { id: 'netflix', name: 'Netflix', week: '2026-12-06', separate: true, movies: [{ rank: 1, title: 'N1' }], series: [] }] };
+    return withShell(function () {
+      var stamp = M.stamp(data);
+      D.Store.set('top10.de', { at: Date.now(), d: data });
+      D.Store.set('stats.tst-seiten', { movie: { n: 4, at: Date.now() } });
+      D.Store.set(M.key('movie'), { stamp: stamp, m: { 'netflix:1': { kind: 'movie', id: 'n', name: 'N1' }, 'prime:2': { kind: 'movie', id: 'p', name: 'P2' } } });
+      D.Store.set(M.key('series'), { stamp: stamp, m: {} });
+      D.Shell.show('home');
+      return wait(500).then(function () {
+        var rows = D.Shell.view.querySelectorAll('.hm-t10row');
+        eq(Array.prototype.map.call(rows, function (r) { return r.getAttribute('data-svc'); }), ['netflix', 'prime'], 'Netflix zuerst, dann Prime Video');
+        eq(rows[1].querySelector('.hm-rsvc').textContent, 'Prime Video');
+        var info = rows[1].querySelector('.hm-t10info').textContent;
+        ok(info.indexOf('TMDB') >= 0 && info.indexOf('Beliebt') >= 0, 'Hinweis nennt die Quelle: ' + info);
+        ok(rows[0].querySelector('.hm-t10info').textContent.indexOf('TMDB') < 0, 'Netflix ohne TMDB-Hinweis');
         D.Store.del(M.key('movie')); D.Store.del(M.key('series')); D.Store.del('stats.tst-seiten'); D.Store.del('homeEmpty.tst-seiten');
         if (keep) D.Store.set('top10.de', keep); else D.Store.del('top10.de');
       });

@@ -1,5 +1,5 @@
-# Holt täglich die echten Top-10-Listen der Streamingdienste für Deutschland (zurzeit nur Netflix – die anderen
-# Dienste veröffentlichen keine eigene Rangliste) und legt sie als de.json in den Zweig „top10-daten“.
+# Holt täglich die Top-10-Listen der Streamingdienste für Deutschland (Netflix: offizielle Rangliste; Prime Video,
+# Disney+ usw.: die beliebtesten Titel laut TMDB, Schlüssel TMDB_API_KEY) und legt sie als de.json in den Zweig „top10-daten“.
 # Die App lädt die Datei von dort (raw.githubusercontent.com). main wird dabei nie verändert.
 # Schlägt der Abruf fehl, bleibt die letzte Datei stehen und der Lauf ist rot (sichtbar unter „Actions“).
 name: Top 10 abrufen
@@ -33,6 +33,8 @@ jobs:
           node-version: 20
 
       - name: Ranglisten holen
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # Prime Video, Disney+ … (Beliebtheit laut TMDB); fehlt er: nur Netflix
         run: node scripts/top10.js /tmp/de.json
 
       - name: In den Zweig top10-daten legen

@@ -1093,5 +1093,9 @@ window.LUMIO_I18N["ru"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC и KEY там уже указаны.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Отсканируйте QR-код – MAC и KEY уже указаны.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Выберите, какой плейлист откроет Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время.",
+  "Deutschland": "Германия",
+  "Beliebt in Deutschland": "Популярно в Германии",
+  "Daten: TMDB": "Данные: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Популярные фильмы и сериалы на Prime Video, Disney+ и других сервисах: данные TMDB (themoviedb.org). Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB."
 };

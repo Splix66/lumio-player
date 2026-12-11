@@ -1093,5 +1093,9 @@ window.LUMIO_I18N["el"] = {
   "MAC und KEY sind dort schon eingetragen.": "Τα MAC και KEY είναι ήδη συμπληρωμένα εκεί.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Σάρωσε τον κωδικό QR – τα MAC και KEY είναι ήδη συμπληρωμένα.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Διάλεξε ποια playlist θα ανοίξει το Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Η playlist εμφανίζεται και στον ιστότοπο – εκεί μπορείς να την επεξεργαστείς οποιαδήποτε στιγμή."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Η playlist εμφανίζεται και στον ιστότοπο – εκεί μπορείς να την επεξεργαστείς οποιαδήποτε στιγμή.",
+  "Deutschland": "Γερμανία",
+  "Beliebt in Deutschland": "Δημοφιλή στη Γερμανία",
+  "Daten: TMDB": "Δεδομένα: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Δημοφιλείς τίτλοι σε Prime Video, Disney+ και άλλες υπηρεσίες: δεδομένα από το TMDB (themoviedb.org). Αυτό το προϊόν χρησιμοποιεί το API του TMDB, αλλά δεν υποστηρίζεται ούτε πιστοποιείται από το TMDB."
 };

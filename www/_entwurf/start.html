@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Startseite Entwurf</title>
+<style>
+@font-face { font-family:"Bricolage Grotesque"; font-weight:400; src:url("../schrift/BricolageGrotesque-Regular.ttf"); }
+@font-face { font-family:"Bricolage Grotesque"; font-weight:700; src:url("../schrift/BricolageGrotesque-Bold.ttf"); }
+:root { --bg:#13111b; --text:#f5f3ff; --muted:rgba(235,230,255,.62); --line:rgba(255,255,255,.1); --acc:#7c3aed; --acc2:#a855f7; --menu:"Bricolage Grotesque", Inter, system-ui, sans-serif; }
+* { box-sizing:border-box; margin:0; }
+html { font-size:1.15vw; } html.m { font-size:15px; }
+body { background:var(--bg); color:var(--text); font-family: Inter, "Segoe UI", system-ui, sans-serif; overflow:hidden; height:100vh; position:relative; }
+body::before { content:''; position:fixed; inset:0; background: radial-gradient(60% 55% at 12% 0%, rgba(124,58,237,.32), transparent 70%), radial-gradient(45% 40% at 100% 100%, rgba(168,85,247,.16), transparent 70%); pointer-events:none; }
+/* Leiste oben – wie in der App */
+.top { position:relative; z-index:5; display:flex; align-items:center; padding:1.2rem 2.6rem; }
+.logo { width:2.2rem; height:2.2rem; } .clock { margin-left:1rem; } .clock b { font-size:1.45rem; font-weight:800; display:block; line-height:1; } .clock small { font-size:.62rem; color:var(--muted); }
+.st { display:flex; gap:.7rem; margin-left:1.6rem; } .st i { width:1.1rem; height:1.1rem; border-radius:.3rem; display:block; }
+.tabs { position:absolute; left:50%; transform:translateX(-50%); display:flex; padding:.3rem; border-radius:999px; background:rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(12px); }
+.tabs span { font-family:var(--menu); font-size:1.05rem; padding:.6rem 1.4rem; border-radius:999px; color:rgba(255,255,255,.75); }
+.tabs span.on { background:rgba(255,255,255,.16); color:#fff; font-weight:700; }
+.btns { margin-left:auto; display:flex; gap:.6rem; } .btns i { width:2.7rem; height:2.7rem; border-radius:50%; background:rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line); display:block; }
+/* Platzhalter-Bilder */
+.art { position:relative; overflow:hidden; background: var(--g); }
+.art::before { content:''; position:absolute; inset:0; background: radial-gradient(40% 55% at var(--x,70%) var(--y,40%), rgba(255,255,255,.35), transparent 70%), radial-gradient(30% 40% at 20% 80%, rgba(0,0,0,.35), transparent 70%); }
+.art::after { content:''; position:absolute; left:var(--sx,55%); top:var(--sy,30%); width:var(--sw,22%); aspect-ratio:1; border-radius:50%; background:rgba(255,255,255,.12); filter: blur(2px); }
+.ttl { position:absolute; left:.7rem; bottom:.6rem; right:.7rem; font-family:var(--menu); font-weight:700; font-size:.95rem; line-height:1.1; text-shadow:0 1px 6px rgba(0,0,0,.6); z-index:2; }
+/* Hero */
+.hero { position:absolute; top:0; right:0; width:68%; height:68vh; z-index:0; }
+.hero.art { -webkit-mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, transparent, #000 35%); -webkit-mask-composite: source-in; mask-composite: intersect; mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, transparent, #000 35%); }
+.hinfo { position:relative; z-index:3; padding: 2.2rem 2.6rem 0; max-width: 44%; }
+.badge { align-self:flex-start; display:inline-flex; gap:.5rem; align-items:center; font-size:.78rem; font-weight:700; letter-spacing:.06em; color:#e9dcff; background:rgba(124,58,237,.35); padding:.35rem .7rem; border-radius:999px; }
+.hinfo h1 { font-family:var(--menu); font-size:3.4rem; line-height:1; margin:.9rem 0 .7rem; letter-spacing:-.02em; }
+.meta { color:var(--muted); font-size:.95rem; font-weight:600; } .meta b { color:#fbbf24; }
+.desc { margin-top:.7rem; color:rgba(255,255,255,.78); font-size:1rem; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.acts { display:flex; gap:.8rem; margin-top:1.3rem; align-items:center; }
+.b1 { height:3rem; padding:0 1.5rem; border-radius:999px; background:#fff; color:#1a1625; font-weight:800; display:flex; align-items:center; gap:.6rem; font-size:1rem; box-shadow: 0 0 0 .2rem #13111b, 0 0 0 .4rem #fff; }
+.b2 { height:3rem; padding:0 1.4rem; border-radius:999px; background:rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); display:flex; align-items:center; font-weight:700; }
+.dots { display:flex; gap:.35rem; margin-left:.8rem; } .dots i { width:.45rem; height:.45rem; border-radius:999px; background:rgba(255,255,255,.3); } .dots i.on { width:1.4rem; background:var(--acc2); }
+/* Reihen */
+.rows { position:relative; z-index:3; padding: 0 2.6rem; }
+.row { margin-top:1.6rem; }
+.rh { display:flex; align-items:baseline; gap:.8rem; margin-bottom:.7rem; } .rh h2 { font-family:var(--menu); font-size:1.3rem; } .rh small { color:var(--muted); font-size:.8rem; }
+.track { display:flex; gap:.9rem; overflow:hidden; }
+.cw { flex:none; width:15.5rem; aspect-ratio:16/9; border-radius:.9rem; }
+.cw .bar { position:absolute; left:.7rem; right:.7rem; bottom:.45rem; height:.22rem; border-radius:9px; background:rgba(255,255,255,.25); z-index:2; } .cw .bar i { display:block; height:100%; border-radius:9px; background:var(--acc2); }
+.cw .ttl { bottom:1rem; }
+.pos { flex:none; width:8.6rem; aspect-ratio:2/3; border-radius:.8rem; }
+.t10 { flex:none; display:flex; align-items:flex-end; }
+.t10 .n { font-family:var(--menu); font-weight:700; font-size:7.2rem; line-height:.78; color:transparent; -webkit-text-stroke: 2px rgba(214,196,255,.55); margin-right:-1.4rem; z-index:1; }
+.t10 .pos { width:7.6rem; z-index:2; }
+.ch { flex:none; width:12.5rem; border-radius:.9rem; padding:.9rem; background:rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); }
+.ch .lg { width:2.6rem; height:2.6rem; border-radius:.6rem; background:var(--g); margin-bottom:.6rem; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; }
+.ch b { display:block; font-size:.92rem; } .ch span { color:var(--muted); font-size:.78rem; } .ch .bar { height:.2rem; border-radius:9px; background:rgba(255,255,255,.15); margin-top:.6rem; } .ch .bar i { display:block; height:100%; width:55%; background:#34d399; border-radius:9px; }
+.focus { box-shadow: 0 0 0 .2rem #13111b, 0 0 0 .4rem #fff; transform: scale(1.04); }
+/* Variante B: Banner im Rahmen */
+.vb .hero { position:relative; width:auto; height:auto; margin: 1rem 2.6rem 0; border-radius:1.6rem; aspect-ratio: 1920/560; -webkit-mask-image:none; mask-image:none; }
+.vb .hero .shade { position:absolute; inset:0; background: linear-gradient(90deg, rgba(19,17,27,.92) 0%, rgba(19,17,27,.55) 42%, transparent 70%); z-index:1; }
+.vb .hinfo { position:absolute; left:0; top:0; bottom:0; padding: 2.2rem 2.4rem; display:flex; flex-direction:column; justify-content:center; max-width:52%; }
+.vb .hinfo h1 { font-size:2.8rem; }
+/* Variante C: Hero + Jetzt-live-Spalte */
+.vc .grid { display:grid; grid-template-columns: 1fr 22rem; gap:1.6rem; padding: 1rem 2.6rem 0; position:relative; z-index:3; }
+.vc .hero { position:relative; width:auto; height:auto; border-radius:1.6rem; aspect-ratio: 16/7.2; -webkit-mask-image:none; mask-image:none; }
+.vc .hero .shade { position:absolute; inset:0; background: linear-gradient(0deg, rgba(19,17,27,.95) 0%, rgba(19,17,27,.35) 50%, transparent 75%); z-index:1; }
+.vc .hinfo { position:absolute; left:0; bottom:0; padding: 1.8rem 2rem; max-width:70%; }
+.vc .hinfo h1 { font-size:2.6rem; margin:.6rem 0 .4rem; }
+.live { border-radius:1.6rem; padding:1.2rem; background:rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:.7rem; }
+.live h3 { font-family:var(--menu); font-size:1.1rem; display:flex; align-items:center; gap:.5rem; } .live h3 i { width:.55rem; height:.55rem; border-radius:50%; background:#ef4444; box-shadow:0 0 .6rem #ef4444; }
+.li { display:flex; gap:.8rem; align-items:center; padding:.55rem; border-radius:.9rem; } .li .lg { width:2.6rem; height:2.6rem; border-radius:.6rem; background:var(--g); flex:none; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; }
+.li b { display:block; font-size:.9rem; } .li span { color:var(--muted); font-size:.75rem; } .li .bar { height:.18rem; border-radius:9px; background:rgba(255,255,255,.15); margin-top:.35rem; width:9rem; } .li .bar i { display:block; height:100%; background:#34d399; border-radius:9px; }
+.li.sel { background:rgba(255,255,255,.08); }
+/* Handy quer */
+html.m .top { padding:.6rem 1rem; } html.m .tabs span { font-size:.8rem; padding:.4rem .75rem; } html.m .btns i { width:1.9rem; height:1.9rem; } html.m .clock b { font-size:1rem; } html.m .logo { width:1.6rem; height:1.6rem; } html.m .st { margin-left:.8rem; gap:.4rem; } html.m .st i { width:.8rem; height:.8rem; }
+html.m .hinfo { padding:1rem 1.2rem 0; } html.m .hinfo h1 { font-size:1.9rem; margin:.5rem 0 .3rem; } html.m .desc { font-size:.8rem; } html.m .acts { margin-top:.8rem; } html.m .b1, html.m .b2 { height:2.2rem; font-size:.8rem; padding:0 1rem; }
+html.m .rows { padding:0 1.2rem; } html.m .row { margin-top:.9rem; } html.m .rh h2 { font-size:.95rem; } html.m .cw { width:10rem; } html.m .pos { width:5.4rem; } html.m .t10 .n { font-size:4.6rem; margin-right:-.9rem; } html.m .t10 .pos { width:5rem; } html.m .ttl { font-size:.7rem; }
+html.m .vb .hero { margin:.5rem 1.2rem 0; } html.m .vb .hinfo { padding:1rem 1.2rem; } html.m .vb .hinfo h1 { font-size:1.6rem; }
+html.m .badge { font-size:.6rem; } html.m .meta { font-size:.72rem; }
+</style></head><body>
+<div class="top">
+  <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#8b5cf6"/><path d="M14 16h28v8H32v26h-8V24H14z" fill="#fff"/><path d="M38 28l14 9-14 9z" fill="#fff"/></svg>
+  <div class="clock"><b>20:15</b><small>Fr., 11. Dez.</small></div>
+  <div class="st"><i style="background:#34d399"></i><i style="background:#34d399"></i><i style="background:#a9a9b4"></i></div>
+  <div class="tabs"><span class="on">Start</span><span>Live TV</span><span>Filme</span><span>Serien</span><span>Favoriten</span></div>
+  <div class="btns"><i></i><i></i><i></i></div>
+</div>
+<div id="app"></div>
+<script>
+var q = new URLSearchParams(location.search), V = q.get('v') || 'a'; if (q.get('m')) document.documentElement.classList.add('m');
+var G = ['linear-gradient(135deg,#1e3a8a,#7c3aed 60%,#f472b6)','linear-gradient(160deg,#064e3b,#0d9488 55%,#fde68a)','linear-gradient(135deg,#7f1d1d,#ea580c 60%,#fcd34d)','linear-gradient(150deg,#0f172a,#334155 50%,#94a3b8)','linear-gradient(135deg,#312e81,#2563eb 55%,#67e8f9)','linear-gradient(160deg,#4a044e,#be185d 55%,#fdba74)','linear-gradient(135deg,#14532d,#65a30d 60%,#fef08a)','linear-gradient(150deg,#1c1917,#78350f 55%,#f59e0b)','linear-gradient(135deg,#172554,#7c3aed 50%,#c084fc)','linear-gradient(160deg,#083344,#0891b2 55%,#a5f3fc)'];
+var MOV = ['Die letzte Brücke','Nordlicht','Schatten über Lissabon','Stille Wasser','Der fünfte Tag','Nachtzug','Die Insel','Roter Himmel','Zeitsprung','Goldenes Tal'];
+var SER = ['Hafenstadt','Das Archiv','Kalte Spur','Familienbande','Code Zero','Die Anstalt','Wildes Land','Grenzgänger','Das Erbe','Neon'];
+var CH = [['Das Erste','Tagesschau','D1'],['ZDF','heute journal','ZDF'],['RTL','Wer wird Millionär?','RTL'],['ProSieben','Galileo','P7'],['Sky Sport','Bundesliga live','SKY'],['Kabel Eins','Navy CIS','K1']];
+function art(i, cls, extra) { var x = 30 + (i*23)%55, y = 20 + (i*37)%50; return '<div class="art ' + cls + '" style="--g:' + G[i%G.length] + ';--x:' + x + '%;--y:' + y + '%;--sx:' + (10+(i*29)%60) + '%;--sy:' + (10+(i*17)%50) + '%;--sw:' + (14+(i*7)%20) + '%">' + (extra||'') + '</div>'; }
+function cw() { var s = '<div class="row"><div class="rh"><h2>Weiterschauen</h2></div><div class="track">'; [[2,'Kalte Spur · S2 E4',62],[5,'Nordlicht',35],[0,'Code Zero · S1 E7',80],[7,'Die Insel',15],[3,'Neon · S3 E1',48],[8,'Hafenstadt',70]].forEach(function (c, k) { s += art(c[0], 'cw' + (k===0 && V!=='a2' ? '' : ''), '<div class="ttl">' + c[1] + '</div><div class="bar"><i style="width:' + c[2] + '%"></i></div>'); }); return s + '</div></div>'; }
+function t10(title, names, off) { var s = '<div class="row"><div class="rh"><h2>' + title + '</h2><small>Netflix · Deutschland · diese Woche</small></div><div class="track">'; names.forEach(function (n, k) { s += '<div class="t10"><span class="n">' + (k+1) + '</span>' + art(k+off, 'pos', '<div class="ttl">' + n + '</div>') + '</div>'; }); return s + '</div></div>'; }
+function chans() { var s = '<div class="row"><div class="rh"><h2>Zuletzt gesehene Sender</h2></div><div class="track">'; CH.forEach(function (c, k) { s += '<div class="ch"><div class="lg" style="--g:' + G[k+3] + '">' + c[2] + '</div><b>' + c[0] + '</b><span>' + c[1] + '</span><div class="bar"><i></i></div></div>'; }); return s + '</div></div>'; }
+var heroInfo = '<span class="badge">NETFLIX · TOP 10 · PLATZ 2</span><h1>Schatten über Lissabon</h1><div class="meta"><b>★ 7.8</b> · Film · 2025 · Thriller</div><p class="desc">Eine Journalistin stößt in Lissabon auf ein Netz aus Lügen – und muss entscheiden, wem sie noch trauen kann, bevor die Stadt ihr Geheimnis preisgibt.</p><div class="acts"><span class="b1">▶ Jetzt ansehen</span><span class="b2">Details</span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>';
+var app = document.getElementById('app'), h = '';
+if (V === 'a') {
+  h = art(2, 'hero') + '<div class="hinfo">' + heroInfo + '</div><div class="rows">' + cw() + t10('Top 10 Filme', MOV, 0) + t10('Top 10 Serien', SER, 4) + '</div>';
+} else if (V === 'b') {
+  document.body.classList.add('vb');
+  h = art(2, 'hero', '<div class="shade"></div><div class="hinfo">' + heroInfo + '</div>') + '<div class="rows">' + cw() + chans() + t10('Top 10 Filme', MOV, 0) + '</div>';
+} else {
+  document.body.classList.add('vc');
+  var live = '<div class="live"><h3><i></i>Jetzt live</h3>'; CH.slice(0,5).forEach(function (c, k) { live += '<div class="li' + (k===0?' sel':'') + '"><div class="lg" style="--g:' + G[k+3] + '">' + c[2] + '</div><div><b>' + c[0] + '</b><span>' + c[1] + '</span><div class="bar"><i style="width:' + (30+k*12) + '%"></i></div></div></div>'; }); live += '</div>';
+  h = '<div class="grid">' + art(2, 'hero', '<div class="shade"></div><div class="hinfo">' + heroInfo + '</div>') + live + '</div><div class="rows">' + cw() + t10('Top 10 Filme', MOV, 0) + '</div>';
+}
+app.innerHTML = h;
+</script></body></html>

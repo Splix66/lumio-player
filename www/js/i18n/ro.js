@@ -1093,5 +1093,9 @@ window.LUMIO_I18N["ro"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC și KEY sunt deja completate acolo.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scanează codul QR – MAC și KEY sunt deja completate.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Alege ce listă să deschidă Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând.",
+  "Deutschland": "Germania",
+  "Beliebt in Deutschland": "Popular în Germania",
+  "Daten: TMDB": "Date: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Titluri populare pe Prime Video, Disney+ și alte servicii: date de la TMDB (themoviedb.org). Acest produs folosește API-ul TMDB, dar nu este susținut sau certificat de TMDB."
 };

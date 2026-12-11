@@ -1093,5 +1093,9 @@ window.LUMIO_I18N["ku"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC û KEY li wir jixwe hatine nivîsandin.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Koda QR bixwîne – MAC û KEY jixwe hatine nivîsandin.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Hilbijêre ka Telvo kîjan playlistê veke.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî.",
+  "Deutschland": "Almanya",
+  "Beliebt in Deutschland": "Li Almanyayê populer",
+  "Daten: TMDB": "Dane: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Sernavên populer li Prime Video, Disney+ û karûbarên din: daneyên ji TMDB (themoviedb.org). Ev berhem API-ya TMDB bi kar tîne, lê ji aliyê TMDB ve nayê piştgirîkirin an pejirandin."
 };

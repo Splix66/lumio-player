@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -4857,9 +4857,13 @@
         svcs.forEach(function (s) {
           top10Rows(s).forEach(function (r) {
             if (!r.hits.length) return;      // Reihe ohne Treffer entfällt
-            var info = [s.name, T('Deutschland · {0}', t10Week(s)), T('{0} von {1} in deiner Playlist', r.hits.length, r.total)].join(' · ');
+            // Netflix: offizielle Wochenliste. Prime Video, Disney+ usw.: beliebteste Titel laut TMDB (period „popular“) –
+            // das steht im Hinweis dabei, damit niemand es für eine offizielle Rangliste des Dienstes hält.
+            var wk = t10Week(s);
+            var info = (s.period === 'popular' ? [T('Beliebt in Deutschland'), T('Daten: TMDB')] : [wk ? T('Deutschland · {0}', wk) : T('Deutschland')])
+              .concat([T('{0} von {1} in deiner Playlist', r.hits.length, r.total)]).join(' · ');
             out.push(h('section', { class: 'hm-row hm-t10row k-' + r.kind, 'data-svc': s.id },
-              h('div', { class: 'hm-rhead' }, h('h2', { class: 'hm-rtitle' }, h('span', { text: r.kind === 'movie' ? T('Top 10 Filme') : T('Top 10 Serien') })), h('small', { class: 'hm-t10info', text: info })),
+              h('div', { class: 'hm-rhead' }, h('h2', { class: 'hm-rtitle' }, h('span', { class: 'hm-rsvc', text: s.name }), h('span', { class: 'hm-rname', text: r.kind === 'movie' ? T('Top 10 Filme') : T('Top 10 Serien') })), h('small', { class: 'hm-t10info', text: info })),
               h('div', { class: 'hm-track' }, r.hits.map(function (x) { return top10Tile(s, x); }))));
           });
         });
@@ -7282,6 +7286,8 @@
           hasText ? h('span', { class: 'lic-go', text: T('Lizenztext') }) : null));
       });
       box.appendChild(h('p', { class: 'hint', text: T('Windows und Mac: Weitere Lizenzen (Chromium) liegen dem Programm bei – Datei LICENSES.chromium.html.') }));
+      // TMDB verlangt diesen Hinweis, wenn ihre Daten genutzt werden (Beliebtheit bei Prime Video, Disney+ usw. auf der Startseite)
+      box.appendChild(h('p', { class: 'hint', text: T('Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.') }));
       // auf den ersten Eintrag – nach dem Öffnen des Fensters (das setzt den Fokus kurz danach selbst)
       var f = $('.f', box);
       if (f) setTimeout(function () {

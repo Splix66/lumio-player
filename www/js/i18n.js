@@ -1101,7 +1101,11 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC and KEY are already filled in there.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'Scan the QR code – MAC and KEY are already filled in.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Choose which playlist Telvo should open.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.',
+    "Deutschland": "Germany",
+    "Beliebt in Deutschland": "Popular in Germany",
+    "Daten: TMDB": "Data: TMDB",
+    "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Popular titles on Prime Video, Disney+ and other services: data from TMDB (themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB."
   },
 
   /* ---------------- Türkçe ---------------- */
@@ -2200,6 +2204,10 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC ve KEY orada zaten girili.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'QR kodu tara – MAC ve KEY zaten girili.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Telvo’nun hangi listeyi açacağını seç.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.',
+    "Deutschland": "Almanya",
+    "Beliebt in Deutschland": "Almanya’da popüler",
+    "Daten: TMDB": "Veriler: TMDB",
+    "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Prime Video, Disney+ ve diğer servislerde popüler yapımlar: veriler TMDB’den (themoviedb.org). Bu ürün TMDB API’sini kullanır, ancak TMDB tarafından desteklenmemiş veya onaylanmamıştır."
   }
 };
