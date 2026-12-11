@@ -4494,3 +4494,11 @@ html body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(255, 255, 25
 :root[data-theme="light"] body .is-scrolling { scrollbar-color: rgba(0, 0, 0, .3) transparent; }
 :root[data-theme="light"] body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .3); }
 html body .cats::-webkit-scrollbar-button, html body .mv-side::-webkit-scrollbar-button, html body .items::-webkit-scrollbar-button, html body .lp-epg::-webkit-scrollbar-button, html body .page::-webkit-scrollbar-button { display: none; height: 0; }
+/* Gewählte Kategorie deutlich erkennbar – auch wenn man schon in der Senderliste ist (Erays Wunsch 11.12.2026):
+   leicht helle Zeile, lila Strich, weiße fette Schrift, Zahl in Lila */
+html body .section .cats .cat.is-on, html body .mv-side .cat.is-on { background: rgba(167, 139, 250, .14); color: #fff; font-weight: 700; }
+html body .section .cats .cat.is-on .lc-n, html body .mv-side .cat.is-on .lc-n { color: #c4b5fd; opacity: 1; }
+html body .section .cats .cat.is-on::before, html body .mv-side .cat.is-on::before { width: .26rem; background: #a78bfa; }
+html body .section .cats .cat.is-on + .cat::after, html body .mv-side .cat.is-on + .cat::after { display: none; }
+:root[data-theme="light"] body .section .cats .cat.is-on, :root[data-theme="light"] body .mv-side .cat.is-on { background: rgba(109, 61, 240, .1); color: var(--text); }
+:root[data-theme="light"] body .section .cats .cat.is-on .lc-n, :root[data-theme="light"] body .mv-side .cat.is-on .lc-n { color: #6d3df0; }
