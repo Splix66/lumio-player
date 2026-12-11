@@ -1093,5 +1093,7 @@ window.LUMIO_I18N["ro"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC și KEY sunt deja completate acolo.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scanează codul QR – MAC și KEY sunt deja completate.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Alege ce listă să deschidă Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând.",
+  "Mehr": "Mai mult",
+  "Weniger": "Mai puțin"
 };

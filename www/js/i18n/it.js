@@ -1093,5 +1093,7 @@ window.LUMIO_I18N["it"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC e KEY sono già inseriti lì.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scansiona il codice QR – MAC e KEY sono già inseriti.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Scegli quale playlist deve aprire Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist compare anche sul sito – lì puoi modificarla quando vuoi."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist compare anche sul sito – lì puoi modificarla quando vuoi.",
+  "Mehr": "Altro",
+  "Weniger": "Meno"
 };

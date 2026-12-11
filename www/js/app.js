@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -8074,8 +8074,8 @@
       actions.appendChild(seenButton(item, function () { var had = document.activeElement && document.activeElement.getAttribute('data-c'); paintActions(); if (had) Nav.focus($('[data-c="' + had + '"]', actions)); }));
     }
     paintActions();
-    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' });
-    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(plotBox);
+    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
+    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(fold.el);
     function infoReady() {
       infoDone = true;
       var hadFocus = actions.contains(document.activeElement);
@@ -8090,12 +8090,34 @@
       if (d.plot) plotBox.textContent = d.plot;
       if (d.trailer && trailerId(d.trailer) && canTrailer()) item.trailer = d.trailer;
       infoReady();
-      if (d.director || d.cast) f.info.appendChild(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      if (d.director || d.cast) fold.extra(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      fold.refresh();
       if (d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       f.startPreview(item);
     }).catch(function () { if (!infoDone) infoReady(); f.startPreview(item); });
     similarRail(item, f.panel, true);
     Screens.push('movie', f.el, { overlay: true, onLeave: f.stopPreview, onShow: function () { var had = document.activeElement; paintActions(); if (!document.body.contains(had)) Nav.focusFirst(actions); f.startPreview(item); } });
+  }
+
+  /* Langer Text auf Film- und Serienseiten (Erays Wunsch 11.12.2026: „zu viel Text … sollte man aufklappen müssen“):
+     Beschreibung auf 3 Zeilen gekürzt, Regie/Darsteller versteckt; Knopf „Mehr“ klappt alles auf, „Weniger“ wieder zu.
+     Kurzer Text: kein Knopf. refresh() nach jeder Textänderung aufrufen. */
+  var FOLD_CHARS = 220;
+  function textFold(plotBox) {
+    var box = h('div', { class: 'tfold' }, plotBox), extra = h('div', { class: 'tfold-extra' }), open = false;
+    var btn = h('button', { class: 'btn f ghost small tfold-btn', type: 'button', onclick: function () { open = !open; paint(); } });
+    box.appendChild(extra); box.appendChild(btn);
+    function long() { return (plotBox.textContent || '').length > FOLD_CHARS || extra.childNodes.length > 0; }
+    function paint() {
+      var l = long();
+      box.classList.toggle('is-folded', l && !open);
+      btn.style.display = l ? '' : 'none';
+      clear(btn).appendChild(icon(open ? 'up' : 'down'));
+      btn.appendChild(h('span', { text: open ? T('Weniger') : T('Mehr') }));
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    paint();
+    return { el: box, extra: function (node) { extra.appendChild(node); paint(); }, refresh: paint };
   }
 
   function showSeries(item) {
@@ -8104,8 +8126,8 @@
     var seasonsBar = h('div', { class: 'seasons' });
     var epBox = h('div', { class: 'episodes' }, loader());
     var favB = favButton(item), actions = h('div', { class: 'row' }, favB, laterButton(item));
-    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' });
-    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(plotBox);
+    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
+    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(fold.el);
     f.panel.appendChild(seasonsBar); f.panel.appendChild(epBox);
     var seasons = [], curSeason = null, continueBtn = null, seasonMark = null, epCount = null;
     SeriesWatch.touch(item.id, true);   // Serie geöffnet: Hinweis „Neue Folgen“ ist gesehen
@@ -8204,7 +8226,7 @@
 
     App.provider.seriesInfo(item).then(function (d) {
       metaBox.appendChild(metaLine(d || {}));
-      if (d && d.plot) plotBox.textContent = d.plot;
+      if (d && d.plot) { plotBox.textContent = d.plot; fold.refresh(); }
       if (d && d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       var tb = (d && trailerButton(item.name, d.trailer)) || trailerSearchButton({ name: item.name, year: (d && d.year) || item.year });
       if (tb) actions.insertBefore(tb, favB);   // vor „Merken“
@@ -10703,7 +10725,7 @@
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
     CatPrefs: CatPrefs, visibleCats: visibleCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
-    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
+    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, showMovie: showMovie, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG

@@ -4372,3 +4372,10 @@ body.kbd .pl-del.f:focus, body.is-tv .pl-del.f:focus { outline: none; box-shadow
   html:not(.tv) .pl-tools { height: 2.9rem; }
   html:not(.tv) .pl-phone { margin-top: .8rem; }
 }
+
+/* Film-/Serienseite: lange Beschreibung zugeklappt (3 Zeilen), Regie/Darsteller erst nach „Mehr“ (seit 1.15.15) */
+.tfold { max-width: 46rem; }
+.tfold.is-folded .plot { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tfold.is-folded .tfold-extra { display: none; }
+.tfold .tfold-btn { margin-top: .5rem; }
+.tfold .tfold-btn .i { width: 1rem; height: 1rem; }

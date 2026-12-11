@@ -448,4 +448,26 @@
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
   });
+  // Erays Wunsch 11.12.2026: langer Text auf der Filmseite zum Aufklappen
+  t(G, 'Filmseite: lange Beschreibung zugeklappt mit „Mehr“, kurze ohne Knopf', function () {
+    return withShell(function () {
+      var long = new Array(30).join('Ein sehr langer Satz über den Film. ');
+      D.showMovie({ kind: 'movie', id: 'tst-lang', name: 'Lang', plot: long, url: 'http://x/a.mp4' });
+      return wait(150).then(function () {
+        var fold = document.querySelector('.tfold');
+        ok(fold && fold.classList.contains('is-folded'), 'lang: zugeklappt');
+        var btn = fold.querySelector('.tfold-btn');
+        ok(btn && btn.style.display !== 'none' && /Mehr/.test(btn.textContent), 'Knopf „Mehr“');
+        btn.click();
+        ok(!fold.classList.contains('is-folded') && /Weniger/.test(btn.textContent), 'aufgeklappt, Knopf „Weniger“');
+        D.Screens.pop && D.Screens.pop();
+        D.showMovie({ kind: 'movie', id: 'tst-kurz', name: 'Kurz', plot: 'Kurz.', url: 'http://x/b.mp4' });
+        return wait(150);
+      }).then(function () {
+        var folds = document.querySelectorAll('.tfold'), f2 = folds[folds.length - 1];
+        ok(!f2.classList.contains('is-folded'), 'kurz: nicht zugeklappt');
+        eq(f2.querySelector('.tfold-btn').style.display, 'none', 'kurz: kein Knopf');
+      });
+    });
+  });
 })();
