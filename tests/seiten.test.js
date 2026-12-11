@@ -664,4 +664,15 @@
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
   });
+
+  t(G, 'Titelbild oben: keine Titel, die schon in den Top-10-Reihen darunter stehen (Erays Wunsch 11.12.2026)', function () {
+    var H = D.HeroPicks, km = H.key('movie'), ks = H.key('series'), keepM = D.Store.get(km, null), keepS = D.Store.get(ks, null);
+    D.Store.set(km, [{ id: 'a', kind: 'movie', name: 'A', catId: 'x' }, { id: 'b', kind: 'movie', name: 'B', catId: 'x' }, { id: 'c', kind: 'movie', name: 'C', catId: 'x' }]);
+    D.Store.set(ks, [{ id: 's', kind: 'series', name: 'S', catId: 'y' }]);
+    return H.load({ 'movie:a': 1, 'series:s': 1 }).then(function (list) {
+      var ids = list.map(function (x) { return x.id; });
+      ok(ids.indexOf('a') < 0 && ids.indexOf('s') < 0, 'doppelte Titel fehlen');
+      ok(ids.indexOf('b') >= 0 && ids.indexOf('c') >= 0, 'andere Titel aus der Playlist rücken nach');
+    }).then(function () { if (keepM) D.Store.set(km, keepM); else D.Store.del(km); if (keepS) D.Store.set(ks, keepS); else D.Store.del(ks); });
+  });
 })();

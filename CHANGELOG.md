@@ -2,7 +2,9 @@
 
 ## 1.15.16 – noch nicht veröffentlicht
 
-- **Top 10 in den Farben der Dienste** (Erays Wunsch 11.12.2026): Die großen Platz-Zahlen und das Schild vor dem Titel leuchten nicht, sind aber in der Farbe des Dienstes gefärbt (Netflix rot, Prime Video hellblau, Disney+ blau, WOW lila, Paramount+ blau, RTL+ rot). Nur die Farbe, kein Logo.
+- **Top 10 in den Farben der Dienste** (Erays Wünsche 11.12.2026): Die Platz-Zahlen stehen gefüllt und kompakt unten links neben dem Bild, in der Farbe des Dienstes (Netflix rot, Prime Video hellblau, Disney+ blau, WOW lila, Paramount+ blau, RTL+ rot); das Schild vor dem Titel ebenso. Nur die Farbe, kein Logo.
+- **Volle Top-10-Reihen zuerst:** Reihen, in denen viele Titel aus der Playlist stehen, kommen nach oben; lückenhafte weiter nach unten.
+- **Titelbild oben ohne Doppelte:** Das wechselnde Titelbild zeigt keine Titel mehr, die schon in den Top-10-Reihen darunter stehen, sondern andere aus der Playlist.
 - **Netflix-Top-10 findet mehr Titel in der Playlist:** Die tägliche Liste ergänzt fehlende deutsche Titel und Jahre jetzt zusätzlich über TMDB (bisher nur Wikidata). Deutsche Playlists nennen Serien oft deutsch – ohne deutschen Namen fand die App sie nicht, und die Reihe „Netflix Top 10 Serien“ fiel weg.
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten

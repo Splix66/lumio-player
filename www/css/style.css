@@ -4835,3 +4835,13 @@ body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus {
 .hm-t10row[data-svc="rtlplus"] { --svc: 255, 50, 80; }
 .hm-t10row[data-svc] .hm-t10 { --k: rgb(var(--svc, 168, 85, 247)); }
 .hm-t10row[data-svc] .hm-rsvc { background: rgba(var(--svc, 168, 85, 247), .9); color: #fff; }
+/* Top-10-Zahlen wie in Erays Vorlage (11.12.2026): gefüllt statt Umriss, kleiner, unten links neben dem Bild – in der
+   Farbe des Dienstes. Markiert: weiß. */
+html body .hm-t10row .hm-t10 { align-items: flex-end; }
+html body .hm-t10row .hm-t10 .t10-n { align-self: flex-end; font-size: 4.4rem; line-height: .78; letter-spacing: -.04em; margin: 0 .45rem 0 0; color: var(--k); -webkit-text-stroke: 0; font-weight: 800; opacity: 1; }
+html body .hm-t10row .hm-t10 .t10-n.is-wide { letter-spacing: -.08em; margin-right: .4rem; }
+body.kbd .hm-t10row .hm-t10.f:focus .t10-n, body.is-tv .hm-t10row .hm-t10.f:focus .t10-n { color: #fff; }
+html body .hm-t10row .hm-track > .hm-t10 + .hm-t10 { margin-left: 1.6rem; }
+@media (max-width: 960px) and (orientation: portrait), (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .hm-t10row .hm-t10 .t10-n { font-size: 3.1rem; margin-right: .3rem; }
+}

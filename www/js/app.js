@@ -4440,14 +4440,16 @@
         // Titel in der Sprache der App zuerst (sonst stand z. B. ein türkischer Film mit türkischem Text oben)
         return preferOwnLang(kind, vis, 4);
       }).then(function (pool) {
-        var top = topTen(pool, some(pool, function (x) { return Number(x.added) > 0; })).slice(0, 4);
+        // 12 je Art: das Titelbild lässt Titel aus den Top-10-Reihen darunter weg und braucht dafür Reserve
+        var top = topTen(pool, some(pool, function (x) { return Number(x.added) > 0; })).slice(0, 12);
         if (!Profiles.gone[owner || pid()]) Store.set(self.key(kind, owner), top.map(slim));   // inzwischen gelöscht: nichts mehr speichern
       }).catch(function () {});
     },
-    // abwechselnd Film und Serie
-    load: function () {
+    // abwechselnd Film und Serie; skip: Titel, die schon in den Reihen darunter stehen („kind:id“ → 1)
+    load: function (skip) {
       var self = this;
-      function one(kind) { return self.blocked(kind).then(function (bad) { return self.get(kind).filter(function (x) { return !bad[String(x.catId)]; }); }); }
+      skip = skip || {};
+      function one(kind) { return self.blocked(kind).then(function (bad) { return self.get(kind).filter(function (x) { return !bad[String(x.catId)] && !skip[kind + ':' + x.id]; }); }); }
       return Promise.all([one('movie'), one('series')]).then(function (r) {
         var m = r[0] || [], s = r[1] || [], out = [];
         for (var i = 0; i < 4; i++) { if (m[i]) out.push(m[i]); if (s[i] && i < 2) out.push(s[i]); }
@@ -4796,10 +4798,12 @@
 
     var firstHero = true, disposed = false;
     function paintHero() {
-      HeroPicks.load().then(function (items) {
+      // Oben andere Titel als unten (Erays Wunsch 11.12.2026): nichts, was schon in einer Top-10-Reihe steht – vorher kam das
+      // Titelbild genau aus diesen Reihen und alles stand doppelt. Stattdessen Titel aus der Playlist, die man sonst nicht sieht.
+      var skip = {};
+      ['movie', 'series'].forEach(function (kind) { var m = Top10Match.get(kind); if (m && m.m) Object.keys(m.m).forEach(function (k) { var it = m.m[k]; if (it) skip[kind + ':' + it.id] = 1; }); });
+      HeroPicks.load(skip).then(function (items) {
         if (disposed) return;      // Startseite schon verlassen: kein Titelbild mehr bauen (Timer, Bilder, Anfragen)
-        var t10 = top10Hero(8);
-        if (t10) items = t10;
         var sig = items.map(function (x) { return x.kind + ':' + x.id; }).join(',');
         if (heroSlot.firstChild && heroSlot.firstChild._sig === sig) { heroN = items.length; settle(); return; }   // gleiche Auswahl: nicht neu aufbauen
         var had = heroSlot.firstChild, inside = had && had.contains(document.activeElement);
@@ -4882,10 +4886,13 @@
         if (!force && sig === t10Painted) { settle(); return; }
         t10Painted = sig;
         var foc = document.activeElement, fkey = t10Slot.contains(foc) && foc.getAttribute('data-key');
-        var out = [];
-        svcs.forEach(function (s) {
-          top10Rows(s).forEach(function (r) {
-            if (!r.hits.length) return;      // Reihe ohne Treffer entfällt
+        var out = [], all = [];
+        svcs.forEach(function (s, si) { top10Rows(s).forEach(function (r, ri) { if (r.hits.length) all.push({ s: s, r: r, o: si * 2 + ri }); }); });
+        // Volle Reihen oben, lückenhafte weiter unten (Erays Wunsch 11.12.2026); bei Gleichstand die feste Dienst-Reihenfolge
+        all.sort(function (a, b) { return b.r.hits.length - a.r.hits.length || a.o - b.o; });
+        all.forEach(function (x) {
+          var s = x.s;
+          [x.r].forEach(function (r) {
             // Netflix: offizielle Wochenliste. Prime Video, Disney+ usw.: beliebteste Titel laut TMDB (period „popular“) –
             // das steht im Hinweis dabei, damit niemand es für eine offizielle Rangliste des Dienstes hält.
             var wk = t10Week(s);
@@ -10833,7 +10840,7 @@
     parseM3U: parseM3U, catchupUrl: catchupUrl, parseXtreamLink: parseXtreamLink, normalizeServer: normalizeServer, Nav: Nav, Screens: Screens, StillWatching: StillWatching,
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
-    ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
+    ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, HeroPicks: HeroPicks, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
     CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
