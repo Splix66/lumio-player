@@ -801,3 +801,15 @@ html { scroll-behavior: smooth; }
   .tv-id b { font-size: .82rem; }
   .tv-id small { font-size: .52rem; }
 }
+/* Startbild: das echte App-Bild zeigt den Player schon – die gezeichnete Bild-in-Bild-Karte davor fällt weg (sonst zwei Sonnenuntergänge) */
+.hero-art .pip-card { display: none; }
+@media (max-width: 720px) {
+  /* So funktioniert's: Nummer links neben dem Text statt darüber – kürzer am Handy */
+  .steps { gap: .6rem; }
+  .steps li { display: grid; grid-template-columns: 2.1rem 1fr; column-gap: .9rem; padding: 1rem 1.1rem; align-items: start; }
+  .steps li::before { grid-row: 1 / span 2; margin: 0; }
+  .steps li b { align-self: center; }
+  .steps li p { grid-column: 2; margin-top: .2rem; }
+  .tv-id b { font-size: .78rem; }
+}
+@media (min-width: 721px) { .tv-id b { font-size: 1.3rem; } .tv-id small { font-size: .68rem; } }
