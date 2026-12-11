@@ -8001,7 +8001,15 @@
     var panel = h('div', { class: 'detail modal-panel' }, top, main);
     // Mit der Fernbedienung nach oben bis „Schließen“: wieder ganz nach oben scrollen, damit man den Film sieht
     close.addEventListener('focus', function () { if (panel.scrollTop > 0) panel.scrollTop = 0; });
-    var el = h('div', { class: 'modal' }, h('div', { class: 'modal-backdrop', onclick: goBack }), h('div', { class: 'modal-wrap' }, close, panel));
+    /* Das ganze Fenster in den Farben des Films (Erays Wunsch 11.12.2026): das Plakat stark unscharf dahinter, nach unten
+       weich dunkler. Geht ohne Farbberechnung – fremde Bildserver erlauben das Auslesen der Bildfarben meist nicht. */
+    var tint = null;
+    if (item.logo) {
+      var ti = h('i');
+      ti.style.backgroundImage = 'url("' + String(item.logo).replace(/"/g, '%22') + '")';
+      tint = h('div', { class: 'd-tint', 'aria-hidden': 'true' }, ti);
+    }
+    var el = h('div', { class: 'modal' }, h('div', { class: 'modal-backdrop', onclick: goBack }), h('div', { class: 'modal-wrap' + (tint ? ' has-tint' : '') }, tint, close, panel));
     /* Vorschau wie bei Streaming-Diensten: nach kurzer Zeit läuft der Film (bzw. die nächste Folge) stumm im Kopfbild.
        Nur MP4/WebM (MKV kann der Browser nicht), höchstens eine Minute, und sofort Schluss beim Abspielen oder Schließen. */
     var prevV = null, prevTimer = null, prevWatch = null;

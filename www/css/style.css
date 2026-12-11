@@ -4869,3 +4869,23 @@ html body .fh-meta .meta > .m-fsk, html body .fh-meta .meta > .m-q { box-shadow:
 :root[data-theme="light"] body .meta > .m-fsk, :root[data-theme="light"] body .meta > .m-q { color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .5); }
 @media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .meta > span { font-size: .82rem; } html:not(.tv) body .meta > .m-fsk, html:not(.tv) body .meta > .m-q { font-size: .7rem; } }
 
+
+/* ---------- Film-/Serienseite in den Farben des Films (Erays Wunsch 11.12.2026) ----------
+   Hinter dem ganzen Fenster das Plakat stark unscharf und kräftig, nach unten weich dunkler – kein harter Übergang mehr
+   zwischen Kopfbild und Rest. Plakat links größer. Schwache Boxen (lite): ohne Unschärfe, ruhiger dunkler Hintergrund. */
+html body .modal-wrap > .d-tint { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; overflow: hidden; border-radius: 1.6rem; pointer-events: none; background: #14111d; }
+html body .modal-wrap > .d-tint > i { position: absolute; top: -25%; right: -25%; bottom: -25%; left: -25%; background-size: cover; background-position: center; filter: blur(70px) saturate(1.6) brightness(.7); }
+html body .modal-wrap > .d-tint::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, rgba(14, 12, 20, .08) 0%, rgba(14, 12, 20, .42) 45%, rgba(14, 12, 20, .86) 85%, rgba(14, 12, 20, .94) 100%); }
+html body .modal-wrap.has-tint > .modal-panel { position: relative; z-index: 1; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 2.4rem 5rem -1.5rem rgba(0, 0, 0, .8); }
+html body .modal-wrap.has-tint > .d-close { z-index: 3; }
+html body .has-tint .d-hero:not(.has-backdrop) .d-bg { display: none; }
+html body .has-tint .d-hero::after { background: none; }
+html body .has-tint .d-hero.has-backdrop .d-bg { -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
+html body .has-tint .detail-main > .poster { width: 17rem; margin-right: 2.6rem; }
+html body .has-tint .detail-main > .poster .art { box-shadow: 0 1.6rem 3.4rem rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .12); }
+body.lite .modal-wrap > .d-tint > i { display: none; }
+@media (max-width: 960px) and (orientation: portrait), (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .modal-wrap > .d-tint { border-radius: 1.4rem 1.4rem 0 0; }
+  html:not(.tv) body .has-tint .detail-main > .poster { width: 10.5rem; margin-right: 0; }
+}
+@media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .has-tint .detail-main > .poster { margin-right: 1.4rem; } }
