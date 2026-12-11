@@ -282,3 +282,8 @@ input:focus, textarea:focus, select:focus { border-color: rgba(255, 255, 255, .5
 :focus-visible { outline: 2px solid rgba(255, 255, 255, .8); outline-offset: 2px; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid rgba(255, 255, 255, .8); outline-offset: 2px; }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+/* Name „TelvoPlayer“ als ein Wort, „Player“ in Hell-Lila (Erays Wahl 2, 11.12.2026) */
+.brand { font-size: 1.5rem; gap: .6rem; }
+.brand span:nth-child(2) { font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.brand span:last-child { font-weight: 500; color: #c9b8fb; margin-left: -.55rem; letter-spacing: -.01em; }

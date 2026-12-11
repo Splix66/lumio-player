@@ -66,3 +66,8 @@ body::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 
 
 /* Neuer Stil wie die App (11.12.2026): Fokus weiß statt lila */
 a:focus-visible { outline: 2px solid rgba(255, 255, 255, .8); }
+
+/* Name „TelvoPlayer“ als ein Wort, „Player“ in Hell-Lila (Erays Wahl 2, 11.12.2026) */
+.brand { font-size: 1.5rem; gap: .6rem; }
+.brand span:nth-child(2) { font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.brand span:last-child { font-weight: 500; color: #c9b8fb; margin-left: -.55rem; letter-spacing: -.01em; }
