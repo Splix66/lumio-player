@@ -681,4 +681,22 @@
       }).then(function () { P.movieInfo = keep; }, function (e) { P.movieInfo = keep; throw e; });
     });
   });
+
+  t(G, 'Zusatzangaben vom Anbieter: FSK, Qualität, Tonsprachen, Land, Staffel-Infos, Erwachsenen-Kennzeichen', function () {
+    eq(D.fskOf({ age: '12' }), 'FSK 12', 'Alter als Zahl → FSK 12');
+    eq(D.fskOf({ mpaa_rating: 'FSK 16' }), 'FSK 16', 'schon mit FSK');
+    eq(D.fskOf({ age: 'n/a' }), '', 'leer bei n/a');
+    eq(D.fskOf({ mpaa_rating: 'PG-13' }), 'PG-13', 'anderes System bleibt wie geliefert');
+    eq(D.qualityOf({ width: 3840, height: 2160 }), '4K', '4K aus Bildgröße');
+    eq(D.qualityOf({ width: 1920, height: 1080 }), 'HD', 'HD aus Bildgröße');
+    eq(D.qualityOf(null, 'Dune 4K'), '4K', '4K aus dem Namen');
+    eq(D.qualityOf(null, 'Dune'), '', 'ohne Angabe leer');
+    eq(D.langsOf([{ tags: { language: 'ger' } }, { tags: { language: 'eng' } }, { tags: { language: 'deu' } }]), ['DE', 'EN'], 'Tonsprachen ohne Doppelte');
+    eq(D.langsOf({ tags: { language: 'tur' } }), ['TR'], 'eine Tonspur als Objekt');
+    eq(D.countryOf('United States, Germany, France'), 'United States, Germany', 'höchstens zwei Länder');
+    var sm = D.seasonMeta([{ season_number: 2, name: 'Staffel 2: Der Aufbruch', overview: 'Text', cover_big: 'c.jpg', air_date: '2021-03-05' }], '2');
+    eq([sm.name, sm.plot, sm.cover, sm.aired], ['Staffel 2: Der Aufbruch', 'Text', 'c.jpg', '2021-03-05'], 'Staffel-Infos');
+    ok(D.Parental.isAdult({ name: 'Kategorie 7', adult: 1 }), 'Kennzeichen vom Anbieter zählt als Erwachsenen-Kategorie');
+    ok(!D.Parental.isAdult({ name: 'Kategorie 7' }), 'ohne Kennzeichen und harmloser Name: nicht gesperrt');
+  });
 })();

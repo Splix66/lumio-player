@@ -4833,3 +4833,21 @@ html body .credits-box .cr-val { color: rgba(255, 255, 255, .88); overflow: hidd
 :root[data-theme="light"] body .credits-box .cr-lab { color: var(--muted); }
 :root[data-theme="light"] body .credits-box .cr-val { color: var(--text); }
 @media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .credits-box { font-size: .8rem; margin-top: .6rem; } }
+
+/* ---------- Zusatzangaben vom Anbieter (Erays Wunsch 11.12.2026): FSK, Qualität, Tonsprachen, Land, Staffel-Infos ---------- */
+html body .meta .m-fsk { font-weight: 800; color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+html body .meta .m-q, html body .ep-head .m-q { font-weight: 800; letter-spacing: .04em; color: #fff; background: rgba(255, 255, 255, .14); }
+html body .meta .m-lang, html body .ep-head .m-lang { display: inline-flex; align-items: center; gap: .35rem; }
+html body .meta .m-lang .i, html body .ep-head .m-lang .i { width: .95em; height: .95em; opacity: .75; }
+html body .meta .m-lang b, html body .ep-head .m-lang b { font-weight: 700; letter-spacing: .03em; }
+html body .ep-head .ep-aired { color: var(--muted); font-size: .82rem; }
+html body .ep-head .m-q, html body .ep-head .m-lang { font-size: .72rem; padding: .08rem .45rem; border-radius: .4rem; background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .85); }
+html body .sn-info { display: flex; gap: 1.1rem; align-items: flex-start; margin: 0 0 1rem; padding: .2rem 0 1rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+html body .sn-info .sn-cover { flex: none; width: 5.2rem; aspect-ratio: 2 / 3; border-radius: .6rem; overflow: hidden; background: rgba(255, 255, 255, .06); }
+html body .sn-info .sn-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body .sn-info .sn-txt { min-width: 0; }
+html body .sn-info b { display: block; font-size: 1.05rem; }
+html body .sn-info small { display: block; margin-top: .15rem; color: var(--muted); }
+html body .sn-info p { margin: .45rem 0 0; color: rgba(255, 255, 255, .78); font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+:root[data-theme="light"] body .meta .m-fsk { color: var(--text); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .4); }
+:root[data-theme="light"] body .meta .m-q { color: var(--text); background: rgba(0, 0, 0, .08); }

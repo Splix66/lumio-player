@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Bosnisch / Kroatisch / Serbisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["hr"] = {
+  "Altersfreigabe": "Dobna oznaka",
+  "Tonsprachen": "Jezici zvuka",
   "Regie": "Režija",
   "Darsteller": "Glumci",
   "Alle {0}": "Sve ({0})",

@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Spanisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["es"] = {
+  "Altersfreigabe": "Clasificación por edad",
+  "Tonsprachen": "Idiomas de audio",
   "Regie": "Dirección",
   "Darsteller": "Reparto",
   "Alle {0}": "Todos ({0})",

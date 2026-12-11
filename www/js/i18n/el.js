@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Griechisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["el"] = {
+  "Altersfreigabe": "Καταλληλότητα",
+  "Tonsprachen": "Γλώσσες ήχου",
   "Regie": "Σκηνοθεσία",
   "Darsteller": "Ηθοποιοί",
   "Alle {0}": "Όλα ({0})",

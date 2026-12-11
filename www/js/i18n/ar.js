@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Arabisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ar"] = {
+  "Altersfreigabe": "التصنيف العمري",
+  "Tonsprachen": "لغات الصوت",
   "Regie": "الإخراج",
   "Darsteller": "طاقم التمثيل",
   "Alle {0}": "الكل ({0})",

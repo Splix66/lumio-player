@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Polnisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["pl"] = {
+  "Altersfreigabe": "Ograniczenie wiekowe",
+  "Tonsprachen": "Języki audio",
   "Regie": "Reżyseria",
   "Darsteller": "Obsada",
   "Alle {0}": "Wszystkie ({0})",

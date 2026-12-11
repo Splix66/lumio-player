@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Rumänisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ro"] = {
+  "Altersfreigabe": "Clasificare de vârstă",
+  "Tonsprachen": "Limbi audio",
   "Regie": "Regia",
   "Darsteller": "Distribuția",
   "Alle {0}": "Toate ({0})",

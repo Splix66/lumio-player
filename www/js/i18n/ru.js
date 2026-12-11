@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Russisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ru"] = {
+  "Altersfreigabe": "Возрастной рейтинг",
+  "Tonsprachen": "Языки звука",
   "Regie": "Режиссёр",
   "Darsteller": "В ролях",
   "Alle {0}": "Все ({0})",

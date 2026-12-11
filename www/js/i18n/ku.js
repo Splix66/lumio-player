@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Kurdisch (Kurmandschi). Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ku"] = {
+  "Altersfreigabe": "Sînorê temenê",
+  "Tonsprachen": "Zimanên dengê",
   "Regie": "Derhêner",
   "Darsteller": "Lîstikvan",
   "Alle {0}": "Hemû ({0})",

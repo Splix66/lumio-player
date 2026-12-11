@@ -4,6 +4,7 @@
 
 - **Film- und Serienseite: Regie und Darsteller immer sichtbar** (Erays Wunsch 11.12.2026): eigene Zeilen unter der Beschreibung (höchstens 6 Namen), nicht mehr hinter „Mehr“.
 - **„Als gesehen markieren“ entfernt** (Erays Wunsch 11.12.2026): kein Knopf mehr auf der Filmseite, kein Haken-Knopf je Folge und je Staffel. „Gesehen“ entsteht weiter automatisch beim Anschauen und wird angezeigt.
+- **Mehr Angaben vom Anbieter** (Erays Wunsch 11.12.2026): Altersfreigabe als Schild „FSK 12“, Bildqualität (4K/HD), Tonsprachen (z. B. DE · EN) und Produktionsland bei Filmen und Serien – wenn der Anbieter sie liefert. Bei Serien: Datum je Folge, Bild/Name/Beschreibung je Staffel. Erwachsenen-Kennzeichen des Anbieters sperrt die Kategorie (Kindersicherung) zusätzlich zur Erkennung am Namen.
 
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 

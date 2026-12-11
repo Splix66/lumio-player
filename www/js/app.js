@@ -688,6 +688,48 @@
      Alle liefern dieselbe Struktur, damit die Oberfläche
      nicht wissen muss, woher die Daten kommen.
      ========================================================== */
+  /* Zusatzangaben der Anbieter (Erays Wunsch 11.12.2026): Altersfreigabe, Land, Bildqualität, Tonsprachen, Staffel-Infos.
+     Jeder Anbieter liefert anders – alles ist optional, Unbekanntes bleibt weg. */
+  var LANG3 = { ger: 'DE', deu: 'DE', de: 'DE', eng: 'EN', en: 'EN', tur: 'TR', tr: 'TR', fre: 'FR', fra: 'FR', fr: 'FR', spa: 'ES', es: 'ES', ita: 'IT', it: 'IT',
+    pol: 'PL', pl: 'PL', rus: 'RU', ru: 'RU', ukr: 'UK', uk: 'UK', ara: 'AR', ar: 'AR', gre: 'EL', ell: 'EL', rum: 'RO', ron: 'RO', hrv: 'HR', kur: 'KU', dut: 'NL', nld: 'NL', por: 'PT', jpn: 'JA', kor: 'KO', chi: 'ZH', zho: 'ZH' };
+  function fskOf(i) {
+    var v = String((i && (i.age || i.mpaa_rating || i.certification)) || '').trim();
+    if (!v || /^(0|n\/?a|none|null|-)$/i.test(v)) return '';
+    var m = /^(?:fsk\s*)?(\d{1,2})\+?$/i.exec(v);
+    return m ? 'FSK ' + Number(m[1]) : v.slice(0, 8);
+  }
+  function countryOf(c) {
+    var l = String(c || '').split(/\s*[,\/|]\s*/).filter(Boolean);
+    return l.slice(0, 2).join(', ').slice(0, 40);
+  }
+  function qualityOf(v, name) {
+    var w = Number(v && v.width) || 0, hgt = Number(v && v.height) || 0;
+    if (w >= 3200 || hgt >= 1800) return '4K';
+    if (w >= 1200 || hgt >= 700) return 'HD';
+    if (w || hgt) return 'SD';
+    var n = String(name || '');
+    return /(^|[^a-z0-9])(4k|uhd|2160p?)($|[^a-z0-9])/i.test(n) ? '4K' : /(^|[^a-z0-9])(fhd|1080p?|hd|720p?)($|[^a-z0-9])/i.test(n) ? 'HD' : '';
+  }
+  function langsOf(a) {
+    var list = Array.isArray(a) ? a : a ? [a] : [], out = [];
+    list.forEach(function (x) {
+      var t = x && (x.tags && (x.tags.language || x.tags.LANGUAGE) || x.language || x.lang);
+      var c = LANG3[String(t || '').toLowerCase().trim()];
+      if (c && out.indexOf(c) < 0) out.push(c);
+    });
+    return out;
+  }
+  function dateOf(v) {
+    if (!v) return '';
+    var t = /^\d{9,}$/.test(String(v)) ? new Date(Number(v) * 1000) : new Date(String(v).replace(' ', 'T'));
+    return isNaN(t.getTime()) || t.getFullYear() < 1900 ? '' : t.toISOString().slice(0, 10);
+  }
+  function seasonMeta(list, num) {
+    var s = null;
+    (Array.isArray(list) ? list : []).forEach(function (x) { if (x && String(x.season_number) === String(num)) s = x; });
+    if (!s) return {};
+    return { name: s.name || '', plot: s.overview || '', cover: s.cover_big || s.cover || '', aired: dateOf(s.air_date) };
+  }
   function XtreamProvider(p) {
     var base = normalizeServer(p.server);
     var user = encodeURIComponent(p.username), pass = encodeURIComponent(p.password);
@@ -752,7 +794,17 @@
       var d = new Date((e.start + off) * 1000), two = function (n) { return n < 10 ? '0' + n : '' + n; };
       return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate()) + ':' + two(d.getUTCHours()) + '-' + two(d.getUTCMinutes());
     }
+    // Erwachsenen-Kennzeichen des Anbieters (is_adult) je Kategorie merken – sicherer als nur am Namen (11.12.2026)
+    var adultKey = 'adultcats.' + (p.id || 'x'), adultCats = Store.get(adultKey, {}), adultDirty = false;
+    function noteAdult(kind, s) {
+      if (String(s.is_adult) !== '1') return false;
+      var k = kind + ':' + String(s.category_id);
+      if (!adultCats[k]) { adultCats[k] = 1; adultDirty = true; }
+      return true;
+    }
+    function saveAdult() { if (adultDirty) { adultDirty = false; Store.set(adultKey, adultCats); } }
     function mapItem(kind, s) {
+      noteAdult(kind, s);
       // tv_archive = 1: der Anbieter zeichnet auf (Catch-up), tv_archive_duration = wie viele Tage zurück
       if (kind === 'live') return { kind: 'live', id: String(s.stream_id), name: s.name || T('Kanal'), logo: s.stream_icon, num: s.num, catId: String(s.category_id),
         archive: String(s.tv_archive) === '1' ? Math.max(1, Math.min(30, Number(s.tv_archive_duration) || 1)) : 0,
@@ -785,7 +837,7 @@
       },
       categories: function (kind) {
         return api(ACTIONS[kind][0]).then(function (list) {
-          return asList(list).map(function (c) { return { id: String(c.category_id), name: c.category_name || T('Ohne Name') }; });
+          return asList(list).map(function (c) { var id = String(c.category_id); return { id: id, name: c.category_name || T('Ohne Name'), adult: adultCats[kind + ':' + id] ? 1 : undefined }; });
         });
       },
       /* Listen werden nur einmal geladen und umgewandelt. Liegt die Gesamtliste schon vor,
@@ -796,6 +848,7 @@
         var whole = lists[kind + '|__all'];
         function net() {
           return api(ACTIONS[kind][1], all ? '' : '&category_id=' + encodeURIComponent(catId), true).then(function (list) {
+            setTimeout(saveAdult, 0);
             return asList(list).map(function (s) { return mapItem(kind, s); });
           });
         }
@@ -823,7 +876,8 @@
             poster: i.movie_image || i.cover_big || item.logo,
             backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path,
             trailer: i.youtube_trailer || i.trailer,
-            ext: md.container_extension || item.ext
+            ext: md.container_extension || item.ext,
+            fsk: fskOf(i), country: countryOf(i.country), quality: qualityOf(i.video, item.name), langs: langsOf(i.audio)
           };
         });
       },
@@ -838,14 +892,16 @@
             Object.keys(eps).forEach(function (k) { groups[k] = eps[k]; });
           }
           var seasons = Object.keys(groups).sort(function (a, b) { return Number(a) - Number(b); }).map(function (k) {
+            var sm = seasonMeta(d && d.seasons, k);
             return {
-              num: Number(k),
+              num: Number(k), title: sm.name, plot: sm.plot, cover: sm.cover, aired: sm.aired,
               episodes: (groups[k] || []).map(function (e) {
                 var ei = (e.info && typeof e.info === 'object' && !Array.isArray(e.info)) ? e.info : {};
                 return {
                   kind: 'episode', id: String(e.id), num: Number(e.episode_num) || 0, season: Number(k),
                   name: cleanEpName(e.title, item.name, Number(e.episode_num) || 0), ext: e.container_extension || 'mp4',
                   plot: epPlot(e), duration: ei.duration_secs || ei.duration, seriesId: item.id, seriesName: item.name, logo: ei.movie_image || item.logo,
+                  aired: dateOf(ei.releasedate || ei.release_date || ei.air_date || e.added), quality: qualityOf(ei.video, ''), langs: langsOf(ei.audio),
                   backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path
                 };
               }).sort(function (a, b) { return a.num - b.num; })
@@ -853,7 +909,7 @@
           });
           return {
             plot: i.plot, genre: i.genre, year: (i.releaseDate || i.release_date || '').slice(0, 4), rating: i.rating,
-            cast: i.cast, director: i.director, poster: i.cover || item.logo,
+            cast: i.cast, director: i.director, poster: i.cover || item.logo, fsk: fskOf(i), country: countryOf(i.country),
             backdrop: Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path,
             trailer: i.youtube_trailer || i.trailer,
             seasons: seasons
@@ -6845,7 +6901,7 @@
     on: function () { return !!Settings.get('parentPin') || Persons.kids(); },
     hash: function (p) { return pinHash('parent:' + p); },
     adult: function () { return Persons.kids() || Settings.get('lockAdult') !== false; },
-    isAdult: function (c) { return ADULT_RE.test(String(c.orig || c.full || c.name || '')); },
+    isAdult: function (c) { return !!c.adult || ADULT_RE.test(String(c.orig || c.full || c.name || '')); },
     isLocked: function (kind, c) { return this.on() && (CatPrefs.is(kind, 'lock', c.id) || (this.adult() && this.isAdult(c))); },
     blocked: function (kind, c) { return (Persons.kids() || !this.unlocked) && this.isLocked(kind, c); },
     // PIN abfragen. keep: true = nur für die Einstellungen, Inhalte bleiben gesperrt
@@ -8003,6 +8059,12 @@
     },
     halt: function () { return this.stop ? !!this.stop() : false; }
   };
+  function fmtDay(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return String(iso || '');
+    try { return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString(Lang.cur || 'de', { day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch (e) { return Number(p[2]) + '.' + Number(p[1]) + '.' + p[0]; }
+  }
   function metaLine(d) {
     var m = h('div', { class: 'meta' });
     if (d.rating && Number(d.rating) > 0) m.appendChild(h('span', { class: 'rate', text: '★ ' + Number(d.rating).toFixed(1) }));
@@ -8010,6 +8072,11 @@
     var du = fmtDur(d.duration);
     if (du) m.appendChild(h('span', { text: du }));
     if (d.genre) m.appendChild(h('span', { text: d.genre }));
+    // Zusatzangaben vom Anbieter (11.12.2026): Freigabe, Bildqualität, Tonsprachen, Land
+    if (d.fsk) m.appendChild(h('span', { class: 'm-fsk', title: T('Altersfreigabe'), text: d.fsk }));
+    if (d.quality) m.appendChild(h('span', { class: 'm-q', text: d.quality }));
+    if (d.langs && d.langs.length) m.appendChild(h('span', { class: 'm-lang', title: T('Tonsprachen') }, icon('vol'), h('b', { text: d.langs.join(' · ') })));
+    if (d.country) m.appendChild(h('span', { class: 'm-land', text: d.country }));
     return m;
   }
   /* Merken: überall dasselbe Herz, nie als Wort (Erays Wunsch 17.11.2026) – leer = nicht gemerkt, rot gefüllt = gemerkt */
@@ -8266,6 +8333,15 @@
       curSeason = season;
       $all('.btn[data-s]', seasonsBar).forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-s')) === season.num); });
       clear(epBox);
+      // Staffel-Infos vom Anbieter (Bild, Name, Beschreibung, Erstausstrahlung) – nur wenn vorhanden
+      if (season.plot || season.cover || (season.title && !/^(season|staffel)\s*\d+$/i.test(season.title))) {
+        epBox.appendChild(h('div', { class: 'sn-info' },
+          season.cover ? h('span', { class: 'sn-cover' }, img(season.cover, '')) : null,
+          h('div', { class: 'sn-txt' },
+            h('b', { text: season.title || T('Staffel {0}', season.num) }),
+            season.aired ? h('small', { text: fmtDay(season.aired) }) : null,
+            season.plot ? h('p', { text: season.plot }) : null)));
+      }
       var list = season.episodes, noDur = fakeDur(list), nt = nextTarget();
       if (epCount) epCount.textContent = list.length === 1 ? T('1 Folge') : T('{0} Folgen', list.length);
       list.forEach(function (ep, i) {
@@ -8284,7 +8360,10 @@
               r ? h('span', { class: 'seen' }, h('i', { style: 'width:' + Math.round(r.t / r.d * 100) + '%' })) : null,
               !r && seen ? h('span', { class: 'ep-done', title: T('Gesehen') }, icon('check')) : null),
             h('span', { class: 't' },
-              h('span', { class: 'ep-head' }, h('b', { text: ep.name }), dur ? h('span', { class: 'ep-dur', text: dur }) : null),
+              h('span', { class: 'ep-head' }, h('b', { text: ep.name }), dur ? h('span', { class: 'ep-dur', text: dur }) : null,
+                ep.aired ? h('span', { class: 'ep-aired', text: fmtDay(ep.aired) }) : null,
+                ep.quality ? h('span', { class: 'm-q', text: ep.quality }) : null,
+                ep.langs && ep.langs.length ? h('span', { class: 'm-lang' }, icon('vol'), h('b', { text: ep.langs.join(' · ') })) : null),
               tag,
               ep.plot ? h('small', { text: ep.plot }) : null))));
       });
@@ -10841,7 +10920,7 @@
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, fskOf: fskOf, qualityOf: qualityOf, langsOf: langsOf, seasonMeta: seasonMeta, countryOf: countryOf, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
