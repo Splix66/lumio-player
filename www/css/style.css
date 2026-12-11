@@ -4839,9 +4839,10 @@ html body .dialog.exit-sheet .row .btn { min-width: 13rem; height: 3.4rem; borde
 html body .dialog.exit-sheet .row .btn:first-child { background: #fff; color: #120f1a; box-shadow: none; }
 html body.kbd .dialog.exit-sheet .row .btn.f:focus, html body.is-tv .dialog.exit-sheet .row .btn.f:focus { transform: scale(1.04); box-shadow: 0 0 0 .18rem #0b0a12, 0 0 0 .36rem rgba(255, 255, 255, .9); }
 /* „Beenden“ rot – soll man nicht aus Versehen drücken (Erays Wunsch 11.12.2026) */
-html body .dialog.exit-sheet .row .btn.danger { color: #ff8a8a; box-shadow: inset 0 0 0 1.5px rgba(255, 99, 99, .55); }
-html body.kbd .dialog.exit-sheet .row .btn.danger.f:focus, html body.is-tv .dialog.exit-sheet .row .btn.danger.f:focus { background: #e5484d; color: #fff; box-shadow: 0 0 0 .18rem #0b0a12, 0 0 0 .36rem rgba(255, 120, 120, .9); }
-@media (hover: hover) { html body .dialog.exit-sheet .row .btn.danger:hover { background: #e5484d; color: #fff; box-shadow: none; } }
+/* gedämpftes Rot (Eray: kräftiges Rot war „zu krass“) */
+html body .dialog.exit-sheet .row .btn.danger { color: #f3a3a3; box-shadow: inset 0 0 0 1.5px rgba(240, 120, 120, .32); }
+html body.kbd .dialog.exit-sheet .row .btn.danger.f:focus, html body.is-tv .dialog.exit-sheet .row .btn.danger.f:focus { background: rgba(220, 80, 80, .22); color: #ffd0d0; box-shadow: 0 0 0 .18rem #0b0a12, 0 0 0 .36rem rgba(255, 255, 255, .85); }
+@media (hover: hover) { html body .dialog.exit-sheet .row .btn.danger:hover { background: rgba(220, 80, 80, .22); color: #ffd0d0; } }
 html body .dialog.exit-sheet .row .btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
 @keyframes exFade { from { opacity: 0; } }
 @keyframes exIn { from { opacity: 0; transform: translateY(.8rem) scale(.98); } }
