@@ -4372,3 +4372,61 @@ body.kbd .pl-del.f:focus, body.is-tv .pl-del.f:focus { outline: none; box-shadow
   html:not(.tv) .pl-tools { height: 2.9rem; }
   html:not(.tv) .pl-phone { margin-top: .8rem; }
 }
+
+/* ==========================================================
+   Startseite, Entwurf C (Erays Wahl 11.12.2026, Klasse hm3): oben links der Vorschlag als abgerundete Karte,
+   rechts „Zuletzt gesehen“ mit den letzten Sendern und der laufenden Sendung. Darunter die Reihen wie bisher.
+   ========================================================== */
+.hm3 .hm3-top { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; padding: .9rem var(--pad) 0; align-items: stretch; }
+.hm3.no-live .hm3-top { grid-template-columns: minmax(0, 1fr); }
+.hm3.no-live .hm-livep { display: none; }
+.hm3 .hm3-top .hm-skhero { display: block; height: 20rem; border-radius: 1.5rem; }
+/* Vorschlag als Karte: Bild füllt die Karte, Text unten links über einem dunklen Verlauf */
+.hm3 .hm-heroslot { position: relative; min-width: 0; }
+.hm3 .hm-hero { position: relative; display: block; height: 20rem; margin: 0; border-radius: 1.5rem; overflow: hidden; background: #1c1828; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.hm3 .hm-stage, .hm3 .hm-hero .fhero.is-home { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; min-height: 0; max-height: none; }
+.hm3 .fhero.is-home .fh-bg { top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; -webkit-mask-image: none; mask-image: none; background-position: center 25%; border-radius: 0; }
+.hm3 .fhero.is-home .fh-bg.is-in { opacity: 1; }
+.hm3 .fhero.is-home .fh-shade { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(0deg, rgba(14, 12, 22, .96) 0%, rgba(14, 12, 22, .55) 45%, rgba(14, 12, 22, .05) 75%), linear-gradient(90deg, rgba(14, 12, 22, .55) 0%, transparent 60%); }
+.hm3 .fhero.is-home .fh-in { position: absolute; left: 0; right: 0; bottom: 0; max-width: 46rem; padding: 1.6rem 2rem; }
+.hm3 .fhero.is-home .fh-title { font-size: 2.3rem; margin: 0 0 .4rem; }
+.hm3 .fhero.is-home .fh-plot { -webkit-line-clamp: 2; margin-bottom: .8rem; }
+body.lite .hm3 .fhero.is-home .fh-bg { width: 100%; height: 100%; top: 0; right: 0; border-radius: 0; }
+/* Zuletzt gesehen */
+.hm3 .hm-livep { display: flex; flex-direction: column; min-width: 0; height: 20rem; padding: 1rem .8rem .8rem; border-radius: 1.5rem; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); overflow: hidden; }
+.hm3 .hm-livep-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 .5rem .5rem; }
+.hm3 .hm-livep-head h2 { font-family: var(--font-menu); font-size: 1.15rem; font-weight: 700; }
+.hm3 .hm-livep-head small { font-size: .74rem; color: rgba(255, 255, 255, .55); font-weight: 600; }
+.hm3 .hm-livep-list { display: flex; flex-direction: column; gap: .15rem; overflow: hidden; }
+.hm3 .hm-livep .chan { display: flex; align-items: center; width: 100%; height: auto; min-height: 0; padding: .5rem .55rem; margin: 0; border-radius: .9rem; background: none; box-shadow: none; text-align: left; }
+.hm3 .hm-livep .chan .num { display: none; }
+.hm3 .hm-livep .chan .logo-box { width: 2.6rem; height: 2.6rem; flex: none; margin-right: .75rem; border-radius: .6rem; }
+.hm3 .hm-livep .chan .ch-txt { min-width: 0; flex: 1; }
+.hm3 .hm-livep .chan .name { display: block; font-size: .92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm3 .hm-livep .chan .now-t { font-size: .76rem; }
+.hm3 .hm-livep .chan .fav, .hm3 .hm-livep .chan .arch { display: none; }
+@media (hover: hover) { .hm3 .hm-livep .chan:hover { background: rgba(255, 255, 255, .07); } }
+body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus { background: rgba(255, 255, 255, .1); box-shadow: var(--ring); transform: none; }
+/* Handy quer und kleine Fenster */
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: .9rem; padding-top: .5rem; }
+  html:not(.tv) .hm3 .hm-hero, html:not(.tv) .hm3 .hm-livep, html:not(.tv) .hm3 .hm3-top .hm-skhero { height: 12.6rem; border-radius: 1rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-bg { top: 0; height: 100%; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-in { padding: 1rem 1.1rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-title { font-size: 1.45rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-plot, html:not(.tv) .hm3 .hm-dots { display: none; }
+  html:not(.tv) .hm3 .hm-livep { padding: .6rem .5rem; }
+  html:not(.tv) .hm3 .hm-livep-head h2 { font-size: .85rem; }
+  html:not(.tv) .hm3 .hm-livep .chan { padding: .3rem .4rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .logo-box { width: 1.8rem; height: 1.8rem; margin-right: .5rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .name { font-size: .72rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .now-t { font-size: .62rem; }
+  html:not(.tv) .hm3 .hm-livep .chan:nth-child(n+4) { display: none; }
+  html:not(.tv) .hm3 .hm-kick { font-size: .72rem; margin-bottom: .25rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-actions .btn { height: 2.3rem; min-height: 0; padding: 0 .95rem; font-size: .8rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-actions .btn .i { width: .95rem; height: .95rem; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
+  html:not(.tv) .hm3 .hm-livep { height: auto; }
+}

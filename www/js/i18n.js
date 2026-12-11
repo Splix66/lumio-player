@@ -1101,7 +1101,8 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC and KEY are already filled in there.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'Scan the QR code – MAC and KEY are already filled in.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Choose which playlist Telvo should open.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'The playlist also appears on the website – you can edit it there at any time.',
+    "läuft gerade": "on now"
   },
 
   /* ---------------- Türkçe ---------------- */
@@ -2200,6 +2201,7 @@ window.LUMIO_I18N = {
     'MAC und KEY sind dort schon eingetragen.': 'MAC ve KEY orada zaten girili.',
     'QR-Code scannen – MAC und KEY sind schon eingetragen.': 'QR kodu tara – MAC ve KEY zaten girili.',
     'Wähle, welche Playlist Telvo öffnen soll.': 'Telvo’nun hangi listeyi açacağını seç.',
-    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.'
+    'Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.': 'Liste web sitesinde de görünür – orada istediğin zaman düzenleyebilirsin.',
+    "läuft gerade": "şimdi yayında"
   }
 };

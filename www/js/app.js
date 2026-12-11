@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -4700,10 +4700,39 @@
       return h('section', { class: 'hm-row hm-skrow' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true' }, h('i', { class: 'sk hm-sktitle' }), Skeleton.many('hm-track', 7));
     }
     var heroSlot = h('div', { class: 'hm-heroslot' }, h('i', { class: 'sk hm-skhero' }));
+    /* Seit 1.15.15 (Erays Entwurf C, 11.12.2026): oben links der Vorschlag als Karte, rechts daneben „Zuletzt gesehen“ –
+       die letzten Sender mit der Sendung, die gerade läuft. Ein Klick schaltet direkt um. Ohne Verlauf: Vorschlag allein. */
+    var livePanel = h('aside', { class: 'hm-livep' });
     var rows = h('div', { class: 'hm-rows' }, skRow());
     var t10Slot = h('div', { class: 'hm-rows hm-t10rows' }, skRow('is-t10'));
     var emptySlot = h('div', { class: 'hm-empty' });
-    var el = h('div', { class: 'launcher hm hm2 is-loading' }, heroSlot, rows, t10Slot, emptySlot);
+    var el = h('div', { class: 'launcher hm hm2 hm3 is-loading' }, h('div', { class: 'hm3-top' }, heroSlot, livePanel), rows, t10Slot, emptySlot);
+    var liveNow = null;
+    function paintLive() {
+      var rec = Recent.list().slice(0, 5);
+      var sig = rec.map(function (c) { return c.id; }).join(',');
+      el.classList.toggle('no-live', !rec.length);
+      if (livePanel._sig === sig) { $all('.chan[data-cid]', livePanel).forEach(paintNow); return; }
+      livePanel._sig = sig;
+      var inside = livePanel.contains(document.activeElement), fid = inside && document.activeElement.getAttribute('data-cid');
+      if (liveNow) liveNow.dispose();
+      liveNow = NowLoader(livePanel);
+      clear(livePanel);
+      if (!rec.length) return;
+      livePanel.appendChild(h('div', { class: 'hm-livep-head' }, h('h2', { text: T('Zuletzt gesehen') }), h('small', { text: T('läuft gerade') })));
+      var list = h('div', { class: 'hm-livep-list' });
+      rec.forEach(function (ch, i) {
+        var r = channelRow(ch, function () { playChannel(ch, rec); });
+        r.setAttribute('data-key', 'lv:' + ch.id);
+        list.appendChild(r);
+        liveNow.watch(r, i);
+      });
+      livePanel.appendChild(list);
+      if (inside) { var t = (fid && $('[data-cid="' + String(fid).replace(/"/g, '') + '"]', livePanel)) || $('.f', livePanel); if (t) Nav.focus(t); }
+    }
+    paintLive();
+    onLocalChange(el, paintLive);
+    disposers.push(function () { if (liveNow) liveNow.dispose(); });
     var heroN = null, rowsN = null, t10N = null;      // null = noch nicht bekannt
     // gaveUp: Die Playlist ließ sich nicht laden (kein Internet, Anbieter antwortet nicht) – dann nicht ewig Platzhalter zeigen
     var gaveUp = false, lastEmpty = null, HOME_WAIT_MS = 12000;

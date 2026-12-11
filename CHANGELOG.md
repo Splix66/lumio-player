@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.15 – noch nicht veröffentlicht
+
+- **Startseite neu (Erays Entwurf C, 11.12.2026)**: Oben links steht der Vorschlag als abgerundete Karte (Bild füllt die Karte, Text unten links), rechts daneben „Zuletzt gesehen“ – die letzten 5 Sender mit der Sendung, die gerade läuft, und Fortschrittsbalken; ein Klick schaltet direkt um. Ohne Verlauf steht der Vorschlag allein. Darunter wie bisher Weiterschauen und Top 10. Handy quer: kompakter, 3 Sender.
+
 ## 1.15.14 – 2026-12-07 · Kein Schnee, Playlist wechseln, Willkommensseite
 
 - **Willkommensseite auf dem Handy quer repariert** (Erays Foto vom 17.11.2026): Die App hält jetzt Abstand zu Statusleiste, Kamera-Loch und Android-Knöpfen – vorher lagen Logo, Sprache und Kopieren-Knöpfe darunter (Android 15 zeichnet Apps bis an den Rand). Die drei Statuszeichen oben links zeigen auch quer nur Symbole; vorher lagen die Texte übereinander. QR-Code etwas kleiner, bei sehr niedrigen Bildschirmen kürzere Begrüßung. Auf Handy, Tablet und PC steht unter dem QR-Code „Webseite öffnen“ statt der alten Adresse …/lumio-player (am Fernseher bleibt die Adresse zum Abtippen).

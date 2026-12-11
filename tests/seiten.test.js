@@ -279,7 +279,9 @@
           var el = D.Shell.view.querySelector('.launcher');
           ok(el.classList.contains('hm2'), 'neuer Aufbau');
           eq(Array.prototype.map.call(el.children, function (c) { return c.className.split(' ')[0] + (c.className.indexOf('hm-t10rows') >= 0 ? ':t10' : ''); }),
-            ['hm-heroslot', 'hm-rows', 'hm-rows:t10', 'hm-empty'], 'Reihenfolge: Vorschlag, Weiterschauen, Top 10');
+            ['hm3-top', 'hm-rows', 'hm-rows:t10', 'hm-empty'], 'Reihenfolge: oben Vorschlag + Zuletzt gesehen, dann Weiterschauen, Top 10');
+          var top = el.querySelector('.hm3-top');
+          ok(top.children[0].classList.contains('hm-heroslot') && top.children[1].classList.contains('hm-livep'), 'oben links Vorschlag, rechts „Zuletzt gesehen“ (Entwurf C)');
           ok(!el.querySelector('.hm-quickrow, .hm-quick'), 'keine drei Kacheln');
           ok(!el.querySelector('.lr-all'), 'kein „Alle anzeigen“');
           ok(!el.querySelector('.hm-arrow'), 'keine Pfeile am Vorschlag');
@@ -447,5 +449,26 @@
     } finally {
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
+  });
+  // Erays Entwurf C (11.12.2026): rechts neben dem Vorschlag die zuletzt gesehenen Sender mit laufender Sendung
+  t(G, 'Startseite: „Zuletzt gesehen“ zeigt die letzten Sender, ohne Verlauf bleibt der Vorschlag allein', function () {
+    return withShell(function () {
+      var key = 'recent.tst-seiten', keep = D.Store.get(key, null);
+      D.Store.set(key, []);
+      D.Shell.show('home');
+      return wait(300).then(function () {
+        var el = D.Shell.view.querySelector('.launcher');
+        ok(el.classList.contains('no-live'), 'ohne Verlauf: kein Feld');
+        return D.App.provider.items('live', '__all');
+      }).then(function (l) {
+        l.slice(0, 3).reverse().forEach(function (c) { D.Recent.push(c); });
+        return wait(100);
+      }).then(function () {
+        var el = D.Shell.view.querySelector('.launcher'), rows = el.querySelectorAll('.hm-livep .chan');
+        ok(!el.classList.contains('no-live'), 'mit Verlauf: Feld da');
+        eq(rows.length, 3, 'drei Sender');
+        if (keep) D.Store.set(key, keep); else D.Store.del(key);
+      });
+    }, { id: 'tst-seiten', type: 'demo', name: 'Demo' });
   });
 })();
