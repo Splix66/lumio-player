@@ -253,6 +253,12 @@
       ok(page.querySelector('.wl-login .wl-go'), 'Knopf „Anmelden & loslegen“');
       eq(page.querySelectorAll('.wl-ids .copy-btn').length, 2, 'Kopier-Knöpfe neben MAC und KEY');
       ok(page.querySelector('.wl-ids .wl-id.can-copy'), 'Antippen der Angabe kopiert');
+      // aufgeräumt (Erays Wünsche 11.12.2026): keine Überschrift über den Feldern, Demo/Aktualisieren oben als Zeichen
+      eq(page.querySelectorAll('.wl-lbl').length, 0, 'keine Feld-Überschriften – der Platzhalter reicht');
+      eq(page.querySelector('.wl-xt input[type=password]').placeholder, 'Passwort', 'Passwortfeld sagt „Passwort“');
+      ok(page.querySelector('.wl-tools .wl-demo'), 'Demo oben neben Hilfe');
+      ok(!page.querySelector('.wl-row, .wl-small'), 'unten keine Knopfzeile mehr');
+      ok(page.querySelector('.wl-seg .wl-seg-thumb'), 'Xtream/M3U als Schiebeschalter');
       // leer absenden: Hinweis statt Anmeldeversuch
       page.querySelector('.wl-go').click();
       ok(/Server, Benutzername und Passwort/.test(page.querySelector('.wl-err').textContent) || page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei leeren Feldern');
@@ -663,5 +669,26 @@
       ok(!S.el, 'kein Bildschirmschoner zu sehen');
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
+  });
+
+  t(G, 'Fernseher: Eingabefeld öffnet die Tastatur erst mit OK, nicht schon beim Drüberfahren (Erays Box, 11.12.2026)', function () {
+    var keepTv = D.Platform.tv, app = document.getElementById('app'), keepHidden = app.hidden;
+    var box = document.createElement('div'), a = document.createElement('input'), b = document.createElement('button');
+    b.className = 'f'; a.className = 'f'; box.appendChild(a); box.appendChild(b); app.appendChild(box);
+    app.hidden = false;
+    try {
+      D.Platform.tv = true;
+      D.Nav.focus(a);
+      eq(document.activeElement, a, 'Feld ist markiert');
+      ok(a.readOnly, 'nur markiert: gesperrt – keine Tastatur');
+      a.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 13, which: 13, key: 'Enter', bubbles: true, cancelable: true }));
+      ok(!a.readOnly, 'OK gedrückt: Feld offen – Tastatur kommt');
+      eq(document.activeElement, a, '… und bleibt markiert');
+      D.Nav.focus(b);
+      ok(a.readOnly, 'verlassen: wieder gesperrt');
+      D.Platform.tv = false;
+      var c = document.createElement('input'); box.appendChild(c); D.Nav.focus(c);
+      ok(!c.readOnly, 'Handy/PC: wie bisher sofort tippen');
+    } finally { D.Platform.tv = keepTv; app.hidden = keepHidden; box.parentNode.removeChild(box); }
   });
 })();

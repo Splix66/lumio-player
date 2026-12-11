@@ -4824,3 +4824,43 @@ body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus {
   html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
   html:not(.tv) .hm3 .hm-livep { height: auto; }
 }
+
+/* ---------- Willkommensseite aufgeräumt (Erays Wünsche 11.12.2026) ----------
+   Weniger Schrift: keine Überschrift über den Feldern, kein „Direkt hier anmelden“; Demo und Aktualisieren als Zeichen oben
+   neben Hilfe und Sprache. Auswahl Xtream/M3U mittig als Schiebeschalter. MAC und KEY in hellen Kacheln, gut sichtbar. */
+html body .wl.wl-v2 .wl-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-self: center; width: 100%; max-width: 26rem; padding: .32rem; margin: 0 auto 1.5rem; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+html body .wl.wl-v2 .wl-seg-thumb { position: absolute; top: .32rem; bottom: .32rem; left: .32rem; width: calc(50% - .32rem); border-radius: 999px; background: #fff; box-shadow: 0 .4rem 1.2rem -.4rem rgba(0, 0, 0, .5); transition: transform .32s cubic-bezier(.2, .8, .2, 1); }
+html body .wl.wl-v2 .wl-seg.is-m3u .wl-seg-thumb { transform: translateX(100%); }
+html body .wl.wl-v2 .wl-seg button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 2.9rem; padding: 0 1rem; font-size: 1rem; color: rgba(255, 255, 255, .62); transition: color .25s ease, background-color .2s ease; }
+html body .wl.wl-v2 .wl-seg button.is-on { background: none; color: #15121d; }
+body.kbd .wl.wl-v2 .wl-seg button.f:focus, body.is-tv .wl.wl-v2 .wl-seg button.f:focus { box-shadow: 0 0 0 .2rem #0B0B0F, 0 0 0 .4rem #fff; }
+body.kbd .wl.wl-v2 .wl-seg button.f:not(.is-on):focus, body.is-tv .wl.wl-v2 .wl-seg button.f:not(.is-on):focus { background: rgba(255, 255, 255, .12); color: #fff; }
+html body .wl.wl-v2 .wl-field { margin-bottom: .9rem; gap: 0; }
+html body .wl.wl-v2 .wl-go { margin-top: .5rem; }
+/* Demo / Aktualisieren oben: runde Zeichen wie „Hilfe“ */
+html body .wl.wl-v2 .wl-refresh.is-busy .i { animation: wlSpin .9s linear infinite; }
+@keyframes wlSpin { to { transform: rotate(360deg); } }
+html body .wl.wl-v2 .wl-demo .i { transform: translateX(.08rem); }
+/* MAC und KEY: helle Kacheln mit violettem Rand, große Schrift */
+html body .wl.wl-v2 .wl-ids { gap: 1rem; }
+html body .wl.wl-v2 .wl-id, html body .wl.wl-v2 .wl-id + .wl-id { margin: 0; padding: .9rem 1.4rem 1rem; border: 0; border-radius: 1.2rem; background: linear-gradient(135deg, rgba(168, 85, 247, .22), rgba(124, 58, 237, .1)); box-shadow: inset 0 0 0 1.5px rgba(196, 160, 255, .45); }
+html body .wl.wl-v2 .wl-id-label { font-size: .74rem; color: #d9c8ff; }
+html body .wl.wl-v2 .wl-id-value { font-size: 1.9rem; letter-spacing: .07em; }
+@media (max-width: 900px) and (min-height: 541px), (max-width: 599px) {
+  html body .wl.wl-v2 .wl-ids { gap: .6rem; }
+  html body .wl.wl-v2 .wl-id, html body .wl.wl-v2 .wl-id + .wl-id { padding: .75rem 1rem; }
+  html body .wl.wl-v2 .wl-id-value { font-size: 1.3rem; }
+  html body .wl.wl-v2 .wl-seg { max-width: none; }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+  html:not(.tv) body .wl.wl-v2 .wl-ids { gap: .6rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-id, html:not(.tv) body .wl.wl-v2 .wl-id + .wl-id { padding: .5rem .9rem .6rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-id-value { font-size: 1.25rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-seg { margin-bottom: .8rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-seg button { height: 2.4rem; padding: 0 .8rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-field { margin-bottom: .6rem; }
+}
+body.lite .wl.wl-v2 .wl-seg-thumb { transition: none; }
+/* kein Leuchten (wie überall seit 1.15.15): Feld-Markierung nur weißer Ring, „Anmelden“ ohne lila Schein */
+html body .wl.wl-v2 .wl-in:focus-within { box-shadow: 0 0 0 .14rem #fff; }
+html body .wl.wl-v2 .wl-go { box-shadow: none; }

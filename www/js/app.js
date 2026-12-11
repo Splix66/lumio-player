@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -71,6 +71,7 @@
       });
     }
     for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    if ((tag === 'input' || tag === 'textarea') && typeof TvType !== 'undefined' && TvType) TvType.lock(el);
     return el;
   }
   function add(el, c) {
@@ -2721,6 +2722,44 @@
      Navigation mit der Fernbedienung (Pfeiltasten)
      Sucht in der gedrückten Richtung das nächstgelegene Element.
      ========================================================== */
+  /* Fernseher/Box: ein Eingabefeld öffnet die Bildschirmtastatur erst mit OK (oder Klick) – nicht schon, wenn die
+     Markierung nur darüberfährt (Erays Box, 11.12.2026). Solange gesperrt, ist das Feld „nur lesen“: dann zeigt Android
+     keine Tastatur. Nach dem Verlassen ist es wieder gesperrt. Tippen auf einer echten Tastatur öffnet es sofort. */
+  var TvType = {
+    textual: function (el) {
+      if (!el || !el.tagName) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName !== 'INPUT') return false;
+      return !/^(range|checkbox|radio|button|submit|reset|color|file|hidden|image)$/i.test(el.type || 'text');
+    },
+    lock: function (el) {
+      if (!Platform.tv || !this.textual(el) || el._tvOpen || el._tvBusy) return;
+      if (el.readOnly && !el._tvLock) return;   // absichtlich „nur lesen“ – nicht anfassen
+      el.readOnly = true; el._tvLock = true;
+    },
+    locked: function (el) { return !!(el && el._tvLock && el.readOnly); },
+    // Tastatur öffnen: Sperre weg, kurz raus und wieder hinein – erst dann zeigt Android die Tastatur
+    open: function (el) {
+      el._tvBusy = true; el._tvLock = false; el.readOnly = false;
+      try { el.blur(); } catch (e) {}
+      el._tvBusy = false; el._tvOpen = true;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      try { var n = el.value.length; el.setSelectionRange(n, n); } catch (e) {}
+    },
+    // echte Tastatur: nur entsperren, das Zeichen landet dann ganz normal im Feld
+    unlock: function (el) { el._tvLock = false; el.readOnly = false; el._tvOpen = true; },
+    init: function () {
+      var self = this;
+      document.addEventListener('focusin', function (e) { self.lock(e.target); }, true);
+      document.addEventListener('focusout', function (e) {
+        var t = e.target;
+        if (!self.textual(t) || t._tvBusy) return;
+        if (t._tvOpen) { t._tvOpen = false; self.lock(t); }
+      }, true);
+      document.addEventListener('click', function (e) { if (self.locked(e.target)) self.open(e.target); }, true);
+    }
+  };
+
   var Nav = {
     root: function () {
       if (Dialog.open) return $('#dialog-layer');
@@ -2739,6 +2778,7 @@
     },
     focus: function (el) {
       if (!el) return;
+      TvType.lock(el);
       try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
       ensureVisible(el);
     },
@@ -3858,18 +3898,19 @@
           h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), btn));
         return tile;
       }
+      // ohne Überschrift über dem Feld – der Platzhalter sagt schon, was hinein gehört (Erays Wunsch 11.12.2026: „steht unnötig 2 mal“)
       function field(label, ico, input, extra) {
-        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-lbl', text: label }),
-          h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
+        input.setAttribute('aria-label', label);
+        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
       }
       function inp(type, ph) { return h('input', { class: 'f', type: type, placeholder: ph || '', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }); }
       var status = WelcomeStatus.el();
       // „Aktualisieren“: sofort beim Online-Dienst nachsehen, ob eine Playlist von der Webseite da ist
       // (sonst prüft die App alle 30 Sekunden von selbst). Kommt eine an, öffnet Cloud.apply sie direkt.
-      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-small f', onclick: function () {
+      // Oben rechts nur als Zeichen (Erays Wunsch 11.12.2026); beim Prüfen dreht es sich
+      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-help wl-refresh f', title: T('Aktualisieren'), 'aria-label': T('Aktualisieren'), onclick: function () {
         if (refreshBtn.classList.contains('is-busy')) return;
-        var label = refreshBtn.querySelector('span');
-        refreshBtn.classList.add('is-busy'); label.textContent = T('Wird geprüft …');
+        refreshBtn.classList.add('is-busy'); refreshBtn.title = T('Wird geprüft …');
         var tries = 0;
         function run() {
           // läuft gerade ein automatischer Abgleich: kurz warten statt doppelt fragen
@@ -3877,19 +3918,19 @@
           return Cloud.sync();
         }
         run().then(function (r) {
-          refreshBtn.classList.remove('is-busy'); label.textContent = T('Aktualisieren');
+          refreshBtn.classList.remove('is-busy'); refreshBtn.title = T('Aktualisieren');
           WelcomeStatus.paint();
           if (!r) toast(navigator.onLine === false ? T('Kein Internet') : T('Online-Dienst nicht erreichbar'), 3000);
           else if (!r.added || !r.added.length) toast(T('Noch keine Playlist gefunden.'), 3000);
         });
-      } }, icon('refresh'), h('span', { text: T('Aktualisieren') })) : null;
+      } }, icon('refresh')) : null;
       // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“.
       var host = CONFIG.portalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
       // ---- Direkt anmelden (gleiche Prüfung wie „Playlist hinzufügen“) ----
       var mode = 'xtream';
-      var iServer = inp('url', 'http://server.beispiel.de:8080'), iUser = inp('text', T('Benutzername')), iPass = inp('password', '••••••••');
-      var iUrl = inp('url', 'http://…/playlist.m3u');
+      var iServer = inp('url', T('Server-Adresse')), iUser = inp('text', T('Benutzername')), iPass = inp('password', T('Passwort'));
+      var iUrl = inp('url', T('M3U-Link'));
       var eye = h('button', { class: 'wl-eye f', type: 'button', title: T('Passwort anzeigen'), 'aria-label': T('Passwort anzeigen'), onclick: function (e) {
         if (e && e.preventDefault) e.preventDefault();
         var show = iPass.type === 'password';
@@ -3909,6 +3950,7 @@
       function setMode(m) {
         mode = m;
         tX.classList.toggle('is-on', m === 'xtream'); tM.classList.toggle('is-on', m === 'm3u');
+        if (tX.parentNode) tX.parentNode.classList.toggle('is-m3u', m === 'm3u');
         xBox.style.display = m === 'xtream' ? '' : 'none'; mBox.style.display = m === 'm3u' ? '' : 'none';
         err.textContent = '';
       }
@@ -3947,6 +3989,8 @@
           h('div', { class: 'brand' }, brandMark(), wordmark()),
           status,
           h('div', { class: 'wl-tools' },
+            h('button', { class: 'wl-help wl-demo f', onclick: startDemo, title: T('Demo ansehen'), 'aria-label': T('Demo ansehen') }, icon('play')),
+            refreshBtn,
             h('button', { class: 'wl-help f', title: T('Hilfe'), 'aria-label': T('Hilfe'), onclick: showWelcomeHelp }, icon('help')),
             langButton())),
         h('div', { class: 'wl-main' },
@@ -3964,12 +4008,8 @@
               h('button', { class: 'wl-link f', title: T('Webseite öffnen'), onclick: function () { openExternal(Device.portalLink()); } }, icon('globe'), h('span', { text: Platform.tv ? host : T('Webseite öffnen') }))),
             h('div', { class: 'wl-or', 'aria-hidden': 'true' }, h('span', { text: T('oder') })),
             h('section', { class: 'wl-login' },
-              h('div', { class: 'wl-kicker', text: T('Direkt hier anmelden') }),
-              h('div', { class: 'wl-seg' }, tX, tM),
-              xBox, mBox, err, goBtn,
-              h('div', { class: 'wl-row' },
-                h('button', { class: 'wl-small f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo ansehen') })),
-                refreshBtn))),
+              h('div', { class: 'wl-seg', role: 'tablist' }, h('span', { class: 'wl-seg-thumb', 'aria-hidden': 'true' }), tX, tM),
+              xBox, mBox, err, goBtn)),
           h('p', { class: 'wl-legal', text: T('Diese App enthält keine Sender oder Inhalte. Du brauchst eine eigene Playlist (M3U-Link oder Xtream-Zugang).') })));
       // Fernseher/PC: Markierung auf „Xtream Codes“ (nicht ins Feld – sonst öffnet am Fernseher sofort die Tastatur).
       // Handy/Tablet: nichts vorwählen, sonst springt die Seite.
@@ -10687,9 +10727,14 @@
     var t = e.target;
     var inInput = t && t.tagName === 'INPUT';
     var isText = inInput || (t && t.tagName === 'TEXTAREA');
+    var tvLocked = TvType.locked(t);
+    // Fernseher: OK auf einem Eingabefeld öffnet erst jetzt die Tastatur (stopPropagation: sonst meldet z. B. das
+    // Passwortfeld schon beim Öffnen an)
+    if (k === 13 && tvLocked) { e.preventDefault(); e.stopPropagation(); TvType.open(t); return; }
+    if (tvLocked && e.key && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) TvType.unlock(t);
     if (dirs[k]) {
       if (inInput && t.type === 'range' && (k === 37 || k === 39)) return;
-      if (isText && (k === 37 || k === 39)) {
+      if (isText && !tvLocked && (k === 37 || k === 39)) {
         var len = t.value.length, pos = t.selectionStart;
         var atEdge = pos === null || (k === 37 && pos === 0) || (k === 39 && pos === len);
         if (!atEdge) return;
@@ -10756,6 +10801,7 @@
     // Schwache Geräte (z. B. Android-Boxen mit 2 GB): teure Effekte wie Unschärfe und Animationen weglassen
     if (Platform.lite) document.body.classList.add('lite');
     document.addEventListener('keydown', onKeyDown, true);
+    TvType.init();
     document.addEventListener('pointerdown', function () { INPUT.mode = 'pointer'; if (!Platform.tv) document.body.classList.remove('kbd'); }, true);
     // Video weiterlaufen lassen, aber beim Verlassen der App den Fortschritt sichern
     document.addEventListener('visibilitychange', function () {
@@ -10830,7 +10876,7 @@
 
   // Für automatische Tests von außen erreichbar
   window.LumioDebug = {
-    parseM3U: parseM3U, catchupUrl: catchupUrl, parseXtreamLink: parseXtreamLink, normalizeServer: normalizeServer, Nav: Nav, Screens: Screens, StillWatching: StillWatching,
+    parseM3U: parseM3U, catchupUrl: catchupUrl, parseXtreamLink: parseXtreamLink, normalizeServer: normalizeServer, Nav: Nav, TvType: TvType, Screens: Screens, StillWatching: StillWatching,
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
