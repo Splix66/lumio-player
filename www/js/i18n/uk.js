@@ -1119,5 +1119,7 @@ window.LUMIO_I18N["uk"] = {
   "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Популярні фільми й серіали на Prime Video, Disney+ та інших сервісах: дані TMDB (themoviedb.org). Цей продукт використовує API TMDB, але не схвалений і не сертифікований TMDB.",
   "Mehr": "Більше",
   "Weniger": "Згорнути",
-  "läuft gerade": "зараз в ефірі"
+  "läuft gerade": "зараз в ефірі",
+  "OK = springen": "OK = перейти",
+  "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = скасувати"
 };
