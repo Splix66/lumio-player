@@ -1121,5 +1121,7 @@ window.LUMIO_I18N["hr"] = {
   "Weniger": "Manje",
   "läuft gerade": "upravo",
   "OK = springen": "OK = skoči",
-  "OK = springen · Zurück = abbrechen": "OK = skoči · Natrag = odustani"
+  "OK = springen · Zurück = abbrechen": "OK = skoči · Natrag = odustani",
+  "OK drücken für Vollbild": "Pritisni OK za cijeli zaslon",
+  "Noch einmal antippen für Vollbild": "Dodirni ponovno za cijeli zaslon"
 };

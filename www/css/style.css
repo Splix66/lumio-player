@@ -5108,3 +5108,31 @@ html body .guide .gd-txt b, html body .guide .gd-txt small { display: block; }
 html body .guide .gd-now { width: 2px; opacity: .75; box-shadow: none; }
 html body .guide .gd-now::before { content: ''; position: absolute; top: 0; left: 50%; width: .6rem; height: .6rem; margin-left: -.3rem; border-radius: 50%; background: #c084fc; }
 html body.kbd .guide .gd-ch.f:focus, html body.is-tv .guide .gd-ch.f:focus { border-radius: .7rem; }
+
+/* 1.15.19 – Erays Wünsche 12.12.2026: kein „LIVE“ oben links, keine Sender-Info im Vorschaubild, keine Kacheln hinter Logos */
+html body .player.is-docked .mini-live, html body .player .live-tag { display: none !important; }
+html body .player.is-docked .mini-title { display: none; }
+html body .chan .logo-box, html body .gd-ch .logo-box, html body .qs-item .logo-box, html body .chan-panel .chan .logo-box { background: transparent; box-shadow: none; }
+html body .chan .logo-box img, html body .gd-ch .logo-box img { max-width: 100%; max-height: 92%; }
+/* Fernseher/schwache Boxen (Erays Box, 12.12.2026: „verschwommen, ruckelig, nicht flüssig“): keine Unschärfe-Effekte und
+   keine Übergänge – die Markierung springt sofort, nichts wird weichgezeichnet. Ladekreise drehen sich weiter. */
+html body.is-tv *, html body.is-tv *::before, html body.is-tv *::after,
+html body.lite *, html body.lite *::before, html body.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: none !important; }
+html body.is-tv .fh-bg.is-blur, html body.lite .fh-bg.is-blur, html body.is-tv .d-bg, html body.lite .d-bg, html body.is-tv .sv-blur, html body.lite .sv-blur, html body.is-tv .sv-glow, html body.lite .sv-glow { filter: none !important; }
+html body.is-tv .fh-bg.is-blur, html body.lite .fh-bg.is-blur { opacity: .35; }
+html body.is-tv .d-bg, html body.lite .d-bg { opacity: .3; }
+/* 1.15.19 – Film/Folge: Titel oben links; unten Knöpfe für Tonspur, Untertitel, Bildformat mit aktuellem Wert */
+html body .player .pa-topinfo { display: none; min-width: 0; max-width: 60%; }
+html body .player.is-vodp .pa-topinfo { display: block; }
+html body .player.is-vodp .osd.pa .pa-topinfo h2 { margin-top: .35rem; font-size: 2.1rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .player.is-vodp .osd.pa .pa-topinfo .pt-sub { margin-top: .25rem; font-size: 1rem; color: rgba(255, 255, 255, .8); }
+html body .player .osd.pa .cbtn.pa-set { gap: 0; }
+html body .player .osd.pa .cbtn.pa-set > .i { width: 1.15rem; height: 1.15rem; margin-right: .55rem; }
+html body .player .osd.pa .cbtn.pa-set small { margin-left: .5rem; font-size: .86rem; font-weight: 600; opacity: .75; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .player .osd.pa .ctrl-side.left { flex-wrap: wrap; row-gap: .6rem; }
+/* Live: Auflösung und Bilder pro Sekunde oben links, immer sichtbar (nicht in der Vorschau) */
+.p-tech { position: absolute; left: 2.2rem; top: 1.6rem; z-index: 6; padding: .3rem .7rem; border-radius: .5rem; background: rgba(10, 9, 18, .6); color: #e8e6f0; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .01em; pointer-events: none; }
+.p-tech.is-hidden, .player.is-mini .p-tech { display: none; }
+html body .player:not(.is-vodp) .osd.pa .q-tag { display: none; }
+html body .player .osd.pa .cbtn.pa-set small { position: static; display: inline; transform: none; background: none; padding: 0; min-width: 0; color: inherit; }
+html body .player .osd.pa .cbtn.pa-set small::before { content: "· "; }

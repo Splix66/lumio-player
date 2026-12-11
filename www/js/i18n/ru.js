@@ -1121,5 +1121,7 @@ window.LUMIO_I18N["ru"] = {
   "Weniger": "Свернуть",
   "läuft gerade": "сейчас в эфире",
   "OK = springen": "OK = перейти",
-  "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = отмена"
+  "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = отмена",
+  "OK drücken für Vollbild": "Нажмите OK для полноэкранного режима",
+  "Noch einmal antippen für Vollbild": "Коснитесь ещё раз для полноэкранного режима"
 };

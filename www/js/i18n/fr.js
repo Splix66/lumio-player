@@ -1121,5 +1121,7 @@ window.LUMIO_I18N["fr"] = {
   "Weniger": "Moins",
   "läuft gerade": "en ce moment",
   "OK = springen": "OK = aller ici",
-  "OK = springen · Zurück = abbrechen": "OK = aller ici · Retour = annuler"
+  "OK = springen · Zurück = abbrechen": "OK = aller ici · Retour = annuler",
+  "OK drücken für Vollbild": "Appuyez sur OK pour le plein écran",
+  "Noch einmal antippen für Vollbild": "Touchez encore pour le plein écran"
 };

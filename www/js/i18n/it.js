@@ -1121,5 +1121,7 @@ window.LUMIO_I18N["it"] = {
   "Weniger": "Meno",
   "läuft gerade": "ora in onda",
   "OK = springen": "OK = vai qui",
-  "OK = springen · Zurück = abbrechen": "OK = vai qui · Indietro = annulla"
+  "OK = springen · Zurück = abbrechen": "OK = vai qui · Indietro = annulla",
+  "OK drücken für Vollbild": "Premi OK per lo schermo intero",
+  "Noch einmal antippen für Vollbild": "Tocca di nuovo per lo schermo intero"
 };

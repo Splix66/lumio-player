@@ -845,4 +845,10 @@
       });
     });
   });
+  t(G, 'Kategorie-Namen: auch Radio- und andere Bild-Zeichen weg, Flaggen bleiben', function () {
+    var D = window.LumioDebug;
+    ok(D.catName('DE | Radio 📻') === 'DE | Radio', D.catName('DE | Radio 📻'));
+    ok(D.catName('Musik 🎵🎶 HD') === 'Musik HD', D.catName('Musik 🎵🎶 HD'));
+    ok(D.catName('Deutschland 🇩🇪') === 'Deutschland 🇩🇪', 'Flagge bleibt');
+  });
 })();

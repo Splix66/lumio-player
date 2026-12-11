@@ -220,4 +220,21 @@
       ok(!under.el.classList.contains('is-behind') && !under.el.classList.contains('is-off'), 'nach dem Schließen wieder sichtbar');
     });
   });
+  // Erays Wünsche 12.12.2026: Titel oben, Tonspur/Untertitel/Bildformat als Knöpfe; Live: Auflösung + fps statt LIVE
+  t(G, 'Film: Titel oben links; unten Knöpfe Tonspur, Untertitel (mit Wert) und Bildformat; Live: Titel unten', function () {
+    return withPlayer('movie', true, function (P) {
+      ok(P.el.classList.contains('is-vodp') && P.topInfo.contains(P.title), 'Titel oben');
+      P.tracks = function () { return { audio: [{ label: 'Deutsch', on: true, pick: function () {} }, { label: 'English', pick: function () {} }], subs: [{ label: 'Aus', on: true, pick: function () {} }, { label: 'Deutsch', pick: function () {} }] }; };
+      P.paintCtrls();
+      var k = keys(P.ctrlLeft);
+      ok(k.indexOf('audio') > 0 && k.indexOf('subs') > 0 && k.indexOf('format') > 0, k.join());
+      ok(/Deutsch/.test(P.ctrlLeft.querySelector('[data-c="audio"]').textContent), 'Tonspur zeigt den Wert');
+      delete P.tracks;
+    }).then(function () {
+      return withPlayer('live', true, function (P) {
+        ok(!P.el.classList.contains('is-vodp') && P.osdBottom.contains(P.title), 'Live: Titel unten');
+        ok(P.tech && P.techTimer, 'Auflösung/fps wird gemessen');
+      });
+    });
+  });
 })();

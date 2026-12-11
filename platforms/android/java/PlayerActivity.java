@@ -318,6 +318,19 @@ public class PlayerActivity extends Activity {
         // Bildformat wie zuletzt gewählt (Original, Zoom, Strecken)
         view.setResizeMode(getSharedPreferences("telvo_player", MODE_PRIVATE).getInt("resize", AspectRatioFrameLayout.RESIZE_MODE_FIT));
 
+        // Live: Auflösung und Bilder pro Sekunde oben links, immer sichtbar (Erays Wunsch 12.12.2026)
+        aTech = text(12, 0xFFE8E6F0, true);
+        aTech.setPadding(dp(10), dp(4), dp(10), dp(4));
+        GradientDrawable tbg = new GradientDrawable();
+        tbg.setColor(0x990A0912);
+        tbg.setCornerRadius(dp(7));
+        aTech.setBackground(tbg);
+        aTech.setVisibility(View.GONE);
+        FrameLayout.LayoutParams ltech = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
+        ltech.setMargins(dp(32), dp(20), 0, 0);
+        root.addView(aTech, ltech);
+        if (live) handler.postDelayed(techTick, 1000);
+
         status = makeLabel(20);
         status.setVisibility(View.GONE);
         root.addView(status, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
@@ -611,7 +624,10 @@ public class PlayerActivity extends Activity {
         if (this.peek && !this.osd && this.osdA != null) this.osdA.setVisibility(View.GONE);
         this.peek = false;
     };
-    private TextView aLive, aClock, aKick, aTitle, aMeta, aStart, aEnd, aNextLbl, aNextVal;
+    private TextView aLive, aClock, aKick, aTitle, aMeta, aStart, aEnd, aNextLbl, aNextVal, aTech;
+    private View aTrack;
+    private android.widget.LinearLayout aAudioBtn, aSubsBtn, aFmtBtn;
+    private boolean menuDirect = false;
     private View aFill, aRest;
     private android.widget.LinearLayout aRecentBtn;
     private android.widget.LinearLayout aBarRow, aRow, aRight, aPause, listPanel;
@@ -635,7 +651,7 @@ public class PlayerActivity extends Activity {
 
     /* Einfache Symbole, selbst gezeichnet (keine Bilddateien nötig) */
     static class Ico extends View {
-        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8;
+        static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8, SPEAKER = 9, CC = 10, FRAME = 11;
         static final int RED = 0xFFFF3B30;   // gemerkt – dasselbe Rot wie in der App
         int kind;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -670,6 +686,27 @@ public class PlayerActivity extends Activity {
                 p.setStyle(Paint.Style.FILL);
                 path.moveTo(x + s * .02f, y + s * .2f); path.lineTo(x + s * .32f, y + s * .26f); path.lineTo(x + s * .1f, y + s * .48f); path.close();
                 cv.drawPath(path, p);
+            } else if (kind == SPEAKER) {
+                // Lautsprecher mit zwei Schallbögen
+                p.setStyle(Paint.Style.FILL);
+                path.moveTo(x + s * .08f, y + s * .38f); path.lineTo(x + s * .28f, y + s * .38f); path.lineTo(x + s * .5f, y + s * .16f);
+                path.lineTo(x + s * .5f, y + s * .84f); path.lineTo(x + s * .28f, y + s * .62f); path.lineTo(x + s * .08f, y + s * .62f); path.close();
+                cv.drawPath(path, p);
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(s * .08f);
+                r.set(x + s * .42f, y + s * .3f, x + s * .74f, y + s * .7f); cv.drawArc(r, -50, 100, false, p);
+                r.set(x + s * .4f, y + s * .14f, x + s * .94f, y + s * .86f); cv.drawArc(r, -50, 100, false, p);
+            } else if (kind == CC) {
+                // Kasten mit „CC“
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(s * .08f);
+                r.set(x + s * .06f, y + s * .2f, x + s * .94f, y + s * .8f); cv.drawRoundRect(r, s * .12f, s * .12f, p);
+                p.setStyle(Paint.Style.FILL); p.setTextSize(s * .34f); p.setTextAlign(Paint.Align.CENTER); p.setFakeBoldText(true);
+                cv.drawText("CC", cx, y + s * .62f, p);
+            } else if (kind == FRAME) {
+                // Bildformat: Rahmen mit Ecken-Pfeilen
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(s * .08f);
+                r.set(x + s * .08f, y + s * .2f, x + s * .92f, y + s * .8f); cv.drawRoundRect(r, s * .08f, s * .08f, p);
+                cv.drawLine(x + s * .26f, y + s * .36f, x + s * .26f, y + s * .5f, p); cv.drawLine(x + s * .26f, y + s * .36f, x + s * .4f, y + s * .36f, p);
+                cv.drawLine(x + s * .74f, y + s * .64f, x + s * .74f, y + s * .5f, p); cv.drawLine(x + s * .74f, y + s * .64f, x + s * .6f, y + s * .64f, p);
             } else if (kind == REW10 || kind == FWD10) {
                 // runder Pfeil mit „10“ (wie in der App): zurück = Pfeil oben links, vor = oben rechts
                 boolean fwd = kind == FWD10;
@@ -778,7 +815,7 @@ public class PlayerActivity extends Activity {
         bot.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[] { 0xF2080710, 0xC7080710, 0x00080710 }));
         osdA.addView(bot, new FrameLayout.LayoutParams(-1, sh * 62 / 100, Gravity.BOTTOM));
 
-        if (live) {
+        if (false) {   // kein „LIVE“ oben links mehr (Erays Wunsch 12.12.2026) – dort steht jetzt Auflösung und fps
             aLive = text(12, Color.WHITE, true);
             aLive.setText("LIVE");
             aLive.setLetterSpacing(0.08f);
@@ -829,14 +866,28 @@ public class PlayerActivity extends Activity {
         kickRow.addView(aLogoBox, llg);
         aKick = text(13, Color.WHITE, true);
         kickRow.addView(aKick, new android.widget.LinearLayout.LayoutParams(-2, -2));
-        col.addView(kickRow, new android.widget.LinearLayout.LayoutParams(-1, -2));
         aTitle = text(34, Color.WHITE, true);
         aTitle.setSingleLine(false);
         aTitle.setMaxLines(2);
         aTitle.setLetterSpacing(-0.02f);
         android.widget.LinearLayout.LayoutParams lt2 = new android.widget.LinearLayout.LayoutParams(-1, -2);
         lt2.topMargin = dp(6);
-        col.addView(aTitle, lt2);
+        if (live) {
+            col.addView(kickRow, new android.widget.LinearLayout.LayoutParams(-1, -2));
+            col.addView(aTitle, lt2);
+        } else {
+            // Filme/Folgen: Titel oben links (Erays Wunsch 12.12.2026) – unten Platz für Tonspur, Untertitel, Bildformat
+            android.widget.LinearLayout topCol = new android.widget.LinearLayout(this);
+            topCol.setOrientation(android.widget.LinearLayout.VERTICAL);
+            FrameLayout.LayoutParams ltc = new FrameLayout.LayoutParams(getResources().getDisplayMetrics().widthPixels * 6 / 10, -2, Gravity.TOP | Gravity.START);
+            ltc.setMargins(dp(48), dp(24), 0, 0);
+            osdA.addView(topCol, ltc);
+            aTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28);
+            aTitle.setMaxLines(1);
+            aTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            topCol.addView(kickRow, new android.widget.LinearLayout.LayoutParams(-1, -2));
+            topCol.addView(aTitle, lt2);
+        }
         aMeta = text(13, 0xFFD6D6DE, false);
         android.widget.LinearLayout.LayoutParams lm = new android.widget.LinearLayout.LayoutParams(-1, -2);
         lm.topMargin = dp(6);
@@ -868,6 +919,26 @@ public class PlayerActivity extends Activity {
         android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
         lb.topMargin = dp(14);
         col.addView(aBarRow, lb);
+        aTrack = track;
+        if (!live) {
+            // Zeitleiste mit der Fernbedienung anwählbar (Erays Wunsch 12.12.2026): Hoch aus den Knöpfen → Leiste,
+            // dann Links/Rechts = Stelle wählen, OK = springen. Gewählt: heller Rahmen, dickere weiße Leiste.
+            aBarRow.setFocusable(true);
+            aBarRow.setPadding(dp(10), dp(8), dp(10), dp(8));
+            StateListDrawable bst = new StateListDrawable();
+            GradientDrawable bon = new GradientDrawable();
+            bon.setColor(0x26FFFFFF);
+            bon.setCornerRadius(dp(100));
+            bon.setStroke(dp(2), 0xFFC084FC);
+            bst.addState(new int[] { android.R.attr.state_focused }, bon);
+            bst.addState(new int[] {}, new GradientDrawable());
+            aBarRow.setBackground(bst);
+            aBarRow.setOnFocusChangeListener((v, f) -> {
+                android.view.ViewGroup.LayoutParams tl = aTrack.getLayoutParams();
+                tl.height = dp(f ? 8 : 4);
+                aTrack.setLayoutParams(tl);
+            });
+        }
 
         android.widget.LinearLayout bottom = new android.widget.LinearLayout(this);
         bottom.setOrientation(android.widget.LinearLayout.HORIZONTAL);
@@ -901,6 +972,12 @@ public class PlayerActivity extends Activity {
         if (!live) addToRow(roundA(Ico.REW10, mt("rew10", "10 Sekunden zurück"), () -> seekNow(-10000)));
         addToRow(aPause);
         if (!live) addToRow(roundA(Ico.FWD10, mt("fwd10", "10 Sekunden vor"), () -> seekNow(10000)));
+        // Filme/Folgen: Tonspur, Untertitel und Bildformat direkt als Knöpfe mit aktuellem Wert (Erays Wunsch 12.12.2026)
+        if (!live) {
+            aAudioBtn = pillA(Ico.SPEAKER, mt("audio", "Tonspur"), false, () -> openMenuDirect(0)); addToRow(aAudioBtn);
+            aSubsBtn = pillA(Ico.CC, mt("subs", "Untertitel"), false, () -> openMenuDirect(1)); addToRow(aSubsBtn);
+            aFmtBtn = pillA(Ico.FRAME, mt("format", "Bildformat"), false, () -> openMenuDirect(2)); addToRow(aFmtBtn);
+        }
         if (live && urls.size() > 1) addToRow(pillA(Ico.LIST, mt("channels", "Senderliste"), false, () -> openList(0)));
         if (live) { aRecentBtn = pillA(Ico.RECENT, mt("recent", "Zuletzt gesehen"), false, () -> openList(1)); addToRow(aRecentBtn); }
         if (favOk) { aFavBtn = roundA(Ico.HEART, mt("fav", "Merken"), this::toggleFav); addToRow(aFavBtn); }
@@ -1063,9 +1140,39 @@ public class PlayerActivity extends Activity {
             aRight.setVisibility(View.GONE);
             aLogoBox.setVisibility(View.GONE);
             paintBar();
+            paintSetBtns();
         }
         paintPause();
         paintFav();
+    }
+
+    /* Knöpfe Tonspur / Untertitel / Bildformat mit dem, was gerade gewählt ist; ohne Auswahl ausgeblendet */
+    private void paintSetBtns() {
+        if (aAudioBtn == null || player == null) return;
+        boolean subsOff = player.getTrackSelectionParameters().disabledTrackTypes.contains(C.TRACK_TYPE_TEXT);
+        setPillText(aAudioBtn, mt("audio", "Tonspur") + "  ·  " + selectedName(C.TRACK_TYPE_AUDIO, mt("auto", "Automatisch")));
+        aAudioBtn.setVisibility(tracksOf(C.TRACK_TYPE_AUDIO).size() > 1 ? View.VISIBLE : View.GONE);
+        setPillText(aSubsBtn, mt("subs", "Untertitel") + "  ·  " + (subsOff ? mt("off", "Aus") : selectedName(C.TRACK_TYPE_TEXT, mt("off", "Aus"))));
+        aSubsBtn.setVisibility(tracksOf(C.TRACK_TYPE_TEXT).isEmpty() ? View.GONE : View.VISIBLE);
+        int rm = view.getResizeMode(), ri = 0;
+        for (int i = 0; i < RESIZE.length; i++) if (RESIZE[i] == rm) ri = i;
+        setPillText(aFmtBtn, mt("format", "Bildformat") + "  ·  " + resizeNames()[ri]);
+    }
+    private static void setPillText(android.widget.LinearLayout b, String t) {
+        if (b != null && b.getChildCount() > 1 && b.getChildAt(1) instanceof TextView) ((TextView) b.getChildAt(1)).setText(t);
+    }
+    /* Knopf unten öffnet gleich die passende Auswahl; nach der Wahl geht es zurück zum Knopf (nicht ins Menü) */
+    private void openMenuDirect(int kind) {
+        menuDirect = true;
+        openMenu(kind);
+    }
+    private void backToSetBtn(int kind) {
+        menuDirect = false;
+        closeMenu();
+        if (view != null) view.showController();
+        paintSetBtns();
+        android.widget.LinearLayout b = kind == 0 ? aAudioBtn : kind == 1 ? aSubsBtn : aFmtBtn;
+        if (b != null && b.getVisibility() == View.VISIBLE) b.requestFocus();
     }
 
     private void paintBar() {
@@ -1604,7 +1711,8 @@ public class PlayerActivity extends Activity {
     }
 
     private void openMenu(int kind) {
-        if (menuLayer == null || player == null) return;
+        if (menuLayer == null || player == null) { menuDirect = false; return; }
+        if (kind < 0) menuDirect = false;
         view.hideController();
         fillMain();
         menuSub.setVisibility(View.GONE);
@@ -1625,6 +1733,7 @@ public class PlayerActivity extends Activity {
 
     /* Nach einer Wahl: Auswahl schließen, Hauptmenü mit neuem Wert, Fokus zurück auf die Zeile */
     private void chosen(int kind) {
+        if (menuDirect) { backToSetBtn(kind); return; }
         menuSub.setVisibility(View.GONE);
         menuSubKind = -1;
         fillMain();
@@ -1844,6 +1953,37 @@ public class PlayerActivity extends Activity {
     /* Erays Wunsch 11.12.2026: „mit Fernbedienung links rechts spulen und dann bestätigen“. Links/Rechts wählt nur die
        Stelle (Zeitleiste unten zeigt sie, mehrmals drücken = schneller), OK springt hin, Zurück bricht ab. Ohne Eingabe
        bricht es nach 10 Sek. ab. Die Knöpfe ±10 in der Leiste und die Spul-Tasten springen dagegen sofort. */
+    private int techFrames = -1;
+    private long techAt = 0;
+    private final Runnable techTick = new Runnable() {
+        @Override
+        public void run() {
+            if (isFinishing() || aTech == null) return;
+            try {
+                Format f = player != null ? player.getVideoFormat() : null;
+                if (f == null || f.height <= 0) aTech.setVisibility(View.GONE);
+                else {
+                    int hh = f.height;
+                    String q = hh >= 2000 ? "4K" : hh >= 1400 ? "1440p" : hh >= 1000 ? "1080p" : hh >= 700 ? "720p" : hh + "p";
+                    String fps = "";
+                    androidx.media3.exoplayer.DecoderCounters dc = player.getVideoDecoderCounters();
+                    long now = android.os.SystemClock.uptimeMillis();
+                    if (dc != null) {
+                        dc.ensureUpdated();
+                        int n = dc.renderedOutputBufferCount;
+                        if (techFrames >= 0 && now > techAt && n >= techFrames) fps = "  ·  " + Math.round((n - techFrames) * 1000f / (now - techAt)) + " fps";
+                        techFrames = n;
+                        techAt = now;
+                    }
+                    if (fps.isEmpty() && f.frameRate > 0) fps = "  ·  " + Math.round(f.frameRate) + " fps";
+                    aTech.setText(q + "  ·  " + f.width + "×" + hh + fps);
+                    aTech.setVisibility(View.VISIBLE);
+                    aTech.bringToFront();
+                }
+            } catch (Throwable ignored) { }
+            handler.postDelayed(this, 1000);
+        }
+    };
     private int seekN = 0;
     private long seekLastAt = 0;
     private long scrubTo = -1;
@@ -1868,6 +2008,7 @@ public class PlayerActivity extends Activity {
         handler.postDelayed(scrubGiveUp, 10000);
         if (status != null) status.setVisibility(View.GONE);
         if (!osd) { aRow.setVisibility(View.INVISIBLE); peek = true; }
+        else if (view != null) view.showController();   // Leiste offen (Zeitleiste gewählt): nicht mitten im Wählen ausblenden
         paintOsdA();
         aMeta.setText((diff < 0 ? "\u2212" : "+") + clockOf(Math.abs(diff)) + "   \u00B7   " + mt("seekOk", "OK = springen \u00B7 Zurück = abbrechen"));
         aMeta.setTextColor(0xFFD8C8FF);
@@ -1988,6 +2129,9 @@ public class PlayerActivity extends Activity {
                 if (k == KeyEvent.KEYCODE_DPAD_LEFT) { seekBy(-10000); return true; }
                 if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) { commitScrub(); return true; }
                 if (k != KeyEvent.KEYCODE_BACK) cancelScrub();
+            } else if (controls && aBarRow != null && aBarRow.hasFocus() && (k == KeyEvent.KEYCODE_DPAD_RIGHT || k == KeyEvent.KEYCODE_DPAD_LEFT)) {
+                seekBy(k == KeyEvent.KEYCODE_DPAD_RIGHT ? 10000 : -10000);   // Zeitleiste gewählt: Stelle wählen, OK springt
+                return true;
             } else if (!controls) {
                 if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { seekBy(10000); return true; }   // erst Stelle wählen, OK springt
                 if (k == KeyEvent.KEYCODE_DPAD_LEFT) { seekBy(-10000); return true; }
@@ -2002,6 +2146,7 @@ public class PlayerActivity extends Activity {
         if (scrubTo >= 0) { cancelScrub(); return; }
         if (listOpen()) { closeList(); if (view != null) view.showController(); return; }
         if (menuOpen()) {
+            if (menuDirect) { backToSetBtn(menuSubKind); return; }
             // erst die Auswahl schließen, dann das Menü
             if (menuSub.getVisibility() == View.VISIBLE) { int k = menuSubKind; menuSub.setVisibility(View.GONE); menuSubKind = -1; focusMain(k); }
             else closeMenu();

@@ -1121,5 +1121,7 @@ window.LUMIO_I18N["ar"] = {
   "Weniger": "أقل",
   "läuft gerade": "يُعرض الآن",
   "OK = springen": "OK = انتقال",
-  "OK = springen · Zurück = abbrechen": "OK = انتقال · رجوع = إلغاء"
+  "OK = springen · Zurück = abbrechen": "OK = انتقال · رجوع = إلغاء",
+  "OK drücken für Vollbild": "اضغط OK لملء الشاشة",
+  "Noch einmal antippen für Vollbild": "انقر مرة أخرى لملء الشاشة"
 };
