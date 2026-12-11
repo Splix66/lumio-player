@@ -664,4 +664,21 @@
       ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
     } finally { D.StillWatching.last = keep; }
   });
+
+  t(G, 'Filmseite: Regie und Darsteller sichtbar, kein „Als gesehen markieren“ (Erays Wunsch 11.12.2026)', function () {
+    var it = { kind: 'movie', id: 'tst-cr-1', name: 'Test-Film', url: 'x' };
+    return withShell(function () {
+      var P = D.App.provider, keep = P.movieInfo;
+      P.movieInfo = function () { return Promise.resolve({ plot: 'Kurz.', director: 'Greta Gerwig', cast: 'A, B, C, D, E, F, G, H' }); };
+      D.showMovie(it);
+      return wait(300).then(function () {
+        var box = document.querySelector('.credits-box');
+        ok(box, 'Regie/Darsteller-Block da');
+        ok(/Greta Gerwig/.test(box.textContent), 'Regie steht drin');
+        ok(/A, B, C, D, E, F …/.test(box.textContent), 'höchstens 6 Darsteller: ' + box.textContent);
+        ok(!box.closest('.tfold-extra'), 'nicht hinter „Mehr“ versteckt');
+        ok(!document.querySelector('[data-c="seen"]'), 'kein Knopf „Als gesehen markieren“');
+      }).then(function () { P.movieInfo = keep; }, function (e) { P.movieInfo = keep; throw e; });
+    });
+  });
 })();

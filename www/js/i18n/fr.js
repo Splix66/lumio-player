@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Französisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["fr"] = {
+  "Regie": "Réalisation",
+  "Darsteller": "Distribution",
   "Alle {0}": "Tous ({0})",
   "Filme anzeigen": "Afficher les films",
   "Serien anzeigen": "Afficher les séries",

@@ -4824,3 +4824,12 @@ body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus {
   html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
   html:not(.tv) .hm3 .hm-livep { height: auto; }
 }
+
+/* ---------- Film/Serie: Regie und Darsteller immer sichtbar (Erays Wunsch 11.12.2026) ---------- */
+html body .credits-box { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; max-width: 46rem; margin-top: 1rem; font-size: .92rem; }
+html body .credits-box .cr-row { display: contents; }
+html body .credits-box .cr-lab { color: rgba(255, 255, 255, .5); font-weight: 600; }
+html body .credits-box .cr-val { color: rgba(255, 255, 255, .88); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+:root[data-theme="light"] body .credits-box .cr-lab { color: var(--muted); }
+:root[data-theme="light"] body .credits-box .cr-val { color: var(--text); }
+@media (orientation: landscape) and (max-height: 540px) { html:not(.tv) body .credits-box { font-size: .8rem; margin-top: .6rem; } }

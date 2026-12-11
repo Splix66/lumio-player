@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Italienisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["it"] = {
+  "Regie": "Regia",
+  "Darsteller": "Cast",
   "Alle {0}": "Tutti ({0})",
   "Filme anzeigen": "Mostra film",
   "Serien anzeigen": "Mostra serie",

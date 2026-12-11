@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.15',
+    version: '1.15.16',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -8155,7 +8155,7 @@
       if (tb) actions.appendChild(tb);
       actions.appendChild(favButton(item));
       actions.appendChild(laterButton(item));
-      actions.appendChild(seenButton(item, function () { var had = document.activeElement && document.activeElement.getAttribute('data-c'); paintActions(); if (had) Nav.focus($('[data-c="' + had + '"]', actions)); }));
+      // „Als gesehen markieren“ entfernt (Erays Wunsch 11.12.2026: unnötige Option) – „Gesehen“ entsteht beim Anschauen
     }
     paintActions();
     var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
@@ -8174,7 +8174,7 @@
       if (d.plot) plotBox.textContent = d.plot;
       if (d.trailer && trailerId(d.trailer) && canTrailer()) item.trailer = d.trailer;
       infoReady();
-      if (d.director || d.cast) fold.extra(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      var cr = creditsBox(d); if (cr) f.info.appendChild(cr);
       fold.refresh();
       if (d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       f.startPreview(item);
@@ -8187,6 +8187,16 @@
      Beschreibung auf 3 Zeilen gekürzt, Regie/Darsteller versteckt; Knopf „Mehr“ klappt alles auf, „Weniger“ wieder zu.
      Kurzer Text: kein Knopf. refresh() nach jeder Textänderung aufrufen. */
   var FOLD_CHARS = 220;
+  /* Regie und Darsteller immer sichtbar unter der Beschreibung (Erays Wunsch 11.12.2026), je eine Zeile mit Überschrift.
+     Darsteller höchstens 6 Namen, damit die Seite ruhig bleibt. */
+  function creditsBox(d) {
+    var dir = String(d.director || '').trim(), cast = String(d.cast || '').split(/\s*,\s*/).filter(Boolean);
+    if (!dir && !cast.length) return null;
+    var row = function (lab, val) { return h('div', { class: 'cr-row' }, h('span', { class: 'cr-lab', text: lab }), h('span', { class: 'cr-val', text: val })); };
+    return h('div', { class: 'credits-box' },
+      dir ? row(T('Regie'), dir) : null,
+      cast.length ? row(T('Darsteller'), cast.slice(0, 6).join(', ') + (cast.length > 6 ? ' …' : '')) : null);
+  }
   function textFold(plotBox) {
     var box = h('div', { class: 'tfold' }, plotBox), extra = h('div', { class: 'tfold-extra' }), open = false;
     var btn = h('button', { class: 'btn f ghost small tfold-btn', type: 'button', onclick: function () { open = !open; paint(); } });
@@ -8263,9 +8273,6 @@
         ep.logo = ep.logo || item.logo;
         var r = Resume.get(ep), seen = Seen.has(ep), isNext = !!(nt && nt.resume && nt.ep && String(nt.ep.id) === String(ep.id));
         var dur = noDur ? '' : fmtDur(ep.duration);
-        var mark = h('button', { class: 'ep-mark f' + (seen ? ' is-on' : ''), 'data-k': 'm' + ep.id, title: seen ? T('Als nicht gesehen markieren') : T('Als gesehen markieren'),
-          'aria-label': seen ? T('Als nicht gesehen markieren') : T('Als gesehen markieren'),
-          onclick: function () { Seen.setMany([ep], !seen); refreshAll('m' + ep.id); } }, icon(seen ? 'checkCircle' : 'check'));
         var tag = r ? h('span', { class: 'ep-tag', text: T('Noch {0}', fmtLeft(Math.max(60, r.d - r.t))) })
           : isNext ? h('span', { class: 'ep-tag', text: T('Als Nächstes') }) : null;
         epBox.appendChild(h('div', { class: 'ep-line' + (isNext || r ? ' is-next' : '') + (seen ? ' is-seen' : '') },
@@ -8279,8 +8286,7 @@
             h('span', { class: 't' },
               h('span', { class: 'ep-head' }, h('b', { text: ep.name }), dur ? h('span', { class: 'ep-dur', text: dur }) : null),
               tag,
-              ep.plot ? h('small', { text: ep.plot }) : null)),
-          mark));
+              ep.plot ? h('small', { text: ep.plot }) : null))));
       });
     }
     /* Wo geht es weiter? Angefangene Folge, sonst die erste noch nicht gesehene, sonst Folge 1 */
@@ -8311,6 +8317,7 @@
     App.provider.seriesInfo(item).then(function (d) {
       metaBox.appendChild(metaLine(d || {}));
       if (d && d.plot) { plotBox.textContent = d.plot; fold.refresh(); }
+      var cr = d && creditsBox(d); if (cr) f.info.appendChild(cr);
       if (d && d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       var tb = (d && trailerButton(item.name, d.trailer)) || trailerSearchButton({ name: item.name, year: (d && d.year) || item.year });
       if (tb) actions.insertBefore(tb, favB);   // vor „Merken“
@@ -8327,7 +8334,7 @@
       } }, icon('check'));
       epCount = h('span', { class: 'sn-count' });
       seasonsBar.appendChild(track);
-      seasonsBar.appendChild(h('div', { class: 'sn-side' }, epCount, seasonMark));
+      seasonsBar.appendChild(h('div', { class: 'sn-side' }, epCount));   // ohne „Staffel als gesehen markieren“ (11.12.2026)
       var nt = nextTarget(), startSeason = seasons[0];
       if (nt) seasons.forEach(function (x) { if (x.num === nt.ep.season) startSeason = x; });
       renderEpisodes(startSeason);

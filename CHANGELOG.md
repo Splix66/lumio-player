@@ -1,5 +1,10 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.16 – noch nicht veröffentlicht
+
+- **Film- und Serienseite: Regie und Darsteller immer sichtbar** (Erays Wunsch 11.12.2026): eigene Zeilen unter der Beschreibung (höchstens 6 Namen), nicht mehr hinter „Mehr“.
+- **„Als gesehen markieren“ entfernt** (Erays Wunsch 11.12.2026): kein Knopf mehr auf der Filmseite, kein Haken-Knopf je Folge und je Staffel. „Gesehen“ entsteht weiter automatisch beim Anschauen und wird angezeigt.
+
 ## 1.15.15 – 2026-12-11 · Neues Aussehen: Startseite, Willkommen, Suche, Listen ohne Leuchten
 
 - **Handy quer: Menü oben wie am Fernseher und PC** (Erays Wunsch 11.12.2026): Die Leiste mit Logo, Uhr, Statuszeichen, den Reitern (nur Text) und Suche/Aktualisieren/Einstellungen steht jetzt auch am Handy oben. Die frühere Seitenleiste links ist entfernt.

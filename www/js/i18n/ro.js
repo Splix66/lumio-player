@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Rumänisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ro"] = {
+  "Regie": "Regia",
+  "Darsteller": "Distribuția",
   "Alle {0}": "Toate ({0})",
   "Filme anzeigen": "Arată filmele",
   "Serien anzeigen": "Arată serialele",

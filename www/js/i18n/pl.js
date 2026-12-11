@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Polnisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["pl"] = {
+  "Regie": "Reżyseria",
+  "Darsteller": "Obsada",
   "Alle {0}": "Wszystkie ({0})",
   "Filme anzeigen": "Pokaż filmy",
   "Serien anzeigen": "Pokaż seriale",

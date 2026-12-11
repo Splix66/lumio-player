@@ -1,6 +1,8 @@
 /* Telvo Player – Übersetzung: Ukrainisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["uk"] = {
+  "Regie": "Режисер",
+  "Darsteller": "У ролях",
   "Alle {0}": "Усі ({0})",
   "Filme anzeigen": "Показати фільми",
   "Serien anzeigen": "Показати серіали",
