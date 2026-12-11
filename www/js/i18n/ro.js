@@ -1123,5 +1123,7 @@ window.LUMIO_I18N["ro"] = {
   "OK = springen": "OK = sari aici",
   "OK = springen · Zurück = abbrechen": "OK = sari aici · Înapoi = anulează",
   "OK drücken für Vollbild": "Apasă OK pentru ecran complet",
-  "Noch einmal antippen für Vollbild": "Atinge din nou pentru ecran complet"
+  "Noch einmal antippen für Vollbild": "Atinge din nou pentru ecran complet",
+  "Folgen": "Episoade",
+  "Nächste Folge in {0}": "Episodul următor în {0}"
 };

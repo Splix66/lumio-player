@@ -1123,5 +1123,7 @@ window.LUMIO_I18N["it"] = {
   "OK = springen": "OK = vai qui",
   "OK = springen · Zurück = abbrechen": "OK = vai qui · Indietro = annulla",
   "OK drücken für Vollbild": "Premi OK per lo schermo intero",
-  "Noch einmal antippen für Vollbild": "Tocca di nuovo per lo schermo intero"
+  "Noch einmal antippen für Vollbild": "Tocca di nuovo per lo schermo intero",
+  "Folgen": "Episodi",
+  "Nächste Folge in {0}": "Prossimo episodio tra {0}"
 };

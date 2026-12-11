@@ -1123,5 +1123,7 @@ window.LUMIO_I18N["uk"] = {
   "OK = springen": "OK = перейти",
   "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = скасувати",
   "OK drücken für Vollbild": "Натисніть OK для повного екрана",
-  "Noch einmal antippen für Vollbild": "Торкніться ще раз для повного екрана"
+  "Noch einmal antippen für Vollbild": "Торкніться ще раз для повного екрана",
+  "Folgen": "Серії",
+  "Nächste Folge in {0}": "Наступна серія через {0}"
 };

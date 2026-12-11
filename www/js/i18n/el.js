@@ -1123,5 +1123,7 @@ window.LUMIO_I18N["el"] = {
   "OK = springen": "OK = μετάβαση",
   "OK = springen · Zurück = abbrechen": "OK = μετάβαση · Πίσω = ακύρωση",
   "OK drücken für Vollbild": "Πάτα OK για πλήρη οθόνη",
-  "Noch einmal antippen für Vollbild": "Πάτα ξανά για πλήρη οθόνη"
+  "Noch einmal antippen für Vollbild": "Πάτα ξανά για πλήρη οθόνη",
+  "Folgen": "Επεισόδια",
+  "Nächste Folge in {0}": "Επόμενο επεισόδιο σε {0}"
 };

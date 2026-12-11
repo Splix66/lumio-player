@@ -9295,13 +9295,23 @@
       self.barRow = h('div', { class: 'pa-barrow' }, self.barWrap, self.times);
       // Filme/Folgen: Titel oben links (Erays Wunsch 12.12.2026), Live: unten wie bisher – placeInfo() verschiebt
       self.topInfo = h('div', { class: 'pa-topinfo' });
+      /* Filme/Folgen im neuen Aussehen (Erays Entwurf 12.12.2026): oben rechts Untertitel, Tonspur, Tempo, Bildformat, Rad;
+         unten links Folgen und Details, in der Mitte ⟲10 · Pause · 10⟳, rechts „Nächste Folge“ */
+      self.fpsTag = h('span', { class: 'pv-fps' });
+      self.topInfo.appendChild(self.fpsTag);
+      self.vodTools = h('div', { class: 'pv-tools' });
+      self.ctrlMid = h('div', { class: 'pv-mid' });
+      self.qBottom = h('span', { class: 'pv-q' });
+      self.times.insertBefore(self.qBottom, self.times.lastChild);
+      self.nextFab = h('button', { class: 'cbtn f pv-next', 'data-c': 'nextep', 'aria-label': T('Nächste Folge'), onclick: function () { self.nextEpisode(); } },
+        icon('skipNext'), h('span', { class: 'pv-next-t' }));
       self.osdBottom = h('div', { class: 'osd-bottom' }, self.kick, self.title, self.sub, self.descEl, self.barRow,
-          h('div', { class: 'ctrl-row' }, self.ctrlLeft, self.paRight,
+          h('div', { class: 'ctrl-row' }, self.ctrlLeft, self.ctrlMid, self.paRight,
             Platform.tv ? null : h('div', { class: 'ctrl-side right pa-extra' }, self.fsBtn, self.volumeUi())));
       self.osd = h('div', { class: 'osd pa' },
         h('div', { class: 'osd-top' },
           Platform.tv ? null : h('button', { class: 'cbtn f p-back', title: T('Zurück'), 'aria-label': T('Zurück'), onclick: goBack }, icon('back')),
-          self.liveTag, self.topInfo, self.qTag, h('span', { class: 'pa-gap' }), self.clock),
+          self.liveTag, self.topInfo, self.qTag, h('span', { class: 'pa-gap' }), self.vodTools, self.clock),
         h('div', { class: 'p-center' }, self.ctrls),
         self.osdBottom);
       // Live: Auflösung und Bilder pro Sekunde immer sichtbar oben links (Erays Wunsch 12.12.2026)
@@ -9320,7 +9330,7 @@
         h('button', { class: 'mini-open f', title: T('Vollbild'), onclick: function () { self.maximize(); } }, self.miniTitle), self.miniLive,
         self.miniMute = h('button', { class: 'mini-mute f', title: T('Ton an/aus'), 'aria-label': T('Ton an/aus'), onclick: function () { self.setMuted(!self.video.muted); } }),
         h('button', { class: 'mini-close f', title: T('Schließen'), onclick: function () { self.close(); } }, icon('close')));
-      self.el = h('div', { class: 'player' }, video, self.spinner, self.osd, self.zap, self.zbn, self.err, self.tech, self.miniUi);
+      self.el = h('div', { class: 'player' }, video, self.spinner, self.osd, self.zap, self.zbn, self.err, self.tech, self.nextFab, self.miniUi);
       self.paintVol();
       self.paintSleep();
       self.onResize = function () { self.applyAspect(); self.fitCtrls(); };
@@ -9433,6 +9443,7 @@
           if (self.closeTracks()) { self.showOsd(); return true; }
           if (self.nextBox) { self.nextCancel(); return false; }
           if (self.scrubT != null) { self.cancelScrub(); return true; }
+          if (self.fabBig) { self.fabCancel(); return true; }   // „Nächste Folge“ groß: Zurück blendet ihn aus, die Folge läuft zu Ende
           if (self.item && self.item.kind === 'live' && self.err.style.display === 'none') { self.minimize(); return true; }
           return false;
         }
@@ -9633,14 +9644,18 @@
       var cn = item.kind === 'live' ? (item.num || (self.ctx && self.ctx.list && self.ctx.list[self.ctx.index] === item ? self.ctx.index + 1 : '')) : '';
       self.numTag.textContent = cn ? String(cn) : '';
       self.numTag.style.display = cn ? '' : 'none';
-      self.sub.textContent = isEp ? T('Folge {0}', item.num) + (item.name && item.name !== item.seriesName ? ': ' + item.name : '') : '';
+      // Folge wie in Erays Entwurf: „S3 E1“ (lila) – danach der Name der Folge, wenn es einen eigenen gibt
+      self.sub.textContent = isEp ? 'S' + (item.season || 1) + ' E' + item.num + (item.name && item.name !== item.seriesName && !/^(folge|episode)\s*\d+$/i.test(item.name) ? ' · ' + item.name : '') : '';
       // Stil A: Zeile über dem Titel – beim Sender Logo, Nummer und Name, sonst „FILM“ bzw. „SERIE · STAFFEL 1 · FOLGE 3“
       self.chName.textContent = item.kind === 'live' ? item.name
         : isEp ? (T('Serie') + ' · ' + T('Staffel {0}', item.season) + ' · ' + T('Folge {0}', item.num)).toUpperCase()
         : item.kind === 'movie' ? T('Film').toUpperCase() : '';
       self.kick.classList.toggle('is-vod', item.kind !== 'live');
       self.placeInfo(item.kind !== 'live');
-      self.techWatch(item.kind === 'live');
+      self.techWatch(true, item.kind === 'live');
+      self.fabReset();
+      if (self.fpsTag) self.fpsTag.textContent = '';
+      if (self.qBottom) self.qBottom.textContent = '';
       self.descEl.textContent = isEp && item.plot ? item.plot : '';
       clear(self.paRight);
       if (item.kind === 'movie' && App.provider.movieInfo) {
@@ -10061,6 +10076,119 @@
         if (sig !== this.trackSig) { this.trackSig = sig; this.paintCtrls(); }
       }
     },
+    /* Tempo (Knopf „1,0x“ oben rechts) */
+    openSpeed: function () {
+      var self = this;
+      if (self.togglePanel('speed')) return;
+      self.openPanel([[T('Geschwindigkeit'), [0.5, 0.75, 1, 1.25, 1.5, 2].map(function (r) {
+        return { label: String(r).replace('.', ',') + '×', on: (self.rate || 1) === r, pick: function () { self.rate = r; self.applyRate(); self.paintCtrls(); } };
+      }), 'speed', true]], '', 'speed');
+    },
+    /* Folgen (Serien): alle Folgen der Staffel – OK spielt sie ab, die laufende ist markiert */
+    openEpisodes: function () {
+      var self = this, cx = self.ctx;
+      if (self.togglePanel('eps') || !cx || !cx.list) return;
+      var cur = self.item;
+      self.openList('eps', 'is-eps', (cur && cur.season ? T('Staffel {0}', cur.season) + ' · ' : '') + T('Folgen'), cx.list.map(function (ep, i) {
+        var isCur = i === cx.index, pr = Resume.get ? Resume.get(ep) : null, frac = pr && pr.d ? Math.min(1, pr.t / pr.d) : 0;
+        return h('button', { class: 'tp-item tp-ep f' + (isCur ? ' is-on' : ''), onclick: function () {
+          self.closeTracks();
+          if (isCur) { self.showOsd(); return; }
+          self.saveResume(); cx.index = i; self.load(ep);
+        } },
+          h('span', { class: 'tp-epn', text: 'E' + ep.num }),
+          h('span', { class: 'tp-chtxt' }, h('b', { text: ep.name && ep.name !== ep.seriesName ? ep.name : T('Folge {0}', ep.num) }),
+            h('small', { text: isCur ? T('Läuft gerade') : Seen.has && Seen.has(ep) ? T('Gesehen') : '' })),
+          frac > 0.02 && !isCur ? h('span', { class: 'tp-epbar' }, h('i', { style: 'width:' + Math.round(frac * 100) + '%' })) : null);
+      }));
+    },
+    /* Details: Bild, Titel, Jahr · Genre · Bewertung · Länge, Inhalt, Regie und Darsteller, Merken */
+    openDetails: function () {
+      var self = this, it = self.item;
+      if (self.togglePanel('info') || !it) return;
+      var isEp = it.kind === 'episode';
+      var body = h('div', { class: 'pv-det' }, h('p', { class: 'hint', text: T('Wird geladen …') }));
+      var fav = isEp ? null : h('button', { class: 'tp-item f pv-fav', onclick: function () { Favs.toggle(it); paintFav(); } });
+      function paintFav() { if (!fav) return; var on = Favs.has(it); clear(fav); fav.appendChild(icon(on ? 'heartFill' : 'heart')); fav.appendChild(h('span', { text: on ? T('Gemerkt') : T('Merken') })); fav.classList.toggle('is-fav', on); }
+      paintFav();
+      self.openList('info', 'is-details', isEp ? (it.seriesName || T('Serie')) : it.name, [body, fav].filter(Boolean));
+      var info = isEp ? (App.provider.seriesInfo ? App.provider.seriesInfo({ id: it.seriesId, kind: 'series', name: it.seriesName, logo: it.logo }) : Promise.resolve({}))
+        : (App.provider.movieInfo ? App.provider.movieInfo(it) : Promise.resolve({}));
+      Promise.resolve(info).catch(function () { return {}; }).then(function (d) {
+        d = d || {};
+        if (self.trackPanel === null || !body.parentNode) return;
+        clear(body);
+        var pic = d.poster || it.logo;
+        var meta = [isEp ? T('Staffel {0}', it.season) + ' · ' + T('Folge {0}', it.num) : null, d.year || it.year, d.genre, d.rating ? '★ ' + String(Number(d.rating).toFixed ? Number(d.rating).toFixed(1) : d.rating).replace('.', ',') : null,
+          d.duration || null].filter(Boolean).join(' · ');
+        body.appendChild(h('div', { class: 'pv-dhead' },
+          pic ? h('span', { class: 'pv-dpic' }, img(pic)) : null,
+          h('div', { class: 'pv-dtxt' },
+            h('h4', { text: isEp ? (it.name && it.name !== it.seriesName ? it.name : T('Folge {0}', it.num)) : it.name }),
+            meta ? h('small', { text: meta }) : null)));
+        var plot = (isEp && it.plot) || d.plot;
+        if (plot) body.appendChild(h('p', { class: 'pv-plot', text: plot }));
+        if (d.director) body.appendChild(h('p', { class: 'pv-crew' }, h('b', { text: T('Regie') + ': ' }), String(d.director)));
+        var cast = String(d.cast || '').split(/\s*,\s*/).filter(Boolean).slice(0, 8);
+        if (cast.length) {
+          body.appendChild(h('h5', { class: 'pv-dsec', text: T('Darsteller') }));
+          var row = h('div', { class: 'pv-cast' });
+          cast.forEach(function (n) {
+            var ini = n.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+            row.appendChild(h('span', { class: 'pv-actor' }, h('span', { class: 'pv-av', text: ini }), h('span', { class: 'pv-an', text: n })));
+          });
+          body.appendChild(row);
+        }
+      });
+    },
+    /* „Nächste Folge“ unten rechts: klein, solange die Folge läuft; kurz vor Ende groß mit Countdown (10 Sek.), dann geht
+       es von selbst weiter (wenn „Nächste Folge automatisch“ an ist). Zurück blendet ihn für diese Folge aus. */
+    hasNextEp: function () {
+      var it = this.item, cx = this.ctx;
+      return !!(it && it.kind === 'episode' && cx && cx.list && cx.index < cx.list.length - 1);
+    },
+    paintFab: function () {
+      var self = this, f = self.nextFab;
+      if (!f) return;
+      var on = self.hasNextEp() && !self.mini;
+      f.classList.toggle('is-gone', !on);
+      if (!on) { self.fabReset(); return; }
+      var nx = self.ctx.list[self.ctx.index + 1];
+      var t = $('.pv-next-t', f);
+      t.textContent = self.fabBig ? (self.fabLeft != null ? T('Nächste Folge in {0}', self.fabLeft) : T('Nächste Folge')) + ' · E' + nx.num : '';
+      f.classList.toggle('is-big', !!self.fabBig);
+      f.classList.toggle('is-show', !!self.fabBig || !self.osd.classList.contains('is-hidden'));
+    },
+    fabTick: function (rem) {
+      var self = this;
+      if (!self.hasNextEp() || self.mini) return;
+      if (rem > 45) { if (self.fabBig || self.fabNo) self.fabReset(); return; }
+      if (rem > 40 || self.fabBig || self.fabNo) return;
+      self.fabBig = true;
+      var auto = Settings.get('autoNext') !== false;
+      self.fabLeft = auto ? 10 : null;
+      clearInterval(self.fabTimer);
+      if (auto) self.fabTimer = setInterval(function () {
+        if (!self.fabBig) { clearInterval(self.fabTimer); return; }
+        if (self.video && self.video.paused) return;   // Pause hält den Countdown an
+        self.fabLeft--;
+        if (self.fabLeft <= 0) { clearInterval(self.fabTimer); self.fabReset(); self.nextEpisode(); return; }
+        self.paintFab();
+      }, 1000);
+      self.paintFab();
+      // Fernbedienung: ohne offene Leiste gleich auf den Knopf, damit OK sofort weiter geht
+      if (Platform.tv && self.osd.classList.contains('is-hidden') && !self.trackPanel) Nav.focus(self.nextFab);
+    },
+    fabReset: function () {
+      clearInterval(this.fabTimer);
+      this.fabBig = false; this.fabLeft = null; this.fabNo = false;
+      if (this.nextFab) { this.nextFab.classList.remove('is-big'); var t = $('.pv-next-t', this.nextFab); if (t) t.textContent = ''; }
+    },
+    fabCancel: function () {
+      clearInterval(this.fabTimer);
+      this.fabBig = false; this.fabLeft = null; this.fabNo = true;
+      this.paintFab();
+    },
     /* Nur Tonspur bzw. nur Untertitel (Knopf unten) */
     openOne: function (which) {
       if (this.togglePanel(which)) return;
@@ -10434,14 +10562,17 @@
       this.bar.style.display = '';
       this.bar.firstChild.style.width = (cur / d * 100) + '%';
       this.times.firstChild.textContent = fmtTime(cur);
-      this.times.lastChild.textContent = '−' + fmtTime(d - cur);   // Stil A: nur die Restzeit (Erays Wunsch: kein „Ende um“)
+      // seit 1.15.19 wie in Erays Entwurf: links die Stelle, rechts die ganze Länge
+      this.times.lastChild.textContent = fmtTime(d);
       this.paintBuffer();
+      if (this.scrubT == null) this.fabTick(d - cur);
     },
 
     paintCtrls: function () {
       var self = this, v = self.video, it = self.item;
       if (!self.ctrls || !v) return;
-      var had = (self.ctrls.contains(document.activeElement) || self.ctrlLeft.contains(document.activeElement) || self.paRight.contains(document.activeElement)) ? document.activeElement.getAttribute('data-c') : null;
+      var ae0 = document.activeElement;
+      var had = (self.ctrls.contains(ae0) || self.ctrlLeft.contains(ae0) || self.paRight.contains(ae0) || (self.ctrlMid && self.ctrlMid.contains(ae0)) || (self.vodTools && self.vodTools.contains(ae0))) ? ae0.getAttribute('data-c') : null;
       clear(self.ctrls); clear(self.ctrlLeft);
       function cbtn(c, ic, label, fn, cls) {
         return h('button', { class: 'cbtn f' + (cls ? ' ' + cls : ''), 'data-c': c, title: label, 'aria-label': label, onclick: fn }, icon(ic));
@@ -10463,36 +10594,45 @@
       }
       // Unten links: am Fernseher zuerst Pause (dort gibt es keine Mitte zum Antippen)
       var vod = self.isVod();
-      if (vod) self.ctrlLeft.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pa-ic pa-skip'));
-      if (Platform.tv) {
+      clear(self.ctrlMid); clear(self.vodTools);
+      if (vod) {
+        /* Filme/Folgen im neuen Aussehen (Erays Entwurf 12.12.2026):
+           unten links Folgen (nur Serien) und Details · Mitte ⟲10 · Pause · 10⟳ · oben rechts Untertitel, Tonspur, Tempo, Bildformat, Rad */
+        var cx = self.ctx;
+        if (it.kind === 'episode' && cx && cx.list && cx.list.length > 1) self.ctrlLeft.appendChild(pill('eps', 'grid', T('Folgen'), function () { self.openEpisodes(); }));
+        self.ctrlLeft.appendChild(pill('info', 'info', T('Details'), function () { self.openDetails(); }));
+        self.ctrlMid.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pv-skip'));
+        var pp = cbtn('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); }, 'pv-play');
+        if (Platform.tv) pp.setAttribute('data-autofocus', '');
+        self.ctrlMid.appendChild(pp);
+        self.ctrlMid.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pv-skip'));
+        var tr = self.tracks(), au = tr.audio.filter(function (x) { return x.on; })[0], su = tr.subs.filter(function (x) { return x.on; })[0];
+        var tool = function (c, ic, label, fn, txt) {
+          return h('button', { class: 'cbtn f pv-tool' + (txt ? ' is-txt' : ''), 'data-c': c, title: label, 'aria-label': label, onclick: fn }, txt ? h('b', { text: txt }) : icon(ic));
+        };
+        if (tr.subs.length > 1) self.vodTools.appendChild(tool('subs', 'cc', T('Untertitel') + ': ' + (su ? su.label : T('Aus')), function () { self.openOne('subs'); }));
+        if (tr.audio.length > 1) self.vodTools.appendChild(tool('audio', 'vol', T('Tonspur') + (au ? ': ' + au.label : ''), function () { self.openOne('audio'); }));
+        self.vodTools.appendChild(tool('speed', 'speed', T('Geschwindigkeit'), function () { self.openSpeed(); }, String(self.rate || 1).replace('.', ',').replace(/^(\d)$/, '$1,0') + 'x'));
+        self.vodTools.appendChild(tool('format', 'aspect', T('Bildformat'), function () { self.openFormat(); }));
+        if (self.fsBtn && !Platform.tv) self.vodTools.appendChild(self.fsBtn);
+        self.vodTools.appendChild(tool('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }));
+      } else if (Platform.tv) {
         var pb = pill('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); });
         pb.setAttribute('data-autofocus', '');
         self.ctrlLeft.appendChild(pb);
       }
-      if (vod) self.ctrlLeft.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pa-ic pa-skip'));
-      /* Filme/Folgen: Tonspur, Untertitel und Bildformat direkt unten als Knöpfe mit dem aktuellen Wert (Erays Wunsch
-         12.12.2026: „alle Einstellungen auf den Hauptbildschirm“) – nicht mehr nur im Rad */
-      if (vod) {
-        var tr = self.tracks(), au = tr.audio.filter(function (x) { return x.on; })[0], su = tr.subs.filter(function (x) { return x.on; })[0];
-        var setBtn = function (c, ic, label, val, fn) {
-          return h('button', { class: 'cbtn f pa-pill pa-set', 'data-c': c, 'aria-label': label + (val ? ': ' + val : ''), onclick: fn },
-            icon(ic), h('span', { text: label }), val ? h('small', { text: val }) : null);
-        };
-        if (tr.audio.length > 1) self.ctrlLeft.appendChild(setBtn('audio', 'vol', T('Tonspur'), au ? au.label : '', function () { self.openOne('audio'); }));
-        if (tr.subs.length > 1) self.ctrlLeft.appendChild(setBtn('subs', 'cc', T('Untertitel'), su ? su.label : T('Aus'), function () { self.openOne('subs'); }));
-        self.ctrlLeft.appendChild(setBtn('format', 'sliders', T('Bildformat'), '', function () { self.openFormat(); }));
-      }
       var live = it && it.kind === 'live';
       if (live && self.ctx && self.ctx.list && self.ctx.list.length > 1) self.ctrlLeft.appendChild(pill('list', 'playlist', T('Senderliste'), function () { self.openChannels(); }));
       if (live && prevRecent(it)) self.ctrlLeft.appendChild(pill('recent', 'history', T('Zuletzt gesehen'), function () { self.openRecent(); }));
-      if (it && it.kind !== 'episode' && it.kind !== 'catchup') {
+      if (it && it.kind !== 'episode' && it.kind !== 'catchup' && !vod) {
         var on = Favs.has(it);
         self.ctrlLeft.appendChild(cbtn('fav', on ? 'heartFill' : 'heart', on ? T('Gemerkt') : T('Merken'), function () { Favs.toggle(self.item); self.paintCtrls(); }, 'pa-ic' + (on ? ' is-fav' : '')));
       }
-      self.ctrlLeft.appendChild(cbtn('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }, 'pa-ic'));
+      if (!vod) self.ctrlLeft.appendChild(cbtn('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }, 'pa-ic'));
+      self.paintFab();
       self.paintRight();
       self.fitCtrls();
-      var target = had ? ($('[data-c="' + had + '"]', self.ctrls) || $('[data-c="' + had + '"]', self.ctrlLeft) || $('[data-c="' + had + '"]', self.paRight)) : null;
+      var target = had ? ($('[data-c="' + had + '"]', self.ctrls) || $('[data-c="' + had + '"]', self.ctrlLeft) || $('[data-c="' + had + '"]', self.ctrlMid) || $('[data-c="' + had + '"]', self.vodTools) || $('[data-c="' + had + '"]', self.paRight)) : null;
       if (target) Nav.focus(target);
     },
     /* Unten rechts (Stil A): Film = welche Tonspur und Untertitel laufen (nur Text), Serie = Knopf „Nächste Folge“.
@@ -10501,13 +10641,7 @@
       var self = this, it = self.item, cx = self.ctx;
       if (!it || it.kind === 'live') return;
       clear(self.paRight);
-      if (it.kind === 'episode' && cx && cx.list && cx.index < cx.list.length - 1) {
-        var nx = cx.list[cx.index + 1];
-        self.paRight.appendChild(h('button', { class: 'cbtn f pa-nextep', 'data-c': 'nextep', 'aria-label': T('Nächste Folge'), onclick: function () { self.nextEpisode(); } },
-          icon('play'), h('span', { class: 'pa-ne' }, h('b', { text: T('Nächste Folge') }), h('small', { text: T('Folge {0}', nx.num) + (nx.name && nx.name !== nx.seriesName ? ' · ' + nx.name : '') }))));
-        return;
-      }
-      // Film: Tonspur und Untertitel stehen seit 1.15.19 als Knöpfe unten links – rechts nichts mehr doppelt
+      // Serie: „Nächste Folge“ ist seit 1.15.19 der runde Knopf unten rechts (nextFab); Film: Ton/Untertitel stehen oben rechts
     },
     /* Rad = Einstellungen im Player (Stil A): alles, was früher als kleine Knöpfe unten rechts stand */
     openMenu: function () {
@@ -10838,6 +10972,7 @@
       }
       clearTimeout(self.hideTimer);
       if (!stay) self.hideTimer = setTimeout(function () { if (self.video && !self.video.paused) self.hideOsd(); }, 4500);
+      self.paintFab();
       // Stil A: die drei Knöpfe in der Mitte (Handy, Tablet, PC) nur kurz zeigen – bei Pause bleiben sie stehen
       self.el.classList.add('pc-on');
       clearTimeout(self.centerTimer);
@@ -10847,6 +10982,7 @@
       if (this.err.style.display !== 'none' || this.trackPanel) return;
       this.osd.classList.add('is-hidden');
       if (this.osd.contains(document.activeElement)) document.activeElement.blur();
+      this.paintFab();
     },
     toggleOsd: function () { if (this.osd.classList.contains('is-hidden')) this.showOsd(); else this.hideOsd(); },
 
@@ -10873,6 +11009,7 @@
       if (k === KEY.CH_UP) { self.zapBy(-1); return true; }
       if (k === KEY.CH_DOWN) { self.zapBy(1); return true; }
       if (errOpen) return false;
+      if (self.fabBig && k === KEY.ENTER && (document.activeElement === self.nextFab || hidden)) { self.fabReset(); self.nextEpisode(); return true; }
       // Stelle mit der Fernbedienung gewählt: Links/Rechts wählt weiter, OK springt (egal, wo die Markierung steht)
       if (self.scrubWait && self.scrubT != null && self.isVod()) {
         if (k === KEY.LEFT) { self.scrubBy(-10, true); return true; }
@@ -10974,12 +11111,12 @@
 
     /* Filme/Folgen: Titel oben links, damit unten Platz für Ton, Untertitel und Bild ist (Erays Wunsch 12.12.2026) */
     placeInfo: function (top) {
-      var self = this, box = top ? self.topInfo : self.osdBottom, ref = top ? null : self.descEl;
+      var self = this, box = top ? self.topInfo : self.osdBottom, ref = top ? self.fpsTag : self.descEl;
       [self.kick, self.title, self.sub].forEach(function (n) { if (n.parentNode !== box || top) box.insertBefore(n, ref); });
       self.el.classList.toggle('is-vodp', !!top);
     },
     /* Live: Auflösung und Bilder pro Sekunde (gemessen aus den gezeigten Bildern), jede Sekunde neu */
-    techWatch: function (on) {
+    techWatch: function (on, live) {
       var self = this;
       clearInterval(self.techTimer);
       self.tech.classList.add('is-hidden');
@@ -11000,7 +11137,13 @@
         last = { n: n, t: t };
         if (!hh) { self.tech.classList.add('is-hidden'); return; }
         var q = hh >= 2000 ? '4K' : hh >= 1400 ? '1440p' : hh >= 1000 ? '1080p' : hh >= 700 ? '720p' : hh + 'p';
-        self.tech.textContent = q + (v.videoWidth ? ' · ' + v.videoWidth + '×' + hh : '') + (fps != null && fps >= 0 ? ' · ' + fps + ' fps' : '');
+        var px = q + (v.videoWidth ? ' · ' + v.videoWidth + '×' + hh : ''), fp = fps != null && fps >= 0 ? fps + ' fps' : '';
+        if (!live) {   // Film/Folge: fps oben neben dem Titel, Auflösung unten zwischen den Zeiten (Erays Wunsch 12.12.2026)
+          self.fpsTag.textContent = fp;
+          self.qBottom.textContent = px;
+          return;
+        }
+        self.tech.textContent = px + (fp ? ' · ' + fp : '');
         self.tech.classList.toggle('is-hidden', !!self.mini);
       }, 1000);
     },

@@ -38,9 +38,10 @@
     }).then(function () {
       return withPlayer('movie', false, function (P) {
         // Erays Wunsch 11.12.2026: 10 Sek. zurück/vor stehen unten, in der Mitte nur Pause
-        eq(keys(P.ctrls), ['cplay']);
-        ok(keys(P.ctrlLeft).slice(0, 2).join() === 'rew,fwd', keys(P.ctrlLeft).join());
-        eq(P.ctrlLeft.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
+        // seit Erays Entwurf 12.12.2026: unten in der Mitte ⟲10 · Pause · 10⟳, links Details
+        ok(keys(P.ctrlMid).join() === 'rew,play,fwd', keys(P.ctrlMid).join());
+        ok(keys(P.ctrlLeft).indexOf('info') >= 0, keys(P.ctrlLeft).join());
+        eq(P.ctrlMid.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
       });
     });
   });
@@ -77,7 +78,12 @@
       });
     }).then(function () {
       return withPlayer('episode', true, function (P) {
-        ok(P.paRight.querySelector('button[data-c="nextep"]'), 'Knopf Nächste Folge');
+        ok(P.nextFab && !P.nextFab.classList.contains('is-gone'), 'Knopf Nächste Folge unten rechts');
+        ok(keys(P.ctrlLeft).indexOf('eps') >= 0, 'Folgen-Knopf');
+        P.fabTick(30);
+        ok(P.fabBig && P.nextFab.classList.contains('is-big'), 'kurz vor Ende groß');
+        P.fabCancel();
+        ok(!P.fabBig, 'Zurück blendet ihn aus');
       });
     }).then(function () {
       return withPlayer('movie', true, function (P) {
@@ -171,7 +177,7 @@
   // Erays Wunsch 11.12.2026: „mit Fernbedienung links rechts spulen und dann bestätigen“
   t(G, 'Film am Fernseher: unten 10 Sek. zurück · Pause · 10 Sek. vor; Links/Rechts zeigt erst die Stelle, OK springt, Zurück bricht ab', function () {
     return withPlayer('movie', true, function (P) {
-      ok(keys(P.ctrlLeft).slice(0, 3).join() === 'rew,play,fwd', keys(P.ctrlLeft).join());
+      ok(keys(P.ctrlMid).join() === 'rew,play,fwd', keys(P.ctrlMid).join());
       var jumped = [], cancelled = 0, oCommit = P.commitTo, oCancel = P.cancelScrub, keep = { canSeek: P.canSeek, dur: P.dur, ct: P.ct, commitTo: P.commitTo, cancelScrub: P.cancelScrub };
       function restore() { Object.keys(keep).forEach(function (k) { P[k] = keep[k]; }); }
       P.canSeek = function () { return true; }; P.dur = function () { return 600; }; P.ct = function () { return 100; };
@@ -226,9 +232,9 @@
       ok(P.el.classList.contains('is-vodp') && P.topInfo.contains(P.title), 'Titel oben');
       P.tracks = function () { return { audio: [{ label: 'Deutsch', on: true, pick: function () {} }, { label: 'English', pick: function () {} }], subs: [{ label: 'Aus', on: true, pick: function () {} }, { label: 'Deutsch', pick: function () {} }] }; };
       P.paintCtrls();
-      var k = keys(P.ctrlLeft);
-      ok(k.indexOf('audio') > 0 && k.indexOf('subs') > 0 && k.indexOf('format') > 0, k.join());
-      ok(/Deutsch/.test(P.ctrlLeft.querySelector('[data-c="audio"]').textContent), 'Tonspur zeigt den Wert');
+      var k = keys(P.vodTools);
+      ok(k.indexOf('audio') >= 0 && k.indexOf('subs') >= 0 && k.indexOf('format') >= 0 && k.indexOf('speed') >= 0, k.join());
+      ok(/Deutsch/.test(P.vodTools.querySelector('[data-c="audio"]').getAttribute('aria-label')), 'Tonspur zeigt den Wert');
       delete P.tracks;
     }).then(function () {
       return withPlayer('live', true, function (P) {

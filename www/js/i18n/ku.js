@@ -1123,5 +1123,7 @@ window.LUMIO_I18N["ku"] = {
   "OK = springen": "OK = biçe vir",
   "OK = springen · Zurück = abbrechen": "OK = biçe vir · Vegere = betal bike",
   "OK drücken für Vollbild": "Ji bo dîmendera tije OK bitikîne",
-  "Noch einmal antippen für Vollbild": "Ji bo dîmendera tije dîsa bitikîne"
+  "Noch einmal antippen für Vollbild": "Ji bo dîmendera tije dîsa bitikîne",
+  "Folgen": "Beş",
+  "Nächste Folge in {0}": "Beşa din a {0}"
 };
