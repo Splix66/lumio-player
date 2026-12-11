@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.17 – noch nicht veröffentlicht
+
+- **Live TV besser lesbar** (Erays Wunsch 11.12.2026: „ältere Leute können links nicht gut lesen“): Kategorien und Sender haben dieselbe Schriftgröße, dieselbe Schriftstärke und dieselbe Zeilenhöhe – größer als bisher. Kategorien sind hell statt grau. Am Handy bleibt alles kompakt.
+
 ## 1.15.16 – 2026-12-11 · Live TV schlanker, Top 10 in Dienstfarben, Filmseite in Filmfarben
 
 - **Film- und Serienseite in den Farben des Films** (Erays Wunsch 11.12.2026): Hinter dem ganzen Fenster liegt das Plakat stark unscharf, nach unten weich dunkler – kein harter Übergang mehr zwischen Kopfbild und Rest. Das Plakat links ist größer. Auf schwachen Boxen ohne Unschärfe.
