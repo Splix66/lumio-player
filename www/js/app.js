@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.17',
+    version: '1.15.18',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -56,6 +56,15 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* Sport-Zeichen (⚽ 🏀 🏆 …) aus Kategorie-Namen entfernen (Erays Wunsch 11.12.2026: „Sport- oder Fußball-Smileys komplett raus“).
+     Flaggen und andere Zeichen des Anbieters bleiben. Ohne u-Schalter im Ausdruck – ältere Fernseher kennen ihn nicht. */
+  var SPORT_EMOJI = ['⚽', '⚾', '🏀', '🏈', '🏉', '🎾', '🏐', '🏑', '🏒', '🏓', '🏸', '🥊', '🥋', '🥅', '🏆', '🏅', '🥇', '🥈', '🥉', '🏎', '🏏', '🏟', '⛳', '🎿', '⛷', '🚴', '🏊', '🏃', '🤼', '🤽', '🤾', '🥏', '🥍', '🥎', '🎱', '🏋', '🤸', '🏌', '🏇'];
+  var SPORT_EMOJI_RE = new RegExp('(' + SPORT_EMOJI.map(function (e) { return e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\uFE0F?', 'g');
+  function catName(n) {
+    var o = String(n == null ? '' : n), x = o.replace(SPORT_EMOJI_RE, '');
+    if (x === o) return o;   // nichts entfernt: Name genau wie beim Anbieter
+    return x.replace(/\s{2,}/g, ' ').replace(/^[\s|:\-–]+|[\s|:\-–]+$/g, '').trim();
+  }
   function h(tag, props) {
     var el = document.createElement(tag);
     if (props) {
@@ -838,7 +847,7 @@
       },
       categories: function (kind) {
         return api(ACTIONS[kind][0]).then(function (list) {
-          return asList(list).map(function (c) { var id = String(c.category_id); return { id: id, name: c.category_name || T('Ohne Name'), adult: adultCats[kind + ':' + id] ? 1 : undefined }; });
+          return asList(list).map(function (c) { var id = String(c.category_id); return { id: id, name: catName(c.category_name) || T('Ohne Name'), adult: adultCats[kind + ':' + id] ? 1 : undefined }; });
         });
       },
       /* Listen werden nur einmal geladen und umgewandelt. Liegt die Gesamtliste schon vor,
@@ -1363,7 +1372,7 @@
       var d = { live: [], movie: [], series: [], cats: { live: [], movie: [], series: [] }, seriesMap: {}, liveById: {}, idAt: [] };
       var seenCat = { live: {}, movie: {}, series: {} };
       var n = 0, used = idSet();
-      function cat(kind, g) { if (!seenCat[kind][g]) { seenCat[kind][g] = 1; d.cats[kind].push({ id: g, name: g }); } }
+      function cat(kind, g) { if (!seenCat[kind][g]) { seenCat[kind][g] = 1; d.cats[kind].push({ id: g, name: catName(g) || g }); } }
       entries.forEach(function (e, idx) {
         var u = e.url.toLowerCase();
         var se = /^(.*?)[\s._-]*S(\d{1,2})\s*E(\d{1,3})/i.exec(e.name);
@@ -3036,6 +3045,12 @@
         var f = prev.lastFocus;
         setTimeout(function () { if (f && document.body.contains(f)) Nav.focus(f); else Nav.focusFirst(prev.el); }, 20);
       }
+      // aus der Suche geöffnet: zurück in die Suche (nur wenn wirklich wieder die Seite darunter oben liegt)
+      var qb = typeof QuickSearch !== 'undefined' && QuickSearch.back, self = this;
+      if (qb && self.stack.length === qb.depth) setTimeout(function () {
+        if (QuickSearch.back !== qb || self.stack.length !== qb.depth || Dialog.open) return;
+        QuickSearch.back = null; QuickSearch.restore(qb);
+      }, 120);
     },
     /* Merkt sich, ob gerade ein Pop-up offen ist (damit der Mini-Player Platz bekommt) */
     mark: function () {
@@ -3125,6 +3140,13 @@
   }
   function logoBox(item) { return fillLogo(h('span', { class: 'logo-box' }), item); }
 
+  // Bewertung als kleines Schild auf dem Cover: „★ 7,4“ – immer lesbar (dunkler Grund), nur wenn der Anbieter eine liefert
+  function rateTag(item) {
+    var r = Number(item && item.rating);
+    if (!(r > 0)) return null;
+    var txt; try { txt = r.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) { txt = r.toFixed(1); }
+    return h('span', { class: 'art-rate' }, h('i', { text: '★' }), txt);
+  }
   function posterArt(item, extra) {
     var art = h('span', { class: 'art' });
     // Titelbild liegt über dem Platzhalter: lädt es langsam oder gar nicht, sieht man den Titel
@@ -3272,12 +3294,11 @@
     var prog = opts.progress ? h('span', { class: 'prog' }, h('i', { style: 'width:' + Math.round(opts.progress * 100) + '%' })) : null;
     if (opts.badge) prog = [prog, h('span', { class: 'badge', text: opts.badge })];
     if (opts.seen) prog = [prog, h('span', { class: 'seen-mark', title: T('Gesehen') }, icon('check'))];
-    var r = Number(item.rating), yr = item.year ? String(item.year).slice(0, 4) : '';
-    var sub = (r > 0 || yr) ? h('span', { class: 'sub' },
-      r > 0 ? h('span', { class: 'rate', text: '★ ' + r.toFixed(1) }) : null,
-      yr || null) : null;
+    var yr = item.year ? String(item.year).slice(0, 4) : '';
+    // Bewertung oben rechts auf dem Cover (Erays Wunsch 11.12.2026) – darunter nur noch das Jahr
+    var sub = yr ? h('span', { class: 'sub' }, yr) : null;
     return h('button', { class: 'poster f', title: item.name, onclick: onClick },
-      posterArt(item, prog),
+      posterArt(item, [prog, rateTag(item)]),
       h('span', { class: 'title', text: opts.title || item.name }),
       sub);
   }
@@ -3495,6 +3516,10 @@
     var key = pid() + kind, isSeries = kind === 'series';
     var allCat = { id: '__all', name: isSeries ? T('Alle Serien') : T('Alle Filme') };
     var laterCat = { id: '__later', name: T('Später ansehen'), ic: 'bookmark' };
+    /* „Neu hinzugefügt“ ganz oben (Erays Wunsch 11.12.2026): die zuletzt beim Anbieter dazugekommenen Titel – und beim
+       Öffnen von Filme/Serien landet man immer hier. Nur wenn die Playlist ein Datum mitliefert (Xtream); M3U kennt keins. */
+    var newCat = { id: '__new', name: T('Neu hinzugefügt'), ic: 'star' }, NEW_MAX = 60, newN = null;
+    var hasNew = !!(App.profile && App.profile.type !== 'm3u');
     // Oben: Top 10 über die ganze Breite. Darunter links die Kategorien, rechts die Cover.
     var topSlot = h('div', { class: 'mv-top' });
     var side = h('div', { class: 'mv-cats' });
@@ -3558,6 +3583,7 @@
     function paintSide() {
       clear(side);
       if (groups && !curGroup) {
+        if (hasNew) side.appendChild(row(newCat, newCat.name));
         side.appendChild(row(allCat, allCat.name));
         side.appendChild(row(laterCat, laterCat.name));
         groups.forEach(function (g) {
@@ -3573,6 +3599,7 @@
         side.appendChild(row(grpCat(curGroup), T('Alle')));
         curGroup.cats.forEach(function (c) { side.appendChild(row(c, c.name)); });
       } else {
+        if (hasNew) side.appendChild(row(newCat, newCat.name));
         side.appendChild(row(allCat, allCat.name));
         side.appendChild(row(laterCat, laterCat.name));
         flat.forEach(function (c) { side.appendChild(row(c, c.name)); });
@@ -3586,12 +3613,12 @@
       });
     }
     function paintCounts() {
-      if (!counts) return;
       $all('.cat', side).forEach(function (b) {
+        if (!counts && !(b._cat && b._cat.id === '__new')) return;
         var slot = $('.lc-n', b), n = null, g = b._group || (b._cat && b._cat.group);
         if (!slot) return;
         if (g) { n = 0; g.cats.forEach(function (c) { n += counts.by[c.id] || 0; }); }
-        else if (b._cat) n = b._cat.id === '__all' ? visTotal(flat, counts) : b._cat.id === '__later' ? Later.list(kind).length : (counts.by[b._cat.id] || 0);
+        else if (b._cat) n = b._cat.id === '__all' ? visTotal(flat, counts) : b._cat.id === '__later' ? Later.list(kind).length : b._cat.id === '__new' ? newN : (counts.by[b._cat.id] || 0);
         if (n !== null) slot.textContent = fmtCount(n);
       });
     }
@@ -3616,6 +3643,13 @@
 
     function itemsFor(cat) {
       if (cat.id === '__later') return Promise.resolve(Later.list(kind));
+      if (cat.id === '__new') {
+        return visibleItems(kind, App.provider.items(kind, '__all')).then(function (all) {
+          var l = all.filter(function (x) { return Number(x.added) > 0; }).sort(byAdded).slice(0, NEW_MAX);
+          newN = l.length; paintCounts();
+          return l;
+        });
+      }
       if (cat.group) {
         return visibleItems(kind, App.provider.items(kind, '__all')).then(function (all) {
           var ids = {};
@@ -3651,7 +3685,7 @@
         clear(grid);
         count.textContent = fmtCount(list.length);
         if (!list.length) {
-          grid.appendChild(cat.id === '__later' ? stateBox(T('Noch nichts vorgemerkt'), isSeries ? T('Bei einer Serie „Später ansehen“ wählen – dann erscheint sie hier.') : T('Bei einem Film „Später ansehen“ wählen – dann erscheint er hier.'))
+          grid.appendChild(cat.id === '__new' ? stateBox(T('Keine Einträge'), T('In dieser Kategorie ist gerade nichts enthalten.')) : cat.id === '__later' ? stateBox(T('Noch nichts vorgemerkt'), isSeries ? T('Bei einer Serie „Später ansehen“ wählen – dann erscheint sie hier.') : T('Bei einem Film „Später ansehen“ wählen – dann erscheint er hier.'))
             : stateBox(T('Keine Einträge'), T('In dieser Kategorie ist gerade nichts enthalten.')));
           return;
         }
@@ -3703,6 +3737,8 @@
       } else if (want) {
         flat.forEach(function (c) { if (c.id === want) target = c; });
       }
+      // Beim Öffnen immer „Neu hinzugefügt“ (Erays Wunsch 11.12.2026) – in der Sprachansicht auf der obersten Ebene
+      if (hasNew) { target = newCat; curGroup = null; }
       paintSide();
       selectCat(target || allCat);
       paintTop();
@@ -4468,6 +4504,29 @@
   }
   /* Kategorien in der Sprache der App (z. B. „DE ⚡ …“ bei Deutsch) – für Titelbild und Bildschirmschoner.
      null, wenn die Playlist keine Sprach-Kürzel in den Kategorien hat. */
+  /* Sprache eines Films/einer Serie (Erays Wunsch 11.12.2026: in der Suche sehen, welche Fassung DE, TR, EN … ist):
+     aus dem Kategorie-Namen des Anbieters („DE | Action“, „TR - Aksiyon“), sonst aus dem Titel („DE - Dune“). */
+  var CatLangs = {};
+  function catLangMap(kind) {
+    var k = pid() + ':' + kind;
+    if (CatLangs[k]) return CatLangs[k];
+    return (CatLangs[k] = App.provider.categories(kind).then(function (cats) {
+      var m = {};
+      (cats || []).forEach(function (c) { var r = langOf(c.full || c.name); if (r && r.g && r.g !== '_') m[String(c.id)] = String(r.g).toUpperCase(); });
+      return m;
+    }, function () { delete CatLangs[k]; return {}; }));
+  }
+  var QsItem = new WeakMap();   // Suchtreffer-Knopf → Titel (kein Feld am Element)
+  function langTags(box, kind) {
+    catLangMap(kind).then(function (m) {
+      $all('.qs-pc', box).forEach(function (b) {
+        var it = QsItem.get(b); if (!it || $('.qs-lang', b)) return;
+        var code = m[String(it.catId)];
+        if (!code) { var r = langOf(it.name); if (r && r.g && r.g !== '_') code = String(r.g).toUpperCase(); }
+        if (code) $('.qs-poster', b).appendChild(h('span', { class: 'qs-lang', text: code }));
+      });
+    });
+  }
   function ownLangCats(kind) {
     if (!App.provider || !App.provider.categories) return Promise.resolve(null);
     return App.provider.categories(kind).then(function (cats) {
@@ -5286,7 +5345,7 @@
   function catIcon(name) {
     var n = String(name || '');
     if (RADIO_RE.test(n)) return h('span', { class: 'cat-ic cat-ic-radio', title: T('Radio') }, icon('radio'));
-    if (SPORT_RE.test(n)) return h('span', { class: 'cat-ic cat-ic-sport', title: T('Sport') }, icon('ball'));
+    // kein Fußball-Zeichen mehr vor Sport-Kategorien (Erays Wunsch 11.12.2026)
     return null;
   }
   var CODE_MAP = null;
@@ -6260,6 +6319,7 @@
     },
     open: function (anchor) {
       var self = this;
+      self.back = null;
       self.btn = anchor || self.navBtn;
       self.isOpen = true;
       self.el.classList.remove('is-hidden'); self.pop.classList.remove('is-hidden');
@@ -6268,7 +6328,17 @@
       if (self.dim) self.dim.classList.remove('is-hidden');
       self.place();
       self.run();
-      setTimeout(function () { Nav.focus(self.input); }, 30);
+      setTimeout(function () { if (!self.wantKey && !(self.pop.contains(document.activeElement))) Nav.focus(self.input); }, 30);
+    },
+    // nach „Zurück“ aus einem Film/einer Serie: Suche mit derselben Eingabe wieder öffnen, Markierung auf dem Treffer
+    restore: function (b) {
+      var self = this;
+      if (!self.el || self.isOpen) return;
+      self.scope = b.scope || 'all'; self.paintScope();
+      self.input.value = b.q || '';
+      self.wantKey = b.key;
+      self.open(b.anchor && document.body.contains(b.anchor) ? b.anchor : null);
+      setTimeout(function () { self.wantKey = null; }, 4000);
     },
     close: function (keepFocus) {
       if (!this.isOpen) return;
@@ -6321,17 +6391,30 @@
           var sec = h('section', { class: 'qs-sec k-' + kind }, h('h3', null, h('span', { text: labels[i] }), h('small', { text: String(all.length) })));
           var box = h('div', { class: kind === 'live' ? 'qs-list' : 'qs-row' + (wide ? '' : ' is-wrap') });
           hits.forEach(function (it, j) {
-            var go = function () { self.close(); if (kind === 'live') playItem(it, { list: hits, index: j }); else openItem(it); };
+            var go = function () {
+              if (kind === 'live') { self.close(); playItem(it, { list: hits, index: j }); return; }
+              // Zurück aus dem Film/der Serie führt wieder in die Suche – mit denselben Treffern (Erays Wunsch 11.12.2026)
+              var back = { q: self.input.value, scope: self.scope, key: kind + ':' + it.id, depth: Screens.stack.length, anchor: self.btn };
+              self.close(true); openItem(it); self.back = back;
+            };
             if (kind === 'live') {
               var now = epgNowOf(it);
               box.appendChild(h('button', { class: 'qs-item qs-ch f', title: it.name, onclick: go }, logoBox(it),
                 h('span', { class: 'qs-txt' }, h('span', { class: 'qs-name', text: it.name }),
                   now && now.title ? h('small', { class: 'qs-now' }, h('i', { class: 'qs-dot' }), h('span', { text: now.title })) : null)));
             } else {
-              box.appendChild(h('button', { class: 'qs-item qs-pc f', title: it.name, onclick: go }, h('span', { class: 'qs-poster' }, posterArt(it)),
-                h('span', { class: 'qs-name', text: it.name }), it.year ? h('small', { class: 'qs-year', text: String(it.year).slice(0, 4) }) : null));
+              var pc = h('button', { class: 'qs-item qs-pc f', title: it.name, onclick: go }, h('span', { class: 'qs-poster' }, posterArt(it, rateTag(it))),
+                h('span', { class: 'qs-name', text: it.name }), it.year ? h('small', { class: 'qs-year', text: String(it.year).slice(0, 4) }) : null);
+              QsItem.set(pc, it);
+              box.appendChild(pc);
             }
           });
+          if (kind !== 'live') langTags(box, kind);
+          if (self.wantKey && kind !== 'live') {
+            var wk = self.wantKey, hitEl = null;
+            $all('.qs-pc', box).forEach(function (b) { var bi = QsItem.get(b); if (bi && kind + ':' + bi.id === wk) hitEl = b; });
+            if (hitEl) { self.wantKey = null; setTimeout(function () { if (self.isOpen) Nav.focus(hitEl); }, 40); }
+          }
           if (more && kind !== 'live') box.appendChild(h('button', { class: 'qs-item qs-more f', onclick: more }, h('b', { text: T('Alle {0}', all.length) }), h('small', { text: kind === 'movie' ? T('Filme anzeigen') : T('Serien anzeigen') })));
           sec.appendChild(box);
           if (more && kind === 'live') sec.appendChild(h('button', { class: 'qs-item qs-alink f', onclick: more }, h('span', { text: T('Alle {0} Sender anzeigen', all.length) }), icon('next')));
@@ -6942,7 +7025,7 @@
     // Kinderprofil: gesperrte Kategorien gar nicht erst zeigen
     var out = (list || []).filter(function (c) { return !hid[String(c.id)] && !(kids && Parental.isLocked(kind, c)); }).map(function (c) {
       var nn = names[String(c.id)];
-      if (!nn) return c;
+      if (!nn) { var cn = catName(c.name); if (cn && cn !== c.name) c.name = cn; return c; }   // auch alte gespeicherte Listen ohne Sport-Zeichen
       var o = {}; for (var k in c) if (c.hasOwnProperty(k)) o[k] = c[k];
       o.orig = c.orig || c.name; o.name = nn;
       return o;
@@ -8357,7 +8440,7 @@
       if (d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       f.startPreview(item);
     }).catch(function () { if (!infoDone) infoReady(); f.startPreview(item); });
-    similarRail(item, f.panel, true);
+    // „Ähnliche Titel“ entfernt (Erays Wunsch 11.12.2026: „komplett weg“) – similarRail bleibt nur noch im Code
     Screens.push('movie', f.el, { overlay: true, onLeave: f.stopPreview, onShow: function () { var had = document.activeElement; paintActions(); if (!document.body.contains(had)) Nav.focusFirst(actions); f.startPreview(item); } });
   }
 
@@ -8530,7 +8613,7 @@
       renderEpisodes(startSeason);
       paintSeasons();
       paintContinue();
-      similarRail(item, f.panel);
+      // „Ähnliche Titel“ entfernt (Erays Wunsch 11.12.2026: „komplett weg“) – similarRail bleibt nur noch im Code
       if (nt && nt.ep) f.startPreview(nt.ep);
       if (Screens.top() && Screens.top().el === f.el) Nav.focus(continueBtn || $('.f', f.el));
     }, function (e) {
@@ -8687,6 +8770,7 @@
           fit: T('Original'), zoom: T('Zoom'), fill: T('Strecken'), normal: T('Normal'),
           // Bedienung im Stil A (1.15.12)
           pause: T('Pause'), play: T('Abspielen'), channels: T('Senderliste'), recent: T('Zuletzt gesehen'), settingsA: T('Einstellungen'),
+          rew10: T('10 Sekunden zurück'), fwd10: T('10 Sekunden vor'), seekOk: T('OK = springen · Zurück = abbrechen'),
           nextUp: T('Als Nächstes'), film: T('Film'), series: T('Serie'), now: T('Jetzt'), left: T('noch {0} Min.'),
           // „Zuletzt gesehen“ im TV-Player: Stellen der zuletzt geschauten Sender in der mitgegebenen Liste
           recentIdx: live ? Recent.list().map(function (r) { for (var q = 0; q < list.length; q++) if (String(list[q].id) === String(r.id)) return q; return -1; }).filter(function (q) { return q >= 0; }).slice(0, 6) : [],
@@ -9093,9 +9177,7 @@
       self.el.addEventListener('wheel', function (e) {
         if (self.mini) return;
         if (self.trackPanel && self.trackPanel.contains(e.target)) { clearTimeout(self.hideTimer); return; }
-        e.preventDefault();
-        self.setVolume(self.video.volume + (e.deltaY < 0 ? 0.05 : -0.05));
-        self.showOsd();
+        self.showOsd();   // Mausrad ändert die Lautstärke nicht mehr (immer voll, Lautstärke am Gerät)
       }, { passive: false });
 
       self.bindVideo(video);
@@ -10140,21 +10222,23 @@
       var paused = v.paused;
       // Mitte (nur Handy, Tablet, PC – am Fernseher per CSS aus): durchsichtig, nur kurz sichtbar
       var cPlay = cbtn('cplay', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); }, 'pc-big');
+      // Filme/Folgen: in der Mitte nur Pause – 10 Sek. zurück/vor stehen unten als eigene Knöpfe (Erays Wunsch 11.12.2026)
       if (self.isVod()) {
-        self.ctrls.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }));
         self.ctrls.appendChild(cPlay);
-        self.ctrls.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }));
       } else {
         self.ctrls.appendChild(cbtn('prev', 'skipPrev', T('Vorheriger Sender'), function () { self.zapBy(-1); }));
         self.ctrls.appendChild(cPlay);
         self.ctrls.appendChild(cbtn('next', 'skipNext', T('Nächster Sender'), function () { self.zapBy(1); }));
       }
       // Unten links: am Fernseher zuerst Pause (dort gibt es keine Mitte zum Antippen)
+      var vod = self.isVod();
+      if (vod) self.ctrlLeft.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pa-ic pa-skip'));
       if (Platform.tv) {
         var pb = pill('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); });
         pb.setAttribute('data-autofocus', '');
         self.ctrlLeft.appendChild(pb);
       }
+      if (vod) self.ctrlLeft.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pa-ic pa-skip'));
       var live = it && it.kind === 'live';
       if (live && self.ctx && self.ctx.list && self.ctx.list.length > 1) self.ctrlLeft.appendChild(pill('list', 'playlist', T('Senderliste'), function () { self.openChannels(); }));
       if (live && prevRecent(it)) self.ctrlLeft.appendChild(pill('recent', 'history', T('Zuletzt gesehen'), function () { self.openRecent(); }));
@@ -10335,12 +10419,20 @@
     },
 
     togglePlay: function () { if (this.video.paused) this.playSafe(); else this.video.pause(); this.showOsd(); },
-    seek: function (s) { this.scrubBy(s); },
+    /* Knopf (±10 Sek.) und Spul-Tasten der Fernbedienung: sofort springen. Umgepackte Filme starten dafür neu –
+       dort weiter mit kurzer Vorschau, damit mehrmaliges Drücken nicht jedes Mal neu lädt. */
+    seek: function (s) {
+      if (!this.canSeek()) return;
+      if (this.remux) { this.scrubBy(s); return; }
+      var base = this.scrubT != null ? this.scrubT : this.ct();
+      this.commitTo(Math.max(0, Math.min(this.dur() - 1, base + s)));
+    },
     canSeek: function () { var d = this.dur(); return !!(this.isVod() && this.video && d && isFinite(d)); },
 
-    /* ---------- Spulen mit Vorschau (wie bei YouTube) ----------
-       Pfeiltasten/Buttons verschieben erst nur die Vorschau. Nach einer kurzen
-       Pause springt das Video an die gewählte Stelle. Mehrmals drücken = schneller. */
+    /* ---------- Spulen mit Vorschau ----------
+       Links/Rechts der Fernbedienung (focusBar) verschiebt nur die Stelle auf der Zeitleiste; erst OK springt dorthin,
+       Zurück bricht ab (Erays Wunsch 11.12.2026: „spulen … und dann bestätigen“). Ohne Eingabe bricht es nach 10 Sek. ab.
+       Ohne focusBar (umgepackte Filme) springt es nach einer kurzen Pause selbst. Mehrmals drücken = schneller. */
     scrubBy: function (s, focusBar) {
       var self = this, v = self.video;
       if (!self.canSeek()) return;
@@ -10351,14 +10443,16 @@
       self.scrubT = Math.max(0, Math.min(self.dur() - 1, base + s * mult));
       self.showOsd(true);
       if (focusBar && self.bar.classList.contains('f')) Nav.focus(self.bar);
+      self.scrubWait = !!focusBar;
       self.preview(self.scrubT);
       clearTimeout(self.scrubTimer);
-      self.scrubTimer = setTimeout(function () { if (self.scrubT != null) self.commitTo(self.scrubT); }, 1000);
+      if (focusBar) self.scrubTimer = setTimeout(function () { if (self.scrubT != null) { self.cancelScrub(); self.showOsd(); } }, 10000);
+      else self.scrubTimer = setTimeout(function () { if (self.scrubT != null) self.commitTo(self.scrubT); }, 1000);
     },
     commitTo: function (t) {
       var v = this.video;
       clearTimeout(this.scrubTimer);
-      this.scrubT = null; this.scrubN = 0;
+      this.scrubT = null; this.scrubN = 0; this.scrubWait = false;
       if (this.remux) {
         // umgepackter Film: an der gewählten Stelle neu starten (das umgepackte Video selbst lässt sich nicht spulen)
         var d = this.dur();
@@ -10372,7 +10466,7 @@
     },
     cancelScrub: function () {
       clearTimeout(this.scrubTimer);
-      this.scrubT = null; this.scrubN = 0;
+      this.scrubT = null; this.scrubN = 0; this.scrubWait = false;
       this.hidePreview();
       this.paintProgress();
       this.showOsd();
@@ -10380,7 +10474,10 @@
     preview: function (t) {
       var self = this, d = self.video && self.dur();
       if (!d || !isFinite(d) || !self.seekTime) return;
-      self.seekTime.textContent = fmtTime(t);
+      clear(self.seekTime);
+      self.seekTime.appendChild(document.createTextNode(fmtTime(t)));
+      // Fernbedienung: Hinweis, dass OK erst springt
+      if (self.scrubWait && self.scrubT != null) self.seekTime.appendChild(h('span', { class: 'seek-ok', text: T('OK = springen') }));
       self.seekTime.classList.remove('is-hidden');
       var w = self.bar.offsetWidth, pw = self.seekTime.offsetWidth || 0;
       self.seekTime.style.left = Math.max(pw / 2, Math.min(w - pw / 2, t / d * w)) + 'px';
@@ -10537,6 +10634,12 @@
       if (k === KEY.CH_UP) { self.zapBy(-1); return true; }
       if (k === KEY.CH_DOWN) { self.zapBy(1); return true; }
       if (errOpen) return false;
+      // Stelle mit der Fernbedienung gewählt: Links/Rechts wählt weiter, OK springt (egal, wo die Markierung steht)
+      if (self.scrubWait && self.scrubT != null && self.isVod()) {
+        if (k === KEY.LEFT) { self.scrubBy(-10, true); return true; }
+        if (k === KEY.RIGHT) { self.scrubBy(10, true); return true; }
+        if (k === KEY.ENTER) { self.commitTo(self.scrubT); return true; }
+      }
       // Direkt nach dem Umschalten sind die Knöpfe unsichtbar (nur oben links Sender) – Hoch/Runter schaltet weiter
       if (self.item.kind === 'live' && self.el && self.el.classList.contains('is-zapping') && (k === KEY.UP || k === KEY.DOWN)) {
         self.zapBy(k === KEY.UP ? -1 : 1); return true;
@@ -10565,44 +10668,16 @@
       var d = this.dur();
       if (this.item && this.isVod() && v && d && isFinite(d)) Resume.set(this.item, this.ct(), d);
     },
-    /* Lautstärke: Ton an/aus und Regler, Einstellung wird gespeichert */
+    /* Lautstärke (Erays Wunsch 11.12.2026: „Ton-Leiste weg, immer ans Gerät anpassen, immer am lautesten“): kein Regler,
+       kein Ton-Knopf unten. Der Player spielt immer mit voller Lautstärke und mit Ton; leiser/lauter macht das Gerät
+       (Fernbedienung, Tasten am Handy, Lautstärke am PC). „Ton an/aus“ im Rad gilt nur bis zum Schließen. */
     volumeUi: function () {
-      var self = this, v = Settings.get('volume');
-      if (typeof v !== 'number') v = 1;
-      if (Platform.tv) v = 1;   // Fernseher / Android-Box: Lautstärke regelt die Fernbedienung – hier kein Regler
-      self.video.volume = v;
-      self.video.muted = !!Settings.get('muted');
-      self.muteBtn = h('button', { class: 'cbtn f', 'data-c': 'mute', title: T('Ton an/aus'), 'aria-label': T('Ton an/aus'), onclick: function () { self.setMuted(!self.video.muted); } });
-      // iPhone/iPad: Safari lässt die Lautstärke nicht per Regler ändern – dort nur Ton an/aus (Lautstärke über die Tasten)
-      if (Platform.tv || Platform.ios) { self.range = null; self.paintVol(); return h('div', { class: 'vol is-tv-vol' }, self.muteBtn); }
-      self.range = h('input', { class: 'f vol-range', type: 'range', min: '0', max: '100', step: '5', value: String(Math.round(v * 100)), 'aria-label': T('Lautstärke') });
-      self.range.addEventListener('input', function () { self.setVolume(Number(self.range.value) / 100); self.showOsd(); });
+      var self = this;
+      self.video.volume = 1;
+      self.video.muted = false; self.userMuted = false;
+      self.muteBtn = null; self.range = null;
       self.paintVol();
-      var wrap = h('div', { class: 'vol' }, self.muteBtn, self.range);
-      // Großer Tippbereich: auch knapp neben dem Regler tippen/klicken stellt die Lautstärke ein
-      function at(x) {
-        var r = self.range.getBoundingClientRect();
-        if (!r.width) return;
-        self.setVolume((x - r.left) / r.width);
-        self.showOsd();
-      }
-      function point(e) { return e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX; }
-      function start(e) {
-        if (self.muteBtn.contains(e.target)) return;
-        e.preventDefault();
-        at(point(e));
-        var touch = e.type === 'touchstart';
-        function move(ev) { ev.preventDefault(); at(point(ev)); }
-        function end() {
-          document.removeEventListener(touch ? 'touchmove' : 'mousemove', move);
-          document.removeEventListener(touch ? 'touchend' : 'mouseup', end);
-        }
-        document.addEventListener(touch ? 'touchmove' : 'mousemove', move, { passive: false });
-        document.addEventListener(touch ? 'touchend' : 'mouseup', end);
-      }
-      wrap.addEventListener('mousedown', start);
-      wrap.addEventListener('touchstart', start, { passive: false });
-      return wrap;
+      return null;
     },
     setVolume: function (v) {
       v = Math.max(0, Math.min(1, Math.round(v * 100) / 100));
@@ -10616,13 +10691,12 @@
     restoreSound: function () {
       if (!this.autoMuted) return;
       this.autoMuted = false;
-      if (this.video) { this.video.muted = !!Settings.get('muted'); this.paintVol(); }
+      if (this.video) { this.video.muted = !!this.userMuted; this.paintVol(); }
     },
     setMuted: function (m) {
-      // Ton wieder an, aber die gespeicherte Lautstärke ist 0 → auf eine hörbare Stärke springen
-      if (!m && this.video.volume === 0) { this.video.volume = 0.5; Settings.set('volume', 0.5); }
-      this.video.muted = m;
-      Settings.set('muted', m);
+      // Ton wieder an: immer volle Lautstärke (leiser/lauter macht das Gerät)
+      if (!m) this.video.volume = 1;
+      this.video.muted = m; this.userMuted = m;   // nur für diese Wiedergabe – beim nächsten Öffnen wieder mit Ton
       this.paintVol();
       if (!this.mini) this.showOsd();
     },
@@ -11038,7 +11112,7 @@
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab, HeroPicks: HeroPicks,
     CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, fskOf: fskOf, qualityOf: qualityOf, langsOf: langsOf, seasonMeta: seasonMeta, countryOf: countryOf, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible, askExit: askExit,
-    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
+    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, catName: catName, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG

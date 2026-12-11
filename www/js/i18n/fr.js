@@ -1119,5 +1119,7 @@ window.LUMIO_I18N["fr"] = {
   "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Titres populaires sur Prime Video, Disney+ et d’autres services : données de TMDB (themoviedb.org). Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.",
   "Mehr": "Plus",
   "Weniger": "Moins",
-  "läuft gerade": "en ce moment"
+  "läuft gerade": "en ce moment",
+  "OK = springen": "OK = aller ici",
+  "OK = springen · Zurück = abbrechen": "OK = aller ici · Retour = annuler"
 };

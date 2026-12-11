@@ -574,10 +574,14 @@
         var posters = Q.pop.querySelectorAll('.qs-sec.k-movie .qs-item'), chans = Q.pop.querySelectorAll('.qs-sec.k-live .qs-item');
         eq(posters.length, 3, 'drei Film-Poster in einer Reihe');
         ok(chans.length >= 1, 'Sender darunter');
+        // Die Testseite lädt style.css nicht: Poster stünden untereinander, „rechts“ wäre dann Zufall der Textbreite.
+        // Darum hier die Reihe wie in der App (style.css: .qs-sec.k-movie … als Reihe) nachbauen.
+        posters[0].parentNode.style.display = 'flex';
+        [].forEach.call(posters, function (x) { x.style.cssText = 'display:block;width:90px;height:150px;flex:none'; });
         D.Nav.focus(posters[0]);
-        D.Nav.move('right'); eq(document.activeElement, posters[1], 'rechts → nächstes Poster');
-        D.Nav.move('right'); eq(document.activeElement, posters[2], 'rechts → drittes Poster');
-        D.Nav.move('down'); eq(document.activeElement, chans[0], 'runter → Sender');
+        D.Nav.move('right'); ok(document.activeElement === posters[1], 'rechts → nächstes Poster');
+        D.Nav.move('right'); ok(document.activeElement === posters[2], 'rechts → drittes Poster');
+        D.Nav.move('down'); ok(document.activeElement === chans[0], 'runter → Sender');
         ok(Q.isOpen, 'Suche ist noch offen');
         D.Nav.move('down');
         ok(Q.contains(document.activeElement) && Q.isOpen, 'am Ende bleibt die Markierung in der Suche');
@@ -810,5 +814,35 @@
       D.Nav.move('right');
       ok(document.activeElement === ch[7], 'Rechts: zurück auf denselben Sender');
     } finally { app.hidden = keepHidden; D.Screens.reset('leer', document.createElement('div'), {}); }
+  });
+
+  t(G, 'Kategorie-Namen ohne Sport-Zeichen, Flaggen bleiben (Erays Wunsch 11.12.2026)', function () {
+    eq(D.catName('DE | Sport ⚽'), 'DE | Sport');
+    eq(D.catName('⚽️ Fußball Live'), 'Fußball Live');
+    eq(D.catName('TR | SPOR 🏆🥇'), 'TR | SPOR');
+    eq(D.catName('Kinder 🇩🇪'), 'Kinder 🇩🇪');
+  });
+
+  t(G, 'Filme: „Neu hinzugefügt“ steht oben und ist beim Öffnen gewählt (Erays Wunsch 11.12.2026)', function () {
+    return withShell(function () {
+      D.Shell.show('movie');
+      return wait(600).then(function () {
+        var first = document.querySelector('.mv-side .cat');
+        ok(first && /Neu hinzugefügt/.test(first.textContent), 'erste Kategorie: ' + (first && first.textContent));
+        ok(first && first.classList.contains('is-on'), 'beim Öffnen gewählt');
+      });
+    });
+  });
+
+  t(G, 'Film-/Serienseite ohne „Ähnliche Titel“ (Erays Wunsch 11.12.2026)', function () {
+    return withShell(function () {
+      return D.App.provider.items('movie', '__all').then(function (l) {
+        D.showMovie(l[0]);
+        return wait(500).then(function () {
+          ok(!document.querySelector('.d-similar'), 'keine Leiste „Ähnliche Titel“');
+          var t0 = D.Screens.top(); if (t0 && t0.el.querySelector('.detail')) D.Screens.pop();   // Fenster wieder zu (sonst laufen Zeitgeber weiter)
+        });
+      });
+    });
   });
 })();
