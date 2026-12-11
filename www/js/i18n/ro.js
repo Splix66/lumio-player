@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Rumänisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ro"] = {
+  "Alle {0}": "Toate ({0})",
+  "Filme anzeigen": "Arată filmele",
+  "Serien anzeigen": "Arată serialele",
+  "Alle {0} Sender anzeigen": "Arată toate cele {0} canale",
+  "Kategorien nach Sprache ordnen": "Sortează categoriile după limbă",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupează categoriile cu cod de țară (DE, TR …) sub steaguri",
   "Vorheriger Titel": "Titlul anterior",
   "Nächster Titel": "Titlul următor",
   "Nicht in deiner Playlist": "Nu e în playlistul tău",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["ro"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC și KEY sunt deja completate acolo.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scanează codul QR – MAC și KEY sunt deja completate.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Alege ce listă să deschidă Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Lista apare și pe site – acolo o poți modifica oricând.",
+  "Mit dem Handy": "Cu telefonul",
+  "Direkt hier anmelden": "Conectează-te direct aici",
+  "oder": "sau",
+  "Anmelden & loslegen": "Conectează-te și începe",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Scanează și adaugă playlistul pe site – apare aici automat.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Preferi să-l adaugi pe site? Playlistul apare apoi aici automat.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Introdu datele de acces la „Conectează-te direct aici”.",
+  "Deutschland": "Germania",
+  "Beliebt in Deutschland": "Popular în Germania",
+  "Daten: TMDB": "Date: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Titluri populare pe Prime Video, Disney+ și alte servicii: date de la TMDB (themoviedb.org). Acest produs folosește API-ul TMDB, dar nu este susținut sau certificat de TMDB.",
+  "Mehr": "Mai mult",
+  "Weniger": "Mai puțin",
+  "läuft gerade": "acum"
 };

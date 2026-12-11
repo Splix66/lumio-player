@@ -22,10 +22,10 @@
         eq(Array.prototype.map.call(secs, function (b) { return b.getAttribute('data-sec'); }), ['profile', 'general', 'play', 'content', 'users', 'devices', 'advanced', 'help'], 'Bereiche in dieser Reihenfolge');
         Array.prototype.forEach.call(secs, function (b) { b.click(); by[b.getAttribute('data-sec')] = texts(view, '.st-row .st-txt b'); });
         var all = [].concat.apply([], Object.keys(by).map(function (k) { return by[k]; }));
-        ['Jetzt aktualisieren', 'Zwischenspeicher leeren', 'Schlaf-Timer', 'Zeitformat', 'Bildqualität', 'Vorschau auf Film- und Serienseiten', 'Tipps im Bildschirmschoner',
+        ['Jetzt aktualisieren', 'Zwischenspeicher leeren', 'Schlaf-Timer', 'Zeitformat', 'Bildqualität', 'Vorschau auf Film- und Serienseiten', 'Tipps im Bildschirmschoner', 'Bildschirmschoner',
           'Problem melden', 'Feedback geben', 'Farben', 'Wetter neben der Uhr'].forEach(function (x) { ok(all.indexOf(x) < 0, '„' + x + '“ ist weg'); });
         ok(by.general.indexOf('Sprache') >= 0 && by.general.indexOf('App beim Start') >= 0, 'Allgemein: Sprache, App beim Start');
-        ok(by.general.indexOf('Größe der Cover bei Filmen und Serien') >= 0 && by.general.indexOf('Bildschirmschoner') >= 0, 'Allgemein enthält Cover-Größe und Bildschirmschoner: ' + by.general.join(', '));
+        ok(by.general.indexOf('Größe der Cover bei Filmen und Serien') >= 0, 'Allgemein enthält Cover-Größe: ' + by.general.join(', '));
         ok(by.play.indexOf('Vorschau bei Live TV') >= 0 && by.play.indexOf('Untertitel') >= 0, 'Wiedergabe: ' + by.play.join(', '));
         ok(by.help.indexOf('Nachricht an den Support') >= 0, 'Hilfe: Nachricht an den Support – ' + by.help.join(', '));
         ok(by.advanced.indexOf('Fehlerberichte senden') >= 0 && by.advanced.indexOf('Schaust du noch?') >= 0, 'Erweitert: ' + by.advanced.join(', '));
@@ -237,6 +237,42 @@
     } finally { P.save(keepList); if (keepActive) D.Store.set('active', keepActive); else D.Store.del('active'); D.Screens.reset('leer', document.createElement('div'), {}); }
   });
 
+  // Erays Entwurf 11.12.2026: Willkommensseite mit MAC/KEY neben dem Titel, großem QR-Code und „Direkt hier anmelden“
+  t(G, 'Willkommensseite: MAC/KEY im Kopf, QR-Code und Anmelden auf einer Seite, Kopieren nur außerhalb des Fernsehers', function () {
+    var P = D.Profiles, keepList = P.list(), keepActive = D.Store.get('active', null), keepTv = D.Platform.tv;
+    function done() { P.save(keepList); if (keepActive) D.Store.set('active', keepActive); else D.Store.del('active'); D.Platform.tv = keepTv; D.Screens.reset('leer', document.createElement('div'), {}); }
+    try {
+      P.save([]); D.Store.del('active');
+      D.Platform.tv = false;
+      D.showProfiles();
+      var page = document.querySelector('.wl.wl-v2');
+      ok(page, 'neue Willkommensseite ist da');
+      eq(page.querySelectorAll('.wl-head .wl-ids .wl-id').length, 2, 'MAC und KEY stehen im Kopf');
+      ok(!page.querySelector('.wl-steps'), 'keine Schritte 1–2–3 mehr');
+      ok(page.querySelector('.wl-qrside .wl-qr-frame'), 'QR-Code-Bereich');
+      ok(page.querySelector('.wl-login .wl-go'), 'Knopf „Anmelden & loslegen“');
+      eq(page.querySelectorAll('.wl-ids .copy-btn').length, 2, 'Kopier-Knöpfe neben MAC und KEY');
+      ok(page.querySelector('.wl-ids .wl-id.can-copy'), 'Antippen der Angabe kopiert');
+      // leer absenden: Hinweis statt Anmeldeversuch
+      page.querySelector('.wl-go').click();
+      ok(/Server, Benutzername und Passwort/.test(page.querySelector('.wl-err').textContent) || page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei leeren Feldern');
+      eq(P.list().length, 0, 'keine Playlist angelegt');
+      // M3U: ungültiger Link
+      page.querySelectorAll('.wl-seg button')[1].click();
+      ok(page.querySelector('.wl-m3u').style.display === '' && page.querySelector('.wl-xt').style.display === 'none', 'Umschalten auf M3U-Link');
+      page.querySelector('.wl-m3u input').value = 'kein-link';
+      page.querySelector('.wl-go').click();
+      ok(page.querySelector('.wl-err').textContent.length > 5, 'Hinweis bei ungültigem Link');
+      // Fernseher: kein Kopieren, Markierung auf „Xtream Codes“ (nicht im Feld – sonst öffnet die Tastatur)
+      D.Platform.tv = true;
+      D.showProfiles();
+      var tv = document.querySelector('.wl.wl-v2');
+      eq(tv.querySelectorAll('.copy-btn').length, 0, 'am Fernseher keine Kopier-Knöpfe');
+      ok(!tv.querySelector('.wl-id.can-copy'), 'am Fernseher kein Kopieren per Klick');
+      ok(tv.querySelector('.wl-seg button').hasAttribute('data-autofocus'), 'Fernseher: „Xtream Codes“ vorgewählt');
+    } finally { done(); }
+  });
+
   t(G, 'Profil: QR-Code zum Scannen mit dem Handy steht wieder bei „Dieses Gerät“', function () {
     return withShell(function () {
       D.openProfile();
@@ -279,7 +315,9 @@
           var el = D.Shell.view.querySelector('.launcher');
           ok(el.classList.contains('hm2'), 'neuer Aufbau');
           eq(Array.prototype.map.call(el.children, function (c) { return c.className.split(' ')[0] + (c.className.indexOf('hm-t10rows') >= 0 ? ':t10' : ''); }),
-            ['hm-heroslot', 'hm-rows', 'hm-rows:t10', 'hm-empty'], 'Reihenfolge: Vorschlag, Weiterschauen, Top 10');
+            ['hm3-top', 'hm-rows', 'hm-rows:t10', 'hm-empty'], 'Reihenfolge: oben Vorschlag + Zuletzt gesehen, dann Weiterschauen, Top 10');
+          var top = el.querySelector('.hm3-top');
+          ok(top.children[0].classList.contains('hm-heroslot') && top.children[1].classList.contains('hm-livep'), 'oben links Vorschlag, rechts „Zuletzt gesehen“ (Entwurf C)');
           ok(!el.querySelector('.hm-quickrow, .hm-quick'), 'keine drei Kacheln');
           ok(!el.querySelector('.lr-all'), 'kein „Alle anzeigen“');
           ok(!el.querySelector('.hm-arrow'), 'keine Pfeile am Vorschlag');
@@ -314,11 +352,38 @@
       return wait(500).then(function () {
         var el = D.Shell.view.querySelector('.launcher'), t10 = el.querySelectorAll('.hm-t10row');
         eq(t10.length, 1, 'Reihe ohne Treffer (Serien) entfällt');
-        eq(t10[0].querySelector('.hm-rtitle').textContent, 'Top 10 Filme');
+        eq(t10[0].querySelector('.hm-rtitle .hm-rname').textContent, 'Top 10 Filme');
+        eq(t10[0].querySelector('.hm-rtitle .hm-rsvc').textContent, 'Netflix', 'Dienst steht im Titel');
         var info = t10[0].querySelector('.hm-t10info').textContent;
-        ok(info.indexOf('Netflix') >= 0 && info.indexOf('3 von 10') >= 0, 'Hinweis rechts: ' + info);
+        ok(info.indexOf('Deutschland') >= 0 && info.indexOf('3 von 10') >= 0, 'Hinweis rechts: ' + info);
         eq(Array.prototype.map.call(t10[0].querySelectorAll('.t10-n'), function (n) { return n.textContent; }), ['1', '3', '9'], 'nur die Treffer, Plätze nicht doppelt');
         ok(!t10[0].querySelector('.is-missing'), 'keine grauen Kacheln');
+        D.Store.del(M.key('movie')); D.Store.del(M.key('series')); D.Store.del('stats.tst-seiten'); D.Store.del('homeEmpty.tst-seiten');
+        if (keep) D.Store.set('top10.de', keep); else D.Store.del('top10.de');
+      });
+    });
+  });
+
+  // Erays Entscheidung 11.12.2026: Top 10 auch für Prime Video, Disney+ usw. – dort „beliebt laut TMDB“ (keine offizielle Liste)
+  t(G, 'Startseite Top 10: weitere Dienste (Prime Video) mit Dienstnamen im Titel und Hinweis „Daten: TMDB“', function () {
+    var M = D.Top10Match, keep = D.Store.get('top10.de', null);
+    var data = { v: 1, country: 'DE', services: [
+      { id: 'prime', name: 'Prime Video', period: 'popular', date: '2026-12-11', separate: true, movies: [{ rank: 1, title: 'P1' }, { rank: 2, title: 'P2' }], series: [] },
+      { id: 'netflix', name: 'Netflix', week: '2026-12-06', separate: true, movies: [{ rank: 1, title: 'N1' }], series: [] }] };
+    return withShell(function () {
+      var stamp = M.stamp(data);
+      D.Store.set('top10.de', { at: Date.now(), d: data });
+      D.Store.set('stats.tst-seiten', { movie: { n: 4, at: Date.now() } });
+      D.Store.set(M.key('movie'), { stamp: stamp, m: { 'netflix:1': { kind: 'movie', id: 'n', name: 'N1' }, 'prime:2': { kind: 'movie', id: 'p', name: 'P2' } } });
+      D.Store.set(M.key('series'), { stamp: stamp, m: {} });
+      D.Shell.show('home');
+      return wait(500).then(function () {
+        var rows = D.Shell.view.querySelectorAll('.hm-t10row');
+        eq(Array.prototype.map.call(rows, function (r) { return r.getAttribute('data-svc'); }), ['netflix', 'prime'], 'Netflix zuerst, dann Prime Video');
+        eq(rows[1].querySelector('.hm-rsvc').textContent, 'Prime Video');
+        var info = rows[1].querySelector('.hm-t10info').textContent;
+        ok(info.indexOf('TMDB') >= 0 && info.indexOf('Beliebt') >= 0, 'Hinweis nennt die Quelle: ' + info);
+        ok(rows[0].querySelector('.hm-t10info').textContent.indexOf('TMDB') < 0, 'Netflix ohne TMDB-Hinweis');
         D.Store.del(M.key('movie')); D.Store.del(M.key('series')); D.Store.del('stats.tst-seiten'); D.Store.del('homeEmpty.tst-seiten');
         if (keep) D.Store.set('top10.de', keep); else D.Store.del('top10.de');
       });
@@ -447,5 +512,156 @@
     } finally {
       P.mini = keep.mini; P.item = keep.item; P.video = keep.video; P.el = keep.el; P.maximize = keep.max; P.close = keep.close; N.use = keep.use; N.play = keep.play;
     }
+  });
+
+  t(G, 'Kategorien: von Anfang an wie beim Anbieter (keine Flaggen-Gruppen), Gruppen nur nach Einschalten in den Einstellungen', function () {
+    var S = D.Settings, keep = S.data.catGroups;
+    var list = [{ id: 1, name: 'DE | SPORT ⚽' }, { id: 2, name: 'DE | NEWS' }, { id: 3, name: 'TR | SPOR' }, { id: 4, name: 'TR | ULUSAL' }];
+    try {
+      delete S.data.catGroups;
+      eq(D.groupCats(list), null, 'Standard: keine Gruppen, Namen bleiben unverändert');
+      S.data.catGroups = true;
+      var g = D.groupCats(list);
+      ok(g && g.length === 2, 'eingeschaltet: nach Sprache gruppiert');
+    } finally { if (keep === undefined) delete S.data.catGroups; else S.data.catGroups = keep; }
+  });
+
+  t(G, 'Favoriten: bei Filmen zusätzlich „Später ansehen“ – auch wenn noch kein Favorit gemerkt ist', function () {
+    var it = { kind: 'movie', id: 'tst-later-1', name: 'Test-Film' };
+    return withShell(function () {
+      var had = D.Later.has(it);
+      if (!had) D.Later.toggle(it);
+      try {
+        var keepF = D.Favs.list('movie').slice();
+        var v = D.FavoritesView();
+        var b = Array.prototype.slice.call(v.querySelectorAll('.seg .btn')).filter(function (x) { return /Filme|Films|Movies/.test(x.textContent); })[0];
+        b.click();
+        var txt = v.textContent;
+        ok(/Später ansehen/.test(txt), 'Abschnitt „Später ansehen“ ist da');
+        ok(/Test-Film/.test(txt), 'der Film aus „Später ansehen“ steht drin');
+        ok(!v.querySelector('.state') , 'kein „Noch nichts gemerkt“');
+        eq(D.Favs.list('movie').length, keepF.length, 'Favoriten unverändert');
+      } finally { if (!had) D.Later.toggle(it); }
+    });
+  });
+  // Erays Box, 10.12.2026: In der Suche kam man mit „Runter“ nicht durch die Treffer (Sprung in die Seite dahinter, Suche ging zu);
+  // dazu sein Wunsch: Filme und Serien zuerst, Sender zuletzt
+  t(G, 'Suche: Filme, Serien, dann Sender – und „Runter“ läuft durch alle Treffer, ohne die Suche zu verlassen', function () {
+    var app = document.getElementById('app'), Q = D.QuickSearch, keepTv = D.Platform.tv;
+    app.hidden = false; D.Platform.tv = true;
+    function cleanup() { try { if (Q.isOpen) Q.close(true); } catch (e) {} app.hidden = true; D.Platform.tv = keepTv; }
+    function secs() { return Array.prototype.map.call(Q.pop.querySelectorAll('.qs-sec'), function (x) { return x.className.replace(/.*k-/, ''); }); }
+    return withShell(function () {
+      D.Shell.show('live');
+      return wait(300).then(function () {
+        Q.open();
+        Q.input.value = 'ic';   // Demo: Serie „Open Movie Classics“, Sender „Demo Science-Fiction“
+        Q.run();
+        return wait(600);
+      }).then(function () {
+        eq(secs(), ['series', 'live'], 'Serien vor Sendern');
+        Q.input.value = 'te';   // Demo: Filme „Sintel“, „Tears of Steel“, „Apple Testbild“, Sender „Demo Test-Bild“
+        Q.run();
+        return wait(600);
+      }).then(function () {
+        eq(secs(), ['movie', 'live'], 'Filme vor Sendern');
+        // Seit 11.12.2026: Filme als Poster-Reihe (links/rechts), darunter die Sender (runter)
+        var posters = Q.pop.querySelectorAll('.qs-sec.k-movie .qs-item'), chans = Q.pop.querySelectorAll('.qs-sec.k-live .qs-item');
+        eq(posters.length, 3, 'drei Film-Poster in einer Reihe');
+        ok(chans.length >= 1, 'Sender darunter');
+        D.Nav.focus(posters[0]);
+        D.Nav.move('right'); eq(document.activeElement, posters[1], 'rechts → nächstes Poster');
+        D.Nav.move('right'); eq(document.activeElement, posters[2], 'rechts → drittes Poster');
+        D.Nav.move('down'); eq(document.activeElement, chans[0], 'runter → Sender');
+        ok(Q.isOpen, 'Suche ist noch offen');
+        D.Nav.move('down');
+        ok(Q.contains(document.activeElement) && Q.isOpen, 'am Ende bleibt die Markierung in der Suche');
+      });
+    }).then(cleanup, function (e) { cleanup(); throw e; });
+  });
+
+  // Box-Test 19.11.2026 (PEAQ PGB 4000): Im TV-Player ans Ende der Kategorie umgeschaltet → nach dem Schließen stand der Fokus
+  // noch auf dem ersten Sender, weil die Zeile des zuletzt geschauten noch nicht gezeichnet war (60 Zeilen auf einmal)
+  t(G, 'Live TV: nach dem TV-Player steht der Fokus auf dem zuletzt geschauten Sender – auch weit hinten in der Liste', function () {
+    var C = D.config, keepPage = C.pageSize, N = D.NativePlayer, keepPlugin = N.plugin, prof = 'tst-seiten-fokus', app = document.getElementById('app');
+    C.pageSize = 2;   // nur 2 Zeilen auf einmal zeichnen: so liegen die Demo-Sender „weit hinten“
+    app.hidden = false;   // nur Sichtbares lässt sich fokussieren
+    function cleanup() { C.pageSize = keepPage; N.plugin = keepPlugin; N.active = false; app.hidden = true; try { if (D.Player.el) D.Player.close(); } catch (e) {} D.Store.del('recent.' + prof); D.Store.del('last.' + prof); }
+    return withShell(function () {
+      D.Shell.show('live');
+      return wait(400).then(function () {
+        var view = D.Shell.view.firstChild, drawn = {};
+        ok(view && view._focusChan, 'Live TV kann eine Senderzeile nachzeichnen');
+        Array.prototype.forEach.call(view.querySelectorAll('.chan[data-cid]'), function (r) { drawn[r.getAttribute('data-cid')] = true; });
+        var far = null;
+        for (var i = 0; i < 6 && !far; i++) if (!drawn['d' + i] && view._focusChan('d' + i)) far = 'd' + i;
+        ok(far, 'ein noch nicht gezeichneter Sender wird bei Bedarf gezeichnet');
+        // Seite neu öffnen: wieder nur 2 Zeilen gezeichnet
+        D.Shell.show('movie'); D.Shell.show('live');
+        return wait(400).then(function () {
+          ok(!D.Shell.view.firstChild.querySelector('.chan[data-cid="' + far + '"]'), 'Zeile von ' + far + ' ist vor dem Player noch nicht gezeichnet');
+          N.plugin = function () { return { play: function () { return Promise.resolve({ index: 1, visited: [0, 1] }); } }; };
+          var list = [{ kind: 'live', id: 'zz-start', name: 'Start', num: 1 }, { kind: 'live', id: far, name: 'Zuletzt', num: 2 }];
+          return N.play(list[0], { list: list, index: 0 });
+        }).then(function () { return wait(300); }).then(function () {
+          var a = document.activeElement;
+          eq(a && a.getAttribute('data-cid'), far, 'Fokus auf dem zuletzt geschauten Sender');
+        });
+      });
+    }, { id: prof, type: 'demo', name: 'Demo' }).then(cleanup, function (e) { cleanup(); throw e; });
+  });
+  // Erays Wunsch 11.12.2026: langer Text auf der Filmseite zum Aufklappen
+  t(G, 'Filmseite: lange Beschreibung zugeklappt mit „Mehr“, kurze ohne Knopf', function () {
+    return withShell(function () {
+      var long = new Array(30).join('Ein sehr langer Satz über den Film. ');
+      D.showMovie({ kind: 'movie', id: 'tst-lang', name: 'Lang', plot: long, url: 'http://x/a.mp4' });
+      return wait(150).then(function () {
+        var fold = document.querySelector('.tfold');
+        ok(fold && fold.classList.contains('is-folded'), 'lang: zugeklappt');
+        var btn = fold.querySelector('.tfold-btn');
+        ok(btn && btn.style.display !== 'none' && /Mehr/.test(btn.textContent), 'Knopf „Mehr“');
+        btn.click();
+        ok(!fold.classList.contains('is-folded') && /Weniger/.test(btn.textContent), 'aufgeklappt, Knopf „Weniger“');
+        D.Screens.pop && D.Screens.pop();
+        D.showMovie({ kind: 'movie', id: 'tst-kurz', name: 'Kurz', plot: 'Kurz.', url: 'http://x/b.mp4' });
+        return wait(150);
+      }).then(function () {
+        var folds = document.querySelectorAll('.tfold'), f2 = folds[folds.length - 1];
+        ok(!f2.classList.contains('is-folded'), 'kurz: nicht zugeklappt');
+        eq(f2.querySelector('.tfold-btn').style.display, 'none', 'kurz: kein Knopf');
+      });
+    });
+  });
+
+  // Erays Entwurf C (11.12.2026): rechts neben dem Vorschlag die zuletzt gesehenen Sender mit laufender Sendung
+  t(G, 'Startseite: „Zuletzt gesehen“ zeigt die letzten Sender, ohne Verlauf bleibt der Vorschlag allein', function () {
+    return withShell(function () {
+      var key = 'recent.tst-seiten', keep = D.Store.get(key, null);
+      D.Store.set(key, []);
+      D.Shell.show('home');
+      return wait(300).then(function () {
+        var el = D.Shell.view.querySelector('.launcher');
+        ok(el.classList.contains('no-live'), 'ohne Verlauf: kein Feld');
+        return D.App.provider.items('live', '__all');
+      }).then(function (l) {
+        l.slice(0, 3).reverse().forEach(function (c) { D.Recent.push(c); });
+        return wait(100);
+      }).then(function () {
+        var el = D.Shell.view.querySelector('.launcher'), rows = el.querySelectorAll('.hm-livep .chan');
+        ok(!el.classList.contains('no-live'), 'mit Verlauf: Feld da');
+        eq(rows.length, 3, 'drei Sender');
+        if (keep) D.Store.set(key, keep); else D.Store.del(key);
+      });
+    }, { id: 'tst-seiten', type: 'demo', name: 'Demo' });
+  });
+
+  t(G, 'Bildschirmschoner ist komplett aus (Erays Wunsch 11.12.2026): startet auch nach langer Pause nicht', function () {
+    var S = D.Saver, keep = D.StillWatching.last;
+    try {
+      D.StillWatching.last = Date.now() - 3 * 3600000;   // drei Stunden ohne Bedienung
+      S.check();
+      ok(!S.el, 'kein Bildschirmschoner zu sehen');
+      ok(!document.querySelector('.sv, .saver'), 'nichts im Bild');
+    } finally { D.StillWatching.last = keep; }
   });
 })();

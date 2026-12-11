@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Kurdisch (Kurmandschi). Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ku"] = {
+  "Alle {0}": "Hemû ({0})",
+  "Filme anzeigen": "Fîlman nîşan bide",
+  "Serien anzeigen": "Rêzefîlman nîşan bide",
+  "Alle {0} Sender anzeigen": "Hemû {0} kanalan nîşan bide",
+  "Kategorien nach Sprache ordnen": "Kategoriyan li gorî zimên rêz bike",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Kategoriyên bi koda welat (DE, TR …) di bin alan de kom dike",
   "Vorheriger Titel": "Sernavê berê",
   "Nächster Titel": "Sernavê pêş",
   "Nicht in deiner Playlist": "Di lîsteya te de tune",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["ku"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC û KEY li wir jixwe hatine nivîsandin.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Koda QR bixwîne – MAC û KEY jixwe hatine nivîsandin.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Hilbijêre ka Telvo kîjan playlistê veke.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlist li malperê jî xuya dike – tu dikarî wê li wir her dem biguherînî.",
+  "Mit dem Handy": "Bi telefonê",
+  "Direkt hier anmelden": "Rasterast li vir têkeve",
+  "oder": "an",
+  "Anmelden & loslegen": "Têkeve û dest pê bike",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Skan bike, lîsteya xwe li malperê zêde bike – ew ê li vir bixweber xuya bibe.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Tu dixwazî li malperê zêde bikî? Wê demê lîste li vir bixweber xuya dibe.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Agahiyên têketinê li bin „Rasterast li vir têkeve“ binivîse.",
+  "Deutschland": "Almanya",
+  "Beliebt in Deutschland": "Li Almanyayê populer",
+  "Daten: TMDB": "Dane: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Sernavên populer li Prime Video, Disney+ û karûbarên din: daneyên ji TMDB (themoviedb.org). Ev berhem API-ya TMDB bi kar tîne, lê ji aliyê TMDB ve nayê piştgirîkirin an pejirandin.",
+  "Mehr": "Zêdetir",
+  "Weniger": "Kêmtir",
+  "läuft gerade": "niha"
 };

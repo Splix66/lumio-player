@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Russisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ru"] = {
+  "Alle {0}": "Все ({0})",
+  "Filme anzeigen": "Показать фильмы",
+  "Serien anzeigen": "Показать сериалы",
+  "Alle {0} Sender anzeigen": "Показать все каналы ({0})",
+  "Kategorien nach Sprache ordnen": "Сортировать категории по языку",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Объединяет категории с кодом страны (DE, TR …) под флагами",
   "Vorheriger Titel": "Предыдущий",
   "Nächster Titel": "Следующий",
   "Nicht in deiner Playlist": "Нет в вашем плейлисте",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["ru"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC и KEY там уже указаны.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Отсканируйте QR-код – MAC и KEY уже указаны.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Выберите, какой плейлист откроет Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Плейлист также появится на сайте – там вы сможете изменить его в любое время.",
+  "Mit dem Handy": "С телефона",
+  "Direkt hier anmelden": "Войти прямо здесь",
+  "oder": "или",
+  "Anmelden & loslegen": "Войти и начать",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Отсканируйте код и добавьте плейлист на сайте – он появится здесь автоматически.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Хотите добавить на сайте? Тогда плейлист появится здесь автоматически.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Просто введите данные для входа в разделе «Войти прямо здесь».",
+  "Deutschland": "Германия",
+  "Beliebt in Deutschland": "Популярно в Германии",
+  "Daten: TMDB": "Данные: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Популярные фильмы и сериалы на Prime Video, Disney+ и других сервисах: данные TMDB (themoviedb.org). Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB.",
+  "Mehr": "Ещё",
+  "Weniger": "Свернуть",
+  "läuft gerade": "сейчас в эфире"
 };

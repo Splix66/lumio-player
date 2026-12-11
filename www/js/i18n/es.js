@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Spanisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["es"] = {
+  "Alle {0}": "Todos ({0})",
+  "Filme anzeigen": "Ver películas",
+  "Serien anzeigen": "Ver series",
+  "Alle {0} Sender anzeigen": "Ver los {0} canales",
+  "Kategorien nach Sprache ordnen": "Ordenar categorías por idioma",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Agrupa las categorías con código de país (DE, TR …) bajo banderas",
   "Vorheriger Titel": "Título anterior",
   "Nächster Titel": "Título siguiente",
   "Nicht in deiner Playlist": "No está en tu lista",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["es"] = {
   "MAC und KEY sind dort schon eingetragen.": "La MAC y la KEY ya están rellenadas allí.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Escanea el código QR – la MAC y la KEY ya están rellenadas.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Elige qué playlist debe abrir Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist también aparece en la web – allí puedes editarla cuando quieras."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist también aparece en la web – allí puedes editarla cuando quieras.",
+  "Mit dem Handy": "Con el móvil",
+  "Direkt hier anmelden": "Inicia sesión aquí mismo",
+  "oder": "o",
+  "Anmelden & loslegen": "Iniciar sesión y empezar",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Escanea y añade tu lista en la web: aparecerá aquí automáticamente.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "¿Prefieres añadirla en la web? La lista aparecerá aquí automáticamente.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Introduce tus datos de acceso en «Inicia sesión aquí mismo».",
+  "Deutschland": "Alemania",
+  "Beliebt in Deutschland": "Popular en Alemania",
+  "Daten: TMDB": "Datos: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Títulos populares en Prime Video, Disney+ y otros servicios: datos de TMDB (themoviedb.org). Este producto usa la API de TMDB, pero no está respaldado ni certificado por TMDB.",
+  "Mehr": "Más",
+  "Weniger": "Menos",
+  "läuft gerade": "ahora"
 };

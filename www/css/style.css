@@ -173,10 +173,7 @@ body.kbd .f:focus, body.is-tv .f:focus {
 .brand-mark svg { width: 100%; height: 100%; overflow: visible; }
 .brand-mark .play { fill: url(#telvo-logo-grad); }
 .brand-mark .star { display: none; }
-:root[data-season] .brand-mark .star { display: inline; fill: var(--season-dot); filter: drop-shadow(0 0 .3rem var(--season-dot)); transform-box: fill-box; transform-origin: center; }
-:root[data-season="newyear"] .brand-mark .star { animation: twinkle 1.6s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: .55; transform: scale(.78) rotate(20deg); } }
-.fx { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
 
 /* ---------- MAC + KEY ---------- */
 .mac-tag { display: inline-flex; align-items: center; padding: .42rem .8rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: .78rem; color: var(--muted); white-space: nowrap; }
@@ -1081,7 +1078,7 @@ body.lite .fh-title { text-shadow: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Startbildschirm im dunklen Modus etwas heller: violetter Lichtschein statt reinem Schwarz */
-:root[data-theme="dark"] .shell.is-launcher { background: radial-gradient(70% 90% at 0% 0%, rgba(139, 92, 246, .24), transparent 62%), radial-gradient(60% 80% at 100% 100%, rgba(79, 157, 255, .13), transparent 60%), #15141f; }
+/* Startseite: eigener fester Hintergrund entfernt (1.15.15) – überall gilt --app-bg auf .screen */
 :root[data-theme="dark"] .shell.is-launcher .statusbar { background: rgba(255, 255, 255, .03); }
 
 
@@ -1241,27 +1238,7 @@ body.lite .fh-title { text-shadow: none; }
    ========================================================== */
 @media (orientation: landscape) and (max-height: 540px) {
   html:not(.tv) { font-size: 13px; --pad: 1rem; }
-  html:not(.tv) .shell { display: flex; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-  html:not(.tv) .topnav {
-    grid-row: 1 / span 2; grid-column: 1; height: auto; width: 5.6rem; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    padding: calc(.8rem + env(safe-area-inset-top)) .4rem .8rem calc(.4rem + env(safe-area-inset-left)); box-shadow: 1px 0 0 var(--line); overflow-y: auto; scrollbar-width: none;
-  }
-  html:not(.tv) .topnav::-webkit-scrollbar { display: none; }
-  html:not(.tv) .topnav .brand { margin: 0 auto .9rem; }
-  html:not(.tv) .topnav .brand > span:not(.brand-mark) { display: none; }
-  html:not(.tv) .topnav .brand-mark { width: 2.1rem; height: 2.1rem; }
-  html:not(.tv) .nav-left { flex-direction: column; align-items: stretch; }
-  html:not(.tv) .main-tabs { flex-direction: column; align-items: stretch; flex: none; }
-  html:not(.tv) .main-tabs .tab { margin: 0 0 .25rem; }
-  html:not(.tv) .top-tools { justify-content: flex-start; }
-  html:not(.tv) .tab { flex-direction: column; margin: 0 0 .25rem; padding: .5rem .2rem; font-size: .7rem; border-radius: .7rem; }
-  html:not(.tv) .tab.tab-home > span { display: inline; }
-  html:not(.tv) .tab > * + * { margin-left: 0; margin-top: .2rem; }
-  html:not(.tv) .tab .i { width: 1.5rem; height: 1.5rem; }
-  html:not(.tv) .top-tools { flex-direction: column; margin-top: auto; padding-top: .6rem; }
-  html:not(.tv) .top-tools > * + * { margin-left: 0; margin-top: .3rem; }
-  html:not(.tv) .content { grid-column: 2; grid-row: 1; }
-  html:not(.tv) .statusbar { grid-column: 2; grid-row: 2; padding: .15rem var(--pad) calc(.2rem + env(safe-area-inset-bottom)); }
+  /* Menü: seit 1.15.15 auch am Handy quer oben (Erays Wunsch 11.12.2026) – die frühere Seitenleiste ist entfernt */
   html:not(.tv) .hero { min-height: 0; height: auto; max-height: none; padding: 1.6rem 0 2.2rem; }
   html:not(.tv) .hero-title .wordmark { font-size: 2.6rem; }
   html:not(.tv) .section-head { padding: .8rem var(--pad) .6rem; }
@@ -3656,7 +3633,9 @@ body.kbd .hm-arrow.f:focus, body.is-tv .hm-arrow.f:focus { position: absolute; }
 .screen { background: var(--app-bg); }
 .screen.modal { background: transparent; }
 /* Seiten, die früher einen eigenen Farbverlauf hatten (Start, Live TV, TV-Programm, Einstellungen), zeigen jetzt den gemeinsamen */
-:root[data-theme="dark"] .shell.is-launcher, :root[data-theme="dark"] .section-live, :root[data-theme="dark"] .guide, :root[data-theme="dark"] .st2 { background: none; }
+/* Startseite eingeschlossen (vorher hatte .shell.is-launcher hier „background: none“ – die Startseite war dadurch flach dunkel, Erays Meldung 11.12.2026).
+   Der Hintergrund liegt auf der Leiste+Inhalt-Fläche (.shell) und bleibt beim Seitenwechsel stehen; nur der Inhalt wird neu aufgebaut. */
+:root[data-theme="dark"] .section-live, :root[data-theme="dark"] .guide, :root[data-theme="dark"] .st2 { background: none; }
 /* Seitenleisten liegen direkt auf dem Hintergrund (vorher eigene dunkle Fläche) */
 .mv-side { background: transparent; }
 /* Leisten, unter denen Inhalt durchläuft, decken mit demselben Verlauf ab – so bleibt keine Kante sichtbar */
@@ -3830,26 +3809,26 @@ body.lite .rf-card { -webkit-backdrop-filter: none; backdrop-filter: none; backg
   html:not(.tv) .sk-hero { height: 60vh; }
   html:not(.tv) .sk-row .sk { width: 7.6rem; height: 10.8rem; margin-right: .7rem; }
 }
-/* ---------- Handy quer: Leiste an der Seite ---------- */
+/* ---------- Handy quer: Leiste oben wie am Fernseher und PC (Erays Wunsch 11.12.2026, vorher an der Seite) ---------- */
 @media (orientation: landscape) and (max-height: 540px) {
-  /* wenig Höhe: alles etwas enger, und zur Sicherheit lässt sich die Leiste schieben (z. B. bei großer Schrift) */
-  html:not(.tv) .topnav.nb { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; background: rgba(40, 36, 60, .5); overflow-y: auto; scrollbar-width: none; padding-top: .45rem; padding-bottom: .45rem; }
-  html:not(.tv) .topnav.nb::-webkit-scrollbar { display: none; }
-  html:not(.tv) .nb-left { flex-direction: column; flex: none; }
-  html:not(.tv) .nb-left .brand-mark { width: 1.7rem; height: 1.7rem; }
-  html:not(.tv) .nb-left > * + * { margin-left: 0; margin-top: .3rem; }
-  html:not(.tv) .nb-clock { display: none; }
-  html:not(.tv) .nb-st { width: 1.35rem; height: 1.35rem; }
+  html:not(.tv) { --head-h: 3.5rem; }
+  html:not(.tv) .shell { display: flex; flex-direction: column; }
+  html:not(.tv) .topnav.nb { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: calc(var(--head-h) + env(safe-area-inset-top)); width: auto;
+    padding: env(safe-area-inset-top) calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left)); background: transparent; box-shadow: none; overflow: visible; }
+  html:not(.tv) .nb-left .brand-mark { width: 1.8rem; height: 1.8rem; }
+  html:not(.tv) .nb-left > * + * { margin-left: .8rem; margin-top: 0; }
+  html:not(.tv) .nb-time { font-size: 1.15rem; }
+  html:not(.tv) .nb-date { display: none; }
+  html:not(.tv) .nb-st { width: 1.55rem; height: 1.55rem; }
   html:not(.tv) .nb-st .i { width: 1.05rem; height: 1.05rem; }
-  html:not(.tv) .nb-tabs { flex-direction: column; align-items: stretch; flex: none; width: 100%; margin-top: .35rem; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  html:not(.tv) .ntab { flex-direction: column; height: auto; padding: .28rem .2rem; margin: 0 0 .1rem; font-size: .68rem; border-radius: .7rem; }
-  html:not(.tv) .ntab + .ntab { margin-left: 0; }
-  html:not(.tv) .ntab .i { display: block; width: 1.3rem; height: 1.3rem; margin-bottom: .12rem; }
-  html:not(.tv) .nb-tools { flex-direction: column; flex: none; margin-top: auto; padding-top: .3rem; }
-  html:not(.tv) .nbtn + .nbtn { margin-left: 0; margin-top: .28rem; }
-  html:not(.tv) .nbtn { width: 2.15rem; height: 2.15rem; }
+  html:not(.tv) .nb-tabs { padding: .22rem; }
+  html:not(.tv) .ntab { height: 2.15rem; padding: 0 .85rem; font-size: .88rem; }
+  html:not(.tv) .ntab .i { display: none; }
+  html:not(.tv) .nb-tools { display: flex; justify-content: flex-end; }
+  html:not(.tv) .nbtn { width: 2.3rem; height: 2.3rem; }
+  html:not(.tv) .nbtn + .nbtn { margin-left: .4rem; margin-top: 0; }
   html:not(.tv) .nbtn .i { width: 1.1rem; height: 1.1rem; }
-  html:not(.tv) .rf-card { top: .6rem; right: .8rem; }
+  html:not(.tv) .rf-card { top: calc(var(--head-h) + env(safe-area-inset-top) + .3rem); right: .8rem; }
   html:not(.tv) .sk-cats { width: 11rem; margin-right: 1.2rem; }
   html:not(.tv) .sk-prev { display: none; }
   html:not(.tv) .sk-hero { height: 12rem; }
@@ -4074,6 +4053,14 @@ body.kbd .guide .gd-prog.f:focus, body.is-tv .guide .gd-prog.f:focus, body.kbd .
 .wl-chip.is-ok { color: #34d399; }
 .wl-chip.is-warn { color: #fbbf24; }
 .wl-chip.is-off { color: #ff5b73; }
+/* Statuszeichen nur als Symbol – auf jedem Gerät. Ältere Regeln für schmale Bildschirme (Handy hoch, html:not(.tv) …)
+   wiegen mehr und gaben dem Text wieder eine Schriftgröße: die drei Texte lagen dann übereinander (Erays Frage 10.12.2026). */
+html .wl .wl-top .wl-chip { font-size: 0; width: 1.9rem; margin: 0 .06rem; padding: 0; }
+html .wl .wl-top .wl-chip i { display: none; }
+html .wl .wl-top .wl-chip .i { display: block; width: 1.25rem; height: 1.25rem; margin: 0; }
+/* … und immer direkt neben dem Logo, auch am Handy hochkant (dort standen sie vorher in einer eigenen Zeile darunter) */
+html .wl .wl-top { flex-wrap: nowrap; }
+html .wl .wl-top .wl-status { -webkit-box-ordinal-group: 1; order: 0; flex: 1 1 auto; width: auto; flex-wrap: nowrap; justify-content: flex-start; margin: 0 .6rem 0 1rem; }
 .wl-title { font-family: var(--font-menu); }
 .wl .wl-btn.wl-primary, .wl .wl-primary { background: #7c3aed; color: #fff; }
 .wl .lang-btn, .wl .wl-help { background: var(--glass); box-shadow: var(--glass-shadow); }
@@ -4371,4 +4358,469 @@ body.kbd .pl-del.f:focus, body.is-tv .pl-del.f:focus { outline: none; box-shadow
   html:not(.tv) .pl-mono { width: 3.6rem; height: 3.6rem; font-size: 1.3rem; border-radius: .9rem; }
   html:not(.tv) .pl-tools { height: 2.9rem; }
   html:not(.tv) .pl-phone { margin-top: .8rem; }
+}
+
+/* ---------- Leiste oben, Feinschliff (Erays Wünsche 11.12.2026) ----------
+   1. Uhr und Datum als ruhiger Block, senkrecht mittig (das Datum hing vorher unter der Leiste).
+   2. Reiter-Leiste genau so hoch wie die runden Knöpfe rechts.
+   3. Start und Favoriten nur als Zeichen: Haus und Herz. Gewählt (oder markiert): gefüllt – das Herz rot, bis man woanders hingeht. */
+.nb-clock { display: flex; flex-direction: column; justify-content: center; }
+.nb-date { position: static; margin-top: .22rem; line-height: 1; }
+.nb-tabs { padding: .22rem; }
+.ntab { height: 2.29rem; }
+.ntab.k-home, .ntab.k-favs { padding: 0 1.05rem; }
+.ntab.k-home .ntab-label, .ntab.k-favs .ntab-label { display: none; }
+.ntab.k-home .i, .ntab.k-favs .i { display: block; width: 1.3rem; height: 1.3rem; }
+.ntab.k-home .i-homeFill, .ntab.k-favs .i-heartFill { display: none; }
+.ntab.k-home.is-on .i-home, .ntab.k-favs.is-on .i-heart { display: none; }
+.ntab.k-home.is-on .i-homeFill, .ntab.k-favs.is-on .i-heartFill { display: block; }
+.ntab.k-favs.is-on .i-heartFill { color: #ff4d6d; }
+body.kbd .ntab.k-favs.f:focus .i-heart, body.is-tv .ntab.k-favs.f:focus .i-heart { display: none; }
+body.kbd .ntab.k-favs.f:focus .i-heartFill, body.is-tv .ntab.k-favs.f:focus .i-heartFill { display: block; color: #ff4d6d; }
+body.kbd .ntab.k-home.f:focus .i-home, body.is-tv .ntab.k-home.f:focus .i-home { display: none; }
+body.kbd .ntab.k-home.f:focus .i-homeFill, body.is-tv .ntab.k-home.f:focus .i-homeFill { display: block; }
+@media (hover: hover) {
+  .ntab.k-favs:hover .i-heart { display: none; }
+  .ntab.k-favs:hover .i-heartFill { display: block; color: #ff4d6d; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) .nb-tabs { padding: .18rem; }
+  html:not(.tv) .ntab { height: 1.94rem; }
+  html:not(.tv) .ntab.k-home, html:not(.tv) .ntab.k-favs { padding: 0 .8rem; }
+  html:not(.tv) .ntab.k-home .i, html:not(.tv) .ntab.k-favs .i { width: 1.1rem; height: 1.1rem; }
+  html:not(.tv) .ntab.k-home .i-home, html:not(.tv) .ntab.k-favs .i-heart { display: block; }
+  html:not(.tv) .ntab.k-home.is-on .i-home, html:not(.tv) .ntab.k-favs.is-on .i-heart { display: none; }
+  html:not(.tv) .ntab.k-home.is-on .i-homeFill, html:not(.tv) .ntab.k-favs.is-on .i-heartFill { display: block; }
+  html:not(.tv) .nb-time { font-size: 1.05rem; }
+  html:not(.tv) .nb-date { font-size: .6rem; margin-top: .15rem; }
+}
+/* Handy hoch (Reiter unten): dort bleibt die Beschriftung, nur das gefüllte Zeichen nicht doppelt zeigen */
+@media (max-width: 960px) and (orientation: portrait) {
+  html:not(.tv) .ntab.k-home .ntab-label, html:not(.tv) .ntab.k-favs .ntab-label { display: inline-flex; }
+}
+
+/* ---------- Logo überall etwa 20 % größer (Erays Wunsch 11.12.2026) ---------- */
+html body .nb-left .brand-mark { width: 2.55rem; height: 2.55rem; }
+html body .wl .brand-mark, html body .pl-page .brand-mark { width: 2.7rem; height: 2.7rem; }
+html body .profiles-top .brand-mark, html body .ln-head .brand-mark { width: 2.9rem; height: 2.9rem; }
+html body .sv-brand .brand-mark { width: 3.85rem; height: 3.85rem; }
+html body .reload-screen .brand-mark { width: 3.35rem; height: 3.35rem; }
+@media (max-width: 960px) and (orientation: portrait) {
+  html:not(.tv) body .nb-left .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .nb-left .brand-mark { width: 2.15rem; height: 2.15rem; }
+  html:not(.tv) body .wl .brand-mark { width: 2.2rem; height: 2.2rem; }
+  html:not(.tv) body .ln-head .brand-mark { width: 2.3rem; height: 2.3rem; }
+  html:not(.tv) body .sv-brand .brand-mark { width: 2.4rem; height: 2.4rem; }
+}
+
+/* ---------- Kategorie-Menü links: in Live TV, Filme und Serien an genau derselben Stelle (Erays Wunsch 11.12.2026) ----------
+   Gleiche Breite, gleicher Abstand nach oben und links, gleiche Zeilen – beim Wechsel zwischen den Seiten springt nichts. */
+html body .section .cats, html body .mv-side { width: 18rem; padding-top: .3rem; padding-left: var(--pad); padding-right: 1rem; }
+html body .mv-body { margin-top: .5rem; }
+html body .mv-side .cat, html body .section .cats .cat { padding-left: .8rem; padding-right: .7rem; }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats, html:not(.tv) body .mv-side { width: 10.5rem; padding: 0 .5rem 1.5rem var(--pad); }
+  html:not(.tv) body .mv-body { margin-top: .54rem; }
+  html:not(.tv) body .mv-side .cat, html:not(.tv) body .section .cats .cat { padding-top: .5rem; padding-bottom: .5rem; margin-bottom: .15rem; }
+}
+
+/* ---------- Kategorie-Menü als schlichte Liste, Namen voll ausgeschrieben (Erays Wunsch 11.12.2026) ----------
+   Die Spalte wird so breit wie der längste Name (gleiche Schriftgröße für alle), höchstens etwa ein Drittel des Bildschirms.
+   Gewählt: weiße, fette Schrift und ein lila Strich links – keine Fläche, kein Leuchten. Smileys und Flaggen-Zeichen
+   aus den Kategorienamen der Anbieter werden mit der Farb-Smiley-Schrift des Geräts gezeigt. */
+:root { --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "EmojiOne Color"; }
+html body .section .cats .cat, html body .mv-side .cat, html body .mv-side .cat-name, html body .section .cats .cat-name { font-family: var(--font), var(--font-emoji); }
+html body .section .cats, html body .mv-side { width: max-content; min-width: 15rem; max-width: 34vw; }
+html body .section .cats .cat, html body .mv-side .cat {
+  position: relative; width: 100%; min-height: 2.7rem; margin-bottom: .1rem; border-radius: .6rem;
+  background: transparent; box-shadow: none; font-size: 1.1rem; font-weight: 500; color: rgba(255, 255, 255, .64); }
+html body .section .cats .cat-name, html body .mv-side .cat-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .section .cats .cat .lc-n, html body .mv-side .cat .lc-n { flex: none; margin-left: 1.6rem; opacity: .5; }
+html body .section .cats .cat.is-on, html body .mv-side .cat.is-on { background: transparent; box-shadow: none; color: #fff; font-weight: 700; }
+html body .section .cats .cat.is-on::before, html body .mv-side .cat.is-on::before {
+  content: ""; position: absolute; left: 0; top: .7rem; bottom: .7rem; width: .22rem; border-radius: 9px; background: #a78bfa; }
+html body .section .cats .cat.is-on .i, html body .mv-side .cat.is-on .i { color: inherit; }
+html body .section .cats .cat:hover, html body .mv-side .cat:hover { color: #fff; }
+:root[data-theme="light"] body .section .cats .cat, :root[data-theme="light"] body .mv-side .cat { color: var(--muted); }
+:root[data-theme="light"] body .section .cats .cat.is-on, :root[data-theme="light"] body .mv-side .cat.is-on { color: var(--text); }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats, html:not(.tv) body .mv-side { width: max-content; min-width: 9rem; max-width: 40vw; }
+  html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { min-height: 0; font-size: .92rem; }
+  html:not(.tv) body .section .cats .cat .lc-n, html:not(.tv) body .mv-side .cat .lc-n { margin-left: 1rem; }
+  html:not(.tv) body .section .cats .cat.is-on::before, html:not(.tv) body .mv-side .cat.is-on::before { top: .45rem; bottom: .45rem; }
+}
+
+/* ---------- Auswahl-Fläche ohne Leuchten, weich und flüssig (Erays Wunsch 11.12.2026) ----------
+   Eine ruhige Glasfläche gleitet zum gewählten Eintrag und passt sich dessen Größe und Rundung an.
+   Kein farbiger Schein mehr (der war unschön und kostete auf Fire TV bei jedem Schritt Rechenzeit → Ruckeln):
+   Die Fläche wird nur verschoben (Grafikchip), Breite/Höhe ändern sich nur, wenn der nächste Eintrag anders groß ist. */
+html body .f-glider {
+  background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+  will-change: transform; backface-visibility: hidden;
+  transition: transform .26s cubic-bezier(.25, 1, .5, 1), width .26s cubic-bezier(.25, 1, .5, 1), height .26s cubic-bezier(.25, 1, .5, 1), border-radius .26s ease, opacity .16s ease; }
+:root[data-theme="light"] body .f-glider { background: rgba(0, 0, 0, .07); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+html body .tab-glider.is-focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+body.kbd .chan.f:focus, body.is-tv .chan.f:focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+@media (prefers-reduced-motion: reduce) { html body .f-glider { transition: opacity .16s ease; } }
+/* Vorschaufenster in Live TV: nur feiner Rand, kein lila Schein darunter */
+html body .section-live .mini-slot-box { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+/* Liste statt „frei herumstehend“: feine Trennlinie zwischen den Zeilen (Erays Wahl 1, 11.12.2026) */
+html body .section .cats .cat, html body .mv-side .cat { margin-bottom: 0; }
+html body .section .cats .cat + .cat::after, html body .mv-side .cat + .cat::after {
+  content: ""; position: absolute; left: .8rem; right: .8rem; top: 0; height: 1px; background: rgba(255, 255, 255, .07); pointer-events: none; }
+:root[data-theme="light"] body .section .cats .cat + .cat::after, :root[data-theme="light"] body .mv-side .cat + .cat::after { background: rgba(0, 0, 0, .08); }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { margin-bottom: 0; }
+  html:not(.tv) body .section .cats .cat + .cat::after, html:not(.tv) body .mv-side .cat + .cat::after { left: .6rem; right: .6rem; }
+}
+
+/* ---------- Schrift im Kategorie-Menü so groß wie die Sendernamen (Erays Wahl 11.12.2026) ---------- */
+html body .section .cats .cat, html body .mv-side .cat { font-size: 1rem; min-height: 2.6rem; }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section .cats .cat, html:not(.tv) body .mv-side .cat { font-size: .88rem; min-height: 0; }
+}
+
+/* ---------- Senderliste: dieselben feinen Trennlinien wie im Kategorie-Menü ---------- */
+html body .chan-list > .chan { position: relative; margin-bottom: 0; border-radius: .6rem; }
+html body .chan-list > .chan + .chan::before {
+  content: ""; position: absolute; left: .8rem; right: .8rem; top: 0; height: 1px; background: rgba(255, 255, 255, .07); pointer-events: none; }
+:root[data-theme="light"] body .chan-list > .chan + .chan::before { background: rgba(0, 0, 0, .08); }
+
+/* ---------- Dünne Scroll-Leiste, nur sichtbar während des Scrollens (ScrollHint in app.js) ---------- */
+html body .cats, html body .mv-side, html body .items, html body .lp-epg, html body .page {
+  scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html body .cats.is-scrolling, html body .mv-side.is-scrolling, html body .items.is-scrolling, html body .lp-epg.is-scrolling, html body .page.is-scrolling {
+  scrollbar-color: rgba(255, 255, 255, .32) transparent; }
+/* ältere Android-WebViews (Fire TV, Boxen) kennen nur diese Schreibweise */
+html body .cats::-webkit-scrollbar, html body .mv-side::-webkit-scrollbar, html body .items::-webkit-scrollbar, html body .lp-epg::-webkit-scrollbar, html body .page::-webkit-scrollbar { width: 4px; height: 4px; }
+html body .cats::-webkit-scrollbar-track, html body .mv-side::-webkit-scrollbar-track, html body .items::-webkit-scrollbar-track, html body .lp-epg::-webkit-scrollbar-track, html body .page::-webkit-scrollbar-track { background: transparent; }
+html body .cats::-webkit-scrollbar-thumb, html body .mv-side::-webkit-scrollbar-thumb, html body .items::-webkit-scrollbar-thumb, html body .lp-epg::-webkit-scrollbar-thumb, html body .page::-webkit-scrollbar-thumb { background: transparent; border-radius: 9px; }
+html body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .32); }
+:root[data-theme="light"] body .is-scrolling { scrollbar-color: rgba(0, 0, 0, .3) transparent; }
+:root[data-theme="light"] body .is-scrolling::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .3); }
+html body .cats::-webkit-scrollbar-button, html body .mv-side::-webkit-scrollbar-button, html body .items::-webkit-scrollbar-button, html body .lp-epg::-webkit-scrollbar-button, html body .page::-webkit-scrollbar-button { display: none; height: 0; }
+/* Gewählte Kategorie deutlich erkennbar – auch wenn man schon in der Senderliste ist (Erays Wunsch 11.12.2026):
+   leicht helle Zeile, lila Strich, weiße fette Schrift, Zahl in Lila */
+html body .section .cats .cat.is-on, html body .mv-side .cat.is-on { background: rgba(167, 139, 250, .14); color: #fff; font-weight: 700; }
+html body .section .cats .cat.is-on .lc-n, html body .mv-side .cat.is-on .lc-n { color: #c4b5fd; opacity: 1; }
+html body .section .cats .cat.is-on::before, html body .mv-side .cat.is-on::before { width: .26rem; background: #a78bfa; }
+html body .section .cats .cat.is-on + .cat::after, html body .mv-side .cat.is-on + .cat::after { display: none; }
+:root[data-theme="light"] body .section .cats .cat.is-on, :root[data-theme="light"] body .mv-side .cat.is-on { background: rgba(109, 61, 240, .1); color: var(--text); }
+:root[data-theme="light"] body .section .cats .cat.is-on .lc-n, :root[data-theme="light"] body .mv-side .cat.is-on .lc-n { color: #6d3df0; }
+
+/* ---------- Live TV rechts: „Jetzt“ ohne Kasten, roter Live-Punkt, darunter „Als Nächstes“ (Erays Wunsch 11.12.2026) ---------- */
+html body .section-live .lp-now { background: none; box-shadow: none; border-radius: 0; padding: .2rem 0 0; }
+html body .section-live .lp-tag { display: inline-flex; align-items: center; gap: .45rem; background: none; padding: 0; margin: 0 0 .35rem; border-radius: 0;
+  font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; vertical-align: baseline; }
+html body .section-live .lp-tag::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #ef4444; flex: none; }
+html body .section-live .lp-now b { display: block; font-size: 1.2rem; }
+html body .section-live .lp-now .lp-time { display: block; margin-top: .25rem; color: var(--muted); }
+html body .section-live .lp-next-h { margin: 1.3rem 0 .2rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+html body .section-live .lp-next { margin-top: 0; }
+html body .section-live .lp-next li { border-bottom-color: rgba(255, 255, 255, .07); }
+:root[data-theme="light"] body .section-live .lp-tag { color: var(--text); }
+:root[data-theme="light"] body .section-live .lp-next li { border-bottom-color: rgba(0, 0, 0, .08); }
+html body .section-live .lp-next .lp-rem { padding-left: 0; }
+
+/* ---------- Favoriten: Abschnitte „Favoriten“ und „Später ansehen“ (Filme/Serien) ---------- */
+html body .favs .fav-sec { display: flex; align-items: center; gap: .55rem; margin: 1.6rem 0 .9rem; font-size: 1.15rem; font-weight: 700; }
+html body .favs .fav-sec:first-child { margin-top: .4rem; }
+html body .favs .fav-sec .i { width: 1.15rem; height: 1.15rem; color: #ff4d6d; }
+html body .favs .fav-sec-later .i { color: #a78bfa; }
+html body .favs .fav-sec small { color: var(--muted); font-size: .9rem; font-weight: 600; }
+
+/* ---------- Kein Leuchten mehr beim Fokus (Erays Wunsch 11.12.2026): klarer heller Rand statt lila Schein ---------- */
+:root { --ring: 0 0 0 .14rem rgba(255, 255, 255, .75); }
+html body.kbd .seg .btn.f:focus, html body.is-tv .seg .btn.f:focus { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8); }
+html body.kbd .seg .btn.is-on.f:focus, html body.is-tv .seg .btn.is-on.f:focus { background: rgba(255, 255, 255, .26); }
+
+/* ---------- Suchfenster kompakt (Erays Wunsch 11.12.2026) ----------
+   Bei „Alle“: je Art eine Reihe (Filme, Serien: 5 Poster + „Alle …“; Live TV: 3 Zeilen + „Alle … Sender anzeigen“).
+   Feste Höhe, feine Trennlinien, kein Leuchten; Fokus = ruhige Glasfläche (Glide) bzw. heller Rand. */
+html body .qs-pop { max-height: min(80vh, 46rem); padding: .9rem 1.1rem 1rem; background: rgb(30, 27, 44); border-radius: 1.3rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1.6rem 3.4rem -1rem rgba(0, 0, 0, .8); }
+html body .qs-sec + .qs-sec { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .07); }
+html body .qs-sec h3 { padding: 0 .2rem .55rem; font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+html body .qs-sec h3 small { margin-left: .5rem; color: #fff; font-weight: 800; }
+html body .qs-row { display: flex; gap: .6rem; overflow: hidden; }
+html body .qs-row.is-wrap { flex-wrap: wrap; }
+html body .qs-item.qs-pc { flex-direction: column; align-items: stretch; width: 6rem; flex: none; padding: .3rem; border-radius: .7rem; }
+html body .qs-pc .qs-poster { width: 100%; margin: 0; }
+html body .qs-pc .qs-poster .art { height: 8.2rem; border-radius: .55rem; }
+html body .qs-pc .qs-name { margin-top: .35rem; font-size: .8rem; }
+html body .qs-pc .qs-year { font-size: .72rem; color: rgba(255, 255, 255, .5); }
+html body .qs-item.qs-more { flex-direction: column; justify-content: center; align-items: center; gap: .25rem; width: 6rem; height: 8.8rem; flex: none; text-align: center;
+  background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); border-radius: .6rem; }
+html body .qs-more b { font-size: .95rem; }
+html body .qs-more small { font-size: .74rem; color: rgba(255, 255, 255, .6); }
+html body .qs-list { display: flex; flex-direction: column; }
+html body .qs-item.qs-ch { position: relative; padding: .4rem .5rem; }
+html body .qs-list > .qs-ch + .qs-ch::before { content: ""; position: absolute; left: .5rem; right: .5rem; top: 0; height: 1px; background: rgba(255, 255, 255, .07); }
+html body .qs-ch .qs-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+html body .qs-ch .qs-now { display: flex; align-items: center; gap: .35rem; font-size: .78rem; color: rgba(255, 255, 255, .55); white-space: nowrap; overflow: hidden; }
+html body .qs-ch .qs-now span { overflow: hidden; text-overflow: ellipsis; }
+html body .qs-dot { width: .42rem; height: .42rem; border-radius: 50%; background: #ef4444; flex: none; }
+html body .qs-item.qs-alink { width: auto; margin-top: .3rem; gap: .3rem; font-size: .88rem; font-weight: 700; color: #c4b5fd; }
+html body .qs-alink .i { width: .9rem; height: .9rem; }
+/* Fokus ohne weiße Fläche und ohne Schein */
+html body.kbd .qs-item.f:focus, html body.is-tv .qs-item.f:focus { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+html body.kbd .qs-item.qs-alink.f:focus, html body.is-tv .qs-item.qs-alink.f:focus { color: #ddd6fe; }
+:root[data-theme="light"] body .qs-pop { background: #f4f4f7; }
+:root[data-theme="light"] body .qs-sec h3 small, :root[data-theme="light"] body .qs-more b { color: var(--text); }
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .qs-pop { max-height: calc(100vh - 5.5rem); padding: .6rem .8rem; }
+  html:not(.tv) body .qs-item.qs-pc, html:not(.tv) body .qs-item.qs-more { width: 4.6rem; }
+  html:not(.tv) body .qs-pc .qs-poster .art { height: 6.3rem; }
+  html:not(.tv) body .qs-item.qs-more { height: 6.8rem; }
+}
+html body .qs:focus-within { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), 0 1.2rem 2.6rem -1rem rgba(0, 0, 0, .7); }
+/* Handy quer: Suchfenster deutlich kleiner (Erays Rückmeldung 11.12.2026 „auf Handy zu groß“) */
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .qs { height: 2.5rem; padding: 0 .4rem 0 .8rem; }
+  html:not(.tv) body .qs input { font-size: .9rem; }
+  html:not(.tv) body .qs > .i { width: 1rem; height: 1rem; }
+  html:not(.tv) body .qs-sc { padding: .25rem .6rem; font-size: .78rem; }
+  html:not(.tv) body .qs-pop { padding: .5rem .7rem .6rem; border-radius: 1rem; }
+  html:not(.tv) body .qs-sec + .qs-sec { margin-top: .5rem; padding-top: .45rem; }
+  html:not(.tv) body .qs-sec h3 { padding-bottom: .35rem; font-size: .66rem; }
+  html:not(.tv) body .qs-row { gap: .4rem; }
+  html:not(.tv) body .qs-item.qs-pc, html:not(.tv) body .qs-item.qs-more { width: 3.6rem; padding: .2rem; }
+  html:not(.tv) body .qs-pc .qs-poster .art { height: 5rem; border-radius: .4rem; }
+  html:not(.tv) body .qs-item.qs-more { height: 5.4rem; }
+  html:not(.tv) body .qs-more b { font-size: .8rem; }
+  html:not(.tv) body .qs-more small { font-size: .62rem; }
+  html:not(.tv) body .qs-pc .qs-name { margin-top: .2rem; font-size: .7rem; }
+  html:not(.tv) body .qs-pc .qs-year { font-size: .62rem; }
+  html:not(.tv) body .qs-item.qs-ch { padding: .25rem .4rem; }
+  html:not(.tv) body .qs-ch .logo-box { width: 2.6rem; height: 1.7rem; margin-right: .6rem; }
+  html:not(.tv) body .qs-ch .qs-name { font-size: .82rem; }
+  html:not(.tv) body .qs-ch .qs-now { font-size: .68rem; }
+  html:not(.tv) body .qs-item.qs-alink { font-size: .78rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .qs, html:not(.tv) body .qs-pop { max-width: 34rem; margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- Kein Leuchten mehr beim Fokus – überall (Erays Wunsch 11.12.2026) ----------
+   Statt lila Schein ein klarer heller Rand. Hintergrund/Größe der Fokus-Zustände bleiben, nur der Schein fällt weg. */
+html body.kbd .t10.f:focus .art, html body.is-tv .t10.f:focus .art,
+html body.kbd .chan-tile.f:focus .ct-logo, html body.is-tv .chan-tile.f:focus .ct-logo,
+html body.kbd .cw.f:focus, html body.is-tv .cw.f:focus,
+html body.kbd .field input.f:focus, html body.is-tv .field input.f:focus,
+html body.kbd .field textarea.f:focus, html body.is-tv .field textarea.f:focus,
+html body.kbd .lr-all.f:focus, html body.is-tv .lr-all.f:focus,
+html body.kbd .lr-card.f:focus, html body.is-tv .lr-card.f:focus,
+html body.kbd .osd .cbtn.f:focus, html body.is-tv .osd .cbtn.f:focus,
+html body.kbd .is-chips .tp-opt.is-on.f:focus, html body.is-tv .is-chips .tp-opt.is-on.f:focus,
+html body.kbd .is-drop .ch-opt.is-on.f:focus, html body.is-tv .is-drop .ch-opt.is-on.f:focus,
+html body.kbd .fhero.is-home .btn.f:focus, html body.is-tv .fhero.is-home .btn.f:focus,
+html body.kbd .hm-ch.f:focus, html body.is-tv .hm-ch.f:focus,
+html body.kbd .hm-top.f:focus, html body.is-tv .hm-top.f:focus,
+html body.kbd .hm-quick.f:focus, html body.is-tv .hm-quick.f:focus,
+html body.kbd .hm-arrow.f:focus, html body.is-tv .hm-arrow.f:focus,
+html body.kbd .nb-st.f:focus, html body.is-tv .nb-st.f:focus,
+html body.kbd .ntab.f:focus, html body.is-tv .ntab.f:focus,
+html body.kbd .nbtn.f:focus, html body.is-tv .nbtn.f:focus,
+html body.kbd .hm2 .lr-card.f:focus, html body.is-tv .hm2 .lr-card.f:focus,
+html body.kbd .hm2 .hm-t10.f:focus .art, html body.is-tv .hm2 .hm-t10.f:focus .art,
+html body.kbd .section-live .lp-arch .btn.f:focus, html body.is-tv .section-live .lp-arch .btn.f:focus,
+html body.kbd .btn.primary.f:focus, html body.is-tv .btn.primary.f:focus,
+html body.kbd .btn.f:focus, html body.is-tv .btn.f:focus,
+html body.kbd .btn.danger.f:focus, html body.is-tv .btn.danger.f:focus,
+html body.kbd .who-p.f:focus .avatar, html body.is-tv .who-p.f:focus .avatar,
+html body.kbd .guide .gd-prog.f:focus, html body.is-tv .guide .gd-prog.f:focus,
+html body.kbd .guide .gd-ch.f:focus, html body.is-tv .guide .gd-ch.f:focus,
+html body.kbd .player .cbtn.f:focus, html body.is-tv .player .cbtn.f:focus,
+html body.kbd .player .osd.pa .cbtn.f:focus, html body.is-tv .player .osd.pa .cbtn.f:focus,
+html body.kbd .player .tp-item.f:focus, html body.is-tv .player .tp-item.f:focus,
+html body.kbd .cp-search.f:focus, html body.is-tv .cp-search.f:focus,
+html body.kbd .card.f:focus, html body.is-tv .card.f:focus,
+html body.kbd .poster.f:focus .art, html body.is-tv .poster.f:focus .art,
+html body.kbd .pc.f:focus .art, html body.is-tv .pc.f:focus .art { box-shadow: 0 0 0 .16rem rgba(255, 255, 255, .85); }
+html body.kbd .player .osd.pa .p-center .cbtn.f:focus, html body.is-tv .player .osd.pa .p-center .cbtn.f:focus { box-shadow: inset 0 0 0 2px #fff; }
+html body.kbd .player .osd.pa .bar.f:focus > i::after, html body.is-tv .player .osd.pa .bar.f:focus > i::after { box-shadow: 0 0 0 .16rem rgba(255, 255, 255, .5); }
+:root[data-theme="light"] body.kbd .btn.f:focus, :root[data-theme="light"] body.is-tv .btn.f:focus { box-shadow: 0 0 0 .16rem rgba(20, 20, 40, .55); }
+
+/* ---------- Uhr oben links schlanker, Statuszeichen mittig zur Uhrzeit (Erays Wunsch 11.12.2026) ---------- */
+html body .nb-time { font-weight: 500; letter-spacing: 0; }
+html body .nb-status { gap: .55rem; }
+html body .nb-status .nb-st + .nb-st { margin-left: 0; }
+/* Startseite: unter der Uhr steht das Datum – Zeichen nicht zur Mitte von Uhr+Datum, sondern zur Uhrzeit ausrichten */
+html body .shell.is-launcher .nb-status { align-self: flex-start; margin-top: -.14rem; }
+/* WLAN-Zeichen sitzt in seiner Fläche unten (Bögen) – optisch etwas höher, damit es auf einer Linie mit den anderen steht */
+html body .nb-st.k-net .i, html body .nb-st.k-wifi .i, html body .nb-st.k-conn .i { transform: translateY(-.12rem); }
+/* ==========================================================
+   Willkommensseite, neues Aussehen (Erays Entwurf 11.12.2026, Klasse wl-v2)
+   Kopf: Titel links, MAC/KEY rechts daneben (nur Schrift). Kasten: links großer QR-Code, „oder“, rechts direkt anmelden.
+   Am Handy: MAC/KEY in hellen Kacheln, Anmelden zuerst, kein QR-Code. Kopieren nur außerhalb des Fernsehers.
+   Selektoren mit „html body“, damit ältere Regeln der alten Willkommensseite (html.tv/.html:not(.tv) …) nicht greifen.
+   ========================================================== */
+html body .wl.wl-v2 .wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; text-align: left; margin: 0 0 1.8rem; }
+html body .wl.wl-v2 .wl-head-txt { min-width: 0; }
+html body .wl.wl-v2 .wl-title, html body .wl.wl-v2 .wl-sub { text-align: left; }
+html body .wl.wl-v2 .wl-ids { display: flex; align-items: stretch; flex: none; }
+html body .wl.wl-v2 .wl-id { background: none; box-shadow: none; margin: 0; padding: 0 0 0 1.8rem; border-radius: 0; }
+html body .wl.wl-v2 .wl-id + .wl-id { margin-left: 1.8rem; border-left: 1px solid rgba(255, 255, 255, .18); }
+html body .wl.wl-v2 .wl-id-label { color: rgba(214, 196, 255, .75); }
+html body .wl.wl-v2 .wl-id-value { font-size: 1.65rem; color: #fff; letter-spacing: .06em; }
+html body .wl.wl-v2 .wl-id-row { display: flex; align-items: center; }
+html body .wl.wl-v2 .wl-id.can-copy { cursor: pointer; }
+html body .wl.wl-v2 .wl-id .copy-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.3rem; height: 2.3rem; margin-left: .8rem; border: 0; border-radius: .7rem; background: rgba(168, 85, 247, .22); color: #e9dcff; cursor: pointer; }
+html body .wl.wl-v2 .wl-id .copy-btn .i { width: 1.1rem; height: 1.1rem; }
+html body .wl.wl-v2 .wl-id.is-copied .copy-btn { background: rgba(52, 211, 153, .22); color: #6ee7b7; }
+@media (hover: hover) { html body .wl.wl-v2 .wl-id.can-copy:hover .wl-id-value { color: #e9dcff; } }
+
+html body .wl.wl-v2 .wl-card { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr); gap: 0 2.6rem; align-items: stretch; padding: 2rem 2.8rem; }
+html body .wl.wl-v2 .wl-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(214, 196, 255, .8); margin-bottom: 1.1rem; }
+html body .wl.wl-v2 .wl-qrside { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-width: 0; }
+html body .wl.wl-v2 .wl-qr-frame { padding: .9rem; border-radius: 1.6rem; background: rgba(168, 85, 247, .16); box-shadow: 0 0 0 1px rgba(168, 85, 247, .35), 0 1.5rem 3rem -1.2rem rgba(124, 58, 237, .55); }
+html body .wl.wl-v2 .wl-qrcode { width: 15.5rem; height: 15.5rem; box-sizing: border-box; padding: .7rem; border-radius: 1rem; background: #fff; }
+html body .wl.wl-v2 .wl-qrcode img, html body .wl.wl-v2 .wl-qrcode canvas, html body .wl.wl-v2 .wl-qrcode svg { width: 100%; height: 100%; display: block; }
+html body .wl.wl-v2 .wl-hint { max-width: 19rem; margin: 1.2rem 0 1.1rem; font-size: .92rem; line-height: 1.45; color: rgba(255, 255, 255, .6); }
+html body .wl.wl-v2 .wl-hint-web { display: none; }
+html body .wl.wl-v2 .wl-link { display: inline-flex; align-items: center; gap: .6rem; height: 2.9rem; padding: 0 1.4rem; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: #fff; font: 600 1rem/1 inherit; font-family: inherit; }
+html body .wl.wl-v2 .wl-link .i, html body .wl.wl-v2 .wl-small .i { width: 1.15rem; height: 1.15rem; }
+html body .wl.wl-v2 .wl-or { display: flex; align-items: center; justify-content: center; position: relative; }
+html body .wl.wl-v2 .wl-or::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, rgba(255, 255, 255, .14) 20%, rgba(255, 255, 255, .14) 80%, transparent); }
+html body .wl.wl-v2 .wl-or span { position: relative; padding: .5rem .7rem; border-radius: 999px; background: #1d1a26; color: rgba(255, 255, 255, .5); font-size: .8rem; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+html body .wl.wl-v2 .wl-login { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+html body .wl.wl-v2 .wl-seg { display: flex; align-self: flex-start; padding: .3rem; margin-bottom: 1.3rem; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+html body .wl.wl-v2 .wl-seg button { border: 0; background: none; color: rgba(255, 255, 255, .6); font: 700 .92rem/1 inherit; font-family: inherit; padding: .7rem 1.3rem; border-radius: 999px; cursor: pointer; }
+html body .wl.wl-v2 .wl-seg button.is-on { background: #fff; color: #1a1625; }
+html body .wl.wl-v2 .wl-field { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1rem; min-width: 0; }
+html body .wl.wl-v2 .wl-lbl { font-size: .82rem; font-weight: 700; color: rgba(255, 255, 255, .72); }
+html body .wl.wl-v2 .wl-in { display: flex; align-items: center; gap: .75rem; height: 3.4rem; padding: 0 .6rem 0 1.1rem; border-radius: 1rem; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); }
+html body .wl.wl-v2 .wl-in > .i { width: 1.2rem; height: 1.2rem; flex: none; color: rgba(214, 196, 255, .75); }
+html body .wl.wl-v2 .wl-in input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; box-shadow: none; color: #fff; font: 500 1rem/1 inherit; font-family: inherit; }
+html body .wl.wl-v2 .wl-in input::placeholder { color: rgba(255, 255, 255, .4); }
+html body .wl.wl-v2 .wl-in:focus-within { background: rgba(255, 255, 255, .1); box-shadow: 0 0 0 .14rem #fff, 0 0 1.4rem rgba(168, 85, 247, .5); }
+html body .wl.wl-v2 .wl-eye { display: flex; align-items: center; justify-content: center; flex: none; width: 2.4rem; height: 2.4rem; border: 0; border-radius: .7rem; background: none; color: rgba(255, 255, 255, .55); cursor: pointer; }
+html body .wl.wl-v2 .wl-eye .i { width: 1.2rem; height: 1.2rem; }
+html body .wl.wl-v2 .wl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+html body .wl.wl-v2 .wl-err { color: #fca5a5; font-size: .9rem; font-weight: 600; }
+html body .wl.wl-v2 .wl-err:not(:empty) { margin: -.2rem 0 .8rem; }
+html body .wl.wl-v2 .wl-go { display: flex; align-items: center; justify-content: center; gap: .7rem; height: 3.6rem; margin-top: .4rem; border: 0; border-radius: 999px; background: #7c3aed; color: #fff; font: 700 1.08rem/1 inherit; font-family: inherit; box-shadow: 0 1rem 2.2rem -1rem rgba(124, 58, 237, .9); cursor: pointer; }
+html body .wl.wl-v2 .wl-go .i { width: 1.25rem; height: 1.25rem; }
+html body .wl.wl-v2 .wl-go[disabled] { opacity: .7; cursor: default; }
+html body .wl.wl-v2 .wl-row { display: flex; gap: .8rem; margin-top: .9rem; }
+html body .wl.wl-v2 .wl-small { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; height: 2.9rem; padding: 0 .8rem; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .85); font: 600 .95rem/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; }
+html body .wl.wl-v2 .wl-small.is-busy { opacity: .7; }
+/* Markierung mit Fernbedienung/Tastatur: weißer Ring wie überall auf der Seite */
+body.kbd .wl.wl-v2 .wl-seg button.f:focus, body.is-tv .wl.wl-v2 .wl-seg button.f:focus,
+body.kbd .wl.wl-v2 .wl-go.f:focus, body.is-tv .wl.wl-v2 .wl-go.f:focus,
+body.kbd .wl.wl-v2 .wl-small.f:focus, body.is-tv .wl.wl-v2 .wl-small.f:focus,
+body.kbd .wl.wl-v2 .wl-link.f:focus, body.is-tv .wl.wl-v2 .wl-link.f:focus,
+body.kbd .wl.wl-v2 .wl-eye.f:focus, body.is-tv .wl.wl-v2 .wl-eye.f:focus { outline: none; box-shadow: 0 0 0 .2rem #0B0B0F, 0 0 0 .42rem #fff; }
+body.is-tv .wl.wl-v2 .wl-go.f:focus { transform: scale(1.02); }
+body.lite .wl.wl-v2 .wl-in:focus-within, body.lite .wl.wl-v2 .wl-qr-frame, body.lite .wl.wl-v2 .wl-go { box-shadow: 0 0 0 .14rem rgba(255, 255, 255, .5); }
+
+/* Schmale Bildschirme (Handy hoch, kleines Tablet hoch): alles untereinander, Anmelden zuerst, kein QR-Code.
+   Handy quer (niedrig, so läuft die Android-App) hat einen eigenen Abschnitt darunter. */
+@media (max-width: 900px) and (min-height: 541px), (max-width: 599px) {
+  html body .wl.wl-v2 .wl-head { flex-direction: column; align-items: stretch; gap: 1rem; }
+  html body .wl.wl-v2 .wl-ids { flex-direction: column; gap: .6rem; }
+  html body .wl.wl-v2 .wl-id, html body .wl.wl-v2 .wl-id + .wl-id { margin: 0; padding: .7rem .9rem; border: 0; border-radius: 1rem; background: rgba(255, 255, 255, .05); }
+  html body .wl.wl-v2 .wl-id-row { justify-content: space-between; }
+  html body .wl.wl-v2 .wl-id-value { font-size: 1.2rem; }
+  html body .wl.wl-v2 .wl-card { grid-template-columns: 1fr; gap: 1.4rem 0; padding: 1.6rem 1.3rem; }
+  html body .wl.wl-v2 .wl-login { order: 0; }
+  html body .wl.wl-v2 .wl-or { order: 1; height: 2rem; }
+  html body .wl.wl-v2 .wl-or::before { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14) 20%, rgba(255, 255, 255, .14) 80%, transparent); }
+  html body .wl.wl-v2 .wl-qrside { order: 2; }
+  html body .wl.wl-v2 .wl-qrside .wl-kicker, html body .wl.wl-v2 .wl-qr-frame, html body .wl.wl-v2 .wl-hint-qr { display: none; }
+  html body .wl.wl-v2 .wl-hint-web { display: block; margin: 0 0 .9rem; }
+  html body .wl.wl-v2 .wl-two { grid-template-columns: 1fr; }
+  html body .wl.wl-v2 .wl-seg { align-self: stretch; }
+  html body .wl.wl-v2 .wl-seg button { flex: 1; }
+}
+/* Handy quer (niedrig, die Android-App am Handy läuft nur quer): nebeneinander, kompakt. Links Anmelden, rechts der Weg
+   über die Webseite – ohne QR-Code, denn das eigene Handy kann sich nicht selbst scannen. */
+@media (max-height: 540px) and (min-width: 600px) {
+  html:not(.tv) body .wl.wl-v2 .wl-head { margin-bottom: .9rem; gap: 1.5rem; align-items: center; }
+  html:not(.tv) body .wl.wl-v2 .wl-id-value { font-size: 1.2rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-id { padding-left: 1.2rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-id + .wl-id { margin-left: 1.2rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-card { grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr); padding: 1.1rem 1.5rem; gap: 0 1.4rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-login { order: 0; }
+  html:not(.tv) body .wl.wl-v2 .wl-or { order: 1; }
+  html:not(.tv) body .wl.wl-v2 .wl-qrside { order: 2; }
+  html:not(.tv) body .wl.wl-v2 .wl-qrside .wl-kicker, html:not(.tv) body .wl.wl-v2 .wl-qr-frame, html:not(.tv) body .wl.wl-v2 .wl-hint-qr { display: none; }
+  html:not(.tv) body .wl.wl-v2 .wl-hint-web { display: block; margin: 0 0 .9rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-kicker { margin-bottom: .7rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-seg { margin-bottom: .8rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-seg button { padding: .55rem 1rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-field { margin-bottom: .6rem; gap: .3rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-in { height: 2.7rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-go { height: 2.9rem; }
+  html:not(.tv) body .wl.wl-v2 .wl-small { height: 2.5rem; }
+}
+/* Top-10-Reihen: Dienst als kleines Schild vor dem Titel (Netflix, Prime Video, Disney+ …), seit 1.15.15 */
+.hm-rtitle .hm-rsvc { display: inline-flex; align-items: center; height: 1.6em; padding: 0 .65em; margin-right: .6rem; border-radius: 999px; background: rgba(168, 85, 247, .22); color: #e9dcff; font-size: .62em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.hm-row[data-svc="netflix"] .hm-rsvc { background: rgba(229, 9, 20, .22); color: #ffb3b8; }
+.hm-row[data-svc="prime"] .hm-rsvc { background: rgba(0, 168, 225, .22); color: #a5e4ff; }
+.hm-row[data-svc="disney"] .hm-rsvc { background: rgba(17, 60, 207, .3); color: #b9c8ff; }
+/* Film-/Serienseite: lange Beschreibung zugeklappt (3 Zeilen), Regie/Darsteller erst nach „Mehr“ (seit 1.15.15) */
+.tfold { max-width: 46rem; }
+.tfold.is-folded .plot { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tfold.is-folded .tfold-extra { display: none; }
+.tfold .tfold-btn { margin-top: .5rem; }
+.tfold .tfold-btn .i { width: 1rem; height: 1rem; }
+/* ==========================================================
+   Startseite, Entwurf C (Erays Wahl 11.12.2026, Klasse hm3): oben links der Vorschlag als abgerundete Karte,
+   rechts „Zuletzt gesehen“ mit den letzten Sendern und der laufenden Sendung. Darunter die Reihen wie bisher.
+   ========================================================== */
+.hm3 .hm3-top { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; padding: .9rem var(--pad) 0; align-items: stretch; }
+.hm3.no-live .hm3-top { grid-template-columns: minmax(0, 1fr); }
+.hm3.no-live .hm-livep { display: none; }
+.hm3 .hm3-top .hm-skhero { display: block; height: 20rem; border-radius: 1.5rem; }
+/* Vorschlag als Karte: Bild füllt die Karte, Text unten links über einem dunklen Verlauf */
+.hm3 .hm-heroslot { position: relative; min-width: 0; }
+.hm3 .hm-hero { position: relative; display: block; height: 20rem; margin: 0; border-radius: 1.5rem; overflow: hidden; background: #1c1828; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.hm3 .hm-stage, .hm3 .hm-hero .fhero.is-home { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; min-height: 0; max-height: none; }
+.hm3 .fhero.is-home .fh-bg { top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; -webkit-mask-image: none; mask-image: none; background-position: center 25%; border-radius: 0; }
+.hm3 .fhero.is-home .fh-bg.is-in { opacity: 1; }
+.hm3 .fhero.is-home .fh-shade { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(0deg, rgba(14, 12, 22, .96) 0%, rgba(14, 12, 22, .55) 45%, rgba(14, 12, 22, .05) 75%), linear-gradient(90deg, rgba(14, 12, 22, .55) 0%, transparent 60%); }
+.hm3 .fhero.is-home .fh-in { position: absolute; left: 0; right: 0; bottom: 0; max-width: 46rem; padding: 1.6rem 2rem; }
+.hm3 .fhero.is-home .fh-title { font-size: 2.3rem; margin: 0 0 .4rem; }
+.hm3 .fhero.is-home .fh-plot { -webkit-line-clamp: 2; margin-bottom: .8rem; }
+body.lite .hm3 .fhero.is-home .fh-bg { width: 100%; height: 100%; top: 0; right: 0; border-radius: 0; }
+/* Zuletzt gesehen */
+.hm3 .hm-livep { display: flex; flex-direction: column; min-width: 0; height: 20rem; padding: 1rem .8rem .8rem; border-radius: 1.5rem; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); overflow: hidden; }
+.hm3 .hm-livep-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 .5rem .5rem; }
+.hm3 .hm-livep-head h2 { font-family: var(--font-menu); font-size: 1.15rem; font-weight: 700; }
+.hm3 .hm-livep-head small { font-size: .74rem; color: rgba(255, 255, 255, .55); font-weight: 600; }
+.hm3 .hm-livep-list { display: flex; flex-direction: column; gap: .15rem; overflow: hidden; }
+.hm3 .hm-livep .chan { display: flex; align-items: center; width: 100%; height: auto; min-height: 0; padding: .5rem .55rem; margin: 0; border-radius: .9rem; background: none; box-shadow: none; text-align: left; }
+.hm3 .hm-livep .chan .num { display: none; }
+.hm3 .hm-livep .chan .logo-box { width: 2.6rem; height: 2.6rem; flex: none; margin-right: .75rem; border-radius: .6rem; }
+.hm3 .hm-livep .chan .ch-txt { min-width: 0; flex: 1; }
+.hm3 .hm-livep .chan .name { display: block; font-size: .92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm3 .hm-livep .chan .now-t { font-size: .76rem; }
+.hm3 .hm-livep .chan .fav, .hm3 .hm-livep .chan .arch { display: none; }
+@media (hover: hover) { .hm3 .hm-livep .chan:hover { background: rgba(255, 255, 255, .07); } }
+body.kbd .hm3 .hm-livep .chan.f:focus, body.is-tv .hm3 .hm-livep .chan.f:focus { background: rgba(255, 255, 255, .1); box-shadow: var(--ring); transform: none; }
+/* Handy quer und kleine Fenster */
+@media (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: .9rem; padding-top: .5rem; }
+  html:not(.tv) .hm3 .hm-hero, html:not(.tv) .hm3 .hm-livep, html:not(.tv) .hm3 .hm3-top .hm-skhero { height: 12.6rem; border-radius: 1rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-bg { top: 0; height: 100%; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-in { padding: 1rem 1.1rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-title { font-size: 1.45rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-plot, html:not(.tv) .hm3 .hm-dots { display: none; }
+  html:not(.tv) .hm3 .hm-livep { padding: .6rem .5rem; }
+  html:not(.tv) .hm3 .hm-livep-head h2 { font-size: .85rem; }
+  html:not(.tv) .hm3 .hm-livep .chan { padding: .3rem .4rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .logo-box { width: 1.8rem; height: 1.8rem; margin-right: .5rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .name { font-size: .72rem; }
+  html:not(.tv) .hm3 .hm-livep .chan .now-t { font-size: .62rem; }
+  html:not(.tv) .hm3 .hm-livep .chan:nth-child(n+4) { display: none; }
+  html:not(.tv) .hm3 .hm-kick { font-size: .72rem; margin-bottom: .25rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-actions .btn { height: 2.3rem; min-height: 0; padding: 0 .95rem; font-size: .8rem; }
+  html:not(.tv) .hm3 .fhero.is-home .fh-actions .btn .i { width: .95rem; height: .95rem; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  html:not(.tv) .hm3 .hm3-top { grid-template-columns: minmax(0, 1fr); }
+  html:not(.tv) .hm3 .hm-livep { height: auto; }
 }

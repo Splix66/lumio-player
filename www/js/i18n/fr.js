@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Französisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["fr"] = {
+  "Alle {0}": "Tous ({0})",
+  "Filme anzeigen": "Afficher les films",
+  "Serien anzeigen": "Afficher les séries",
+  "Alle {0} Sender anzeigen": "Afficher les {0} chaînes",
+  "Kategorien nach Sprache ordnen": "Trier les catégories par langue",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Regroupe les catégories avec un code pays (DE, TR …) sous des drapeaux",
   "Vorheriger Titel": "Titre précédent",
   "Nächster Titel": "Titre suivant",
   "Nicht in deiner Playlist": "Absent de votre playlist",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["fr"] = {
   "MAC und KEY sind dort schon eingetragen.": "La MAC et la KEY y sont déjà renseignées.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Scannez le code QR – la MAC et la KEY sont déjà renseignées.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Choisissez la playlist que Telvo doit ouvrir.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist apparaît aussi sur le site – vous pouvez la modifier à tout moment."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "La playlist apparaît aussi sur le site – vous pouvez la modifier à tout moment.",
+  "Mit dem Handy": "Avec votre téléphone",
+  "Direkt hier anmelden": "Se connecter directement ici",
+  "oder": "ou",
+  "Anmelden & loslegen": "Se connecter et commencer",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Scannez, ajoutez votre playlist sur le site – elle apparaît ici automatiquement.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Vous préférez l’ajouter sur le site ? La playlist apparaîtra ensuite ici automatiquement.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Saisissez simplement vos identifiants sous « Se connecter directement ici ».",
+  "Deutschland": "Allemagne",
+  "Beliebt in Deutschland": "Populaire en Allemagne",
+  "Daten: TMDB": "Données : TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Titres populaires sur Prime Video, Disney+ et d’autres services : données de TMDB (themoviedb.org). Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.",
+  "Mehr": "Plus",
+  "Weniger": "Moins",
+  "läuft gerade": "en ce moment"
 };

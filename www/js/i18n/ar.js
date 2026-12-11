@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Arabisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["ar"] = {
+  "Alle {0}": "الكل ({0})",
+  "Filme anzeigen": "عرض الأفلام",
+  "Serien anzeigen": "عرض المسلسلات",
+  "Alle {0} Sender anzeigen": "عرض كل القنوات ({0})",
+  "Kategorien nach Sprache ordnen": "ترتيب الفئات حسب اللغة",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "يجمع الفئات ذات رمز الدولة (DE، TR …) تحت الأعلام",
   "Vorheriger Titel": "العنوان السابق",
   "Nächster Titel": "العنوان التالي",
   "Nicht in deiner Playlist": "غير موجود في قائمة التشغيل",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["ar"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC و KEY مُدخلان هناك مسبقًا.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "امسح رمز QR – MAC و KEY مُدخلان مسبقًا.",
   "Wähle, welche Playlist Telvo öffnen soll.": "اختر قائمة التشغيل التي يفتحها Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "تظهر قائمة التشغيل أيضًا على الموقع – يمكنك تعديلها هناك في أي وقت."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "تظهر قائمة التشغيل أيضًا على الموقع – يمكنك تعديلها هناك في أي وقت.",
+  "Mit dem Handy": "بالهاتف",
+  "Direkt hier anmelden": "سجّل الدخول هنا مباشرة",
+  "oder": "أو",
+  "Anmelden & loslegen": "سجّل الدخول وابدأ",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "امسح الرمز وأضف قائمتك على الموقع – ستظهر هنا تلقائيًا.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "تفضّل إضافتها على الموقع؟ ستظهر القائمة هنا تلقائيًا.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "أدخل بيانات الدخول في «سجّل الدخول هنا مباشرة».",
+  "Deutschland": "ألمانيا",
+  "Beliebt in Deutschland": "الأكثر شعبية في ألمانيا",
+  "Daten: TMDB": "البيانات: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "العناوين الشائعة على Prime Video وDisney+ وخدمات أخرى: بيانات من TMDB ‏(themoviedb.org). يستخدم هذا المنتج واجهة TMDB البرمجية لكنه غير معتمد أو مصدَّق من TMDB.",
+  "Mehr": "المزيد",
+  "Weniger": "أقل",
+  "läuft gerade": "يُعرض الآن"
 };

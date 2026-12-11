@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Bosnisch / Kroatisch / Serbisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["hr"] = {
+  "Alle {0}": "Sve ({0})",
+  "Filme anzeigen": "Prikaži filmove",
+  "Serien anzeigen": "Prikaži serije",
+  "Alle {0} Sender anzeigen": "Prikaži sve kanale ({0})",
+  "Kategorien nach Sprache ordnen": "Razvrstaj kategorije po jeziku",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupira kategorije s oznakom zemlje (DE, TR …) pod zastave",
   "Vorheriger Titel": "Prethodni naslov",
   "Nächster Titel": "Sljedeći naslov",
   "Nicht in deiner Playlist": "Nije u tvojoj playlisti",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["hr"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC i KEY su tamo već upisani.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Skeniraj QR kod – MAC i KEY su već upisani.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Odaberi koju playlistu Telvo treba otvoriti.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlista se prikazuje i na web-stranici – tamo je možeš urediti bilo kada."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlista se prikazuje i na web-stranici – tamo je možeš urediti bilo kada.",
+  "Mit dem Handy": "Mobitelom",
+  "Direkt hier anmelden": "Prijavi se izravno ovdje",
+  "oder": "ili",
+  "Anmelden & loslegen": "Prijavi se i kreni",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Skeniraj i dodaj playlistu na web-stranici – pojavit će se ovdje automatski.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Radije je dodaješ na web-stranici? Playlista će se tada ovdje pojaviti automatski.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Upiši podatke za prijavu pod „Prijavi se izravno ovdje”.",
+  "Deutschland": "Njemačka",
+  "Beliebt in Deutschland": "Popularno u Njemačkoj",
+  "Daten: TMDB": "Podaci: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Popularni naslovi na Prime Videu, Disney+ i drugim servisima: podaci s TMDB-a (themoviedb.org). Ovaj proizvod koristi TMDB API, ali ga TMDB ne podržava niti certificira.",
+  "Mehr": "Više",
+  "Weniger": "Manje",
+  "läuft gerade": "upravo"
 };

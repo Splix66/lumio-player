@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.14',
+    version: '1.15.15',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -565,21 +565,11 @@
       root.setAttribute('data-theme', light ? 'light' : 'dark');
       root.setAttribute('data-poster', Settings.get('posterSize') || 'm');
       if (Platform.tv) root.classList.add('tv');
-      var season = Season.current(), se = season ? SEASONS[season] : null;
-      var vars = ['--accent', '--accent-2', '--accent-ink', '--season-dot'];
-      if (se) {
-        root.setAttribute('data-season', season);
-        root.style.setProperty('--season-dot', se.dot);
-        root.style.setProperty('--accent', se.a);
-        root.style.setProperty('--accent-2', se.b);
-        root.style.setProperty('--accent-ink', se.ink);
-      } else {
-        root.removeAttribute('data-season');
-        vars.forEach(function (k) { root.style.removeProperty(k); });
-      }
+      // Saison-Designs (Weihnachten, Silvester) gibt es nicht mehr (Erays Wunsch 11.12.2026): immer das Telvo-Violett
+      root.removeAttribute('data-season');
+      ['--accent', '--accent-2', '--accent-ink', '--season-dot'].forEach(function (k) { root.style.removeProperty(k); });
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', '#15141f');
-      Fx.set(se ? se.fx : null);
     },
     watch: function () {
       var self = this;
@@ -587,76 +577,7 @@
     }
   };
 
-  /* ---------------- Saison-Designs (Weihnachten, Silvester) ---------------- */
-  var SEASONS = {
-    christmas: { name: T('Weihnachten'), greet: 'Frohe Weihnachten', a: '#e63946', b: '#ff8a5c', ink: '#2a0507', dot: '#ffd166', fx: null },
-    newyear: { name: T('Silvester'), greet: 'Guten Rutsch', a: '#ffc53d', b: '#ffe9a8', ink: '#261c02', dot: '#ffe27a', fx: 'sparks' }
-  };
-  var Season = {
-    current: function () {
-      var s = Settings.get('season') || 'auto';
-      if (s === 'off') return null;
-      if (s !== 'auto') return SEASONS[s] ? s : null;
-      var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-      if (m === 12 && day <= 26) return 'christmas';
-      if ((m === 12 && day >= 27) || (m === 1 && day <= 1)) return 'newyear';
-      return null;
-    }
-  };
-
-  /* Funkelnde Lichter an Silvester, ganz leicht im Hintergrund (Schnee an Weihnachten entfernt – Erays Wunsch 07.12.2026) */
-  var Fx = {
-    canvas: null, ctx: null, parts: [], kind: null, raf: 0, last: 0,
-    set: function (kind) {
-      var self = this;
-      if (Settings.get('fx') === false) kind = null;
-      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) kind = null; } catch (e) {}
-      if (!window.requestAnimationFrame) kind = null;
-      if (kind === self.kind) return;
-      self.kind = kind;
-      self.parts = [];
-      if (self.raf) cancelAnimationFrame(self.raf);
-      self.raf = 0;
-      if (!kind) { if (self.canvas) self.canvas.style.display = 'none'; return; }
-      if (!self.canvas) {
-        self.canvas = h('canvas', { class: 'fx', 'aria-hidden': 'true' });
-        document.body.appendChild(self.canvas);
-        self.ctx = self.canvas.getContext('2d');
-        window.addEventListener('resize', function () { self.size(); });
-      }
-      self.canvas.style.display = '';
-      self.size();
-      var n = Platform.tv ? 34 : 48;
-      for (var i = 0; i < n; i++) self.parts.push(self.spawn(true));
-      var loop = function (t) { self.frame(t); if (self.kind) self.raf = requestAnimationFrame(loop); };
-      self.raf = requestAnimationFrame(loop);
-    },
-    size: function () { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
-    spawn: function (anywhere) {
-      var W = window.innerWidth, H = window.innerHeight;
-      return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 8, r: 0.8 + Math.random() * 1.7, vy: -(0.2 + Math.random() * 0.5), vx: Math.random() * 0.4 - 0.2, ph: Math.random() * 6.28, warm: Math.random() > 0.5 };
-    },
-    frame: function (t) {
-      if (Platform.tv && t - this.last < 33) return;
-      var dt = this.last ? Math.min(3, (t - this.last) / 16.7) : 1;
-      this.last = t;
-      var c = this.ctx, W = this.canvas.width, H = this.canvas.height;
-      c.clearRect(0, 0, W, H);
-      var top = Screens.top();
-      if (top && top.name === 'player') return;
-      var light = document.documentElement.getAttribute('data-theme') === 'light';
-      for (var i = 0; i < this.parts.length; i++) {
-        var p = this.parts[i];
-        p.ph += 0.02 * dt;
-        p.x += (p.vx + Math.sin(p.ph) * 0.3) * dt;
-        p.y += p.vy * dt;
-        if (p.y > H + 10 || p.y < -12 || p.x < -10 || p.x > W + 10) { this.parts[i] = this.spawn(false); continue; }
-        var a = 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 3));
-        c.fillStyle = p.warm ? 'rgba(255,205,90,' + a + ')' : (light ? 'rgba(200,150,40,' + a + ')' : 'rgba(255,240,205,' + a + ')');
-        c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill();
-      }
-    }
-  };
+  /* Saison-Designs (Weihnachten, Silvester mit Funkeln) wurden entfernt – Erays Wunsch 11.12.2026: keine Feiertags-Effekte. */
 
   /* ---------------- Netzwerk ---------------- */
   function fetchWithTimeout(url, ms) {
@@ -1613,6 +1534,15 @@
       Store.set('profiles', list);
     },
     add: function (p) { var l = this.list(); p.id = p.id || newId(); l.push(p); this.save(l); return p; },
+    /* Vorschlag für den Namen einer neuen Playlist (Erays Wunsch 10.12.2026: nicht jedes Mal selbst einen Namen tippen müssen).
+       „Meine Playlist“, bei Gleichstand „Meine Playlist 2“, „… 3“ usw. Das Feld ist damit vorausgefüllt und bleibt änderbar. */
+    suggestName: function (taken) {
+      var base = T('Meine Playlist'), used = {};
+      (taken || this.list().map(function (p) { return p && p.name; })).forEach(function (n) { if (n) used[String(n).trim().toLowerCase()] = 1; });
+      if (!used[base.toLowerCase()]) return base;
+      for (var i = 2; i < 100; i++) if (!used[(base + ' ' + i).toLowerCase()]) return base + ' ' + i;
+      return base;
+    },
     /* Reparatur für Geräte mit doppelten Kennungen (Fehler bis 1.13.0): jede weitere Playlist mit derselben Kennung
        bekommt eine eigene. Ihre bisher gemeinsam genutzten Daten (Favoriten, Verlauf) bleiben bei der ersten. */
     fixIds: function () {
@@ -1877,14 +1807,16 @@
   }
   function qrBox(text, cls) {
     var box = h('button', { class: 'qr f' + (cls ? ' ' + cls : ''), title: T('Webseite öffnen'), 'aria-label': T('Webseite öffnen'), onclick: function () { openExternal(text); } });
+    // Ohne QR-Code (Bibliothek nicht ladbar, z. B. offline) auch den Rahmen der Willkommensseite ausblenden – sonst bleibt ein leerer Punkt
+    function hide() { box.style.display = 'none'; var fr = box.parentNode; if (fr && fr.classList && fr.classList.contains('wl-qr-frame')) fr.style.display = 'none'; }
     loadQrLib().then(function (qrcode) {
-      if (!qrcode) { box.style.display = 'none'; return; }
+      if (!qrcode) { hide(); return; }
       try {
         var qr = qrcode(0, 'M');
         qr.addData(text);
         qr.make();
         box.appendChild(h('img', { src: qr.createDataURL(6, 2), alt: 'QR-Code' }));
-      } catch (e) { box.style.display = 'none'; }
+      } catch (e) { hide(); }
     });
     return box;
   }
@@ -1902,9 +1834,8 @@
     });
     function paint() { var t = Settings.get('theme') || 'dark'; btns.forEach(function (x) { x[1].classList.toggle('is-on', x[0] === t); }); }
     paint();
-    var s = Season.current();
     return h('div', { class: 'panel' }, h('h3', null, icon('sun'), T('Darstellung')), seg,
-      h('p', { class: 'hint', text: s ? T('Gerade läuft das {0}-Design. Danach gilt wieder das Telvo-Violett.', T(SEASONS[s].name)) : T('Automatisch richtet sich nach deinem Gerät. Fernseher bleiben dunkel.') }));
+      h('p', { class: 'hint', text: T('Automatisch richtet sich nach deinem Gerät. Fernseher bleiben dunkel.') }));
   }
 
   /* Hintergrund für Startseite und Playlists: dezenter Lichtschein und ein großes, kaum sichtbares Play-Zeichen.
@@ -2244,9 +2175,6 @@
         paint();
         return row;
       }
-      var seasonInfo = h('p', { class: 'hint' });
-      function paintSeason() { var s = Season.current(); seasonInfo.textContent = T('Gerade aktiv: {0}', s ? T('{0}-Design', T(SEASONS[s].name)) : T('normales Design')); }
-      paintSeason();
       var kv = h('div', { class: 'kv' });
       function row(k, v) { kv.appendChild(h('span', { text: k })); kv.appendChild(h('b', { text: String(v) })); }
       row(T('Version'), CONFIG.version);
@@ -2260,17 +2188,6 @@
         h('div', { class: 'admin-head' },
           h('button', { class: 'btn f ghost', onclick: goBack, 'data-autofocus': true }, icon('back'), T('Zurück')),
           h('h1', { text: T('Admin-Bereich') })),
-        h('div', { class: 'panel' },
-          h('h3', { text: T('Saison-Design') }),
-          h('p', { class: 'hint', text: T('Automatisch: Weihnachten vom 1. bis 26. Dezember, Silvester vom 27. Dezember bis 1. Januar.') }),
-          seg([['auto', T('Automatisch')], ['christmas', T('Weihnachten')], ['newyear', T('Silvester')], ['off', T('Aus')]],
-            function () { return Settings.get('season') || 'auto'; },
-            function (v) { Settings.set('season', v); Theme.apply(); }, paintSeason),
-          seasonInfo,
-          h('h3', { text: T('Funkeln an Silvester') }),
-          seg([[true, T('An')], [false, T('Aus')]],
-            function () { return Settings.get('fx') !== false; },
-            function (v) { Settings.set('fx', v); Theme.apply(); })),
         h('div', { class: 'panel' }, h('h3', { text: T('Geräte-Info') }), kv),
         h('div', { class: 'panel' },
           h('h3', { text: T('Sicherheit') }),
@@ -2863,6 +2780,12 @@
       }
       var list = this.candidates();
       if (!cur || list.indexOf(cur) < 0) { if (list[0]) this.focus(list[0]); return; }
+      // Suche offen: Pfeile bleiben in Suchfeld und Treffern. Vorher zählten die Kacheln der Seite dahinter mit – zwischen
+      // zwei Abschnitten (Überschrift dazwischen) lag oft eine davon näher, die Markierung sprang hinaus und die Suche ging zu
+      // (Erays Box, 10.12.2026: „man konnte die Suchliste nicht runter“)
+      if (QuickSearch.isOpen && QuickSearch.contains(cur)) {
+        list = list.filter(function (el) { return QuickSearch.contains(el); });
+      }
       // Leiste waagrecht oben (Fernseher, PC, Handy hoch)? Am Handy quer steht sie senkrecht am Rand – dann gelten die
       // beiden Regeln unten nicht: Rechts führt aus der Leiste in den Inhalt, Links zurück (1.15.11)
       var barEl = $('.topnav'), barR = barEl && barEl.getBoundingClientRect(), barFlat = !barR || !(barR.height > barR.width);
@@ -3894,7 +3817,7 @@
       [T('Wo finde ich MAC und KEY?'), T('Hier auf dieser Seite. Später auch unter „Profil“ und unten am Bildschirmrand.')],
       [T('Woher bekomme ich eine Playlist?'), T('Du bekommst sie zusammen mit deinem Zugang – als M3U-Link oder Xtream-Daten. Telvo enthält selbst keine Sender.')],
       [T('Die Playlist erscheint nicht?'), T('Die App prüft alle 30 Sekunden. Stimmen MAC und KEY auf der Webseite genau? Ist das Gerät online?')],
-      [T('Kein Handy zur Hand?'), T('„Playlist hinzufügen“ wählen und die Daten direkt hier eingeben.')]
+      [T('Kein Handy zur Hand?'), T('Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.')]
     ];
     var body = h('div', { class: 'wl-faq' });
     qa.forEach(function (x) { body.appendChild(h('div', { class: 'wl-faq-item' }, h('b', { text: x[0] }), h('p', { text: x[1] }))); });
@@ -3916,21 +3839,34 @@
     if (!list.length) {
       // Willkommensseite (noch keine Playlist): eigenes Premium-Design, Klassen „wl-…“ in css/style.css.
       // MAC, KEY und QR-Code kommen wie bisher aus Device / qrBox – nichts Festes eingebaut.
+      /* Neues Aussehen (Erays Entwurf 11.12.2026): Titel links oben, MAC und KEY rechts daneben – nur Schrift, ohne die
+         dunklen Felder. Darunter zwei Wege: links groß der QR-Code (Einrichten per Handy/Webseite), rechts „Direkt hier
+         anmelden“ mit Server, Benutzername, Passwort bzw. M3U-Link. Am Handy kein QR-Code (das eigene Handy kann sich
+         nicht selbst scannen): Anmelden zuerst, darunter der Weg über die Webseite.
+         Kopieren (nicht am Fernseher): Knopf neben MAC/KEY, und ein Tipp auf die Angabe selbst kopiert ebenfalls. */
       function idTile(label, value, copyLabel) {
-        return h('div', { class: 'wl-id' },
+        var btn = copyBtn(value, copyLabel), tile;
+        function copied() {
+          if (!btn) return;
+          tile.classList.add('is-copied'); clear(btn).appendChild(icon('check'));
+          clearTimeout(tile._t);
+          tile._t = setTimeout(function () { tile.classList.remove('is-copied'); clear(btn).appendChild(icon('copy')); }, 1600);
+        }
+        if (btn) btn.addEventListener('click', copied);
+        tile = h('div', { class: 'wl-id' + (btn ? ' can-copy' : ''), onclick: btn ? function () { copyText(value); copied(); } : null },
           h('span', { class: 'wl-id-label', text: label }),
-          h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), copyBtn(value, copyLabel)));
+          h('span', { class: 'wl-id-row' }, h('b', { class: 'wl-id-value', text: value }), btn));
+        return tile;
       }
-      function step(n, title, sub) {
-        return h('li', { class: 'wl-step' }, h('span', { class: 'wl-step-n', text: String(n) }),
-          h('span', { class: 'wl-step-t' }, h('b', { text: title }), h('small', { text: sub })));
+      function field(label, ico, input, extra) {
+        return h('label', { class: 'wl-field' }, h('span', { class: 'wl-lbl', text: label }),
+          h('span', { class: 'wl-in' }, icon(ico), input, extra || null));
       }
+      function inp(type, ph) { return h('input', { class: 'f', type: type, placeholder: ph || '', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }); }
       var status = WelcomeStatus.el();
-      // Handy/Tablet: nicht vorwählen – sonst springt die Seite beim Öffnen nach unten zum Knopf
-      var touchOnly = !Platform.tv && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       // „Aktualisieren“: sofort beim Online-Dienst nachsehen, ob eine Playlist von der Webseite da ist
       // (sonst prüft die App alle 30 Sekunden von selbst). Kommt eine an, öffnet Cloud.apply sie direkt.
-      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-btn wl-ghost f', onclick: function () {
+      var refreshBtn = CONFIG.cloudUrl ? h('button', { class: 'wl-small f', onclick: function () {
         if (refreshBtn.classList.contains('is-busy')) return;
         var label = refreshBtn.querySelector('span');
         refreshBtn.classList.add('is-busy'); label.textContent = T('Wird geprüft …');
@@ -3947,39 +3883,98 @@
           else if (!r.added || !r.added.length) toast(T('Noch keine Playlist gefunden.'), 3000);
         });
       } }, icon('refresh'), h('span', { text: T('Aktualisieren') })) : null;
-      // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“ – dort öffnet ein Tipp die Seite,
-      // und die alte Adresse (…/lumio-player) muss niemand lesen.
+      // Fernseher: Adresse zum Abtippen am PC. Handy/Tablet/PC: Knopf „Webseite öffnen“.
       var host = CONFIG.portalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      var welcome = h('div', { class: 'profiles is-empty wl' },
+
+      // ---- Direkt anmelden (gleiche Prüfung wie „Playlist hinzufügen“) ----
+      var mode = 'xtream';
+      var iServer = inp('url', 'http://server.beispiel.de:8080'), iUser = inp('text', T('Benutzername')), iPass = inp('password', '••••••••');
+      var iUrl = inp('url', 'http://…/playlist.m3u');
+      var eye = h('button', { class: 'wl-eye f', type: 'button', title: T('Passwort anzeigen'), 'aria-label': T('Passwort anzeigen'), onclick: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var show = iPass.type === 'password';
+        iPass.type = show ? 'text' : 'password';
+        clear(eye).appendChild(icon(show ? 'eyeOff' : 'eye'));
+        var l = show ? T('Passwort verbergen') : T('Passwort anzeigen');
+        eye.title = l; eye.setAttribute('aria-label', l);
+      } }, icon('eye'));
+      var err = h('div', { class: 'wl-err', role: 'alert' });
+      var goBtn = h('button', { class: 'wl-go f', onclick: login }, h('span', { text: T('Anmelden & loslegen') }), icon('arrowR'));
+      var xBox = h('div', { class: 'wl-xt' },
+        field(T('Server-Adresse'), 'device', iServer),
+        h('div', { class: 'wl-two' }, field(T('Benutzername'), 'profile', iUser), field(T('Passwort'), 'lock', iPass, eye)));
+      var mBox = h('div', { class: 'wl-m3u', style: 'display:none' }, field(T('M3U-Link'), 'playlist', iUrl));
+      var tX = h('button', { class: 'f is-on', type: 'button', onclick: function () { setMode('xtream'); } }, T('Xtream Codes'));
+      var tM = h('button', { class: 'f', type: 'button', onclick: function () { setMode('m3u'); } }, T('M3U-Link'));
+      function setMode(m) {
+        mode = m;
+        tX.classList.toggle('is-on', m === 'xtream'); tM.classList.toggle('is-on', m === 'm3u');
+        xBox.style.display = m === 'xtream' ? '' : 'none'; mBox.style.display = m === 'm3u' ? '' : 'none';
+        err.textContent = '';
+      }
+      [iPass, iUrl].forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.keyCode === 13 && !goBtn.disabled) login(); }); });
+      function login() {
+        err.textContent = '';
+        var p;
+        if (mode === 'xtream') {
+          var link = parseXtreamLink(iServer.value);
+          p = link ? { type: 'xtream', server: link.server, username: link.username, password: link.password }
+            : { type: 'xtream', server: normalizeServer(iServer.value), username: iUser.value.trim(), password: iPass.value };
+          if (!p.server || !p.username || !p.password) { err.textContent = T('Bitte Server, Benutzername und Passwort ausfüllen.'); return; }
+        } else {
+          var u = iUrl.value.trim();
+          if (!/^https?:\/\//i.test(u)) { err.textContent = T('Bitte einen gültigen Link (http:// oder https://) eingeben.'); return; }
+          var xl = parseXtreamLink(u);
+          if (xl) { p = { type: 'xtream', server: xl.server, username: xl.username, password: xl.password }; toast(T('Als Xtream-Zugang erkannt – mit Kategorien, Serien und EPG')); }
+          else p = { type: 'm3u', url: u };
+        }
+        // Name vorschlagen wie im Formular „Playlist hinzufügen“ (Profiles.suggestName, sobald vorhanden)
+        p.name = typeof Profiles.suggestName === 'function' ? Profiles.suggestName() : (p.type === 'xtream' ? p.username : T('Meine Playlist'));
+        p.cloud = true;
+        goBtn.disabled = true; goBtn.firstChild.textContent = T('Verbinde …');
+        makeProvider(p).login().then(function () {
+          var saved = Profiles.add(p);
+          Cloud.upload();
+          activateProfile(saved, true);
+        }, function (e) {
+          err.textContent = e.message || T('Verbindung fehlgeschlagen.');
+          goBtn.disabled = false; goBtn.firstChild.textContent = T('Anmelden & loslegen');
+        });
+      }
+
+      var welcome = h('div', { class: 'profiles is-empty wl wl-v2' },
         h('div', { class: 'wl-top' },
           h('div', { class: 'brand' }, brandMark(), wordmark()),
-          status,   // mittig zwischen Logo und Knöpfen
+          status,
           h('div', { class: 'wl-tools' },
             h('button', { class: 'wl-help f', title: T('Hilfe'), 'aria-label': T('Hilfe'), onclick: showWelcomeHelp }, icon('help')),
             langButton())),
         h('div', { class: 'wl-main' },
           h('div', { class: 'wl-head' },
-            h('h1', { class: 'wl-title', text: T('Willkommen bei Telvo.') }),
-            h('p', { class: 'wl-sub', text: T('Dein Entertainment. Alles an einem Ort.') })),
+            h('div', { class: 'wl-head-txt' },
+              h('h1', { class: 'wl-title', text: T('Willkommen bei Telvo.') }),
+              h('p', { class: 'wl-sub', text: T('Dein Entertainment. Alles an einem Ort.') })),
+            h('div', { class: 'wl-ids' }, idTile(T('MAC-Adresse'), Device.mac(), 'MAC'), idTile('KEY', Device.key(), 'KEY'))),
           h('div', { class: 'wl-card' },
-            h('ol', { class: 'wl-steps', 'aria-label': T('Einrichtung') },
-              step(1, T('QR-Code scannen'), T('Mit dem Handy – MAC und KEY sind schon eingetragen.')),
-              step(2, T('Playlist eintragen'), T('M3U-Link oder Xtream-Zugang')),
-              step(3, T('Loslegen'), T('Erscheint hier automatisch'))),
-            // QR-Code in der Mitte – das Wichtigste auf dieser Seite
-            h('div', { class: 'wl-qr' },
+            h('section', { class: 'wl-qrside' },
+              h('div', { class: 'wl-kicker', text: T('Mit dem Handy') }),
               h('div', { class: 'wl-qr-frame' }, qrBox(Device.portalLink(), 'wl-qrcode')),
-              h('p', { class: 'wl-qr-title', text: T('Mit dem Handy einrichten') }),
+              h('p', { class: 'wl-hint wl-hint-qr', text: T('Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.') }),
+              h('p', { class: 'wl-hint wl-hint-web', text: T('Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.') }),
               h('button', { class: 'wl-link f', title: T('Webseite öffnen'), onclick: function () { openExternal(Device.portalLink()); } }, icon('globe'), h('span', { text: Platform.tv ? host : T('Webseite öffnen') }))),
-            // rechts: MAC, KEY und die Knöpfe untereinander
-            h('div', { class: 'wl-side' },
-              idTile(T('MAC-Adresse'), Device.mac(), 'MAC'),
-              idTile('KEY', Device.key(), 'KEY'),
-              h('div', { class: 'wl-actions' },
-                h('button', { class: 'wl-btn wl-primary f', onclick: showAddProfile, 'data-autofocus': touchOnly ? null : true }, icon('plus'), h('span', { text: T('Playlist hinzufügen') })),
-                h('button', { class: 'wl-btn wl-ghost f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo') })),
+            h('div', { class: 'wl-or', 'aria-hidden': 'true' }, h('span', { text: T('oder') })),
+            h('section', { class: 'wl-login' },
+              h('div', { class: 'wl-kicker', text: T('Direkt hier anmelden') }),
+              h('div', { class: 'wl-seg' }, tX, tM),
+              xBox, mBox, err, goBtn,
+              h('div', { class: 'wl-row' },
+                h('button', { class: 'wl-small f', onclick: startDemo, title: T('Mit freien Test-Videos – ohne Zugang.') }, icon('play'), h('span', { text: T('Demo ansehen') })),
                 refreshBtn))),
           h('p', { class: 'wl-legal', text: T('Diese App enthält keine Sender oder Inhalte. Du brauchst eine eigene Playlist (M3U-Link oder Xtream-Zugang).') })));
+      // Fernseher/PC: Markierung auf „Xtream Codes“ (nicht ins Feld – sonst öffnet am Fernseher sofort die Tastatur).
+      // Handy/Tablet: nichts vorwählen, sonst springt die Seite.
+      var touchOnly = !Platform.tv && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      if (!touchOnly) tX.setAttribute('data-autofocus', 'true');
       WelcomeStatus.start(welcome);
       Screens.reset('profiles', welcome);
       return;
@@ -4055,6 +4050,9 @@
     var mode = 'xtream';
     var err = h('div', { class: 'error' });
     var fName = inputField(T('Name (frei wählbar)'), T('z. B. Wohnzimmer'), 'text');
+    // Name ist schon ausgefüllt – man kann gleich weitermachen. Beim Antippen wird er ganz markiert, Tippen ersetzt ihn.
+    fName.input.value = Profiles.suggestName();
+    fName.input.addEventListener('focus', function () { var i = fName.input; setTimeout(function () { try { i.select(); } catch (e) {} }, 0); });
     var fServer = inputField(T('Server-Adresse'), 'http://beispiel.de:8080', 'url');
     var fUser = inputField(T('Benutzername'), '', 'text');
     var fPass = inputField(T('Passwort'), '', 'password');
@@ -4114,7 +4112,7 @@
         if (xl) { p = { type: 'xtream', server: xl.server, username: xl.username, password: xl.password }; toast(T('Als Xtream-Zugang erkannt – mit Kategorien, Serien und EPG')); }
         else { p = { type: 'm3u', url: u }; if (eu) p.epgUrl = eu; }
       }
-      p.name = name || (p.type === 'xtream' ? p.username : T('Meine Playlist'));
+      p.name = name || Profiles.suggestName();
       p.cloud = true;
       if (Profiles.full()) { err.textContent = T('Maximal {0} Playlists pro Gerät.', MAX_PLAYLISTS); return; }
       saveBtn.disabled = true; saveBtn.textContent = T('Verbinde …');
@@ -4201,7 +4199,9 @@
       var tabs = h('nav', { class: 'nb-tabs', 'aria-label': T('Hauptmenü') });
       [['home', T('Start'), 'home'], ['live', T('Live TV'), 'live'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series'], ['favs', T('Favoriten'), 'heart']].forEach(function (it) {
         var b = h('button', { class: 'ntab f k-' + it[0] + (it[0] === 'home' ? ' tab-home' : ''), 'data-tab': it[0], title: it[1], 'aria-label': it[1], onclick: function () { self.show(it[0], true); } },
-          icon(it[2]), h('span', { class: 'ntab-label', 'data-t': it[1], text: it[1] }));
+          // Start und Favoriten nur als Zeichen (Erays Wunsch 11.12.2026): Haus bzw. Herz, gefüllt wenn gewählt/markiert
+          icon(it[2]), it[0] === 'home' ? icon('homeFill') : it[0] === 'favs' ? icon('heartFill') : null,
+          h('span', { class: 'ntab-label', 'data-t': it[1], text: it[1] }));
         self.buttons[it[0]] = b;
         tabs.appendChild(b);
       });
@@ -4700,10 +4700,39 @@
       return h('section', { class: 'hm-row hm-skrow' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true' }, h('i', { class: 'sk hm-sktitle' }), Skeleton.many('hm-track', 7));
     }
     var heroSlot = h('div', { class: 'hm-heroslot' }, h('i', { class: 'sk hm-skhero' }));
+    /* Seit 1.15.15 (Erays Entwurf C, 11.12.2026): oben links der Vorschlag als Karte, rechts daneben „Zuletzt gesehen“ –
+       die letzten Sender mit der Sendung, die gerade läuft. Ein Klick schaltet direkt um. Ohne Verlauf: Vorschlag allein. */
+    var livePanel = h('aside', { class: 'hm-livep' });
     var rows = h('div', { class: 'hm-rows' }, skRow());
     var t10Slot = h('div', { class: 'hm-rows hm-t10rows' }, skRow('is-t10'));
     var emptySlot = h('div', { class: 'hm-empty' });
-    var el = h('div', { class: 'launcher hm hm2 is-loading' }, heroSlot, rows, t10Slot, emptySlot);
+    var el = h('div', { class: 'launcher hm hm2 hm3 is-loading' }, h('div', { class: 'hm3-top' }, heroSlot, livePanel), rows, t10Slot, emptySlot);
+    var liveNow = null;
+    function paintLive() {
+      var rec = Recent.list().slice(0, 5);
+      var sig = rec.map(function (c) { return c.id; }).join(',');
+      el.classList.toggle('no-live', !rec.length);
+      if (livePanel._sig === sig) { $all('.chan[data-cid]', livePanel).forEach(paintNow); return; }
+      livePanel._sig = sig;
+      var inside = livePanel.contains(document.activeElement), fid = inside && document.activeElement.getAttribute('data-cid');
+      if (liveNow) liveNow.dispose();
+      liveNow = NowLoader(livePanel);
+      clear(livePanel);
+      if (!rec.length) return;
+      livePanel.appendChild(h('div', { class: 'hm-livep-head' }, h('h2', { text: T('Zuletzt gesehen') }), h('small', { text: T('läuft gerade') })));
+      var list = h('div', { class: 'hm-livep-list' });
+      rec.forEach(function (ch, i) {
+        var r = channelRow(ch, function () { playChannel(ch, rec); });
+        r.setAttribute('data-key', 'lv:' + ch.id);
+        list.appendChild(r);
+        liveNow.watch(r, i);
+      });
+      livePanel.appendChild(list);
+      if (inside) { var t = (fid && $('[data-cid="' + String(fid).replace(/"/g, '') + '"]', livePanel)) || $('.f', livePanel); if (t) Nav.focus(t); }
+    }
+    paintLive();
+    onLocalChange(el, paintLive);
+    disposers.push(function () { if (liveNow) liveNow.dispose(); });
     var heroN = null, rowsN = null, t10N = null;      // null = noch nicht bekannt
     // gaveUp: Die Playlist ließ sich nicht laden (kein Internet, Anbieter antwortet nicht) – dann nicht ewig Platzhalter zeigen
     var gaveUp = false, lastEmpty = null, HOME_WAIT_MS = 12000;
@@ -4857,9 +4886,13 @@
         svcs.forEach(function (s) {
           top10Rows(s).forEach(function (r) {
             if (!r.hits.length) return;      // Reihe ohne Treffer entfällt
-            var info = [s.name, T('Deutschland · {0}', t10Week(s)), T('{0} von {1} in deiner Playlist', r.hits.length, r.total)].join(' · ');
+            // Netflix: offizielle Wochenliste. Prime Video, Disney+ usw.: beliebteste Titel laut TMDB (period „popular“) –
+            // das steht im Hinweis dabei, damit niemand es für eine offizielle Rangliste des Dienstes hält.
+            var wk = t10Week(s);
+            var info = (s.period === 'popular' ? [T('Beliebt in Deutschland'), T('Daten: TMDB')] : [wk ? T('Deutschland · {0}', wk) : T('Deutschland')])
+              .concat([T('{0} von {1} in deiner Playlist', r.hits.length, r.total)]).join(' · ');
             out.push(h('section', { class: 'hm-row hm-t10row k-' + r.kind, 'data-svc': s.id },
-              h('div', { class: 'hm-rhead' }, h('h2', { class: 'hm-rtitle' }, h('span', { text: r.kind === 'movie' ? T('Top 10 Filme') : T('Top 10 Serien') })), h('small', { class: 'hm-t10info', text: info })),
+              h('div', { class: 'hm-rhead' }, h('h2', { class: 'hm-rtitle' }, h('span', { class: 'hm-rsvc', text: s.name }), h('span', { class: 'hm-rname', text: r.kind === 'movie' ? T('Top 10 Filme') : T('Top 10 Serien') })), h('small', { class: 'hm-t10info', text: info })),
               h('div', { class: 'hm-track' }, r.hits.map(function (x) { return top10Tile(s, x); }))));
           });
         });
@@ -5149,6 +5182,8 @@
   }
   /* Teilt die Kategorien in Sprachen auf – oder null, wenn sich das nicht lohnt */
   function groupCats(list) {
+    // Seit 1.15.15 aus: Kategorien stehen wie beim Anbieter (Erays Wunsch 11.12.2026). Einschalten unter Einstellungen → Inhalte & Listen.
+    if (Settings.get('catGroups') !== true) return null;
     var groups = [], byKey = {}, tagged = 0;
     (list || []).forEach(function (c) {
       var r = langOf(c.name), key = r ? r.g : '_';
@@ -5475,6 +5510,18 @@
       var onv = function () { if (document.hidden) return; document.removeEventListener('visibilitychange', onv); setTimeout(go, 50); };
       document.addEventListener('visibilitychange', onv);
     };
+    /* Zeile eines Senders in der gerade gezeigten Liste – auch wenn sie noch nicht gezeichnet ist (die Liste zeichnet
+       60 Zeilen auf einmal). Box-Test 19.11.2026: Nach dem Umschalten im TV-Player ans Ende der Kategorie (1197 → 1270)
+       blieb der Fokus auf dem ersten Sender stehen, weil die Zeile von 1270 noch gar nicht da war. */
+    if (kind === 'live') el._focusChan = function (id) {
+      if (!shown || !shown.list || !chunker || id == null) return null;
+      var l = shown.list, at = -1;
+      for (var k = 0; k < l.length; k++) if (String(l[k].id) === String(id)) { at = k; break; }
+      if (at < 0) return null;
+      chunker.upTo(at);
+      var box = $('.chan-list', items);
+      return box ? box.querySelector('[data-idx="' + at + '"]') : null;
+    };
     // Zahlen hinter Sprachen und Kategorien: bei einer Sprache alle Einträge dieser Sprache, sonst je Kategorie
     onLocalChange(el, function () { paintCounts(); });
     function paintCounts() {
@@ -5722,6 +5769,7 @@
         $all('.chan[data-cid]').forEach(function (r) { if (r.getAttribute('data-cid') === String(item.id)) paintNow(r); });
       }
       if (next.length) {
+        epg.appendChild(h('h4', { class: 'lp-next-h', text: T('Als Nächstes') }));
         var ul = h('ul', { class: 'lp-next' });
         next.forEach(function (e) {
           var on = Reminders.has(item, e);
@@ -5956,28 +6004,40 @@
       favTab = 'live';
       for (var i = 0; i < kinds.length; i++) if (Favs.list(kinds[i][0]).length) { favTab = kinds[i][0]; break; }
     }
+    // Filme/Serien: auch „Später ansehen“ gehört hierher (Erays Wunsch 11.12.2026) – viele merken sich wenig als Favorit
+    function favCount(k) { return Favs.list(k).length + (k === 'live' ? 0 : Later.list(k).length); }
     var seg = h('div', { class: 'seg' });
     var body = h('div', { class: 'fav-body' });
     var btns = kinds.map(function (k) {
       var b = h('button', { class: 'btn f k-' + k[0], onclick: function () { favTab = k[0]; paint(); render(); } },
-        icon(k[0]), h('span', { text: k[1] }), h('span', { class: 'count-pill', text: String(Favs.list(k[0]).length) }));
+        icon(k[0]), h('span', { text: k[1] }), h('span', { class: 'count-pill', text: String(favCount(k[0])) }));
       seg.appendChild(b);
       return [k[0], b];
     });
     function paint() { btns.forEach(function (x) { x[1].classList.toggle('is-on', x[0] === favTab); }); }
     function render() {
       clear(body);
-      var list = Favs.list(favTab);
-      if (!list.length) {
+      var list = Favs.list(favTab), later = favTab === 'live' ? [] : Later.list(favTab);
+      if (!list.length && !later.length) {
         body.appendChild(h('div', { class: 'state' }, icon('heart'), h('h3', { text: T('Noch nichts gemerkt') }),
           h('p', { text: T('Wähle bei einem Sender, Film oder einer Serie „Merken“ – dann findest du es hier wieder.') })));
         return;
       }
-      var box = h('div', { class: favTab === 'live' ? 'tile-grid' : 'poster-grid' });
-      list.forEach(function (it, i) {
-        box.appendChild(favTab === 'live' ? chanTile(it, function () { playItem(it, { list: list, index: i }); }) : posterCard(it, function () { openItem(it); }));
-      });
-      body.appendChild(box);
+      var two = later.length > 0;
+      if (list.length) {
+        if (two) body.appendChild(h('h2', { class: 'fav-sec' }, icon('heart'), h('span', { text: T('Favoriten') }), h('small', { text: String(list.length) })));
+        var box = h('div', { class: favTab === 'live' ? 'tile-grid' : 'poster-grid' });
+        list.forEach(function (it, i) {
+          box.appendChild(favTab === 'live' ? chanTile(it, function () { playItem(it, { list: list, index: i }); }) : posterCard(it, function () { openItem(it); }));
+        });
+        body.appendChild(box);
+      }
+      if (two) {
+        body.appendChild(h('h2', { class: 'fav-sec fav-sec-later' }, icon('bookmark'), h('span', { text: T('Später ansehen') }), h('small', { text: String(later.length) })));
+        var lb = h('div', { class: 'poster-grid' });
+        later.forEach(function (it) { lb.appendChild(posterCard(it, function () { openItem(it); })); });
+        body.appendChild(lb);
+      }
     }
     paint(); render();
     return h('div', { class: 'page favs' }, h('div', { class: 'page-head' }, h('h1', { text: T('Favoriten') }), seg), body);
@@ -5992,7 +6052,8 @@
       self.input = h('input', { class: 'f', type: 'search', placeholder: T('Sender, Filme oder Serien suchen …'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': T('Suche') });
       self.input.addEventListener('input', function () { clearTimeout(self.timer); self.timer = setTimeout(function () { self.run(); }, 350); });
       self.input.addEventListener('keydown', function (e) {
-        if (e.keyCode === 13) { var f = self.pop.querySelector('.f'); if (f) { e.preventDefault(); e.stopPropagation(); Nav.focus(f); } }
+        // OK oder Runter: zum ersten Treffer (nicht zum geometrisch nächsten – der lag oft mitten in der Reihe)
+        if (e.keyCode === 13 || e.keyCode === 40) { var f = self.pop.querySelector('.f'); if (f) { e.preventDefault(); e.stopPropagation(); Nav.focus(f); } }
       });
       // Rechts im Feld: wo gesucht wird (Alle, Live TV, Filme, Serien)
       self.scopeEl = h('span', { class: 'qs-scope', role: 'radiogroup', 'aria-label': T('Suchen in') });
@@ -6038,6 +6099,8 @@
         st.right = ps.right = rr + 'px'; st.width = ps.width = sw + 'px';
         st.top = top2 + 'px'; ps.top = (top2 + hh + 8) + 'px';
         if (W <= 960) { st.left = ps.left = '12px'; st.right = ps.right = '12px'; st.width = ps.width = 'auto'; }
+        // Großer Bildschirm (Fernseher, PC): Suchfeld und Treffer mittig und breit – Platz für eine Reihe Poster
+        else if (W >= 1100) { var cw = Math.min(52 * rem, W - 24); st.right = ps.right = 'auto'; st.left = ps.left = ((W - cw) / 2) + 'px'; st.width = ps.width = cw + 'px'; }
       }
     },
     open: function (anchor) {
@@ -6063,10 +6126,13 @@
       if (!keepFocus) Nav.focus(this.btn);
     },
     toggle: function (anchor) { if (this.isOpen) this.close(); else this.open(anchor); },
+    // Gehört das Element zur offenen Suche (Feld, Bereichswahl, Treffer, Lupe)?
+    contains: function (el) { return !!el && ((this.el && this.el.contains(el)) || (this.pop && this.pop.contains(el)) || (this.btn && this.btn.contains(el))); },
     paintScope: function () {
       var self = this;
       clear(self.scopeEl);
-      [['all', T('Alle'), 'grid'], ['live', T('Live TV'), 'live'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series']].forEach(function (o) {
+      // Reihenfolge wie die Treffer: Filme, Serien, dann Live TV (Erays Wunsch 11.12.2026)
+      [['all', T('Alle'), 'grid'], ['movie', T('Filme'), 'movie'], ['series', T('Serien'), 'series'], ['live', T('Live TV'), 'live']].forEach(function (o) {
         self.scopeEl.appendChild(h('button', { class: 'qs-sc f k-' + o[0] + (self.scope === o[0] ? ' is-on' : ''), type: 'button', role: 'radio', 'aria-checked': self.scope === o[0] ? 'true' : 'false', title: o[1],
           onclick: function () { self.scope = o[0]; self.paintScope(); self.run(); Nav.focus(self.input); } }, icon(o[2]), h('span', { text: o[1] })));
       });
@@ -6075,7 +6141,8 @@
       var self = this, pop = self.pop, q = norm(self.input.value.trim());
       if (q.length < 2) { clear(pop).appendChild(h('p', { class: 'hint qs-hint', text: T('Gib mindestens zwei Buchstaben ein. Rechts wählst du, wo gesucht wird.') })); return; }
       clear(pop).appendChild(loader());
-      var kinds = ['live', 'movie', 'series'], labels = [T('Sender'), T('Filme'), T('Serien')];
+      // Filme und Serien zuerst, Sender zuletzt (Erays Wunsch 10.12.2026: viele Sender-Treffer drängten Filme und Serien nach unten)
+      var kinds = ['movie', 'series', 'live'], labels = [T('Filme'), T('Serien'), T('Sender')];
       if (self.scope !== 'all') { labels = [labels[kinds.indexOf(self.scope)]]; kinds = [self.scope]; }
       Promise.all(kinds.map(function (k) { return allItems(k).catch(function () { return []; }); })).then(function (lists) {
         if (!self.isOpen || norm(self.input.value.trim()) !== q) return;
@@ -6091,15 +6158,28 @@
           all = all.map(function (x, k) { return [x._n.indexOf(q) === 0 ? 0 : wordRe.test(x._n) ? 1 : 2, k, x]; })
             .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
           total += all.length;
-          var hits = all.slice(0, 12), kind = kinds[i];
-          var sec = h('section', { class: 'qs-sec k-' + kind }, h('h3', null, icon(kind), h('span', { text: labels[i] }), h('small', { text: String(all.length) })));
+          // Kompakt (Erays Wunsch 11.12.2026): bei „Alle“ je Art nur eine Reihe – Filme/Serien 5 Bilder, Sender 3 Zeilen –
+          // und „Alle … anzeigen“; wählt man eine Art, stehen ihre Treffer vollständig (bis 60) im Fenster
+          var kind = kinds[i], wide = self.scope === 'all', max = wide ? (kind === 'live' ? 3 : 5) : 60;
+          var hits = all.slice(0, max);
+          var more = wide && all.length > max ? function () { self.scope = kind; self.paintScope(); self.run(); } : null;
+          var sec = h('section', { class: 'qs-sec k-' + kind }, h('h3', null, h('span', { text: labels[i] }), h('small', { text: String(all.length) })));
+          var box = h('div', { class: kind === 'live' ? 'qs-list' : 'qs-row' + (wide ? '' : ' is-wrap') });
           hits.forEach(function (it, j) {
-            var thumb = kind === 'live' ? logoBox(it) : h('span', { class: 'qs-poster' }, posterArt(it));
-            sec.appendChild(h('button', { class: 'qs-item f', title: it.name, onclick: function () {
-              self.close();
-              if (kind === 'live') playItem(it, { list: hits, index: j }); else openItem(it);
-            } }, thumb, h('span', { class: 'qs-name', text: it.name })));
+            var go = function () { self.close(); if (kind === 'live') playItem(it, { list: hits, index: j }); else openItem(it); };
+            if (kind === 'live') {
+              var now = epgNowOf(it);
+              box.appendChild(h('button', { class: 'qs-item qs-ch f', title: it.name, onclick: go }, logoBox(it),
+                h('span', { class: 'qs-txt' }, h('span', { class: 'qs-name', text: it.name }),
+                  now && now.title ? h('small', { class: 'qs-now' }, h('i', { class: 'qs-dot' }), h('span', { text: now.title })) : null)));
+            } else {
+              box.appendChild(h('button', { class: 'qs-item qs-pc f', title: it.name, onclick: go }, h('span', { class: 'qs-poster' }, posterArt(it)),
+                h('span', { class: 'qs-name', text: it.name }), it.year ? h('small', { class: 'qs-year', text: String(it.year).slice(0, 4) }) : null));
+            }
           });
+          if (more && kind !== 'live') box.appendChild(h('button', { class: 'qs-item qs-more f', onclick: more }, h('b', { text: T('Alle {0}', all.length) }), h('small', { text: kind === 'movie' ? T('Filme anzeigen') : T('Serien anzeigen') })));
+          sec.appendChild(box);
+          if (more && kind === 'live') sec.appendChild(h('button', { class: 'qs-item qs-alink f', onclick: more }, h('span', { text: T('Alle {0} Sender anzeigen', all.length) }), icon('next')));
           pop.appendChild(sec);
         });
         if (!total) pop.appendChild(h('p', { class: 'hint qs-hint', text: T('Nichts gefunden') }));
@@ -6251,7 +6331,9 @@
       }, true);
       setInterval(function () { self.check(); }, 15000);
     },
+    off: true,   // komplett aus (Erays Wunsch 11.12.2026)
     check: function () {
+      if (this.off) return;
       if (this.el) { this.tick(); return; }
       var m = this.mins();
       if (!m || document.hidden || Dialog.open || StillWatching.playing()) return;
@@ -7282,6 +7364,8 @@
           hasText ? h('span', { class: 'lic-go', text: T('Lizenztext') }) : null));
       });
       box.appendChild(h('p', { class: 'hint', text: T('Windows und Mac: Weitere Lizenzen (Chromium) liegen dem Programm bei – Datei LICENSES.chromium.html.') }));
+      // TMDB verlangt diesen Hinweis, wenn ihre Daten genutzt werden (Beliebtheit bei Prime Video, Disney+ usw. auf der Startseite)
+      box.appendChild(h('p', { class: 'hint', text: T('Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.') }));
       // auf den ersten Eintrag – nach dem Öffnen des Fensters (das setzt den Fokus kurz danach selbst)
       var f = $('.f', box);
       if (f) setTimeout(function () {
@@ -7696,6 +7780,8 @@
     // Profil: der frühere Knopf oben rechts ist seit 1.15.10 hier (Mein Zugang, Benutzer, Dieses Gerät)
     var tHelp = tile('help', T('Hilfe'), T('Antworten auf häufige Fragen'), showWelcomeHelp);
     var tPersons = tile('users', T('Benutzer'), function () { var l = Persons.list(); return l.length > 1 ? T('{0} Benutzer', l.length) + ' · ' + Persons.cur().name : T('Nur ein Benutzer'); }, function () { showPersons(paint); });
+    var tCatGrp = switchTile('globe', T('Kategorien nach Sprache ordnen'), T('Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen'),
+      function () { return Settings.get('catGroups') === true; }, function (v) { Settings.set('catGroups', v); });
     var tPrev = switchTile('pip', T('Vorschau bei Live TV'), T('Beim Öffnen läuft der letzte Sender klein rechts'),
       function () { return Settings.get('livePreview') !== false; }, function (v) { Settings.set('livePreview', v); });
     var tHero = switchTile('movie', T('Vorschau auf Film- und Serienseiten'), T('Spielt nach kurzer Zeit stumm einen Ausschnitt im Hintergrund'),
@@ -7710,9 +7796,7 @@
     var tLang = choiceTile('globe', T('Sprache'), function () { return langsSorted().map(function (l) { return [l[0], l[1], null, flagFor(l[0])]; }); },
       function () { return Lang.cur; }, function (v) { if (v !== Lang.cur) Lang.set(v); }, null, null, T('Sprache der App'));
     tLang.classList.add('st-lang');
-    var season = Season.current();
-    var tTheme = choiceTile('sun', T('Farben'), THEMES, function () { return Settings.get('theme') || 'dark'; }, function (v) { Settings.set('theme', v); Theme.apply(); },
-      season ? T('Gerade läuft das {0}-Design. Danach gilt wieder das Telvo-Violett.', T(SEASONS[season].name)) : null);
+    var tTheme = choiceTile('sun', T('Farben'), THEMES, function () { return Settings.get('theme') || 'dark'; }, function (v) { Settings.set('theme', v); Theme.apply(); });
     var tSky = tile('cloudSun', T('Wetter neben der Uhr'), function () { var l = Sky.loc(); return l ? l.name : T('Aus – nur Tageszeit'); }, function () { Sky.pick(paint); });
     var tPoster = choiceTile('grid', T('Größe der Cover bei Filmen und Serien'), POSTERS, function () { return Settings.get('posterSize') || 'm'; }, function (v) { Settings.set('posterSize', v); Theme.apply(); });
     var SAVERS = [[0, T('Aus')], [5, T('{0} Min.', 5)], [10, T('{0} Min.', 10)], [15, T('{0} Min.', 15)], [30, T('{0} Min.', 30)]];
@@ -7780,9 +7864,9 @@
     // Vorschau auf Film- und Serienseiten, Tipps im Bildschirmschoner. „Darstellung“ steckt in „Allgemein“.
     var el = sidePage('settings st-page', T('Einstellungen'), 'settings', [
       { id: 'profile', ic: 'profile', c: 'violet', name: T('Profil'), hint: T('Deine aktive Playlist und wie lange sie noch läuft.'), body: profileBody },
-      { id: 'general', ic: 'home', c: 'violet', name: T('Allgemein'), hint: T('Grundlegende Einstellungen für dein Telvo-Erlebnis.'), body: grid([tLang, tStart, tUpdChk, tPoster, tSaver]) },
+      { id: 'general', ic: 'home', c: 'violet', name: T('Allgemein'), hint: T('Grundlegende Einstellungen für dein Telvo-Erlebnis.'), body: grid([tLang, tStart, tUpdChk, tPoster]) },
       { id: 'play', ic: 'play', c: 'violet', name: T('Wiedergabe'), hint: T('Player, Klang, Untertitel und Vorschau.'), body: grid([tEng, tSound, tSub, tNext, tPrev]) },
-      { id: 'content', ic: 'series', c: 'violet', name: T('Inhalte & Listen'), hint: T('Playlists, Kategorien und Sender.'), body: grid([tAdd, tPl, tAuto, tSort, tHideL, tHideM, tHideS, tHideCh]) },
+      { id: 'content', ic: 'series', c: 'violet', name: T('Inhalte & Listen'), hint: T('Playlists, Kategorien und Sender.'), body: grid([tAdd, tPl, tAuto, tSort, tCatGrp, tHideL, tHideM, tHideS, tHideCh]) },
       { id: 'users', ic: 'lock', c: 'violet', name: T('Benutzer & Sicherheit'), hint: T('Wer schaut, Kindersicherung und Verlauf.'), body: grid([tPersons, tPar, tHis]) },
       { id: 'devices', ic: 'device', c: 'violet', name: T('Geräte & Verbindungen'), hint: T('Gerätetyp, Verbindung, Sicherung und externe Player.'), body: grid([tDev, tSpeed, tBackup, tExt]) },
       { id: 'advanced', ic: 'sliders', c: 'violet', name: T('Erweitert'), hint: T('Stream-Format, Programmführer und Fehlerberichte.'), body: grid([tFmt, tShift, tIdle, tErrRep]) },
@@ -8074,8 +8158,8 @@
       actions.appendChild(seenButton(item, function () { var had = document.activeElement && document.activeElement.getAttribute('data-c'); paintActions(); if (had) Nav.focus($('[data-c="' + had + '"]', actions)); }));
     }
     paintActions();
-    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' });
-    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(plotBox);
+    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
+    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(fold.el);
     function infoReady() {
       infoDone = true;
       var hadFocus = actions.contains(document.activeElement);
@@ -8090,12 +8174,34 @@
       if (d.plot) plotBox.textContent = d.plot;
       if (d.trailer && trailerId(d.trailer) && canTrailer()) item.trailer = d.trailer;
       infoReady();
-      if (d.director || d.cast) f.info.appendChild(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      if (d.director || d.cast) fold.extra(h('p', { class: 'credits', text: [d.director ? T('Regie: {0}', d.director) : '', d.cast ? T('Mit: {0}', d.cast) : ''].filter(Boolean).join('. ') }));
+      fold.refresh();
       if (d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       f.startPreview(item);
     }).catch(function () { if (!infoDone) infoReady(); f.startPreview(item); });
     similarRail(item, f.panel, true);
     Screens.push('movie', f.el, { overlay: true, onLeave: f.stopPreview, onShow: function () { var had = document.activeElement; paintActions(); if (!document.body.contains(had)) Nav.focusFirst(actions); f.startPreview(item); } });
+  }
+
+  /* Langer Text auf Film- und Serienseiten (Erays Wunsch 11.12.2026: „zu viel Text … sollte man aufklappen müssen“):
+     Beschreibung auf 3 Zeilen gekürzt, Regie/Darsteller versteckt; Knopf „Mehr“ klappt alles auf, „Weniger“ wieder zu.
+     Kurzer Text: kein Knopf. refresh() nach jeder Textänderung aufrufen. */
+  var FOLD_CHARS = 220;
+  function textFold(plotBox) {
+    var box = h('div', { class: 'tfold' }, plotBox), extra = h('div', { class: 'tfold-extra' }), open = false;
+    var btn = h('button', { class: 'btn f ghost small tfold-btn', type: 'button', onclick: function () { open = !open; paint(); } });
+    box.appendChild(extra); box.appendChild(btn);
+    function long() { return (plotBox.textContent || '').length > FOLD_CHARS || extra.childNodes.length > 0; }
+    function paint() {
+      var l = long();
+      box.classList.toggle('is-folded', l && !open);
+      btn.style.display = l ? '' : 'none';
+      clear(btn).appendChild(icon(open ? 'up' : 'down'));
+      btn.appendChild(h('span', { text: open ? T('Weniger') : T('Mehr') }));
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    paint();
+    return { el: box, extra: function (node) { extra.appendChild(node); paint(); }, refresh: paint };
   }
 
   function showSeries(item) {
@@ -8104,8 +8210,8 @@
     var seasonsBar = h('div', { class: 'seasons' });
     var epBox = h('div', { class: 'episodes' }, loader());
     var favB = favButton(item), actions = h('div', { class: 'row' }, favB, laterButton(item));
-    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' });
-    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(plotBox);
+    var metaBox = h('div'), plotBox = h('p', { class: 'plot', text: item.plot || '' }), fold = textFold(plotBox);
+    f.info.appendChild(metaBox); f.info.appendChild(actions); f.info.appendChild(fold.el);
     f.panel.appendChild(seasonsBar); f.panel.appendChild(epBox);
     var seasons = [], curSeason = null, continueBtn = null, seasonMark = null, epCount = null;
     SeriesWatch.touch(item.id, true);   // Serie geöffnet: Hinweis „Neue Folgen“ ist gesehen
@@ -8204,7 +8310,7 @@
 
     App.provider.seriesInfo(item).then(function (d) {
       metaBox.appendChild(metaLine(d || {}));
-      if (d && d.plot) plotBox.textContent = d.plot;
+      if (d && d.plot) { plotBox.textContent = d.plot; fold.refresh(); }
       if (d && d.backdrop) { item.backdrop = d.backdrop; f.setBackdrop(d.backdrop); }
       var tb = (d && trailerButton(item.name, d.trailer)) || trailerSearchButton({ name: item.name, year: (d && d.year) || item.year });
       if (tb) actions.insertBefore(tb, favB);   // vor „Merken“
@@ -8430,8 +8536,11 @@
         if (live && v && v._afterNative && (!top || top.name === 'shell')) v._afterNative();
         // Live: im TV-Player umgeschaltet → in der Senderliste auf dem zuletzt geschauten Sender landen (nicht auf dem anfangs gewählten)
         if (live && cur && cur.id != null) setTimeout(function () {
-          var row = $('.chan[data-cid="' + String(cur.id).replace(/"/g, '') + '"]');
-          if (row && (!Screens.top() || Screens.top().name === 'shell')) Nav.focus(row);
+          if (Screens.top() && Screens.top().name !== 'shell') return;
+          var v2 = Shell.view && Shell.view.firstChild;
+          // Zeile notfalls erst zeichnen lassen (Sender weiter hinten in einer langen Kategorie)
+          var row = (v2 && v2._focusChan && v2._focusChan(cur.id)) || $('.chan[data-cid="' + String(cur.id).replace(/"/g, '') + '"]');
+          if (row) Nav.focus(row);
         }, 120);
       }, function (e) { self.active = false; throw e; });
     }
@@ -8485,6 +8594,19 @@
      Glasfläche weich zum nächsten Eintrag und schimmert in dessen Farbe. Gilt für die Knöpfe oben rechts, Kategorien,
      Einstellungs-Bereiche, Senderliste, Suchtreffer und Auswahllisten. Die Fläche liegt im selben Behälter wie die
      Einträge (scrollt also mit) und wird beim ersten Fokus angelegt; nur bei Bedienung mit Tasten/Fernbedienung. */
+  /* Dünne Scroll-Leiste (Erays Wunsch 11.12.2026): erscheint nur, solange eine Liste gerade scrollt
+     (Kategorien, Senderliste, Filme/Serien …), und verschwindet kurz danach wieder. Ein Lauscher für alle Listen. */
+  var ScrollHint = {
+    init: function () {
+      document.addEventListener('scroll', function (e) {
+        var el = e.target;
+        if (!el || el === document || !el.classList) return;
+        el.classList.add('is-scrolling');
+        clearTimeout(el._sbT);
+        el._sbT = setTimeout(function () { el.classList.remove('is-scrolling'); }, 900);
+      }, true);
+    }
+  };
   var Glide = {
     SEL: '.mv-side .cat, .section .cats .cat, .st-side .st-sec, .chan, .qs-item, .ch-opt',
     init: function () {
@@ -8505,8 +8627,17 @@
       if (!g || g.parentNode !== box) {
         g = h('span', { class: 'f-glider', 'aria-hidden': 'true' });
         box.appendChild(g); box._glider = g; box.classList.add('gl-on'); fresh = true;
+        // Liste ändert danach noch ihre Größe (Zahlen nachgeladen, Spalte passt sich dem längsten Namen an):
+        // Fläche ohne Gleiten mitziehen, damit sie immer genau so groß ist wie der Eintrag
+        if (window.ResizeObserver) {
+          var self = this;
+          new ResizeObserver(function () {
+            var cur = box._glCur;
+            if (cur && cur.parentNode === box && g.classList.contains('is-on') && document.activeElement === cur) { g.classList.remove('is-on'); self.to(cur); }
+          }).observe(box);
+        }
       }
-      el._glBox = box;
+      el._glBox = box; box._glCur = el;
       // erstes Mal (oder nach dem Ausblenden) ohne Gleiten an die Stelle setzen – sonst flöge sie von oben links herein
       if (fresh || !g.classList.contains('is-on')) g.style.transition = 'none';
       var cs = getComputedStyle(el);
@@ -10646,6 +10777,7 @@
     // Fire TV: Video-Ebene der Amazon-WebView gleich belegen, damit die Live-TV-Vorschau ein Bild zeigt (siehe AwvHold)
     AwvHold.start();
     Glide.init();
+    ScrollHint.init();
     var hiddenAt = 0;
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -10680,7 +10812,7 @@
     Cloud.start();
     StillWatching.start();
     Reminders.start();
-    Saver.start();
+    // Bildschirmschoner komplett aus (Erays Wunsch 11.12.2026) – Saver.start() wird nicht mehr aufgerufen, auch nicht über die Einstellungen
     // Startbild mit Namen (index.html) ausblenden – die erste Seite steht jetzt
     var bootEl = document.getElementById('boot');
     if (bootEl) setTimeout(function () { bootEl.classList.add('is-out'); setTimeout(function () { if (bootEl.parentNode) bootEl.parentNode.removeChild(bootEl); }, 500); }, 350);
@@ -10702,8 +10834,8 @@
     Xmltv: Xmltv, chanKey: chanKey, trackLabel: trackLabel, cleanTitle: cleanTitle, cleanEpName: cleanEpName, epPlot: epPlot, fmtDur: fmtDur, isRadio: isRadio, Sky: Sky, icon: icon, Terms: Terms, editPerson: editPerson, EpgStore: EpgStore, makeProvider: makeProvider, Profiles: Profiles, PinGuard: PinGuard, Store: Store, Cloud: Cloud,
     decodeBytes: decodeBytes, readText: readText, fetchText: fetchText, sameConnection: sameConnection, NativePlayer: NativePlayer, App: App, ensureTs: ensureTs, migrateM3uIds: migrateM3uIds,
     ErrLog: ErrLog, techInfo: techInfo, epgText: epgText, ChanCount: ChanCount, Top10: Top10, Top10Match: Top10Match, Lang: Lang, top10Tile: top10Tile, top10Hero: top10Hero, HERO_EVERY: HERO_EVERY, t10Key: t10Key, clearHistory: clearHistory, startView: startView, startTab: startTab,
-    CatPrefs: CatPrefs, visibleCats: visibleCats, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
-    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline,
+    CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible,
+    Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
     Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG

@@ -5,8 +5,11 @@
    Quellen – nur echte Ranglisten, nichts wird erfunden oder aufgefüllt:
    - Netflix: offizielle Wochenliste von Netflix (Tudum „Top 10“), Filme und Serien getrennt,
      erscheint dienstags für die Vorwoche (Montag bis Sonntag).
-   - Prime Video, Disney+, Apple TV+, WOW, Paramount+, RTL+: keine eigene öffentliche Rangliste
-     (Stand 15.11.2026) → keine Reihe. Kommt eine Quelle dazu, hier als weiteren Dienst ergänzen.
+   - Prime Video, Disney+, Apple TV+, WOW, Paramount+, RTL+: keine eigene öffentliche Rangliste. Seit 11.12.2026
+     (Erays Entscheidung) kommt dafür die Beliebtheit von TMDB (themoviedb.org): Titel, die in Deutschland im Abo
+     des Dienstes laufen, nach TMDB-Beliebtheit sortiert – die 10 beliebtesten Filme und Serien. Das ist keine
+     offizielle Rangliste des Dienstes (period: 'popular'); die App sagt das dazu. Braucht den GitHub-Schlüssel
+     TMDB_API_KEY (API-Schlüssel oder Lese-Token). Ohne Schlüssel oder bei einem Fehler: nur Netflix.
 
    Netflix nennt die Titel englisch. Damit die App sie in deutschen Playlists findet, holt das Skript
    über Wikidata (frei nutzbar, CC0) den deutschen Titel und das Erscheinungsjahr dazu.
@@ -21,6 +24,16 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const NETFLIX_TSV = 'https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv';
 const WD_SPARQL = 'https://query.wikidata.org/sparql';
 const WD_UA = 'TelvoPlayerTop10/1.0 (https://github.com/Splix66/lumio-player)';
+const TMDB = 'https://api.themoviedb.org/3';
+/* Dienste über TMDB – gefunden über ihren Namen in der Anbieterliste für Deutschland (die Nummern können sich ändern) */
+const TMDB_SERVICES = [
+  { id: 'prime', name: 'Prime Video', match: /^amazon prime video$/i },
+  { id: 'disney', name: 'Disney+', match: /^disney plus$|^disney\+$/i },
+  { id: 'apple', name: 'Apple TV+', match: /^apple tv\+$|^apple tv plus$/i },
+  { id: 'wow', name: 'WOW', match: /^wow$/i },
+  { id: 'paramount', name: 'Paramount+', match: /^paramount\+$|^paramount plus$/i },
+  { id: 'rtlplus', name: 'RTL+', match: /^rtl\+$/i }
+];
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
@@ -138,6 +151,65 @@ async function enrich(list, kind, weekYear) {
   return list;
 }
 
+
+/* ---------- TMDB: beliebteste Titel je Dienst in Deutschland ---------- */
+function tmdbHeaders(key) { return /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key, Accept: 'application/json' } : { Accept: 'application/json' }; }
+function tmdbUrl(key, path, params) {
+  const q = new URLSearchParams(params || {});
+  if (!/^eyJ/.test(key)) q.set('api_key', key);
+  return TMDB + path + '?' + q.toString();
+}
+async function tmdbJson(key, path, params) { return (await get(tmdbUrl(key, path, params), tmdbHeaders(key))).json(); }
+/* Anbieter-Nummern für Deutschland aus der TMDB-Liste (Filme und Serien zusammen) */
+function providerIds(lists) {
+  const all = [];
+  lists.forEach((l) => ((l && l.results) || []).forEach((p) => all.push(p)));
+  const out = {};
+  TMDB_SERVICES.forEach((svc) => {
+    const hit = all.find((p) => svc.match.test(String(p.provider_name || '').trim()));
+    if (hit) out[svc.id] = hit.provider_id;
+  });
+  return out;
+}
+/* TMDB-Ergebnis → Einträge wie bei Netflix: Platz 1–10, deutscher Titel, Originaltitel als weiterer Name, Jahr */
+function tmdbList(json, kind) {
+  const seen = {}, out = [];
+  ((json && json.results) || []).forEach((r) => {
+    if (out.length >= 10) return;
+    const title = String((kind === 'movie' ? r.title : r.name) || '').trim();
+    const orig = String((kind === 'movie' ? r.original_title : r.original_name) || '').trim();
+    if (!title || seen[title.toLowerCase()]) return;
+    seen[title.toLowerCase()] = 1;
+    const date = String((kind === 'movie' ? r.release_date : r.first_air_date) || '');
+    const e = { rank: out.length + 1, title: title, season: '', tmdb: r.id };
+    if (orig && orig.toLowerCase() !== title.toLowerCase()) e.aka = [orig];
+    const y = Number(date.slice(0, 4)) || 0;
+    if (y) e.year = y;
+    out.push(e);
+  });
+  return out;
+}
+async function tmdbServices(key) {
+  const today = new Date().toISOString().slice(0, 10);
+  const ids = providerIds([
+    await tmdbJson(key, '/watch/providers/movie', { watch_region: COUNTRY, language: 'de-DE' }),
+    await tmdbJson(key, '/watch/providers/tv', { watch_region: COUNTRY, language: 'de-DE' })
+  ]);
+  const out = [];
+  for (const svc of TMDB_SERVICES) {
+    const pid = ids[svc.id];
+    if (!pid) { console.warn('TMDB: Anbieter „' + svc.name + '“ für ' + COUNTRY + ' nicht gefunden'); continue; }
+    const base = { watch_region: COUNTRY, with_watch_providers: String(pid), with_watch_monetization_types: 'flatrate', sort_by: 'popularity.desc', language: 'de-DE', include_adult: 'false', 'vote_count.gte': '10', page: '1' };
+    try {
+      const movies = tmdbList(await tmdbJson(key, '/discover/movie', base), 'movie');
+      const series = tmdbList(await tmdbJson(key, '/discover/tv', base), 'series');
+      if (movies.length || series.length) out.push({ id: svc.id, name: svc.name, period: 'popular', date: today, source: 'TMDB (Beliebtheit)', separate: true, movies: movies, series: series });
+    } catch (e) { console.warn('TMDB: ' + svc.name + ' nicht geladen: ' + e.message); }
+    await sleep(300);
+  }
+  return out;
+}
+
 async function main() {
   const out = process.argv[2] || 'de.json';
   const tsv = await (await get(NETFLIX_TSV, { 'User-Agent': UA, 'Accept': 'text/tab-separated-values,text/plain,*/*' })).text();
@@ -145,25 +217,28 @@ async function main() {
   const weekYear = Number(String(nf.week).slice(0, 4)) || 0;
   await enrich(nf.movies, 'movie', weekYear);
   await enrich(nf.series, 'series', weekYear);
-  const data = {
-    v: 1,
-    country: COUNTRY,
-    generated: new Date().toISOString(),
-    services: [{
-      id: 'netflix',
-      name: 'Netflix',
-      period: 'week',
-      week: nf.week,                 // letzter Tag (Sonntag) der Woche Montag–Sonntag
-      source: 'Netflix Top 10 (offiziell)',
-      separate: true,                // Filme und Serien kommen aus getrennten Listen
-      movies: nf.movies,
-      series: nf.series
-    }]
-  };
+  const services = [{
+    id: 'netflix',
+    name: 'Netflix',
+    period: 'week',
+    week: nf.week,                 // letzter Tag (Sonntag) der Woche Montag–Sonntag
+    source: 'Netflix Top 10 (offiziell)',
+    separate: true,                // Filme und Serien kommen aus getrennten Listen
+    movies: nf.movies,
+    series: nf.series
+  }];
+  const key = String(process.env.TMDB_API_KEY || '').trim();
+  if (key) {
+    try { (await tmdbServices(key)).forEach((x) => services.push(x)); }
+    catch (e) { console.warn('TMDB nicht erreichbar – nur Netflix: ' + e.message); }
+  } else console.warn('Kein TMDB_API_KEY – nur Netflix.');
+  const data = { v: 1, country: COUNTRY, generated: new Date().toISOString(), services: services };
   fs.writeFileSync(out, JSON.stringify(data, null, 1) + '\n');
-  console.log('Netflix ' + COUNTRY + ', Woche bis ' + nf.week + ': ' + nf.movies.length + ' Filme, ' + nf.series.length + ' Serien');
-  nf.movies.concat(nf.series).forEach((x) => console.log('  ' + x.rank + '. ' + x.title + (x.de ? ' → ' + x.de : '') + (x.year ? ' (' + x.year + ')' : '')));
+  services.forEach((svc) => {
+    console.log(svc.name + ' ' + COUNTRY + (svc.week ? ', Woche bis ' + svc.week : ', beliebt am ' + svc.date) + ': ' + svc.movies.length + ' Filme, ' + svc.series.length + ' Serien');
+    svc.movies.concat(svc.series).forEach((x) => console.log('  ' + x.rank + '. ' + x.title + (x.de ? ' → ' + x.de : '') + (x.year ? ' (' + x.year + ')' : '')));
+  });
 }
 
 if (require.main === module) main().catch((e) => { console.error('Fehler: ' + e.message); process.exit(1); });
-module.exports = { parseNetflix: parseNetflix, recent: recent };
+module.exports = { parseNetflix: parseNetflix, recent: recent, providerIds: providerIds, tmdbList: tmdbList };

@@ -1,6 +1,12 @@
 /* Telvo Player – Übersetzung: Polnisch. Wird nur geladen, wenn diese Sprache gewählt ist. */
 window.LUMIO_I18N = window.LUMIO_I18N || {};
 window.LUMIO_I18N["pl"] = {
+  "Alle {0}": "Wszystkie ({0})",
+  "Filme anzeigen": "Pokaż filmy",
+  "Serien anzeigen": "Pokaż seriale",
+  "Alle {0} Sender anzeigen": "Pokaż wszystkie kanały ({0})",
+  "Kategorien nach Sprache ordnen": "Sortuj kategorie według języka",
+  "Fasst Kategorien mit Länderkürzel (DE, TR …) unter Flaggen zusammen": "Grupuje kategorie z kodem kraju (DE, TR …) pod flagami",
   "Vorheriger Titel": "Poprzedni tytuł",
   "Nächster Titel": "Następny tytuł",
   "Nicht in deiner Playlist": "Brak w twojej playliście",
@@ -1093,5 +1099,19 @@ window.LUMIO_I18N["pl"] = {
   "MAC und KEY sind dort schon eingetragen.": "MAC i KEY są tam już wpisane.",
   "QR-Code scannen – MAC und KEY sind schon eingetragen.": "Zeskanuj kod QR – MAC i KEY są już wpisane.",
   "Wähle, welche Playlist Telvo öffnen soll.": "Wybierz, którą playlistę ma otworzyć Telvo.",
-  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlista pojawia się też na stronie – tam możesz ją w każdej chwili edytować."
+  "Die Playlist erscheint auch auf der Webseite – dort kannst du sie jederzeit bearbeiten.": "Playlista pojawia się też na stronie – tam możesz ją w każdej chwili edytować.",
+  "Mit dem Handy": "Telefonem",
+  "Direkt hier anmelden": "Zaloguj się tutaj",
+  "oder": "lub",
+  "Anmelden & loslegen": "Zaloguj się i zacznij",
+  "Scannen, Playlist auf der Webseite eintragen – sie erscheint hier automatisch.": "Zeskanuj i dodaj playlistę na stronie – pojawi się tu automatycznie.",
+  "Lieber auf der Webseite eintragen? Die Playlist erscheint dann hier automatisch.": "Wolisz dodać ją na stronie? Playlista pojawi się tu automatycznie.",
+  "Die Zugangsdaten einfach unter „Direkt hier anmelden“ eingeben.": "Wpisz dane logowania w sekcji „Zaloguj się tutaj”.",
+  "Deutschland": "Niemcy",
+  "Beliebt in Deutschland": "Popularne w Niemczech",
+  "Daten: TMDB": "Dane: TMDB",
+  "Beliebte Titel bei Prime Video, Disney+ und weiteren Diensten: Daten von TMDB (themoviedb.org). Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": "Popularne tytuły w Prime Video, Disney+ i innych serwisach: dane z TMDB (themoviedb.org). Ten produkt korzysta z API TMDB, ale nie jest wspierany ani certyfikowany przez TMDB.",
+  "Mehr": "Więcej",
+  "Weniger": "Mniej",
+  "läuft gerade": "teraz"
 };
