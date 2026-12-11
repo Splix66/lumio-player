@@ -5071,3 +5071,12 @@ html.tv body .section-live .chan .now { font-size: .86rem; color: rgba(255, 255,
 html.tv body .section-live .chan .num { width: 1.7rem; font-size: .8rem; }
 html.tv body .section-live .chan .logo-box { width: 2.8rem; height: 1.95rem; }
 html.tv body .section-live .chan .now-bar { left: 5.6rem; }
+/* Kategorien und Sender auf gleicher Höhe nebeneinander (Erays Wunsch 11.12.2026: „nicht versetzt“): die Überschrift der
+   Senderliste hat eine feste Höhe, die Kategorien rücken genau um diese Höhe nach unten – erste Kategorie und erster Sender
+   stehen in einer Linie, jede weitere Zeile ebenso (gleiche Zeilenhöhe). */
+html body .section-live .items > .sec-cap { box-sizing: border-box; height: 2.7rem; margin-top: 0; margin-bottom: 0; }
+html body .section-live .cats { padding-top: 3rem; }
+@media (max-width: 960px) and (orientation: portrait), (orientation: landscape) and (max-height: 540px) {
+  html:not(.tv) body .section-live .items > .sec-cap { height: auto; }
+  html:not(.tv) body .section-live .cats { padding-top: 0; }
+}
