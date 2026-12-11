@@ -4595,3 +4595,52 @@ html body .qs:focus-within { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .
 @media (orientation: landscape) and (max-height: 540px) {
   html:not(.tv) body .qs, html:not(.tv) body .qs-pop { max-width: 34rem; margin-left: auto; margin-right: auto; }
 }
+
+/* ---------- Kein Leuchten mehr beim Fokus – überall (Erays Wunsch 11.12.2026) ----------
+   Statt lila Schein ein klarer heller Rand. Hintergrund/Größe der Fokus-Zustände bleiben, nur der Schein fällt weg. */
+html body.kbd .t10.f:focus .art, html body.is-tv .t10.f:focus .art,
+html body.kbd .chan-tile.f:focus .ct-logo, html body.is-tv .chan-tile.f:focus .ct-logo,
+html body.kbd .cw.f:focus, html body.is-tv .cw.f:focus,
+html body.kbd .field input.f:focus, html body.is-tv .field input.f:focus,
+html body.kbd .field textarea.f:focus, html body.is-tv .field textarea.f:focus,
+html body.kbd .lr-all.f:focus, html body.is-tv .lr-all.f:focus,
+html body.kbd .lr-card.f:focus, html body.is-tv .lr-card.f:focus,
+html body.kbd .osd .cbtn.f:focus, html body.is-tv .osd .cbtn.f:focus,
+html body.kbd .is-chips .tp-opt.is-on.f:focus, html body.is-tv .is-chips .tp-opt.is-on.f:focus,
+html body.kbd .is-drop .ch-opt.is-on.f:focus, html body.is-tv .is-drop .ch-opt.is-on.f:focus,
+html body.kbd .fhero.is-home .btn.f:focus, html body.is-tv .fhero.is-home .btn.f:focus,
+html body.kbd .hm-ch.f:focus, html body.is-tv .hm-ch.f:focus,
+html body.kbd .hm-top.f:focus, html body.is-tv .hm-top.f:focus,
+html body.kbd .hm-quick.f:focus, html body.is-tv .hm-quick.f:focus,
+html body.kbd .hm-arrow.f:focus, html body.is-tv .hm-arrow.f:focus,
+html body.kbd .nb-st.f:focus, html body.is-tv .nb-st.f:focus,
+html body.kbd .ntab.f:focus, html body.is-tv .ntab.f:focus,
+html body.kbd .nbtn.f:focus, html body.is-tv .nbtn.f:focus,
+html body.kbd .hm2 .lr-card.f:focus, html body.is-tv .hm2 .lr-card.f:focus,
+html body.kbd .hm2 .hm-t10.f:focus .art, html body.is-tv .hm2 .hm-t10.f:focus .art,
+html body.kbd .section-live .lp-arch .btn.f:focus, html body.is-tv .section-live .lp-arch .btn.f:focus,
+html body.kbd .btn.primary.f:focus, html body.is-tv .btn.primary.f:focus,
+html body.kbd .btn.f:focus, html body.is-tv .btn.f:focus,
+html body.kbd .btn.danger.f:focus, html body.is-tv .btn.danger.f:focus,
+html body.kbd .who-p.f:focus .avatar, html body.is-tv .who-p.f:focus .avatar,
+html body.kbd .guide .gd-prog.f:focus, html body.is-tv .guide .gd-prog.f:focus,
+html body.kbd .guide .gd-ch.f:focus, html body.is-tv .guide .gd-ch.f:focus,
+html body.kbd .player .cbtn.f:focus, html body.is-tv .player .cbtn.f:focus,
+html body.kbd .player .osd.pa .cbtn.f:focus, html body.is-tv .player .osd.pa .cbtn.f:focus,
+html body.kbd .player .tp-item.f:focus, html body.is-tv .player .tp-item.f:focus,
+html body.kbd .cp-search.f:focus, html body.is-tv .cp-search.f:focus,
+html body.kbd .card.f:focus, html body.is-tv .card.f:focus,
+html body.kbd .poster.f:focus .art, html body.is-tv .poster.f:focus .art,
+html body.kbd .pc.f:focus .art, html body.is-tv .pc.f:focus .art { box-shadow: 0 0 0 .16rem rgba(255, 255, 255, .85); }
+html body.kbd .player .osd.pa .p-center .cbtn.f:focus, html body.is-tv .player .osd.pa .p-center .cbtn.f:focus { box-shadow: inset 0 0 0 2px #fff; }
+html body.kbd .player .osd.pa .bar.f:focus > i::after, html body.is-tv .player .osd.pa .bar.f:focus > i::after { box-shadow: 0 0 0 .16rem rgba(255, 255, 255, .5); }
+:root[data-theme="light"] body.kbd .btn.f:focus, :root[data-theme="light"] body.is-tv .btn.f:focus { box-shadow: 0 0 0 .16rem rgba(20, 20, 40, .55); }
+
+/* ---------- Uhr oben links schlanker, Statuszeichen mittig zur Uhrzeit (Erays Wunsch 11.12.2026) ---------- */
+html body .nb-time { font-weight: 500; letter-spacing: 0; }
+html body .nb-status { gap: .55rem; }
+html body .nb-status .nb-st + .nb-st { margin-left: 0; }
+/* Startseite: unter der Uhr steht das Datum – Zeichen nicht zur Mitte von Uhr+Datum, sondern zur Uhrzeit ausrichten */
+html body .shell.is-launcher .nb-status { align-self: flex-start; margin-top: -.14rem; }
+/* WLAN-Zeichen sitzt in seiner Fläche unten (Bögen) – optisch etwas höher, damit es auf einer Linie mit den anderen steht */
+html body .nb-st.k-net .i, html body .nb-st.k-wifi .i, html body .nb-st.k-conn .i { transform: translateY(-.12rem); }
