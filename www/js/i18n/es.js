@@ -1121,5 +1121,10 @@ window.LUMIO_I18N["es"] = {
   "Weniger": "Menos",
   "läuft gerade": "ahora",
   "OK = springen": "OK = saltar",
-  "OK = springen · Zurück = abbrechen": "OK = saltar · Atrás = cancelar"
+  "OK = springen · Zurück = abbrechen": "OK = saltar · Atrás = cancelar",
+  "OK drücken für Vollbild": "Pulsa OK para pantalla completa",
+  "Noch einmal antippen für Vollbild": "Toca otra vez para pantalla completa",
+  "Folgen": "Episodios",
+  "Nächste Folge in {0}": "Siguiente episodio en {0}",
+  "Keine weiteren Angaben vom Anbieter.": "El proveedor no ofrece más datos."
 };

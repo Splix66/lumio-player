@@ -38,9 +38,10 @@
     }).then(function () {
       return withPlayer('movie', false, function (P) {
         // Erays Wunsch 11.12.2026: 10 Sek. zurück/vor stehen unten, in der Mitte nur Pause
-        eq(keys(P.ctrls), ['cplay']);
-        ok(keys(P.ctrlLeft).slice(0, 2).join() === 'rew,fwd', keys(P.ctrlLeft).join());
-        eq(P.ctrlLeft.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
+        // seit Erays Entwurf 12.12.2026: unten in der Mitte ⟲10 · Pause · 10⟳, links Details
+        ok(keys(P.ctrlMid).join() === 'rew,play,fwd', keys(P.ctrlMid).join());
+        ok(keys(P.ctrlLeft).indexOf('info') >= 0, keys(P.ctrlLeft).join());
+        eq(P.ctrlMid.querySelector('[data-c="rew"]').getAttribute('aria-label'), '10 Sekunden zurück');
       });
     });
   });
@@ -77,7 +78,12 @@
       });
     }).then(function () {
       return withPlayer('episode', true, function (P) {
-        ok(P.paRight.querySelector('button[data-c="nextep"]'), 'Knopf Nächste Folge');
+        ok(P.nextFab && !P.nextFab.classList.contains('is-gone'), 'Knopf Nächste Folge unten rechts');
+        ok(keys(P.ctrlLeft).indexOf('eps') >= 0, 'Folgen-Knopf');
+        P.fabTick(30);
+        ok(P.fabBig && P.nextFab.classList.contains('is-big'), 'kurz vor Ende groß');
+        P.fabCancel();
+        ok(!P.fabBig, 'Zurück blendet ihn aus');
       });
     }).then(function () {
       return withPlayer('movie', true, function (P) {
@@ -171,7 +177,7 @@
   // Erays Wunsch 11.12.2026: „mit Fernbedienung links rechts spulen und dann bestätigen“
   t(G, 'Film am Fernseher: unten 10 Sek. zurück · Pause · 10 Sek. vor; Links/Rechts zeigt erst die Stelle, OK springt, Zurück bricht ab', function () {
     return withPlayer('movie', true, function (P) {
-      ok(keys(P.ctrlLeft).slice(0, 3).join() === 'rew,play,fwd', keys(P.ctrlLeft).join());
+      ok(keys(P.ctrlMid).join() === 'rew,play,fwd', keys(P.ctrlMid).join());
       var jumped = [], cancelled = 0, oCommit = P.commitTo, oCancel = P.cancelScrub, keep = { canSeek: P.canSeek, dur: P.dur, ct: P.ct, commitTo: P.commitTo, cancelScrub: P.cancelScrub };
       function restore() { Object.keys(keep).forEach(function (k) { P[k] = keep[k]; }); }
       P.canSeek = function () { return true; }; P.dur = function () { return 600; }; P.ct = function () { return 100; };
@@ -210,5 +216,31 @@
       ok(!P.el.querySelector('.vol-range') && !P.el.querySelector('.osd [data-c="mute"]'), 'keine Leiste, kein Ton-Knopf');
       ok(P.video.volume === 1 && !P.video.muted, 'voll und mit Ton: ' + P.video.volume + ' ' + P.video.muted);
     }).then(function () { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); }, function (e) { D.Settings.set('muted', keepM); D.Settings.set('volume', keepV); throw e; });
+  });
+  // Erays Box, 12.12.2026: „OK zum Vergrößern klappt flott, aber zurück zum Menü dauert länger“
+  t(G, 'Vollbild-Player: Seite darunter bleibt aufgebaut (nur unsichtbar), Zurück macht sie sofort wieder sichtbar', function () {
+    var under = D.Screens.top();
+    return withPlayer('movie', true, function (P) {
+      ok(under && under.el.classList.contains('is-behind') && !under.el.classList.contains('is-off'), 'darunter: is-behind statt display:none');
+    }).then(function () {
+      ok(!under.el.classList.contains('is-behind') && !under.el.classList.contains('is-off'), 'nach dem Schließen wieder sichtbar');
+    });
+  });
+  // Erays Wünsche 12.12.2026: Titel oben, Tonspur/Untertitel/Bildformat als Knöpfe; Live: Auflösung + fps statt LIVE
+  t(G, 'Film: Titel oben links; unten Knöpfe Tonspur, Untertitel (mit Wert) und Bildformat; Live: Titel unten', function () {
+    return withPlayer('movie', true, function (P) {
+      ok(P.el.classList.contains('is-vodp') && P.topInfo.contains(P.title), 'Titel oben');
+      P.tracks = function () { return { audio: [{ label: 'Deutsch', on: true, pick: function () {} }, { label: 'English', pick: function () {} }], subs: [{ label: 'Aus', on: true, pick: function () {} }, { label: 'Deutsch', pick: function () {} }] }; };
+      P.paintCtrls();
+      var k = keys(P.vodTools);
+      ok(k.indexOf('audio') >= 0 && k.indexOf('subs') >= 0 && k.indexOf('format') >= 0 && k.indexOf('speed') >= 0, k.join());
+      ok(/Deutsch/.test(P.vodTools.querySelector('[data-c="audio"]').getAttribute('aria-label')), 'Tonspur zeigt den Wert');
+      delete P.tracks;
+    }).then(function () {
+      return withPlayer('live', true, function (P) {
+        ok(!P.el.classList.contains('is-vodp') && P.osdBottom.contains(P.title), 'Live: Titel unten');
+        ok(P.tech && P.techTimer, 'Auflösung/fps wird gemessen');
+      });
+    });
   });
 })();

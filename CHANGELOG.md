@@ -1,5 +1,21 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
+
+- **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.
+- **Zurück aus dem Vollbild geht sofort:** Live TV bleibt unter dem großen Player aufgebaut (nur unsichtbar), statt beim Zurück alles neu aufzubauen und die laufenden Sendungen neu zu holen.
+- **Film/Serie: neuer Player nach Erays Entwurf** (App- und TV-Player, 12.12.2026): oben links Titel groß, darunter „S3 E1“ in Lila und die Bilder pro Sekunde; oben rechts Untertitel · Tonspur · Tempo (1,0x) · Bildformat · Zahnrad; Zeitleiste über die ganze Breite mit Punkt, darunter Stelle · Auflösung · Länge; unten links **Folgen** (Serien) und **Details** (Jahr, Genre, Bewertung, Inhalt, Regie, Darsteller – ohne Bilder), in der Mitte ⟲10 · Pause · 10⟳, rechts **Nächste Folge**. 40 Sekunden vor Ende wird „Nächste Folge“ groß mit Countdown (10 Sek.) und startet dann von selbst (wenn „Nächste Folge automatisch“ an ist); Zurück blendet ihn aus.
+- **Zeitleiste mit der Fernbedienung anwählbar** (TV-Player): Hoch aus den Knöpfen auf die Leiste, Links/Rechts wählt die Stelle, OK springt.
+- **Live: Auflösung und Bilder pro Sekunde** immer oben links sichtbar (z. B. „1080p · 1920×1080 · 50 fps“), statt „LIVE“.
+- **Kein „LIVE“-Schild** oben links (Vorschau und Vollbild), **keine Sender-Info im Vorschaubild**, darunter kurz „OK drücken für Vollbild“.
+- **Keine Kacheln mehr hinter Senderlogos**; **keine Bild-Zeichen** in Kategorie-Namen (auch 📻 🎵 usw., Flaggen bleiben), kein Radio-Zeichen vor Radio-Kategorien.
+- **Startseite:** Rechts kommt man auf den obersten Sender in „Zuletzt gesehen“, Hoch/Runter gehen von Sender zu Sender; Hoch in die Menüleiste landet auf dem gewählten Reiter und die Seite steht ganz oben.
+- **Senderzeile:** Logo ganz links, Sendernummer ganz rechts (Senderlisten und TV-Programm).
+- **Titel nicht unnötig abgeschnitten:** „Weiterschauen“ zeigt den Titel über die ganze Breite und zweizeilig; in der Suche stehen Titel zweizeilig.
+- **Links zurück in die Kategorien** landet auf der Kategorie, von der man nach rechts gegangen ist – nicht mehr auf der (weiter unten) gewählten.
+- **Flüssiger am Fernseher:** keine Unschärfe-Effekte und keine Übergangs-Animationen mehr auf Fernseher und schwachen Boxen.
+- **Laufende Sendungen schneller da** (Erays Wunsch: „kann das nicht am Anfang laden“): Was läuft, wird im Gerät gemerkt und gilt, bis die Sendung endet (vorher nach 3 Minuten neu geholt). Nach dem Start werden Zuletzt gesehen, Favoriten und die Kategorie des letzten Senders im Hintergrund geholt; beim Öffnen einer Kategorie gleich alle ihre Sender, danach die nächste Kategorie; bleibt die Markierung kurz auf einer Kategorie, deren erste Sender schon vor dem OK.
+
 ## 1.15.18 – 2026-12-12 · Spulen mit OK, Neu hinzugefügt, Bewertung auf dem Cover
 
 - **Filme und Serien: „Neu hinzugefügt“ ganz oben** (Erays Wunsch 11.12.2026): die 60 zuletzt beim Anbieter dazugekommenen Titel; beim Öffnen von Filme/Serien ist diese Liste gewählt. Nur bei Xtream-Zugängen (M3U liefert kein Datum).

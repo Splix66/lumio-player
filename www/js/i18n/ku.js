@@ -1121,5 +1121,10 @@ window.LUMIO_I18N["ku"] = {
   "Weniger": "Kêmtir",
   "läuft gerade": "niha",
   "OK = springen": "OK = biçe vir",
-  "OK = springen · Zurück = abbrechen": "OK = biçe vir · Vegere = betal bike"
+  "OK = springen · Zurück = abbrechen": "OK = biçe vir · Vegere = betal bike",
+  "OK drücken für Vollbild": "Ji bo dîmendera tije OK bitikîne",
+  "Noch einmal antippen für Vollbild": "Ji bo dîmendera tije dîsa bitikîne",
+  "Folgen": "Beş",
+  "Nächste Folge in {0}": "Beşa din a {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Ji pêşkêşkerê agahiyên din tune ne."
 };

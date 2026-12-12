@@ -844,4 +844,25 @@
       throw e;
     });
   });
+  // Erays Box, 12.12.2026: „TV-Programm ist richtig verbuggt“ – Anbieter liefern Doppelte und Überschneidungen
+  t('Player', 'Programmdaten aufräumen: sortiert, ohne Doppelte, ohne Überlappung, ohne kaputte Einträge', function () {
+    var c = D.epgClean([
+      { title: 'B', start: 2000, end: 3000 },
+      { title: 'A', start: 1000, end: 2500 },
+      { title: 'A', start: 1000, end: 2500 },
+      { title: 'A2', start: 1030, end: 2400 },
+      { title: 'kaputt', start: 5000, end: 4000 },
+      { title: 'C', start: 3000, end: 4000 }
+    ]);
+    eq(c.map(function (e) { return e.title + ':' + e.start + '-' + e.end; }), ['A:1000-2000', 'B:2000-3000', 'C:3000-4000']);
+    eq(D.epgClean(null), []);
+  });
+
+  t('Player', 'Laufende Sendungen bleiben gültig, bis die Sendung endet (nicht nur 3 Minuten)', function () {
+    var C = D.EpgCache, now = Date.now() / 1000;
+    ok(C.fresh({ at: Date.now() - 20 * 60000, list: [{ start: now - 600, end: now + 600 }] }), '20 Min. alt, Sendung läuft noch: gültig');
+    ok(!C.fresh({ at: Date.now() - 40 * 60000, list: [{ start: now - 600, end: now + 600 }] }), '40 Min. alt: neu holen');
+    ok(!C.fresh({ at: Date.now() - 20 * 60000, list: [{ start: now - 1200, end: now - 60 }] }), 'Sendung vorbei: neu holen');
+    ok(!C.fresh(null), 'nichts da: holen');
+  });
 })();
