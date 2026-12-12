@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.18',
+    version: '1.15.19',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -59,7 +59,12 @@
   /* Sport-Zeichen (⚽ 🏀 🏆 …) aus Kategorie-Namen entfernen (Erays Wunsch 11.12.2026: „Sport- oder Fußball-Smileys komplett raus“).
      Flaggen und andere Zeichen des Anbieters bleiben. Ohne u-Schalter im Ausdruck – ältere Fernseher kennen ihn nicht. */
   var SPORT_EMOJI = ['⚽', '⚾', '🏀', '🏈', '🏉', '🎾', '🏐', '🏑', '🏒', '🏓', '🏸', '🥊', '🥋', '🥅', '🏆', '🏅', '🥇', '🥈', '🥉', '🏎', '🏏', '🏟', '⛳', '🎿', '⛷', '🚴', '🏊', '🏃', '🤼', '🤽', '🤾', '🥏', '🥍', '🥎', '🎱', '🏋', '🤸', '🏌', '🏇'];
-  var SPORT_EMOJI_RE = new RegExp('(' + SPORT_EMOJI.map(function (e) { return e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\uFE0F?', 'g');
+  var SPORT_EMOJI_RE = (function () {
+    // seit 1.15.19 alle Bild-Zeichen (📻 🎵 ⚽ 🔥 …) – Erays Wunsch 12.12.2026: „bei Radio ist immer noch ein Zeichen“.
+    // Flaggen (Ländercodes) sind keine Bild-Zeichen und bleiben.
+    try { return new RegExp('(\\p{Extended_Pictographic})(\\uFE0F|\\u200D\\p{Extended_Pictographic})*', 'gu'); }
+    catch (e) { return new RegExp('(' + SPORT_EMOJI.concat(['📻', '🎵', '🎶', '🎧', '🎤', '📺', '🎬', '🎥', '🔥', '⭐', '🌟', '❤']).map(function (e) { return e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\uFE0F?', 'g'); }
+  })();
   function catName(n) {
     var o = String(n == null ? '' : n), x = o.replace(SPORT_EMOJI_RE, '');
     if (x === o) return o;   // nichts entfernt: Name genau wie beim Anbieter
@@ -2839,7 +2844,7 @@
       if (!Dialog.open && Player.mini && Player.el) all = all.concat($all('.mini-ui .f', Player.el));
       return all.filter(function (el) {
         if (el.disabled) return false;
-        if (el.closest && el.closest('.is-hidden, .is-off')) return false;
+        if (el.closest && el.closest('.is-hidden, .is-off, .is-behind')) return false;
         var r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0;
       });
@@ -2909,9 +2914,13 @@
       /* Links/Rechts zwischen Kategorien und Liste (Erays Wunsch 11.12.2026): man landet immer dort, wo man hinübergegangen
          ist – Links aus der Liste auf der gewählten Kategorie, Rechts zurück auf dem zuletzt gewählten Sender bzw. Cover. */
       var inList = cur.closest && (cur.closest('.section-live .items') || cur.closest('.mv-main'));
+      // Kategorie, von der aus man nach rechts gegangen ist (Erays Box, 12.12.2026: unten eine Kategorie gewählt, in den
+      // Kategorien nach oben, rechts, links – landete wieder unten auf der gewählten statt oben, wo man zuletzt war)
+      if (dir === 'right' && cur.closest && (cur.closest('.section-live .cats') || cur.closest('.mv-side'))) this._catFrom = cur;
       if (dir === 'left' && inList) {
         var side = cur.closest('.section-live') ? $('.section-live .cats') : $('.mv-side');
-        var onCat = side && $('.cat.is-on', side);
+        var cf = this._catFrom;
+        var onCat = side && ((cf && side.contains(cf) && list.indexOf(cf) >= 0) ? cf : $('.cat.is-on', side));
         var pl = this.pick(cur, list, dir);
         // nur wenn Links sowieso aus der Liste hinausführt (nicht z. B. vom zweiten Cover zum ersten)
         if (onCat && list.indexOf(onCat) >= 0 && (!pl || side.contains(pl.el))) { this._back = cur; this.focus(onCat); return true; }
@@ -2952,6 +2961,31 @@
       if (dir === 'up' && cur.closest && cur.closest('.hm-rows')) {
         var below = this.pick(cur, list.filter(function (el) { return !(el.closest && el.closest('.topnav')); }), dir);
         if (below) { this.focus(below.el); return true; }
+      }
+      /* Startseite, „Zuletzt gesehen“ rechts (Erays Box, 12.12.2026: „schwer auf die rechte Seite zu kommen“): von links
+         kommend immer auf den obersten Sender (vorher landete Rechts auf dem untersten, Runter sprang wieder zurück);
+         in der Liste gehen Hoch/Runter von Sender zu Sender, Links zurück, Hoch oben raus in die Menüleiste */
+      var lp = $('.launcher.hm .hm-livep');
+      if (lp && cur.closest) {
+        var inLp = lp.contains(cur), lpItems = list.filter(function (el) { return lp.contains(el); });
+        if (!inLp && dir === 'right' && lpItems.length) {
+          var hitR = this.pick(cur, list, dir);
+          if (hitR && lp.contains(hitR.el)) { this.focus(lpItems[0]); return true; }
+        }
+        if (inLp && (dir === 'up' || dir === 'down')) {
+          var at = lpItems.indexOf(cur), nx = lpItems[at + (dir === 'down' ? 1 : -1)];
+          if (nx) { this.focus(nx); return true; }
+          if (dir === 'up') { var tb = Shell.buttons && Shell.buttons[Shell.current]; if (tb && list.indexOf(tb) >= 0) { this.focus(tb); return true; } }
+          if (dir === 'down') list = list.filter(function (el) { return !lp.contains(el) && !(el.closest && el.closest('.hm-heroslot')); });
+        }
+      }
+      // aus dem Inhalt hoch in die Menüleiste: auf den gewählten Reiter (nicht auf das Status-Zeichen links oben)
+      if (dir === 'up' && !(cur.closest && cur.closest('.topnav'))) {
+        var hitU = this.pick(cur, list, dir), tab = Shell.buttons && Shell.buttons[Shell.current];
+        if (hitU && hitU.el.closest && hitU.el.closest('.topnav') && tab && list.indexOf(tab) >= 0 && hitU.el !== tab && !(hitU.el.classList.contains('ntab'))) {
+          for (var sp0 = scrollParent(cur); sp0; sp0 = scrollParent(sp0)) sp0.scrollTop = 0;
+          this.focus(tab); return true;
+        }
       }
       // „Ähnliche Titel“ als Schublade (Fernseher): sie liegt über den Knöpfen der Seite – Links/Rechts/Runter bleiben in
       // der Schublade, sonst sprang Rechts auf „Abspielen“ dahinter (Erays Box, 11.12.2026). Raus nur mit Hoch.
@@ -3022,7 +3056,9 @@
       if (typeof StatusTip !== 'undefined') StatusTip.hide();
       opts = opts || {};
       var cur = this.top();
-      if (cur) { cur.lastFocus = document.activeElement; if (!opts.overlay) cur.el.classList.add('is-off'); }
+      /* behind (Vollbild-Player): die Seite darunter bleibt aufgebaut und wird nur unsichtbar. Mit display:none musste
+         Live TV beim Zurück alles neu aufbauen und die laufenden Sendungen neu holen (Erays Box, 12.12.2026: „zurück dauert länger“). */
+      if (cur) { cur.lastFocus = document.activeElement; if (!opts.overlay) cur.el.classList.add(opts.behind ? 'is-behind' : 'is-off'); }
       el.classList.add('screen');
       $('#screens').appendChild(el);
       var s = { name: name, el: el, onLeave: opts.onLeave, onBack: opts.onBack, onShow: opts.onShow, overlay: !!opts.overlay };
@@ -3040,7 +3076,7 @@
       var prev = this.top();
       this.mark();
       if (prev) {
-        prev.el.classList.remove('is-off');
+        prev.el.classList.remove('is-off', 'is-behind');
         if (prev.onShow && !s.overlay) prev.onShow();
         var f = prev.lastFocus;
         setTimeout(function () { if (f && document.body.contains(f)) Nav.focus(f); else Nav.focusFirst(prev.el); }, 20);
@@ -3170,16 +3206,48 @@
   }
 
   /* Programmdaten (EPG) pro Sender, kurz zwischengespeichert */
+  /* Programmdaten eines Senders aufräumen: nach Zeit sortieren, Doppelte und kaputte Einträge weg, Überlappungen
+     abschneiden (manche Anbieter liefern dieselbe Sendung zweimal oder Zeiten, die sich überschneiden – im TV-Programm
+     lagen die Kästen dann übereinander; Erays Box, 12.12.2026). */
+  function epgClean(list) {
+    var out = [], seen = {};
+    (list || []).filter(function (e) { return e && isFinite(e.start) && isFinite(e.end) && e.end > e.start && e.end - e.start < 86400; })
+      .sort(function (a, b) { return a.start - b.start || b.end - a.end; })
+      .forEach(function (e) {
+        var k = e.start + '|' + e.title;
+        if (seen[k]) return;
+        seen[k] = 1;
+        var last = out[out.length - 1];
+        if (last && e.start < last.end) {
+          if (e.start - last.start < 60) return;                       // fängt (fast) gleich an: doppelt
+          out[out.length - 1] = { title: last.title, desc: last.desc, start: last.start, end: e.start };   // vorherige endet, wo die nächste beginnt
+        }
+        out.push(e);
+      });
+    return out;
+  }
+
+  /* Laufende Sendungen (Xtream, Demo): je Sender aus dem Netz, im Gerät gemerkt (IndexedDB) – nach dem App-Start und beim
+     Kategorie-Wechsel sofort da. Gültig, bis die laufende Sendung endet (höchstens 30 Min.); ohne Daten 5 Min. */
   var EpgCache = {
-    data: {},
+    data: {}, saveT: null, restored: false,
+    fresh: function (c) {
+      if (!c) return false;
+      var age = Date.now() - c.at;
+      if (!c.list) return age < 60000;                 // wird gerade geladen
+      if (!c.list.length) return age < 300000;
+      var t = Date.now() / 1000, cur = null;
+      for (var i = 0; i < c.list.length; i++) if (c.list[i].start <= t && c.list[i].end > t) { cur = c.list[i]; break; }
+      return cur ? age < 1800000 : age < 600000;
+    },
     get: function (item) {
-      var k = pid() + ':' + item.id, c = this.data[k];
-      if (c && Date.now() - c.at < 180000) return c.pr;
+      var k = pid() + ':' + item.id, c = this.data[k], self = this;
+      if (this.fresh(c)) return c.pr;
       c = { at: Date.now(), list: null };
-      c.pr = App.provider.epg(item, 6).then(function (l) { c.list = l || []; return c.list; }, function () { c.list = []; return c.list; });
+      c.pr = App.provider.epg(item, 6).then(function (l) { c.list = epgClean(l); self.later(); return c.list; }, function () { c.list = []; return c.list; });
       this.data[k] = c;
       var keys = Object.keys(this.data);
-      if (keys.length > 300) { var d = this.data; keys.sort(function (a, b) { return d[a].at - d[b].at; }).slice(0, keys.length - 250).forEach(function (x) { delete d[x]; }); }
+      if (keys.length > 1500) { var d = this.data; keys.sort(function (a, b) { return d[a].at - d[b].at; }).slice(0, keys.length - 1200).forEach(function (x) { delete d[x]; }); }
       return c.pr;
     },
     now: function (item) {
@@ -3187,7 +3255,73 @@
       if (!c || !c.list) return null;
       var t = Date.now() / 1000;
       return c.list.filter(function (e) { return e.start <= t && e.end > t; })[0] || null;
+    },
+    // gesammelt speichern (alle paar Sekunden höchstens einmal), ohne Beschreibungen
+    later: function () {
+      var self = this;
+      if (this.saveT) return;
+      this.saveT = setTimeout(function () {
+        self.saveT = null;
+        var t = Date.now() / 1000, out = {}, n = 0, d = self.data;
+        Object.keys(d).forEach(function (k) {
+          var c = d[k];
+          if (!c.list || !c.list.length || n >= 1200) return;
+          var l = c.list.filter(function (e) { return e.end > t; }).map(function (e) { return { title: e.title, start: e.start, end: e.end }; });
+          if (l.length) { out[k] = [c.at, l]; n++; }
+        });
+        EpgStore.set('now.v1', out);
+      }, 4000);
+    },
+    restore: function () {
+      var self = this;
+      if (this.restored) return Promise.resolve();
+      this.restored = true;
+      return EpgStore.get('now.v1').then(function (o) {
+        if (!o) return;
+        var t = Date.now() / 1000;
+        Object.keys(o).forEach(function (k) {
+          if (self.data[k]) return;
+          var l = (o[k][1] || []).filter(function (e) { return e.end > t; });
+          if (!l.length) return;
+          var c = { at: o[k][0], list: l };
+          c.pr = Promise.resolve(l);
+          self.data[k] = c;
+        });
+        $all('.chan[data-cid]').forEach(paintNow);
+      }).catch(function () {});
     }
+  };
+
+  /* Laufende Sendungen im Voraus holen (Erays Wunsch 12.12.2026: „kann das nicht am Anfang laden, damit es nicht laggt“):
+     die gewählte Kategorie ganz, dazu die nächsten Kategorien, Favoriten und Zuletzt gesehen – im Hintergrund, höchstens
+     4 Anfragen gleichzeitig. Was neu dazukommt, kommt nach vorn; fertige Zeilen werden gleich gefüllt. */
+  var EpgPre = {
+    q: [], busy: 0, MAX: 4,
+    add: function (list, front, max) {
+      if (!list || !list.length || !App.provider || App.provider.epgNow || !App.provider.epg) return;
+      var p = pid(), d = EpgCache.data;
+      var add = list.slice(0, max || 300).filter(function (it) { return it && it.id != null && !EpgCache.fresh(d[p + ':' + it.id]); });
+      this.q = front ? add.concat(this.q) : this.q.concat(add);
+      if (this.q.length > 800) this.q.length = 800;
+      this.pump();
+    },
+    pump: function () {
+      var self = this;
+      while (self.busy < self.MAX && self.q.length) {
+        var it = self.q.shift();
+        if (EpgCache.fresh(EpgCache.data[pid() + ':' + it.id])) continue;
+        self.busy++;
+        (function (item) {
+          EpgCache.get(item).then(done, done);
+          function done() {
+            self.busy--;
+            $all('.chan[data-cid="' + String(item.id).replace(/["\\]/g, '') + '"]').forEach(paintNow);
+            setTimeout(function () { self.pump(); }, 0);
+          }
+        })(it);
+      }
+    },
+    clear: function () { this.q = []; }
   };
 
   /* Laufende Sendung eines Senders: aus dem Programmführer der Playlist (M3U) oder aus dem Zwischenspeicher (Xtream) */
@@ -3203,13 +3337,14 @@
   /* Sender als Zeile (Senderliste): Nummer, Logo, Name, laufende Sendung mit kleinem Fortschrittsbalken */
   function channelRow(item, onClick, onFocus) {
     var playing = Player.item && Player.item.kind === 'live' && String(Player.item.id) === String(item.id);
+    // Logo ganz links, Sendernummer ganz rechts (Erays Wunsch 12.12.2026)
     var row = h('button', { class: 'chan f' + (playing ? ' is-playing' : ''), 'data-cid': item.id, onclick: onClick },
-      h('span', { class: 'num', text: item.num ? String(item.num) : '' }),
       logoBox(item),
       h('span', { class: 'ch-txt' }, h('span', { class: 'name', text: item.name }),
         h('span', { class: 'now' }, h('span', { class: 'now-t' }), h('span', { class: 'now-bar' }, h('i')))),
       item.archive ? h('span', { class: 'arch', title: T('Verpasste Sendungen verfügbar') }, icon('archive')) : null,
-      Favs.has(item) ? h('span', { class: 'fav', title: T('Favorit') }, icon('heartFill')) : null);
+      Favs.has(item) ? h('span', { class: 'fav', title: T('Favorit') }, icon('heartFill')) : null,
+      h('span', { class: 'num', text: item.num ? String(item.num) : '' }));
     if (onFocus) {
       row.addEventListener('focus', function () { onFocus(item); });
       row.addEventListener('mouseenter', function () { onFocus(item); });
@@ -3238,7 +3373,7 @@
     var queue = [], busy = 0, obs = null, timer = null;
     var needFetch = !(App.provider && App.provider.epgNow);
     function pump() {
-      while (busy < 3 && queue.length) {
+      while (busy < 4 && queue.length) {
         var r = queue.shift();
         if (!r._vis || r._nowDone || !document.body.contains(r)) continue;
         r._nowDone = true; busy++;
@@ -3574,7 +3709,7 @@
     function inGroup(g, id) { if (id === '__grp:' + g.key) return grpCat(g); for (var i = 0; i < g.cats.length; i++) if (g.cats[i].id === id) return g.cats[i]; return null; }
     function row(c, label) {
       var real = String(c.id || '').charAt(0) !== '_';
-      var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : ''), title: c.full || label, onclick: function () { selectCat(c, true); } },
+      var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : ''), title: c.full || label, onclick: function () { Nav._catFrom = b; selectCat(c, true); } },
         c.ic ? icon(c.ic) : real && Parental.isLocked(kind, c) ? h('span', { class: 'cat-ic cat-ic-lock' }, icon('lock')) : real ? catIcon(c.full || c.name) : null,
         h('span', { class: 'cat-name', text: label }), h('span', { class: 'lc-n' }));
       b._cat = c;
@@ -4320,11 +4455,26 @@
     App.profile = p;
     App.provider = makeProvider(p);
     Store.set('active', p.id);
+    EpgCache.restore().then(function () { setTimeout(prefetchNow, 2500); });
     if (isNew || p.type === 'demo') { Shell.open(); Expiry.check(); return; }
     // Kurz prüfen, ob der Zugang noch funktioniert – die Startseite erscheint trotzdem sofort
     App.provider.login().catch(function (e) { toast(T('Hinweis: {0}', e.message), 4000); });
     Shell.open();
     Expiry.check();
+  }
+  /* Nach dem Start im Hintergrund: laufende Sendungen für Zuletzt gesehen, Favoriten und die Kategorie des zuletzt
+     geschauten Senders (sonst die erste) – Live TV zeigt sie dann sofort */
+  function prefetchNow() {
+    var prov = App.provider;
+    if (!prov || prov.epgNow || !prov.epg) return;
+    EpgPre.add(Recent.list().concat(Favs.list('live')), false, 80);
+    var r = Recent.list()[0];
+    Promise.resolve(prov.categories('live')).then(function (cats) {
+      if (App.provider !== prov) return;
+      var id = r && r.catId != null ? String(r.catId) : (cats && cats[0] ? cats[0].id : null);
+      if (id == null) return;
+      return prov.items('live', id).then(function (l) { if (App.provider === prov) EpgPre.add(ChanHide.filter(l), false, 200); });
+    }).catch(function () {});
   }
 
   /* ==========================================================
@@ -4389,6 +4539,13 @@
         h('div', { class: 'nb-left' }, brandMark(), self.clockEl, StatusLine.el('nb-status')),
         tabs,
         h('div', { class: 'nb-tools' }, searchBtn, reloadTop, tool('settings', T('Einstellungen'))));
+      /* Markierung kommt in die Menüleiste (egal wie: Hoch, Zurück, Links …): die Startseite ganz nach oben – vorher
+         blieb sie manchmal ein Stück verschoben stehen (Erays Box, 12.12.2026) */
+      head.addEventListener('focusin', function () {
+        if (self.current !== 'home') return;
+        $all('.launcher.hm', self.el).forEach(function (l) { if (l.scrollTop) l.scrollTop = 0; });
+        var se = document.scrollingElement; if (se && se.scrollTop) se.scrollTop = 0;
+      });
       self.el = h('div', { class: 'shell' }, head, h('main', { class: 'content' }, self.view));
       self.tick();
       clearInterval(self.clockTimer);
@@ -5344,8 +5501,7 @@
   var RADIO_RE = /(^|[^0-9A-Za-zÀ-ɏ])(RADIO|RADYO|RADIOS|RÁDIO|РАДИО)($|[^0-9A-Za-zÀ-ɏ])/i;
   function catIcon(name) {
     var n = String(name || '');
-    if (RADIO_RE.test(n)) return h('span', { class: 'cat-ic cat-ic-radio', title: T('Radio') }, icon('radio'));
-    // kein Fußball-Zeichen mehr vor Sport-Kategorien (Erays Wunsch 11.12.2026)
+    // keine Zeichen mehr vor Kategorien: kein Fußball (11.12.2026), kein Radio (Erays Wunsch 12.12.2026)
     return null;
   }
   var CODE_MAP = null;
@@ -5763,13 +5919,29 @@
       for (var i = 0; i < cats.children.length; i++) if (cats.children[i].classList.contains('is-on')) return cats.children[i];
       return null;
     }
+    // Live TV: nächste Kategorie der Liste im Voraus (nur die ersten Sender)
+    function prefetchNext(cat) {
+      var btns = $all('.cat', cats), at = -1;
+      for (var i = 0; i < btns.length; i++) if (btns[i]._cat && btns[i]._cat.id === cat.id) { at = i; break; }
+      var nx = at >= 0 && btns[at + 1] && btns[at + 1]._cat;
+      if (nx && !nx.ic && !nx.action && nx.id !== '__all' && !Parental.blocked(kind, nx)) catPrefetch(nx, false);
+    }
+    function catPrefetch(c, front) {
+      if (kind !== 'live' || !App.provider || App.provider.epgNow) return;
+      App.provider.items('live', c.id).then(function (l) { EpgPre.add(ChanHide.filter(l), front, 40); }, function () {});
+    }
     function catBtn(c) {
       var locked = !c.ic && c.id !== '__all' && Parental.isLocked(kind, c);
       var b = h('button', { class: 'cat f has-n' + (c.ic ? ' cat-special' : '') + (c.action ? ' cat-action' : ''), title: c.full || c.name },
         c.ic ? icon(c.ic) : locked ? h('span', { class: 'cat-ic cat-ic-lock' }, icon('lock')) : catIcon(c.full || c.name),
         h('span', { class: 'cat-name', text: c.name }), h('span', { class: 'lc-n', text: c.local ? String(c.local().length) : '' }));
       b._cat = c;
-      b.addEventListener('click', function () { if (c.action) c.action(); else selectCat(c, true); });
+      b.addEventListener('click', function () { Nav._catFrom = b; if (c.action) c.action(); else selectCat(c, true); });
+      // Live TV: Markierung bleibt kurz auf einer Kategorie → ihre ersten Sender schon holen (bevor OK gedrückt wird)
+      if (kind === 'live' && !c.ic && !c.action && c.id !== '__all' && !locked) {
+        var ft = null;
+        b.addEventListener('focus', function () { clearTimeout(ft); ft = setTimeout(function () { if (document.activeElement === b) catPrefetch(c, true); }, 350); });
+      }
       return b;
     }
     function langBtn(g) {
@@ -5830,7 +6002,12 @@
         if (my !== req) return;
         if (kind === 'live' && !cat.local) list = ChanHide.filter(list);
         if (kind === 'live' && cat.id !== '__recent') list = sortChannels(list);
-        if (kind === 'live') shown = { list: list, name: cat.name };
+        if (kind === 'live') {
+          shown = { list: list, name: cat.name };
+          // laufende Sendungen der ganzen Kategorie gleich mit holen (vorne in der Warteschlange), dann die nächste Kategorie
+          EpgPre.add(list, true, 300);
+          if (!cat.local) setTimeout(function () { if (my === req) prefetchNext(cat); }, 1500);
+        }
         // „Alle Filme/Serien“: die neuesten zuerst
         if (cat.id === '__all' && kind !== 'live' && some(list, function (x) { return Number(x.added) > 0; })) list = list.slice().sort(byAdded);
         clear(items);
@@ -5932,7 +6109,8 @@
     var epg = h('div', { class: 'lp-epg' });
     var el = h('aside', { class: 'live-panel' }, box,
       // Mit dem TV-Player (Fire TV, Android-Boxen) öffnet OK den Sender sofort im Vollbild – dann passt der alte Hinweis nicht
-      h('p', { class: 'lp-hint', text: T('Denselben Sender noch einmal wählen öffnet das Vollbild.') }), name, arch, epg);
+      // kürzer und klarer (Erays Wunsch 12.12.2026)
+      h('p', { class: 'lp-hint', text: Platform.tv ? T('OK drücken für Vollbild') : T('Noch einmal antippen für Vollbild') }), name, arch, epg);
     var cur = null, timer = null;
     function show(item) {
       if (!item || (cur && cur.id === item.id)) return;
@@ -6090,10 +6268,11 @@
       });
     }
     function progBtn(ch, i, e) {
-      var x = xOf(e.start), w = Math.max(xOf(e.end) - x - 4, 2 * PPM);
+      // am Ende der Zeitleiste abschneiden (sonst ragten lange Sendungen über das Raster hinaus)
+      var x = xOf(e.start), w = Math.max(Math.min(xOf(e.end), width) - x - 4, 2 * PPM);
       var on = Reminders.has(ch, e);
       var b = h('button', { class: 'gd-prog f' + (on ? ' is-rem' : ''), 'data-idx': i, style: 'left:' + x + 'px;width:' + w + 'px', title: e.title + ' · ' + fmtClock(e.start) + ' – ' + fmtClock(e.end) },
-        h('b', { text: e.title }), h('small', { text: fmtClock(e.start) + ' – ' + fmtClock(e.end) }), h('span', { class: 'gd-bar' }, h('i')), icon('bell'));
+        h('span', { class: 'gd-txt' }, h('b', { text: e.title }), h('small', { text: fmtClock(e.start) + ' – ' + fmtClock(e.end) })), h('span', { class: 'gd-bar' }, h('i')), icon('bell'));
       b._e = e;
       b.onclick = function () {
         var t = Date.now() / 1000;
@@ -6108,22 +6287,54 @@
     }
     function row(ch, i) {
       var cell = h('button', { class: 'gd-ch f', 'data-idx': i, title: ch.name, onclick: function () { playChannel(ch, channels); } },
-        h('span', { class: 'gd-num', text: ch.num ? String(ch.num) : '' }), logoBox(ch), h('span', { class: 'gd-name', text: ch.name }));
+        logoBox(ch), h('span', { class: 'gd-name', text: ch.name }), h('span', { class: 'gd-num', text: ch.num ? String(ch.num) : '' }));
       var progs = h('div', { class: 'gd-progs', style: 'width:' + width + 'px' }, h('span', { class: 'gd-wait', text: '…' }));
       var r = h('div', { class: 'gd-row' }, cell, progs);
       r._ch = ch; r._i = i; r._progs = progs;
+      // laufende/nächste Sendungen schon bekannt (Live TV)? Sofort zeigen – der Rest kommt gleich dazu
+      var known = EpgCache.data[pid() + ':' + ch.id];
+      if (known && known.list && known.list.length) fill(r, known.list, true);
       if (obs) obs.observe(r); else if (i < 12) { r._vis = true; queue.push(r); pump(); }
       return r;
     }
-    function fill(r, list) {
+    function fill(r, list, early) {
+      // Markierung in dieser Zeile? Nach dem Neuzeichnen auf dieselbe Sendung (bzw. dieselbe Uhrzeit) zurück
+      var a = document.activeElement, had = a && r._progs.contains(a) && a._e ? a._e.start : null;
       clear(r._progs);
-      var shown = (list || []).filter(function (e) { return e.end > t0 && e.start < t1; });
-      if (!shown.length) { r._progs.appendChild(h('span', { class: 'gd-empty', text: T('Keine Programmdaten') })); return; }
-      shown.forEach(function (e) { r._progs.appendChild(progBtn(r._ch, r._i, e)); });
+      var shown = epgClean(list).filter(function (e) { return e.end > t0 && e.start < t1; });
+      if (!shown.length) { r._progs.appendChild(h('span', { class: early ? 'gd-wait' : 'gd-empty', text: early ? '…' : T('Keine Programmdaten') })); return; }
+      var best = null;
+      shown.forEach(function (e) {
+        var b = progBtn(r._ch, r._i, e);
+        r._progs.appendChild(b);
+        if (had != null && e.start <= had + 60 && e.end > had) best = b;
+      });
+      if (had != null) Nav.focus(best || $('.gd-prog', r._progs) || $('.gd-ch', r));
       paintNow();
+      slideText();
     }
+    /* Sendungen, die links schon angefangen haben: Titel und Zeit bleiben sichtbar (rutschen mit nach rechts),
+       statt abgeschnitten hinter der Senderspalte zu verschwinden */
+    var slideReq = 0;
+    function slideText() {
+      if (slideReq) return;
+      slideReq = requestAnimationFrame(function () {
+        slideReq = 0;
+        var sl = body.scrollLeft, top = body.scrollTop, bh = body.clientHeight;
+        $all('.gd-row', rows).forEach(function (r) {
+          var y = r.offsetTop - top;
+          if (y < -r.offsetHeight || y > bh) return;
+          $all('.gd-prog', r._progs).forEach(function (b) {
+            var over = sl - b.offsetLeft, txt = b.firstChild;
+            var dx = over > 0 ? Math.min(over, Math.max(0, b.offsetWidth - 4.5 * rem)) : 0;
+            if (txt._dx !== dx) { txt._dx = dx; txt.style.marginLeft = dx ? dx + 'px' : ''; }
+          });
+        });
+      });
+    }
+    body.addEventListener('scroll', slideText, { passive: true });
     function pump() {
-      while (busy < 3 && queue.length) {
+      while (busy < 5 && queue.length) {
         var r = queue.shift();
         if (!r._vis || r._loaded || !document.body.contains(r)) continue;
         r._loaded = true; busy++;
@@ -8713,6 +8924,19 @@
         var title = it.kind === 'episode' ? (it.seriesName ? it.seriesName + ' · ' : '') + 'S' + it.season + ' E' + it.num + ' – ' + it.name
           : (live && it.num ? it.num + '   ' : '') + it.name;
         var o = { url: s.url, alt: s.alt || '', title: title, num: live && it.num != null && it.num !== '' ? String(Number(it.num)) : '' };
+        // Film/Folge im neuen Aussehen (1.15.19): Titel, „S3 E1“, Name der Folge und Angaben für „Details“
+        if (!live) {
+          var isE = it.kind === 'episode';
+          o.head = isE ? (it.seriesName || it.name || '') : (it.name || '');
+          o.se = isE ? 'S' + (it.season || 1) + ' E' + it.num : '';
+          o.ep = isE && it.name && it.name !== it.seriesName && !/^(folge|episode)\s*\d+$/i.test(it.name) ? it.name : '';
+          if (isE) o.name = 'E' + it.num + (o.ep ? ' · ' + o.ep : '');
+          var meta = [it.year ? String(it.year).slice(0, 4) : '', it.genre || '', it.rating ? '★ ' + String(it.rating).replace('.', ',') : ''].filter(Boolean).join(' · ');
+          if (meta) o.meta = meta;
+          if (it.plot) o.plot = String(it.plot).slice(0, 1200);
+          if (it.director) o.director = String(it.director).slice(0, 200);
+          if (it.cast) o.cast = String(it.cast).slice(0, 400);
+        }
         // Sender-Banner im TV-Player: Name, Logo und – soweit schon geladen – laufende und nächste Sendung
         if (live) {
           o.name = it.name || '';
@@ -8771,6 +8995,8 @@
           // Bedienung im Stil A (1.15.12)
           pause: T('Pause'), play: T('Abspielen'), channels: T('Senderliste'), recent: T('Zuletzt gesehen'), settingsA: T('Einstellungen'),
           rew10: T('10 Sekunden zurück'), fwd10: T('10 Sekunden vor'), seekOk: T('OK = springen · Zurück = abbrechen'),
+          episodes: T('Folgen'), details: T('Details'), nextEp: T('Nächste Folge'), nextIn: T('Nächste Folge in {0}'),
+          director: T('Regie'), cast: T('Darsteller'), close: T('Schließen'), noDetails: T('Keine weiteren Angaben vom Anbieter.'),
           nextUp: T('Als Nächstes'), film: T('Film'), series: T('Serie'), now: T('Jetzt'), left: T('noch {0} Min.'),
           // „Zuletzt gesehen“ im TV-Player: Stellen der zuletzt geschauten Sender in der mitgegebenen Liste
           recentIdx: live ? Recent.list().map(function (r) { for (var q = 0; q < list.length; q++) if (String(list[q].id) === String(r.id)) return q; return -1; }).filter(function (q) { return q >= 0; }).slice(0, 6) : [],
@@ -9082,14 +9308,29 @@
       self.zapNow = h('div', { class: 'pt-now' });
       self.paRight = h('div', { class: 'pa-right' });
       self.barRow = h('div', { class: 'pa-barrow' }, self.barWrap, self.times);
+      // Filme/Folgen: Titel oben links (Erays Wunsch 12.12.2026), Live: unten wie bisher – placeInfo() verschiebt
+      self.topInfo = h('div', { class: 'pa-topinfo' });
+      /* Filme/Folgen im neuen Aussehen (Erays Entwurf 12.12.2026): oben rechts Untertitel, Tonspur, Tempo, Bildformat, Rad;
+         unten links Folgen und Details, in der Mitte ⟲10 · Pause · 10⟳, rechts „Nächste Folge“ */
+      self.fpsTag = h('span', { class: 'pv-fps' });
+      self.topInfo.appendChild(self.fpsTag);
+      self.vodTools = h('div', { class: 'pv-tools' });
+      self.ctrlMid = h('div', { class: 'pv-mid' });
+      self.qBottom = h('span', { class: 'pv-q' });
+      self.times.insertBefore(self.qBottom, self.times.lastChild);
+      self.nextFab = h('button', { class: 'cbtn f pv-next', 'data-c': 'nextep', 'aria-label': T('Nächste Folge'), onclick: function () { self.nextEpisode(); } },
+        icon('skipNext'), h('span', { class: 'pv-next-t' }));
+      self.osdBottom = h('div', { class: 'osd-bottom' }, self.kick, self.title, self.sub, self.descEl, self.barRow,
+          h('div', { class: 'ctrl-row' }, self.ctrlLeft, self.ctrlMid, self.paRight,
+            Platform.tv ? null : h('div', { class: 'ctrl-side right pa-extra' }, self.fsBtn, self.volumeUi())));
       self.osd = h('div', { class: 'osd pa' },
         h('div', { class: 'osd-top' },
           Platform.tv ? null : h('button', { class: 'cbtn f p-back', title: T('Zurück'), 'aria-label': T('Zurück'), onclick: goBack }, icon('back')),
-          self.liveTag, self.qTag, h('span', { class: 'pa-gap' }), self.clock),
+          self.liveTag, self.topInfo, self.qTag, h('span', { class: 'pa-gap' }), self.vodTools, self.clock),
         h('div', { class: 'p-center' }, self.ctrls),
-        h('div', { class: 'osd-bottom' }, self.kick, self.title, self.sub, self.descEl, self.barRow,
-          h('div', { class: 'ctrl-row' }, self.ctrlLeft, self.paRight,
-            Platform.tv ? null : h('div', { class: 'ctrl-side right pa-extra' }, self.fsBtn, self.volumeUi()))));
+        self.osdBottom);
+      // Live: Auflösung und Bilder pro Sekunde immer sichtbar oben links (Erays Wunsch 12.12.2026)
+      self.tech = h('div', { class: 'p-tech is-hidden' });
       /* Vorschau bei Live TV im neuen Aussehen (1.15.10): Glas-Zeile unten im Bild mit Logo, Sendername, laufender Sendung,
          Hinweis „OK Vollbild“ und Fortschritt; oben links das Schild LIVE. In der Ecke (nicht angedockt) bleibt nur der Name. */
       self.miniLogo = h('span', { class: 'mini-logo' });
@@ -9104,7 +9345,7 @@
         h('button', { class: 'mini-open f', title: T('Vollbild'), onclick: function () { self.maximize(); } }, self.miniTitle), self.miniLive,
         self.miniMute = h('button', { class: 'mini-mute f', title: T('Ton an/aus'), 'aria-label': T('Ton an/aus'), onclick: function () { self.setMuted(!self.video.muted); } }),
         h('button', { class: 'mini-close f', title: T('Schließen'), onclick: function () { self.close(); } }, icon('close')));
-      self.el = h('div', { class: 'player' }, video, self.spinner, self.osd, self.zap, self.zbn, self.err, self.miniUi);
+      self.el = h('div', { class: 'player' }, video, self.spinner, self.osd, self.zap, self.zbn, self.err, self.tech, self.nextFab, self.miniUi);
       self.paintVol();
       self.paintSleep();
       self.onResize = function () { self.applyAspect(); self.fitCtrls(); };
@@ -9209,6 +9450,7 @@
     screenOpts: function () {
       var self = this;
       return {
+        behind: true,
         onLeave: function () { self.teardown(); },
         // Zurück bei Live TV: Sender läuft klein weiter
         onBack: function () {
@@ -9216,6 +9458,7 @@
           if (self.closeTracks()) { self.showOsd(); return true; }
           if (self.nextBox) { self.nextCancel(); return false; }
           if (self.scrubT != null) { self.cancelScrub(); return true; }
+          if (self.fabBig) { self.fabCancel(); return true; }   // „Nächste Folge“ groß: Zurück blendet ihn aus, die Folge läuft zu Ende
           if (self.item && self.item.kind === 'live' && self.err.style.display === 'none') { self.minimize(); return true; }
           return false;
         }
@@ -9286,10 +9529,12 @@
       self.applyAspect();
       var prev = Screens.top();
       if (prev) {
-        prev.el.classList.remove('is-off');
+        prev.el.classList.remove('is-off', 'is-behind');
         if (prev.onShow) prev.onShow();
         var f = prev.lastFocus;
-        setTimeout(function () { if (f && document.body.contains(f)) Nav.focus(f); else Nav.focusFirst(prev.el); self.place(); }, 20);
+        // Fokus sofort zurück (die Seite ist noch aufgebaut) – nicht erst nach einer Pause
+        if (f && document.body.contains(f)) Nav.focus(f);
+        setTimeout(function () { if (!(f && document.body.contains(f))) Nav.focusFirst(prev.el); self.place(); }, 20);
       }
       self.lastPlace = '';
       self.place();
@@ -9414,12 +9659,18 @@
       var cn = item.kind === 'live' ? (item.num || (self.ctx && self.ctx.list && self.ctx.list[self.ctx.index] === item ? self.ctx.index + 1 : '')) : '';
       self.numTag.textContent = cn ? String(cn) : '';
       self.numTag.style.display = cn ? '' : 'none';
-      self.sub.textContent = isEp ? T('Folge {0}', item.num) + (item.name && item.name !== item.seriesName ? ': ' + item.name : '') : '';
+      // Folge wie in Erays Entwurf: „S3 E1“ (lila) – danach der Name der Folge, wenn es einen eigenen gibt
+      self.sub.textContent = isEp ? 'S' + (item.season || 1) + ' E' + item.num + (item.name && item.name !== item.seriesName && !/^(folge|episode)\s*\d+$/i.test(item.name) ? ' · ' + item.name : '') : '';
       // Stil A: Zeile über dem Titel – beim Sender Logo, Nummer und Name, sonst „FILM“ bzw. „SERIE · STAFFEL 1 · FOLGE 3“
       self.chName.textContent = item.kind === 'live' ? item.name
         : isEp ? (T('Serie') + ' · ' + T('Staffel {0}', item.season) + ' · ' + T('Folge {0}', item.num)).toUpperCase()
         : item.kind === 'movie' ? T('Film').toUpperCase() : '';
       self.kick.classList.toggle('is-vod', item.kind !== 'live');
+      self.placeInfo(item.kind !== 'live');
+      self.techWatch(true, item.kind === 'live');
+      self.fabReset();
+      if (self.fpsTag) self.fpsTag.textContent = '';
+      if (self.qBottom) self.qBottom.textContent = '';
       self.descEl.textContent = isEp && item.plot ? item.plot : '';
       clear(self.paRight);
       if (item.kind === 'movie' && App.provider.movieInfo) {
@@ -9834,7 +10085,130 @@
       if (!this.tracksBtn) return;
       var t = this.tracks();
       this.tracksBtn.classList.toggle('is-gone', !(t.audio.length > 1 || t.subs.length > 1));
-      if (this.paRight) this.paRight && this.item && this.item.kind === 'movie' && this.paintRight();   // Film: Tonspur/Untertitel unten rechts nachziehen
+      // Filme/Folgen: Knöpfe Tonspur/Untertitel unten erscheinen, sobald der Stream sie meldet
+      if (this.item && this.item.kind !== 'live' && !this.trackPanel && this.el && !this.mini) {
+        var sig = t.audio.length + '|' + t.subs.length + '|' + t.audio.concat(t.subs).filter(function (x) { return x.on; }).map(function (x) { return x.label; }).join(',');
+        if (sig !== this.trackSig) { this.trackSig = sig; this.paintCtrls(); }
+      }
+    },
+    /* Tempo (Knopf „1,0x“ oben rechts) */
+    openSpeed: function () {
+      var self = this;
+      if (self.togglePanel('speed')) return;
+      self.openPanel([[T('Geschwindigkeit'), [0.5, 0.75, 1, 1.25, 1.5, 2].map(function (r) {
+        return { label: String(r).replace('.', ',') + '×', on: (self.rate || 1) === r, pick: function () { self.rate = r; self.applyRate(); self.paintCtrls(); } };
+      }), 'speed', true]], '', 'speed');
+    },
+    /* Folgen (Serien): alle Folgen der Staffel – OK spielt sie ab, die laufende ist markiert */
+    openEpisodes: function () {
+      var self = this, cx = self.ctx;
+      if (self.togglePanel('eps') || !cx || !cx.list) return;
+      var cur = self.item;
+      self.openList('eps', 'is-eps', (cur && cur.season ? T('Staffel {0}', cur.season) + ' · ' : '') + T('Folgen'), cx.list.map(function (ep, i) {
+        var isCur = i === cx.index, pr = Resume.get ? Resume.get(ep) : null, frac = pr && pr.d ? Math.min(1, pr.t / pr.d) : 0;
+        return h('button', { class: 'tp-item tp-ep f' + (isCur ? ' is-on' : ''), onclick: function () {
+          self.closeTracks();
+          if (isCur) { self.showOsd(); return; }
+          self.saveResume(); cx.index = i; self.load(ep);
+        } },
+          h('span', { class: 'tp-epn', text: 'E' + ep.num }),
+          h('span', { class: 'tp-chtxt' }, h('b', { text: ep.name && ep.name !== ep.seriesName ? ep.name : T('Folge {0}', ep.num) }),
+            h('small', { text: isCur ? T('Läuft gerade') : Seen.has && Seen.has(ep) ? T('Gesehen') : '' })),
+          frac > 0.02 && !isCur ? h('span', { class: 'tp-epbar' }, h('i', { style: 'width:' + Math.round(frac * 100) + '%' })) : null);
+      }));
+    },
+    /* Details: Bild, Titel, Jahr · Genre · Bewertung · Länge, Inhalt, Regie und Darsteller, Merken */
+    openDetails: function () {
+      var self = this, it = self.item;
+      if (self.togglePanel('info') || !it) return;
+      var isEp = it.kind === 'episode';
+      var body = h('div', { class: 'pv-det' }, h('p', { class: 'hint', text: T('Wird geladen …') }));
+      var fav = isEp ? null : h('button', { class: 'tp-item f pv-fav', onclick: function () { Favs.toggle(it); paintFav(); } });
+      function paintFav() { if (!fav) return; var on = Favs.has(it); clear(fav); fav.appendChild(icon(on ? 'heartFill' : 'heart')); fav.appendChild(h('span', { text: on ? T('Gemerkt') : T('Merken') })); fav.classList.toggle('is-fav', on); }
+      paintFav();
+      self.openList('info', 'is-details', isEp ? (it.seriesName || T('Serie')) : it.name, [body, fav].filter(Boolean));
+      var info = isEp ? (App.provider.seriesInfo ? App.provider.seriesInfo({ id: it.seriesId, kind: 'series', name: it.seriesName, logo: it.logo }) : Promise.resolve({}))
+        : (App.provider.movieInfo ? App.provider.movieInfo(it) : Promise.resolve({}));
+      Promise.resolve(info).catch(function () { return {}; }).then(function (d) {
+        d = d || {};
+        if (self.trackPanel === null || !body.parentNode) return;
+        clear(body);
+        var pic = d.poster || it.logo;
+        var meta = [isEp ? T('Staffel {0}', it.season) + ' · ' + T('Folge {0}', it.num) : null, d.year || it.year, d.genre, d.rating ? '★ ' + String(Number(d.rating).toFixed ? Number(d.rating).toFixed(1) : d.rating).replace('.', ',') : null,
+          d.duration || null].filter(Boolean).join(' · ');
+        body.appendChild(h('div', { class: 'pv-dhead' },
+          pic ? h('span', { class: 'pv-dpic' }, img(pic)) : null,
+          h('div', { class: 'pv-dtxt' },
+            h('h4', { text: isEp ? (it.name && it.name !== it.seriesName ? it.name : T('Folge {0}', it.num)) : it.name }),
+            meta ? h('small', { text: meta }) : null)));
+        var plot = (isEp && it.plot) || d.plot;
+        if (plot) body.appendChild(h('p', { class: 'pv-plot', text: plot }));
+        if (d.director) body.appendChild(h('p', { class: 'pv-crew' }, h('b', { text: T('Regie') + ': ' }), String(d.director)));
+        var cast = String(d.cast || '').split(/\s*,\s*/).filter(Boolean).slice(0, 8);
+        if (cast.length) {
+          body.appendChild(h('h5', { class: 'pv-dsec', text: T('Darsteller') }));
+          var row = h('div', { class: 'pv-cast' });
+          cast.forEach(function (n) {
+            var ini = n.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+            row.appendChild(h('span', { class: 'pv-actor' }, h('span', { class: 'pv-av', text: ini }), h('span', { class: 'pv-an', text: n })));
+          });
+          body.appendChild(row);
+        }
+      });
+    },
+    /* „Nächste Folge“ unten rechts: klein, solange die Folge läuft; kurz vor Ende groß mit Countdown (10 Sek.), dann geht
+       es von selbst weiter (wenn „Nächste Folge automatisch“ an ist). Zurück blendet ihn für diese Folge aus. */
+    hasNextEp: function () {
+      var it = this.item, cx = this.ctx;
+      return !!(it && it.kind === 'episode' && cx && cx.list && cx.index < cx.list.length - 1);
+    },
+    paintFab: function () {
+      var self = this, f = self.nextFab;
+      if (!f) return;
+      var on = self.hasNextEp() && !self.mini;
+      f.classList.toggle('is-gone', !on);
+      if (!on) { self.fabReset(); return; }
+      var nx = self.ctx.list[self.ctx.index + 1];
+      var t = $('.pv-next-t', f);
+      t.textContent = self.fabBig ? (self.fabLeft != null ? T('Nächste Folge in {0}', self.fabLeft) : T('Nächste Folge')) + ' · E' + nx.num : '';
+      f.classList.toggle('is-big', !!self.fabBig);
+      f.classList.toggle('is-show', !!self.fabBig || !self.osd.classList.contains('is-hidden'));
+    },
+    fabTick: function (rem) {
+      var self = this;
+      if (!self.hasNextEp() || self.mini) return;
+      if (rem > 45) { if (self.fabBig || self.fabNo) self.fabReset(); return; }
+      if (rem > 40 || self.fabBig || self.fabNo) return;
+      self.fabBig = true;
+      var auto = Settings.get('autoNext') !== false;
+      self.fabLeft = auto ? 10 : null;
+      clearInterval(self.fabTimer);
+      if (auto) self.fabTimer = setInterval(function () {
+        if (!self.fabBig) { clearInterval(self.fabTimer); return; }
+        if (self.video && self.video.paused) return;   // Pause hält den Countdown an
+        self.fabLeft--;
+        if (self.fabLeft <= 0) { clearInterval(self.fabTimer); self.fabReset(); self.nextEpisode(); return; }
+        self.paintFab();
+      }, 1000);
+      self.paintFab();
+      // Fernbedienung: ohne offene Leiste gleich auf den Knopf, damit OK sofort weiter geht
+      if (Platform.tv && self.osd.classList.contains('is-hidden') && !self.trackPanel) Nav.focus(self.nextFab);
+    },
+    fabReset: function () {
+      clearInterval(this.fabTimer);
+      this.fabBig = false; this.fabLeft = null; this.fabNo = false;
+      if (this.nextFab) { this.nextFab.classList.remove('is-big'); var t = $('.pv-next-t', this.nextFab); if (t) t.textContent = ''; }
+    },
+    fabCancel: function () {
+      clearInterval(this.fabTimer);
+      this.fabBig = false; this.fabLeft = null; this.fabNo = true;
+      this.paintFab();
+    },
+    /* Nur Tonspur bzw. nur Untertitel (Knopf unten) */
+    openOne: function (which) {
+      if (this.togglePanel(which)) return;
+      var t = this.tracks();
+      this.openPanel([which === 'audio' ? [T('Tonspur'), t.audio, 'vol', true] : [T('Untertitel'), t.subs, 'cc', true]], 'is-tracks', which);
     },
     openTracks: function () {
       if (this.togglePanel('tracks')) return;
@@ -10203,14 +10577,17 @@
       this.bar.style.display = '';
       this.bar.firstChild.style.width = (cur / d * 100) + '%';
       this.times.firstChild.textContent = fmtTime(cur);
-      this.times.lastChild.textContent = '−' + fmtTime(d - cur);   // Stil A: nur die Restzeit (Erays Wunsch: kein „Ende um“)
+      // seit 1.15.19 wie in Erays Entwurf: links die Stelle, rechts die ganze Länge
+      this.times.lastChild.textContent = fmtTime(d);
       this.paintBuffer();
+      if (this.scrubT == null) this.fabTick(d - cur);
     },
 
     paintCtrls: function () {
       var self = this, v = self.video, it = self.item;
       if (!self.ctrls || !v) return;
-      var had = (self.ctrls.contains(document.activeElement) || self.ctrlLeft.contains(document.activeElement) || self.paRight.contains(document.activeElement)) ? document.activeElement.getAttribute('data-c') : null;
+      var ae0 = document.activeElement;
+      var had = (self.ctrls.contains(ae0) || self.ctrlLeft.contains(ae0) || self.paRight.contains(ae0) || (self.ctrlMid && self.ctrlMid.contains(ae0)) || (self.vodTools && self.vodTools.contains(ae0))) ? ae0.getAttribute('data-c') : null;
       clear(self.ctrls); clear(self.ctrlLeft);
       function cbtn(c, ic, label, fn, cls) {
         return h('button', { class: 'cbtn f' + (cls ? ' ' + cls : ''), 'data-c': c, title: label, 'aria-label': label, onclick: fn }, icon(ic));
@@ -10232,24 +10609,45 @@
       }
       // Unten links: am Fernseher zuerst Pause (dort gibt es keine Mitte zum Antippen)
       var vod = self.isVod();
-      if (vod) self.ctrlLeft.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pa-ic pa-skip'));
-      if (Platform.tv) {
+      clear(self.ctrlMid); clear(self.vodTools);
+      if (vod) {
+        /* Filme/Folgen im neuen Aussehen (Erays Entwurf 12.12.2026):
+           unten links Folgen (nur Serien) und Details · Mitte ⟲10 · Pause · 10⟳ · oben rechts Untertitel, Tonspur, Tempo, Bildformat, Rad */
+        var cx = self.ctx;
+        if (it.kind === 'episode' && cx && cx.list && cx.list.length > 1) self.ctrlLeft.appendChild(pill('eps', 'grid', T('Folgen'), function () { self.openEpisodes(); }));
+        self.ctrlLeft.appendChild(pill('info', 'info', T('Details'), function () { self.openDetails(); }));
+        self.ctrlMid.appendChild(cbtn('rew', 'back10', T('10 Sekunden zurück'), function () { self.seek(-10); }, 'pv-skip'));
+        var pp = cbtn('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); }, 'pv-play');
+        if (Platform.tv) pp.setAttribute('data-autofocus', '');
+        self.ctrlMid.appendChild(pp);
+        self.ctrlMid.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pv-skip'));
+        var tr = self.tracks(), au = tr.audio.filter(function (x) { return x.on; })[0], su = tr.subs.filter(function (x) { return x.on; })[0];
+        var tool = function (c, ic, label, fn, txt) {
+          return h('button', { class: 'cbtn f pv-tool' + (txt ? ' is-txt' : ''), 'data-c': c, title: label, 'aria-label': label, onclick: fn }, txt ? h('b', { text: txt }) : icon(ic));
+        };
+        if (tr.subs.length > 1) self.vodTools.appendChild(tool('subs', 'cc', T('Untertitel') + ': ' + (su ? su.label : T('Aus')), function () { self.openOne('subs'); }));
+        if (tr.audio.length > 1) self.vodTools.appendChild(tool('audio', 'vol', T('Tonspur') + (au ? ': ' + au.label : ''), function () { self.openOne('audio'); }));
+        self.vodTools.appendChild(tool('speed', 'speed', T('Geschwindigkeit'), function () { self.openSpeed(); }, String(self.rate || 1).replace('.', ',').replace(/^(\d)$/, '$1,0') + 'x'));
+        self.vodTools.appendChild(tool('format', 'aspect', T('Bildformat'), function () { self.openFormat(); }));
+        if (self.fsBtn && !Platform.tv) self.vodTools.appendChild(self.fsBtn);
+        self.vodTools.appendChild(tool('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }));
+      } else if (Platform.tv) {
         var pb = pill('play', paused ? 'play' : 'pause', paused ? T('Abspielen') : T('Pause'), function () { self.togglePlay(); });
         pb.setAttribute('data-autofocus', '');
         self.ctrlLeft.appendChild(pb);
       }
-      if (vod) self.ctrlLeft.appendChild(cbtn('fwd', 'fwd10', T('10 Sekunden vor'), function () { self.seek(10); }, 'pa-ic pa-skip'));
       var live = it && it.kind === 'live';
       if (live && self.ctx && self.ctx.list && self.ctx.list.length > 1) self.ctrlLeft.appendChild(pill('list', 'playlist', T('Senderliste'), function () { self.openChannels(); }));
       if (live && prevRecent(it)) self.ctrlLeft.appendChild(pill('recent', 'history', T('Zuletzt gesehen'), function () { self.openRecent(); }));
-      if (it && it.kind !== 'episode' && it.kind !== 'catchup') {
+      if (it && it.kind !== 'episode' && it.kind !== 'catchup' && !vod) {
         var on = Favs.has(it);
         self.ctrlLeft.appendChild(cbtn('fav', on ? 'heartFill' : 'heart', on ? T('Gemerkt') : T('Merken'), function () { Favs.toggle(self.item); self.paintCtrls(); }, 'pa-ic' + (on ? ' is-fav' : '')));
       }
-      self.ctrlLeft.appendChild(cbtn('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }, 'pa-ic'));
+      if (!vod) self.ctrlLeft.appendChild(cbtn('menu', 'settings', T('Einstellungen'), function () { self.openMenu(); }, 'pa-ic'));
+      self.paintFab();
       self.paintRight();
       self.fitCtrls();
-      var target = had ? ($('[data-c="' + had + '"]', self.ctrls) || $('[data-c="' + had + '"]', self.ctrlLeft) || $('[data-c="' + had + '"]', self.paRight)) : null;
+      var target = had ? ($('[data-c="' + had + '"]', self.ctrls) || $('[data-c="' + had + '"]', self.ctrlLeft) || $('[data-c="' + had + '"]', self.ctrlMid) || $('[data-c="' + had + '"]', self.vodTools) || $('[data-c="' + had + '"]', self.paRight)) : null;
       if (target) Nav.focus(target);
     },
     /* Unten rechts (Stil A): Film = welche Tonspur und Untertitel laufen (nur Text), Serie = Knopf „Nächste Folge“.
@@ -10258,17 +10656,7 @@
       var self = this, it = self.item, cx = self.ctx;
       if (!it || it.kind === 'live') return;
       clear(self.paRight);
-      if (it.kind === 'episode' && cx && cx.list && cx.index < cx.list.length - 1) {
-        var nx = cx.list[cx.index + 1];
-        self.paRight.appendChild(h('button', { class: 'cbtn f pa-nextep', 'data-c': 'nextep', 'aria-label': T('Nächste Folge'), onclick: function () { self.nextEpisode(); } },
-          icon('play'), h('span', { class: 'pa-ne' }, h('b', { text: T('Nächste Folge') }), h('small', { text: T('Folge {0}', nx.num) + (nx.name && nx.name !== nx.seriesName ? ' · ' + nx.name : '') }))));
-        return;
-      }
-      if (it.kind !== 'movie') return;
-      var t = self.tracks(), a = t.audio.filter(function (x) { return x.on; })[0], sb = t.subs.filter(function (x) { return x.on; })[0];
-      function cell(lbl, val) { return h('div', { class: 'pa-next' }, h('span', { class: 'pa-lbl' }, h('span', { text: lbl.toUpperCase() })), h('span', { class: 'pa-val', text: val })); }
-      if (a) self.paRight.appendChild(cell(T('Tonspur'), a.label));
-      if (t.subs.length) self.paRight.appendChild(cell(T('Untertitel'), sb ? sb.label : T('Aus')));
+      // Serie: „Nächste Folge“ ist seit 1.15.19 der runde Knopf unten rechts (nextFab); Film: Ton/Untertitel stehen oben rechts
     },
     /* Rad = Einstellungen im Player (Stil A): alles, was früher als kleine Knöpfe unten rechts stand */
     openMenu: function () {
@@ -10599,6 +10987,7 @@
       }
       clearTimeout(self.hideTimer);
       if (!stay) self.hideTimer = setTimeout(function () { if (self.video && !self.video.paused) self.hideOsd(); }, 4500);
+      self.paintFab();
       // Stil A: die drei Knöpfe in der Mitte (Handy, Tablet, PC) nur kurz zeigen – bei Pause bleiben sie stehen
       self.el.classList.add('pc-on');
       clearTimeout(self.centerTimer);
@@ -10608,6 +10997,7 @@
       if (this.err.style.display !== 'none' || this.trackPanel) return;
       this.osd.classList.add('is-hidden');
       if (this.osd.contains(document.activeElement)) document.activeElement.blur();
+      this.paintFab();
     },
     toggleOsd: function () { if (this.osd.classList.contains('is-hidden')) this.showOsd(); else this.hideOsd(); },
 
@@ -10634,6 +11024,7 @@
       if (k === KEY.CH_UP) { self.zapBy(-1); return true; }
       if (k === KEY.CH_DOWN) { self.zapBy(1); return true; }
       if (errOpen) return false;
+      if (self.fabBig && k === KEY.ENTER && (document.activeElement === self.nextFab || hidden)) { self.fabReset(); self.nextEpisode(); return true; }
       // Stelle mit der Fernbedienung gewählt: Links/Rechts wählt weiter, OK springt (egal, wo die Markierung steht)
       if (self.scrubWait && self.scrubT != null && self.isVod()) {
         if (k === KEY.LEFT) { self.scrubBy(-10, true); return true; }
@@ -10733,7 +11124,46 @@
       } catch (e) {}
     },
 
+    /* Filme/Folgen: Titel oben links, damit unten Platz für Ton, Untertitel und Bild ist (Erays Wunsch 12.12.2026) */
+    placeInfo: function (top) {
+      var self = this, box = top ? self.topInfo : self.osdBottom, ref = top ? self.fpsTag : self.descEl;
+      [self.kick, self.title, self.sub].forEach(function (n) { if (n.parentNode !== box || top) box.insertBefore(n, ref); });
+      self.el.classList.toggle('is-vodp', !!top);
+    },
+    /* Live: Auflösung und Bilder pro Sekunde (gemessen aus den gezeigten Bildern), jede Sekunde neu */
+    techWatch: function (on, live) {
+      var self = this;
+      clearInterval(self.techTimer);
+      self.tech.classList.add('is-hidden');
+      if (!on) return;
+      var last = null;
+      function frames(v) {
+        try {
+          if (v.getVideoPlaybackQuality) return v.getVideoPlaybackQuality().totalVideoFrames;
+          if (v.webkitDecodedFrameCount != null) return v.webkitDecodedFrameCount;
+        } catch (e) {}
+        return null;
+      }
+      self.techTimer = setInterval(function () {
+        var v = self.video;
+        if (!v || !self.el) return;
+        var n = frames(v), t = performance.now(), hh = v.videoHeight || 0, fps = null;
+        if (last && n != null && last.n != null && t > last.t && !v.paused) fps = Math.round((n - last.n) * 1000 / (t - last.t));
+        last = { n: n, t: t };
+        if (!hh) { self.tech.classList.add('is-hidden'); return; }
+        var q = hh >= 2000 ? '4K' : hh >= 1400 ? '1440p' : hh >= 1000 ? '1080p' : hh >= 700 ? '720p' : hh + 'p';
+        var px = q + (v.videoWidth ? ' · ' + v.videoWidth + '×' + hh : ''), fp = fps != null && fps >= 0 ? fps + ' fps' : '';
+        if (!live) {   // Film/Folge: fps oben neben dem Titel, Auflösung unten zwischen den Zeiten (Erays Wunsch 12.12.2026)
+          self.fpsTag.textContent = fp;
+          self.qBottom.textContent = px;
+          return;
+        }
+        self.tech.textContent = px + (fp ? ' · ' + fp : '');
+        self.tech.classList.toggle('is-hidden', !!self.mini);
+      }, 1000);
+    },
     teardown: function () {
+      clearInterval(this.techTimer);
       this.closeTracks();   // offene Senderliste: Zeitgeber und Beobachter mit beenden
       this.hidePause();
       this.saveResume();
@@ -11114,7 +11544,7 @@
     CatPrefs: CatPrefs, visibleCats: visibleCats, groupCats: groupCats, fskOf: fskOf, qualityOf: qualityOf, langsOf: langsOf, seasonMeta: seasonMeta, countryOf: countryOf, FavoritesView: FavoritesView, Parental: Parental, ChanHide: ChanHide, initials: initials, statusError: statusError, isVisible: isVisible, askExit: askExit,
     Backup: Backup, profileFp: profileFp, Settings: Settings, Shell: Shell, QuickSearch: QuickSearch, catName: catName, StatusLine: StatusLine, Theme: Theme, Expiry: Expiry, openProfile: openProfile, top10Rows: top10Rows, startTabNow: startTabNow, playItemNow: playItemNow, extMode: extMode, Stats: Stats, showProfiles: showProfiles, autoPreviewOk: autoPreviewOk, Platform: Platform, clockStr: clockStr, Skeleton: Skeleton, refreshInline: refreshInline, showMovie: showMovie,
     Seen: Seen, Resume: Resume, UpNext: UpNext, SeriesWatch: SeriesWatch, sortVod: sortVod,
-    Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, Player: Player, Remux: Remux, Dialog: Dialog,
+    Reminders: Reminders, NumEntry: NumEntry, Sleep: Sleep, Later: Later, Saver: Saver, trailerQuery: trailerQuery, Persons: Persons, Favs: Favs, Recent: Recent, showGuide: showGuide, epgClean: epgClean, EpgCache: EpgCache, EpgPre: EpgPre, Player: Player, Remux: Remux, Dialog: Dialog,
     config: CONFIG
   };
 

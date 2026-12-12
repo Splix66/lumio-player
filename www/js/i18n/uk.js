@@ -1121,5 +1121,10 @@ window.LUMIO_I18N["uk"] = {
   "Weniger": "Згорнути",
   "läuft gerade": "зараз в ефірі",
   "OK = springen": "OK = перейти",
-  "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = скасувати"
+  "OK = springen · Zurück = abbrechen": "OK = перейти · Назад = скасувати",
+  "OK drücken für Vollbild": "Натисніть OK для повного екрана",
+  "Noch einmal antippen für Vollbild": "Торкніться ще раз для повного екрана",
+  "Folgen": "Серії",
+  "Nächste Folge in {0}": "Наступна серія через {0}",
+  "Keine weiteren Angaben vom Anbieter.": "Інших даних від провайдера немає."
 };
