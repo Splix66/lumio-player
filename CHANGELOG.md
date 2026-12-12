@@ -1,5 +1,13 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## Gestaltung – noch nicht veröffentlicht (Testzweig rel-11520-design, Erays Wahl vom 12.12.2026)
+
+- **Keine hellen Striche mehr an den Cover-Ecken:** Unter jedem Cover lagen der farbige Platzhalter mit dem Titel und ein heller Rahmen. An den runden Ecken glättet der Browser die Kante, dort schimmerten beide durch – beim Vergrößern (Markierung, Maus) noch deutlicher. Jetzt verschwindet der Platzhalter, sobald das Bild geladen ist, und der Rahmen liegt über dem Bild.
+- **Markierung am Fernseher: kräftige lila Fläche mit weißer Schrift** (Wahl B) – in Listen, Kategorien, Menü, Einstellungen, Suche und Player. Cover und Logos bekommen einen lila Ring. „Ausgewählt“ (offene Kategorie, gewählter Reiter) bleibt eine leise helle Fläche, so sind Markierung und Auswahl sofort zu unterscheiden.
+- **Feste Werte statt vieler Einzelwerte:** 5 Lilatöne mit fester Aufgabe, ein Rot für Herz und „Live“, Schalter überall lila, 6 Rundungen, 8 Schriftgrößen (große Ziffern wie Top 10 bleiben Grafik), 3 Tempi für Bewegungen. Am Fernseher keine Schrift unter 19 Pixel, Inhalte ab 22 Pixel. Hinweistexte heller (5,5 : 1 statt 3,5 : 1).
+- **Rund 55 KB nicht mehr benutzte Gestaltungsregeln entfernt** (581 Regeln) – die App startet auf schwachen Boxen etwas schneller.
+- **Ein Player-Stil für Live und Film:** überall runde Glasknöpfe, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Zeiten darunter. Die Anordnung des Film-Players aus 1.15.19 bleibt.
+
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.
