@@ -12,9 +12,9 @@
 - **Kein versehentliches Umschalten:** Blendet sich die Bedienung gerade von selbst aus (unter 1,2 Sekunden her) und man drückt noch Hoch/Runter, kommt die Bedienung zurück, statt dass der Sender wechselt. Nach „Zurück“ schaltet Hoch/Runter wie gewohnt sofort um.
 - **Folge bricht mitten in der Staffel ab:** Der Player springt nicht mehr zur nächsten Folge, sondern verbindet an derselben Stelle neu (höchstens 2-mal); sonst bleibt die Stelle in „Weiterschauen“.
 - **Für die Entwicklung:** Auf Testzweigen (rel-…) baut GitHub bei Änderungen am Android-Teil automatisch eine Test-APK (nur Download am Lauf, keine Veröffentlichung).
+- **TV-Player im selben Stil wie die App** (Erays Wahl 2 und B, 12.12.2026): Live und Film mit runden Glasknöpfen, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Beginn und Ende jetzt auch bei Live darunter. Markiert ist ein Knopf oder eine Menüzeile jetzt mit einer kräftigen lila Fläche und weißer Schrift. Ein Rot für Herz und „Live“.
 - Noch nicht auf einem Gerät geprüft (Box-Test steht aus).
 
-- **TV-Player im selben Stil wie die App** (Erays Wahl 2 und B, 12.12.2026): Live und Film mit runden Glasknöpfen, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Beginn und Ende jetzt auch bei Live darunter. Markiert ist ein Knopf oder eine Menüzeile jetzt mit einer kräftigen lila Fläche und weißer Schrift. Ein Rot für Herz und „Live“.
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.
