@@ -1,5 +1,31 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.20 – noch nicht veröffentlicht
+
+Ergebnis der Gesamtprüfung vom 12.12.2026 (Testzweig `rel-11520-pruefung`) – nur eindeutige Fehler, kein neues Aussehen.
+
+- **Handy hochkant: Menü unten zeigte Haus und Herz doppelt**, die Beschriftung rutschte aus dem Bild. Jetzt ein Zeichen und die Schrift darunter.
+- **Demo: „Sintel“ spielte nicht mehr** (die bisherige Quelle antwortet nur noch mit einem Fehler) – neue Quelle. Die Demo zeigt jetzt auch „Neu hinzugefügt“ gefüllt.
+- **Filme/Serien öffneten mit „Keine Einträge“**, wenn „Neu hinzugefügt“ leer ist (alle M3U-Playlists und Anbieter ohne Datum). Dann öffnet die Seite jetzt mit „Alle Filme“ bzw. „Alle Serien“; gibt es Neues, bleibt „Neu hinzugefügt“ vorgewählt.
+- **Live-Player (Handy, Tablet, PC): das Schild mit Auflösung/Bildern pro Sekunde lag über dem Zurück-Knopf.** Bei offener Leiste steht es jetzt daneben.
+- **Fernbedienung im Film:** OK blendet die Leiste ein und markiert jetzt „Abspielen“ (vorher stand die Markierung nirgends, ein zweites OK tat nichts, die erste Pfeiltaste landete oben rechts). Ein direkt folgendes zweites OK hält nicht mehr sofort an (Live und Film).
+- **Eigene Tasten „Play“ und „Pause“** schalteten beide um – „Play“ hielt einen laufenden Film an. Jetzt spielt Play nur ab und Pause hält nur an.
+- **Spulen:** Nach mehreren schnellen Schritten sprang ein einzelner Schritt in die Gegenrichtung gleich 30 oder 60 Sekunden. Richtungswechsel oder eine kurze Pause setzen das Tempo jetzt zurück – Feineinstellen geht wieder.
+- **Handy, Tablet, PC: Leertaste oder Enter direkt nach dem Start schlossen den Film** (die Markierung stand auf „Zurück“). Jetzt hält die Leertaste an.
+- **„Weiterschauen“ mit einer Folge:** Der Player bekam nur diese eine Folge – kein Knopf „Nächste Folge“, kein automatisches Weiterlaufen, keine Folgenliste; danach zeigte „Weiterschauen“ nur noch die Serie. Jetzt kommen die Folgen der Staffel mit.
+- **Kurze Ersatz-Clips des Anbieters** (unter 2 Minuten) gelten nicht mehr als „gesehen“ und starten keinen Countdown zur nächsten Folge – sonst lief eine ganze Staffel von selbst durch und war abgehakt.
+- **Gemerkte Stelle hinter dem Filmende** (Film beim Anbieter ersetzt): beginnt von vorn, statt ans Ende zu springen und den Film als gesehen zu werten.
+- **Film zu Ende bei offenem Menü:** der Player schließt jetzt wirklich (vorher schloss nur das Menü). Der große Knopf „Nächste Folge“ und die Karte am Ende liegen nicht mehr übereinander.
+- **Sendernummer im Vollbild:** OK bestätigt die getippte Nummer sofort (vorher erst nach knapp 2 Sekunden).
+- **Schnelles Umschalten:** Der abgebrochene Start des alten Senders blendet den Ladekreis des neuen nicht mehr aus.
+- **Knopf „Nächste Folge in 10 · E2“ auf kleinen Bildschirmen** blieb ein kleiner Kreis, der Text lief aus dem Bild – jetzt passt er.
+- **Unsichtbare Knöpfe in der Bildmitte** (Sender zurück · Pause · Sender vor) ließen sich bei ausgeblendeter Leiste noch antippen.
+- **Kein lila Schein mehr beim Markieren** (Erays Wunsch 11.12.2026) gilt jetzt überall – am Live-Sender, im Live-Feld der Startseite und am Knopf „Nächste Folge“ leuchtete es noch. TV-Programm: die markierte Sendung ist wieder deckend (Nachbartext schien durch); „Weiterschauen“-Karten ohne grauen Streifen.
+- **Schneller bei großen Playlists:** „Gesehene ausblenden“ las die Liste der gesehenen Titel einmal je Film (bei 50.000 Filmen sekundenlanger Stillstand) – jetzt einmal. Sortieren A–Z nutzt einen gemeinsamen Vergleicher.
+- **Gerätetyp „Fernseher“ von Hand gewählt:** der sparsame Modus für schwache Boxen zieht jetzt mit.
+- **Zwei Abfragen übereinander:** die Markierung kehrt danach an die ursprüngliche Stelle zurück.
+- Tests: 6 neue Prüfungen (148 statt 142); eine Testhilfe löschte bisher eine echte Player-Funktion.
+
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.

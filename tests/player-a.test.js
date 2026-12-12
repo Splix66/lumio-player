@@ -230,17 +230,78 @@
   t(G, 'Film: Titel oben links; unten Knöpfe Tonspur, Untertitel (mit Wert) und Bildformat; Live: Titel unten', function () {
     return withPlayer('movie', true, function (P) {
       ok(P.el.classList.contains('is-vodp') && P.topInfo.contains(P.title), 'Titel oben');
+      var keepTracks = P.tracks;
       P.tracks = function () { return { audio: [{ label: 'Deutsch', on: true, pick: function () {} }, { label: 'English', pick: function () {} }], subs: [{ label: 'Aus', on: true, pick: function () {} }, { label: 'Deutsch', pick: function () {} }] }; };
       P.paintCtrls();
       var k = keys(P.vodTools);
       ok(k.indexOf('audio') >= 0 && k.indexOf('subs') >= 0 && k.indexOf('format') >= 0 && k.indexOf('speed') >= 0, k.join());
       ok(/Deutsch/.test(P.vodTools.querySelector('[data-c="audio"]').getAttribute('aria-label')), 'Tonspur zeigt den Wert');
-      delete P.tracks;
+      P.tracks = keepTracks;   // nicht löschen: „tracks“ ist die echte Funktion des Players, danach gäbe es sie nicht mehr
     }).then(function () {
       return withPlayer('live', true, function (P) {
         ok(!P.el.classList.contains('is-vodp') && P.osdBottom.contains(P.title), 'Live: Titel unten');
         ok(P.tech && P.techTimer, 'Auflösung/fps wird gemessen');
       });
     });
+  });
+
+  /* ---------- Fehler aus der Prüfung vom 12.12.2026 (bis 1.15.19) ---------- */
+  // nur Sichtbares lässt sich markieren – die App läuft in den Tests sonst unsichtbar mit
+  function shown(fn) {
+    var app = document.getElementById('app');
+    app.hidden = false;
+    return Promise.resolve().then(fn).then(function (v) { app.hidden = true; return v; }, function (e) { app.hidden = true; throw e; });
+  }
+  t(G, 'Fernbedienung im Film: OK blendet die Leiste ein und markiert „Abspielen“; ein direkt folgendes OK hält nicht an', function () {
+    return shown(function () { return withPlayer('movie', true, function (P) {
+      P.hidePause(); P.hideOsd();
+      ok(P.osd.classList.contains('is-hidden'), 'Leiste zu');
+      ok(P.handleKey(13) === true, 'OK verarbeitet');
+      ok(!P.osd.classList.contains('is-hidden'), 'Leiste offen');
+      ok(document.activeElement === P.ctrlMid.querySelector('[data-c="play"]'), 'Markierung auf „Abspielen“: ' + (document.activeElement && document.activeElement.className));
+      ok(P.handleKey(13) === true, 'zweites OK direkt danach wird geschluckt (kein Klick auf Pause)');
+      return wait(700).then(function () {
+        ok(P.handleKey(13) !== true, 'später gedrücktes OK geht wie gewohnt an den markierten Knopf');
+      });
+    }); });
+  });
+  t(G, 'Eigene Tasten „Play“ und „Pause“: Play hält einen laufenden Film nicht an, Pause setzt einen angehaltenen nicht fort', function () {
+    return withPlayer('movie', true, function (P) {
+      var paused = false, pauses = 0, plays = 0, v = P.video;
+      Object.defineProperty(v, 'paused', { configurable: true, get: function () { return paused; } });
+      v.pause = function () { pauses++; paused = true; };
+      v.play = function () { plays++; paused = false; return null; };
+      P.hidePause();
+      ok(P.handleKey(415) === true && pauses === 0 && !paused, 'Play bei laufendem Film: läuft weiter');
+      ok(P.handleKey(19) === true && pauses === 1 && paused, 'Pause hält an');
+      P.hidePause();
+      ok(P.handleKey(19) === true && pauses === 1 && paused && plays === 0, 'Pause noch einmal: bleibt angehalten');
+      P.hidePause();
+      ok(P.handleKey(415) === true && plays === 1 && !paused, 'Play setzt fort');
+    });
+  });
+  t(G, 'Spulen: mehrmals drücken wird schneller, ein Schritt in die Gegenrichtung ist wieder 10 Sekunden', function () {
+    return withPlayer('movie', true, function (P) {
+      var keepDur = P.dur, keepCt = P.ct, i;
+      P.dur = function () { return 3600; }; P.ct = function () { return 600; };
+      try {
+        for (i = 0; i < 8; i++) P.scrubBy(10, true);
+        eq(P.scrubT, 720, '8-mal vor: 6 × 10 + 2 × 30 Sekunden');
+        P.scrubBy(-10, true);
+        eq(P.scrubT, 710, 'ein Schritt zurück: 10 Sekunden (bis 1.15.19: 30 oder 60)');
+      } finally { P.cancelScrub(); P.dur = keepDur; P.ct = keepCt; }
+    });
+  });
+  t(G, 'Handy/Tablet/PC: nach dem Öffnen steht die Markierung nicht auf „Zurück“ (Leertaste/Enter schloss sonst den Film)', function () {
+    return shown(function () { return withPlayer('movie', false, function (P) {
+      ok(!!P.osd.querySelector('.p-back'), 'Zurück-Knopf ist da');
+      var ae = document.activeElement;
+      ok(!(ae && ae.classList && ae.classList.contains('p-back')), 'Markierung: ' + (ae && ae.tagName) + ' ' + (ae && ae.className));
+      var paused = false, pauses = 0, v = P.video;
+      Object.defineProperty(v, 'paused', { configurable: true, get: function () { return paused; } });
+      v.pause = function () { pauses++; paused = true; };
+      ok(P.handleKey(32) === true && pauses === 1, 'Leertaste hält an');
+      ok(!!P.el, 'Film bleibt offen');
+    }); });
   });
 })();

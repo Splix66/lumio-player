@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.19',
+    version: '1.15.20',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -414,7 +414,11 @@
   // Gerätetyp von Hand (Einstellungen → Gerätetyp): Fernseher oder Handy/Tablet/PC erzwingen
   (function () {
     var dt = Settings.get('deviceType');
-    if (dt === 'tv') { Platform.tv = true; Platform.androidTV = Platform.android; }
+    if (dt === 'tv') {
+      Platform.tv = true; Platform.androidTV = Platform.android;
+      // der sparsame Modus wurde oben vor dieser Wahl berechnet – eine falsch erkannte schwache Box blieb sonst ohne ihn
+      if (Platform.androidTV && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) Platform.lite = true;
+    }
     else if (dt === 'touch' && !Platform.tizen && !Platform.webos) { Platform.tv = false; Platform.androidTV = false; }
   })();
 
@@ -1521,7 +1525,9 @@
       live2: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',
       bbb: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
       bip: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8',
-      sintel: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+      // bis 1.15.19 bitdash-a.akamaihd.net – die Quelle antwortet nur noch mit 403, „Sintel“ (Vorschlag auf der Startseite,
+      // Film, Folge 2 und Sender „Demo Animation“) ließ sich in der Demo nicht mehr abspielen
+      sintel: 'https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/master.m3u8',
       tos: 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8'
     };
     var live = [
@@ -1533,8 +1539,9 @@
       { id: 'm2', name: 'Sintel', url: S.sintel, catId: 'anim', year: '2010', plot: T('Eine junge Frau sucht ihren verlorenen Drachen und findet dabei mehr, als sie erwartet hat. Offener Kurzfilm der Blender Foundation.'), genre: T('Animation, Fantasy'), duration: '00:14:48', rating: '7.4' },
       { id: 'm3', name: 'Tears of Steel', url: S.tos, catId: 'scifi', year: '2012', plot: T('Eine Gruppe Wissenschaftler versucht in Amsterdam, die Welt vor Robotern zu retten. Offener Kurzfilm der Blender Foundation.'), genre: T('Science-Fiction'), duration: '00:12:14', rating: '6.1' },
       { id: 'm4', name: T('Apple Testbild'), url: S.bip, catId: 'scifi', year: '2014', plot: T('Ein technischer Teststream zum Prüfen der Wiedergabe.'), genre: 'Test', duration: '00:30:00', rating: '' }
-    ].map(function (m) { m.kind = 'movie'; return m; });
-    var series = [{ kind: 'series', id: 's1', name: 'Open Movie Classics', catId: 'anim', year: '2008', plot: T('Eine kleine Demo-Serie aus freien Kurzfilmen, um Staffeln und Folgen auszuprobieren.'), genre: T('Animation') }];
+    // added: „hinzugefügt am“ wie bei einer echten Playlist – so zeigt auch die Demo „Neu hinzugefügt“ gefüllt
+    ].map(function (m, i) { m.kind = 'movie'; m.added = 1765000000 - i * 86400; return m; });
+    var series = [{ kind: 'series', id: 's1', name: 'Open Movie Classics', added: 1765000000, catId: 'anim', year: '2008', plot: T('Eine kleine Demo-Serie aus freien Kurzfilmen, um Staffeln und Folgen auszuprobieren.'), genre: T('Animation') }];
     var eps = [
       { season: 1, num: 1, name: 'Big Buck Bunny', url: S.bbb }, { season: 1, num: 2, name: 'Sintel', url: S.sintel },
       { season: 2, num: 1, name: 'Tears of Steel', url: S.tos }
@@ -2608,7 +2615,9 @@
     set: function (item, t, d) {
       if (item && item.kind === 'catchup') return;    // vergangene Sendungen nicht unter „Weiterschauen“
       var a = this.all(); var k = this.key(item);
-      if (d && t > d - 60) Seen.add(item);          // bis (fast) zum Ende geschaut = gesehen
+      // bis (fast) zum Ende geschaut = gesehen. Nicht bei Clips unter 2 Minuten: schickt der Anbieter statt des Films einen
+      // kurzen Ersatz-Clip, galt bis 1.15.19 schon der Start als „gesehen“
+      if (d > 120 && t > d - 60) Seen.add(item);
       if (!d || t < 30 || t > d - 60) delete a[k];
       else a[k] = { t: Math.floor(t), d: Math.floor(d), at: Date.now(), item: slim(item) };
       var keys = Object.keys(a).sort(function (x, y) { return a[y].at - a[x].at; });
@@ -2670,7 +2679,7 @@
     hints: {},
     key: function () { return 'upnext.' + uid(); },
     all: function () { return Store.get(this.key(), {}); },
-    hint: function (list) { var self = this; (list || []).forEach(function (e, i) { if (e && e.kind === 'episode') self.hints[e.id] = list[i + 1] || null; }); },
+    hint: function (list) { var self = this; (list || []).forEach(function (e, i) { if (e && e.kind === 'episode' && (list[i + 1] || self.hints[e.id] === undefined)) self.hints[e.id] = list[i + 1] || null; }); },
     finished: function (ep) {
       if (!ep || !ep.seriesId) return;
       var a = this.all(), next = this.hints[ep.id];
@@ -2761,7 +2770,8 @@
       var fs = document.fullscreenElement || document.webkitFullscreenElement;
       if (fs && layer.parentNode !== fs) fs.appendChild(layer);
       var self = this;
-      self.prevFocus = document.activeElement;
+      // liegt schon eine Abfrage offen, die zuerst gemerkte Stelle behalten – sonst stand die Markierung danach nirgends
+      if (!self.open || !self.prevFocus || !document.body.contains(self.prevFocus)) self.prevFocus = document.activeElement;
       clear(layer);
       layer.className = cls ? 'is-' + cls : '';
       var row = h('div', { class: 'row' });
@@ -3447,7 +3457,20 @@
   function openContinue(r) {
     var u = r.upNext, it = r.item;
     if (u && !u.next) { openItem(u.series); return; }
-    playItem(it, { list: [it], index: 0, fromStart: !!u });
+    var one = { list: [it], index: 0, fromStart: !!u };
+    if (it.kind !== 'episode' || !it.seriesId || !App.provider || !App.provider.seriesInfo) { playItem(it, one); return; }
+    // Folge: die Folgen ihrer Staffel mitgeben. Bis 1.15.19 bekam der Player nur diese eine Folge – kein Knopf „Nächste
+    // Folge“, kein automatisches Weiterlaufen, keine Folgenliste; und „Weiterschauen“ zeigte danach nur noch die Serie.
+    var started = false;
+    function start(ctx) { if (started) return; started = true; clearTimeout(timer); playItem(ctx.list[ctx.index], ctx); }
+    var timer = setTimeout(function () { start(one); }, 2500);   // antwortet der Anbieter nicht gleich: wie bisher starten
+    App.provider.seriesInfo({ kind: 'series', id: it.seriesId, name: it.seriesName, logo: it.logo }).then(function (d) {
+      var ctx = one;
+      ((d && d.seasons) || []).forEach(function (s) {
+        (s.episodes || []).forEach(function (e, i) { if (ctx === one && String(e.id) === String(it.id)) ctx = { list: s.episodes, index: i, fromStart: !!u }; });
+      });
+      start(ctx);
+    }, function () { start(one); });
   }
   function upNextText(u) {
     return u.next ? T('Nächste Folge: S{0} E{1}', u.next.season, u.next.num) : T('Weiter nach S{0} E{1}', u.done.season, u.done.num);
@@ -3636,13 +3659,22 @@
     var m = /(?:\(|\b)((?:19|20)\d{2})(?:\)|\b)/.exec(String(it.name || ''));
     return m ? Number(m[1]) : 0;
   }
+  // ein Vergleicher für alle Namen: localeCompare mit Optionen baut auf älteren Geräten bei jedem Vergleich einen neuen –
+  // bei 68.000 Titeln rund eine Million Mal
+  var nameColl = null;
+  try { nameColl = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }); } catch (e) {}
+  function byName(x, y) {
+    var a = String(x.name || ''), b = String(y.name || '');
+    return nameColl ? nameColl.compare(a, b) : a.localeCompare(b);
+  }
   function sortVod(kind, list, isAll) {
     var m = vodPref('vodSort', kind, 'default'), a = list;
-    if (vodPref('vodHide', kind, false)) a = a.filter(function (x) { return !Seen.has(x); });
+    // einmal lesen statt je Titel: bei 50.000 Filmen fror die Seite sonst sekundenlang ein
+    if (vodPref('vodHide', kind, false)) { var seen = Seen.all(); a = a.filter(function (x) { return !seen[x.kind + ':' + x.id]; }); }
     if (m === 'default') return isAll && some(a, function (x) { return Number(x.added) > 0; }) ? a.slice().sort(byAdded) : a;
     a = a.slice();
     if (m === 'new') a.sort(byAdded);
-    else if (m === 'az') a.sort(function (x, y) { return String(x.name || '').localeCompare(String(y.name || ''), undefined, { numeric: true, sensitivity: 'base' }); });
+    else if (m === 'az') a.sort(byName);
     else if (m === 'rating') a.sort(function (x, y) { return (Number(y.rating) || 0) - (Number(x.rating) || 0); });
     else if (m === 'year') a.sort(function (x, y) { return yearOf(y) - yearOf(x); });
     return a;
@@ -3801,7 +3833,7 @@
     // Filme und Serien zeigen links die Kategorien und rechts die Cover – „Sortieren“ bleibt in der Kopfzeile.
     function paintResume() { clear(resumeSlot); head.appendChild(sortWrap); head.classList.remove('no-sort'); }
     function paintTop() { clear(topSlot); topSlot.hidden = true; }
-    function selectCat(cat, byUser) {
+    function selectCat(cat, byUser, auto) {
       if (!cat.group && cat.id !== '__all' && Parental.blocked(kind, cat)) {
         if (byUser) { Parental.ask(function () { selectCat(cat, true); }); return; }
         cat = allCat;
@@ -3817,6 +3849,14 @@
       paintResume();
       itemsFor(cat).then(function (list) {
         if (my !== req) return;
+        // Beim Öffnen landet man auf „Neu hinzugefügt“. Liefert die Playlist kein Datum mit (oder ist dort gerade nichts),
+        // stand man bis 1.15.19 jedes Mal vor „Keine Einträge“ – dann lieber gleich „Alle“ zeigen.
+        if (auto && cat.id === '__new' && !list.length) {
+          selectCat(allCat);
+          var on = $('.cat.is-on', side);
+          if (on && (document.activeElement === document.body || side.contains(document.activeElement))) Nav.focus(on);
+          return;
+        }
         clear(grid);
         count.textContent = fmtCount(list.length);
         if (!list.length) {
@@ -3875,7 +3915,7 @@
       // Beim Öffnen immer „Neu hinzugefügt“ (Erays Wunsch 11.12.2026) – in der Sprachansicht auf der obersten Ebene
       if (hasNew) { target = newCat; curGroup = null; }
       paintSide();
-      selectCat(target || allCat);
+      selectCat(target || allCat, false, true);
       paintTop();
       if (document.activeElement === document.body) Nav.focus($('.cat.is-on', side) || side.firstChild);
       catCounts(kind).then(function (c) { counts = c; paintCounts(); Shell.setCount(kind, fmtCount(c.total)); }).catch(function () {});
@@ -9436,6 +9476,7 @@
         self.placeTimer = setInterval(function () { self.place(); }, 300);
       } else {
         Screens.push('player', self.el, self.screenOpts());
+        self.noBackFocus();
         self.enterFullscreen();
       }
       self.load(item);
@@ -9498,6 +9539,9 @@
       video.addEventListener('pause', function () { if (self.video !== video || !self.el) return; self.el.classList.add('is-paused'); self.paintCtrls(); self.showOsd(true); });
       video.addEventListener('play', function () { self.hidePause(); if (self.el) self.el.classList.remove('is-paused'); });
       video.addEventListener('loadedmetadata', function () {
+        // liegt die gemerkte Stelle hinter dem Ende (Film beim Anbieter ersetzt oder gekürzt), von vorn beginnen –
+        // bis 1.15.19 sprang es ans Ende und der Film galt sofort als gesehen
+        if (self.isVod() && self.resumeAt && isFinite(video.duration) && video.duration > 0 && self.resumeAt > video.duration - 10) self.resumeAt = 0;
         if (self.isVod() && self.resumeAt) { try { video.currentTime = self.resumeAt; } catch (e) {} toast(T('Fortgesetzt bei {0}', fmtTime(self.resumeAt))); self.resumeAt = 0; }
       });
       video.addEventListener('timeupdate', function () { self.paintProgress(); self.paintClock(); });
@@ -9567,6 +9611,7 @@
       st.left = st.top = st.width = st.height = '';
       self.lastPlace = '';
       Screens.push('player', self.el, self.screenOpts());
+      self.noBackFocus();
       self.enterFullscreen();
       self.showOsd();
       self.applyAspect();
@@ -9957,8 +10002,13 @@
 
     playSafe: function () {
       var self = this;
-      var p = self.video.play();
-      if (p && p.catch) p.catch(function () { self.spinner.style.display = 'none'; self.paintCtrls(); self.showOsd(true); });
+      var v = self.video, seq = self.attachSeq;
+      var p = v.play();
+      // beim schnellen Umschalten bricht der Browser das play() des alten Senders ab – das ist kein Fehler des neuen
+      if (p && p.catch) p.catch(function (e) {
+        if (self.video !== v || self.attachSeq !== seq || (e && e.name === 'AbortError')) return;
+        self.spinner.style.display = 'none'; self.paintCtrls(); self.showOsd(true);
+      });
     },
 
     onError: function (msg) {
@@ -10024,11 +10074,14 @@
         return;
       }
       Resume.set(self.item, 0, 0);
-      var c = self.ctx;
-      if (self.isVod()) Seen.add(self.item);
+      var c = self.ctx, isLong = self.dur() > 120;
+      if (self.isVod() && isLong) Seen.add(self.item);
       if (self.item.kind === 'live') { self.reconnecting(); self.attach(self.curUrl); return; }   // Live-Sender „enden“ nicht – neu verbinden
-      if (self.item.kind === 'episode' && c && c.list && c.index < c.list.length - 1) { self.showNext(c.list[c.index + 1], Settings.get('autoNext') !== false); return; }
-      if (self.isVod()) { if (self.mini) self.close(); else goBack(); }
+      // der große Knopf „Nächste Folge“ und die Karte am Ende sollen nicht übereinander liegen
+      if (self.fabBig || self.fabNo) self.fabReset();
+      if (self.item.kind === 'episode' && c && c.list && c.index < c.list.length - 1) { self.showNext(c.list[c.index + 1], isLong && Settings.get('autoNext') !== false); return; }
+      // close() statt goBack(): goBack schloss bei offenem Menü nur das Menü, der zu Ende gespielte Film blieb stehen
+      if (self.isVod()) { self.closeTracks(); self.close(); }
     },
     /* Nächste Folge: kleine Karte mit Countdown, wie bei Netflix */
     showNext: function (next, auto) {
@@ -10177,6 +10230,8 @@
     fabTick: function (rem) {
       var self = this;
       if (!self.hasNextEp() || self.mini) return;
+      // Clips unter 2 Minuten: kein Countdown – sonst liefe bei Ersatz-Clips eine ganze Staffel von selbst durch
+      if (!(self.dur() > 120)) { if (self.fabBig || self.fabNo) self.fabReset(); return; }
       if (rem > 45) { if (self.fabBig || self.fabNo) self.fabReset(); return; }
       if (rem > 40 || self.fabBig || self.fabNo) return;
       self.fabBig = true;
@@ -10825,7 +10880,11 @@
       var self = this, v = self.video;
       if (!self.canSeek()) return;
       var going = self.scrubT != null;
-      self.scrubN = going ? (self.scrubN || 0) + 1 : 0;
+      // mehrmals drücken = schneller. Richtungswechsel oder eine kurze Pause setzen das zurück – bis 1.15.19 sprang
+      // nach vielen Schritten vor ein einzelner Schritt zurück gleich 60 Sekunden, Feineinstellen war unmöglich
+      var dir = s < 0 ? -1 : 1, now = Date.now();
+      self.scrubN = going && dir === self.scrubDir && now - (self.scrubAt || 0) < 900 ? (self.scrubN || 0) + 1 : 0;
+      self.scrubDir = dir; self.scrubAt = now;
       var mult = self.scrubN >= 14 ? 6 : self.scrubN >= 6 ? 3 : 1;
       var base = going ? self.scrubT : self.ct();
       self.scrubT = Math.max(0, Math.min(self.dur() - 1, base + s * mult));
@@ -10982,13 +11041,20 @@
       self.osd.classList.remove('is-hidden');
       if (wasHidden) { self.fitCtrls(); self.paintClock(); }
       if (wasHidden || !self.osd.contains(document.activeElement)) {
-        var pb = $('[data-c="play"]', self.ctrlLeft) || $('[data-c="cplay"]', self.ctrls);
+        // Film und Folge: der Abspielknopf sitzt in der Mitte (ctrlMid). Bis 1.15.19 wurde er dort nicht gefunden – nach OK
+        // stand die Markierung nirgends, ein zweites OK tat nichts, die erste Pfeiltaste landete oben rechts.
+        var pb = $('[data-c="play"]', self.ctrlLeft) || $('[data-c="play"]', self.ctrlMid) || $('[data-c="cplay"]', self.ctrls);
+        if (pb && !pb.offsetWidth) pb = $('[data-c="play"]', self.ctrlMid) || pb;
         if (pb && self.err.style.display === 'none') Nav.focus(pb);
+        // Fernbedienung: OK blendet die Leiste ein. Ein zweites, direkt folgendes OK (Prellen, Doppeldruck) soll nicht
+        // gleich „Pause“ auslösen.
+        if (wasHidden) { self.osdKeyAt = Date.now(); self.osdByKey = false; }
       }
       clearTimeout(self.hideTimer);
       if (!stay) self.hideTimer = setTimeout(function () { if (self.video && !self.video.paused) self.hideOsd(); }, 4500);
       self.paintFab();
       // Stil A: die drei Knöpfe in der Mitte (Handy, Tablet, PC) nur kurz zeigen – bei Pause bleiben sie stehen
+      self.placeTech();
       self.el.classList.add('pc-on');
       clearTimeout(self.centerTimer);
       self.centerTimer = setTimeout(function () { if (self.el && self.video && !self.video.paused) self.el.classList.remove('pc-on'); }, 2500);
@@ -10998,8 +11064,31 @@
       this.osd.classList.add('is-hidden');
       if (this.osd.contains(document.activeElement)) document.activeElement.blur();
       this.paintFab();
+      this.placeTech();
+    },
+    /* Live: Das Schild mit Auflösung und Bildern pro Sekunde steht oben links – genau dort, wo auf Handy, Tablet und PC der
+       Zurück-Knopf liegt (am Fernseher gibt es ihn nicht). Bis 1.15.19 lag das Schild über dem Knopf. Bei offener Leiste
+       rückt es deshalb rechts neben den Knopf; ist die Leiste zu, steht es wieder in der Ecke. */
+    placeTech: function () {
+      var t = this.tech, b = this.osd && $('.p-back', this.osd);
+      if (!t || !this.el) return;
+      if (!b || !b.offsetWidth || this.osd.classList.contains('is-hidden')) { t.style.left = ''; t.style.top = ''; return; }
+      var er = this.el.getBoundingClientRect(), br = b.getBoundingClientRect();
+      t.style.left = Math.round(br.right - er.left + br.width * .25) + 'px';
+      t.style.top = Math.round(br.top - er.top + (br.height - (t.offsetHeight || br.height * .55)) / 2) + 'px';
     },
     toggleOsd: function () { if (this.osd.classList.contains('is-hidden')) this.showOsd(); else this.hideOsd(); },
+    /* Handy, Tablet, PC: beim Öffnen stellt die App die Markierung auf den ersten Knopf – im Player ist das „Zurück“.
+       Leertaste oder Enter direkt nach dem Start schlossen dadurch den Film (bis 1.15.19). Die Markierung dort wegnehmen;
+       Leertaste hält dann an, die Pfeiltasten wählen wie gewohnt. Am Fernseher gibt es den Knopf nicht. */
+    noBackFocus: function () {
+      var self = this;
+      if (Platform.tv) return;
+      setTimeout(function () {
+        var ae = document.activeElement;
+        if (self.el && ae && ae.classList && ae.classList.contains('p-back') && self.el.contains(ae)) ae.blur();
+      }, 60);
+    },
 
     /* Tasten im Player. true = Taste wurde verarbeitet */
     handleKey: function (k) {
@@ -11013,11 +11102,15 @@
       }
       var hidden = self.osd.classList.contains('is-hidden');
       var errOpen = self.err.style.display !== 'none';
+      if (k === KEY.ENTER && !hidden && !errOpen && self.osdByKey && Date.now() - (self.osdKeyAt || 0) < 600) return true;
       var ae = document.activeElement, onButton = !hidden && ae && ae.tagName === 'BUTTON';
       if ((k === KEY.SPACE && !onButton) || k === KEY.K_K) { self.togglePlay(); return true; }
       if (k === KEY.K_M) { self.setMuted(!self.video.muted); return true; }
       if (k === KEY.K_F && self.fsBtn) { self.toggleFullscreen(); return true; }
-      if (k === KEY.PLAYPAUSE || k === KEY.PLAY || k === KEY.PAUSE) { self.togglePlay(); return true; }
+      if (k === KEY.PLAYPAUSE) { self.togglePlay(); return true; }
+      // eigene Tasten „Play“ und „Pause“: bis 1.15.19 schalteten beide um – „Play“ hielt einen laufenden Film an
+      if (k === KEY.PLAY) { if (self.video.paused) self.playSafe(); self.showOsd(); return true; }
+      if (k === KEY.PAUSE) { if (!self.video.paused) self.video.pause(); self.showOsd(); return true; }
       if (k === KEY.STOP) { self.close(); return true; }
       if (k === KEY.FF) { self.seek(30); return true; }
       if (k === KEY.RW) { self.seek(-15); return true; }
@@ -11041,7 +11134,7 @@
         if (self.item.kind === 'live' && k === KEY.LEFT && self.ctx && self.ctx.list && self.ctx.list.length > 1) { self.openChannels(); return true; }
         if (self.isVod() && k === KEY.LEFT) { self.scrubBy(-10, true); return true; }
         if (self.isVod() && k === KEY.RIGHT) { self.scrubBy(10, true); return true; }
-        if (k === KEY.ENTER || k === KEY.UP || k === KEY.DOWN || k === KEY.LEFT || k === KEY.RIGHT) { self.showOsd(); return true; }
+        if (k === KEY.ENTER || k === KEY.UP || k === KEY.DOWN || k === KEY.LEFT || k === KEY.RIGHT) { self.showOsd(); self.osdByKey = k === KEY.ENTER; return true; }
         return false;
       }
       var onBar = document.activeElement === self.bar || (self.scrubT != null && !self.osd.contains(document.activeElement));
@@ -11159,7 +11252,9 @@
           return;
         }
         self.tech.textContent = px + (fp ? ' · ' + fp : '');
+        var wasOff = self.tech.classList.contains('is-hidden');
         self.tech.classList.toggle('is-hidden', !!self.mini);
+        if (wasOff && !self.mini) self.placeTech();
       }, 1000);
     },
     teardown: function () {
@@ -11381,6 +11476,8 @@
     if (dirs[k] || k === 13) document.body.classList.add('kbd');
 
     if (isBackKey(e)) { e.preventDefault(); goBack(); return; }
+    // getippte Sendernummer: OK bestätigt sofort – im Vollbild fing der Player das OK bisher ab (Wechsel erst nach 1,8 Sek.)
+    if (k === KEY.ENTER && NumEntry.buf && !Dialog.open && NumEntry.key(e, k)) { e.preventDefault(); return; }
     if (!Dialog.open && Player.el && Screens.top() && Screens.top().el === Player.el && Player.handleKey(k)) { e.preventDefault(); return; }
     // Live TV: Sendernummer eintippen, letzter Sender
     if (NumEntry.key(e, k)) { e.preventDefault(); return; }

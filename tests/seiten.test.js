@@ -834,6 +834,23 @@
     });
   });
 
+  // Playlists ohne „hinzugefügt am“ (alle M3U-Listen): „Neu hinzugefügt“ ist leer – die Seite begann bis 1.15.19 mit „Keine Einträge“
+  t(G, 'Filme: ist „Neu hinzugefügt“ leer, öffnet die Seite mit „Alle Filme“ statt mit einer leeren Seite', function () {
+    return withShell(function () {
+      return D.App.provider.items('movie', '__all').then(function (l) {
+        l.forEach(function (m) { delete m.added; });
+        D.Shell.show('movie');
+        return wait(700).then(function () {
+          var on = document.querySelector('.mv-side .cat.is-on');
+          ok(on && /Alle Filme/.test(on.textContent), 'gewählt: ' + (on && on.textContent));
+          ok(document.querySelectorAll('.poster').length >= 4, 'Filme sichtbar: ' + document.querySelectorAll('.poster').length);
+          var first = document.querySelector('.mv-side .cat');
+          ok(first && /Neu hinzugefügt/.test(first.textContent), '„Neu hinzugefügt“ steht weiter oben');
+        });
+      });
+    });
+  });
+
   t(G, 'Film-/Serienseite ohne „Ähnliche Titel“ (Erays Wunsch 11.12.2026)', function () {
     return withShell(function () {
       return D.App.provider.items('movie', '__all').then(function (l) {
