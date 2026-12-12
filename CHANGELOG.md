@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.20 – noch nicht veröffentlicht
+
+- **Online-Sicherung ohne Sender-Adressen** (Gesamtprüfung 12.12.2026): Gemerkte Einträge (Favoriten, Weiterschauen, Zuletzt gesehen, Später ansehen, Nächste Folge) wurden mit ihrer Abspiel-Adresse gesichert – bei M3U-Playlists steht darin oft Benutzername und Passwort, bei Xtream in Archiv-Aufnahmen ebenso. Die App verspricht aber „keine Passwörter, keine Adressen“. Jetzt wird ohne Adressen gesichert; nach dem Wiederherstellen findet die App die Adresse über die Kennung in der Playlist. Archiv-Aufnahmen werden nicht mehr mitgesichert, Bild-Adressen mit Zugangsdaten auch nicht. Eine schon vorhandene Sicherung des Geräts wird nach dem Update einmal still durch eine saubere ersetzt.
+
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.

@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.19',
+    version: '1.15.20',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -1427,6 +1427,18 @@
       return loading;
     }
     function findSeries(id) { return data.series.filter(function (s) { return s.id === id; })[0]; }
+    /* Einträge aus einer wiederhergestellten Sicherung haben keine Adresse (sie wird nicht mitgesichert): über die
+       Kennung in der geladenen Playlist nachschlagen. Die Nachschlageliste entsteht erst beim ersten Bedarf. */
+    function urlOf(item) {
+      if (!data || !item) return undefined;
+      if (item.kind === 'live') { var l = data.liveById[item.id]; return l ? l.url : undefined; }
+      if (!data.urlById) {
+        var m = data.urlById = {};
+        data.movie.forEach(function (x) { m['movie:' + x.id] = x.url; });
+        data.series.forEach(function (sr) { (sr._eps || []).forEach(function (x) { m['episode:' + x.id] = x.url; }); });
+      }
+      return data.urlById[item.kind + ':' + item.id];
+    }
     return {
       type: 'm3u',
       login: function () { return load(); },
@@ -1505,7 +1517,7 @@
         epgData = null; epgFail = null; epgFresh = true;
         return loadEpg();
       },
-      streamUrl: function (item) { return { url: item.url }; },
+      streamUrl: function (item) { return { url: item.url || urlOf(item) }; },
       // „Playlist aktualisieren“: auch den Programmführer frisch holen
       reset: function () { data = null; loading = null; epgData = null; epgFail = null; epgFresh = true; },
       // „Zwischenspeicher leeren“: Programmführer beim nächsten Bedarf neu laden (nicht erst nach 12 Stunden)
@@ -1974,8 +1986,8 @@
   /* ==========================================================
      Sichern & Wiederherstellen (Online-Dienst, server/sicherung-2026-11.sql)
      Gesichert: Einstellungen und pro Playlist Favoriten, Weiterschauen, Verlauf, Gesehen, Kategorien, ausgeblendete
-     Sender, Programmführer-Zeit. KEINE Passwörter und keine Playlist-Adressen: Playlists werden über einen
-     Fingerabdruck (Prüfwert der Verbindung) wiedererkannt. Daten für eine Playlist, die es auf dem Gerät (noch) nicht
+     Sender, Programmführer-Zeit. KEINE Passwörter, keine Playlist-Adressen und (seit 1.15.20) keine Abspiel-Adressen
+     der gemerkten Einträge: Playlists werden über einen Fingerabdruck (Prüfwert der Verbindung) wiedererkannt. Daten für eine Playlist, die es auf dem Gerät (noch) nicht
      gibt, warten und werden übernommen, sobald man sie einträgt und öffnet.
      ========================================================== */
   var BACKUP_DATA = ['fav', 'resume', 'recent', 'seen', 'seenNew', 'last', 'cats', 'hidech', 'upnext', 'swatch', 'later'];
@@ -1987,6 +1999,27 @@
       : p.type === 'm3u' ? 'm|' + String(p.url || '').trim() : 'd|' + p.type;
     return hashCode(s).toString(36) + hashCode(s + '#telvo').toString(36);
   }
+  /* Gemerkte Einträge (Favoriten, Weiterschauen, Zuletzt gesehen …) tragen bei M3U-Playlists die Sender-Adresse – oft
+     mit Benutzername und Passwort –, bei Xtream die Archiv-Adresse mit Zugangsdaten. Bis 1.15.19 gingen sie so in die
+     Online-Sicherung, obwohl die App „keine Adressen“ verspricht. Jetzt ohne: Nach dem Wiederherstellen findet die
+     App die Adresse über die Kennung in der Playlist (M3UProvider.streamUrl). */
+  var BACKUP_ITEMS = ['fav', 'resume', 'recent', 'last', 'upnext', 'swatch', 'later'];
+  // Archiv-Aufnahmen (Catch-up) lassen sich ohne Adresse nicht wiederfinden → gar nicht sichern
+  function backupDrop(x) { return !!x && typeof x === 'object' && (x.kind === 'catchup' || (!!x.item && x.item.kind === 'catchup')); }
+  // Bild-Adresse mit Zugangsdaten (manche Anbieter hängen sie an) – lieber kein Bild als ein Passwort
+  function backupSecret(u) { return typeof u === 'string' && /[?&](username|user|password|pass|token|key)=|\/\/[^\/@]+:[^\/@]*@/i.test(u); }
+  function backupClean(v) {
+    if (!v || typeof v !== 'object') return v;
+    if (Array.isArray(v)) return v.filter(function (x) { return !backupDrop(x); }).map(backupClean);
+    var o = {};
+    Object.keys(v).forEach(function (k) {
+      if (k === 'url' || k === 'alt' || backupDrop(v[k])) return;
+      if ((k === 'logo' || k === 'backdrop') && backupSecret(v[k])) return;
+      o[k] = backupClean(v[k]);
+    });
+    return o;
+  }
+  function backupValue(k, v) { return BACKUP_ITEMS.indexOf(k) >= 0 ? backupClean(v) : v; }
   var Backup = {
     build: function () {
       var settings = {}, sd = Settings.data || {};
@@ -1994,12 +2027,12 @@
       var lists = Profiles.list().filter(function (p) { return p.type === 'xtream' || p.type === 'm3u'; }).map(function (p) {
         var o = { fp: profileFp(p), name: p.name, type: p.type, d: {} };
         if (p.epgShift) o.epgShift = p.epgShift;
-        BACKUP_DATA.forEach(function (k) { var v = Store.get(k + '.' + p.id, null); if (v !== null) o.d[k] = v; });
+        BACKUP_DATA.forEach(function (k) { var v = Store.get(k + '.' + p.id, null); if (v !== null) o.d[k] = backupValue(k, v); });
         // weitere Personen: ihre eigenen Daten je Playlist
         Persons.list().forEach(function (pe) {
           if (pe.id === 'main') return;
           var d = {};
-          PERSONAL_KEYS.forEach(function (k) { if (BACKUP_DATA.indexOf(k) < 0) return; var v = Store.get(k + '.' + p.id + '~' + pe.id, null); if (v !== null) d[k] = v; });
+          PERSONAL_KEYS.forEach(function (k) { if (BACKUP_DATA.indexOf(k) < 0) return; var v = Store.get(k + '.' + p.id + '~' + pe.id, null); if (v !== null) d[k] = backupValue(k, v); });
           if (Object.keys(d).length) { o.pd = o.pd || {}; o.pd[pe.id] = d; }
         });
         return o;
@@ -2027,7 +2060,7 @@
         return Cloud.rpc('app_save_backup', { p_mac: Device.mac(), p_token: Device.token(), p_data: self.build() });
       }).then(function (r) {
         if (!r || !r.ok) throw new Error(self.err(r));
-        Store.set('backupAt', Date.now());
+        Store.set('backupAt', Date.now()); Store.set('backupV', 2);
         if (!quiet) toast(T('Gesichert'), 2500);
         return r;
       });
@@ -2094,6 +2127,12 @@
       delete pending[fp];
       if (Object.keys(pending).length) Store.set('restorePending', pending); else Store.del('restorePending');
       return true;
+    },
+    /* Einmal nach dem Update auf 1.15.20: Gibt es von diesem Gerät schon eine Online-Sicherung (sie kann noch
+       Abspiel-Adressen enthalten), wird sie still durch eine neue ohne Adressen ersetzt. */
+    tidy: function () {
+      if (!CONFIG.cloudUrl || !Store.get('backupAt', 0) || Store.get('backupV', 0) >= 2) return;
+      this.save(true).catch(function (e) { ErrLog.add('Sicherung', e && e.message); });
     },
     // „Täglich automatisch sichern“ (Einstellung): beim Start, wenn die letzte Sicherung älter als ein Tag ist
     daily: function () {
@@ -11515,7 +11554,7 @@
     else showProfiles();
     Terms.check();
     setTimeout(function () { Updates.daily(); }, 8000);
-    setTimeout(function () { Backup.daily(); }, 15000);
+    setTimeout(function () { Backup.tidy(); Backup.daily(); }, 15000);
     Cloud.start();
     StillWatching.start();
     Reminders.start();
