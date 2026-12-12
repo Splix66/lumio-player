@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["hr"] = {
   "Noch einmal antippen für Vollbild": "Dodirni ponovno za cijeli zaslon",
   "Folgen": "Epizode",
   "Nächste Folge in {0}": "Sljedeća epizoda za {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Pružatelj nema daljnjih podataka."
+  "Keine weiteren Angaben vom Anbieter.": "Pružatelj nema daljnjih podataka.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nije instaliran – Telvo ga reproducira. Promijeni: Postavke → Uređaji i veze → Vanjski player."
 };

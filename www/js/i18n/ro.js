@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["ro"] = {
   "Noch einmal antippen für Vollbild": "Atinge din nou pentru ecran complet",
   "Folgen": "Episoade",
   "Nächste Folge in {0}": "Episodul următor în {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Furnizorul nu oferă alte detalii."
+  "Keine weiteren Angaben vom Anbieter.": "Furnizorul nu oferă alte detalii.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nu este instalat – Telvo îl redă. Schimbă: Setări → Dispozitive și conexiuni → Player extern."
 };

@@ -5221,3 +5221,10 @@ html body .player .osd.pa .cbtn.pv-play::after, html body .player .osd.pa .cbtn.
   html:not(.tv) .pv-next.is-big { height: 3.8rem; padding: 0 1.3rem 0 1.1rem; }
   html:not(.tv) .pv-next.is-big .pv-next-t { font-size: 1rem; }
 }
+
+/* 1.15.20 – Kopfzeile: keine Status-Zeichen; Datum ausgeschrieben unter Logo und Uhr (nur Startseite), Uhr bleibt an ihrem Platz */
+html body .nb-left { position: relative; }
+html body .nb-left > .nb-date { display: none; position: absolute; left: .3rem; top: 100%; margin: .45rem 0 0; font-family: var(--font-menu); font-size: .82rem; font-weight: 600; line-height: 1; color: rgba(255, 255, 255, .8); white-space: nowrap; }
+html body .shell.is-launcher .nb-left > .nb-date { display: block; }
+html body .nb-clock { justify-content: center; }
+@media (max-width: 960px) { html:not(.tv) body .nb-left > .nb-date { display: none !important; } }

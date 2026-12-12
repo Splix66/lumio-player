@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["it"] = {
   "Noch einmal antippen für Vollbild": "Tocca di nuovo per lo schermo intero",
   "Folgen": "Episodi",
   "Nächste Folge in {0}": "Prossimo episodio tra {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Nessun altro dettaglio dal fornitore."
+  "Keine weiteren Angaben vom Anbieter.": "Nessun altro dettaglio dal fornitore.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} non è installato: lo riproduce Telvo. Cambia: Impostazioni → Dispositivi e connessioni → Lettore esterno."
 };

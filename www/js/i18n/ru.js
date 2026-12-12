@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["ru"] = {
   "Noch einmal antippen für Vollbild": "Коснитесь ещё раз для полноэкранного режима",
   "Folgen": "Серии",
   "Nächste Folge in {0}": "Следующая серия через {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Других данных от провайдера нет."
+  "Keine weiteren Angaben vom Anbieter.": "Других данных от провайдера нет.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} не установлен – воспроизводит Telvo. Изменить: Настройки → Устройства и подключения → Внешний плеер."
 };
