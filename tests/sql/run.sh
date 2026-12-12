@@ -30,6 +30,9 @@ $Q -f tests/sql/schutz.test.sql
 $Q -f server/grenzen-2026-11.sql
 $Q -f server/grenzen-2026-11.sql   # muss wiederholbar sein
 $Q -f tests/sql/grenzen.test.sql
+$Q -f server/sicherung-2026-12.sql
+$Q -f server/sicherung-2026-12.sql   # muss wiederholbar sein
+$Q -f tests/sql/sicherung2.test.sql
 $Q -f server/verschluesselung-2026-11.sql
 $Q -f server/verschluesselung-2026-11.sql   # muss wiederholbar sein
 $Q -f tests/sql/verschluesselung.test.sql

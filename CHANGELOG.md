@@ -3,6 +3,7 @@
 ## 1.15.20 – noch nicht veröffentlicht
 
 - **Online-Sicherung ohne Sender-Adressen** (Gesamtprüfung 12.12.2026): Gemerkte Einträge (Favoriten, Weiterschauen, Zuletzt gesehen, Später ansehen, Nächste Folge) wurden mit ihrer Abspiel-Adresse gesichert – bei M3U-Playlists steht darin oft Benutzername und Passwort, bei Xtream in Archiv-Aufnahmen ebenso. Die App verspricht aber „keine Passwörter, keine Adressen“. Jetzt wird ohne Adressen gesichert; nach dem Wiederherstellen findet die App die Adresse über die Kennung in der Playlist. Archiv-Aufnahmen werden nicht mehr mitgesichert, Bild-Adressen mit Zugangsdaten auch nicht. Eine schon vorhandene Sicherung des Geräts wird nach dem Update einmal still durch eine saubere ersetzt.
+- **Online-Dienst (Datenbank-Skript `server/sicherung-2026-12.sql`, noch NICHT eingespielt – braucht eigene Freigabe):** Der Dienst entfernt Adressen und Archiv-Aufnahmen beim Speichern selbst, damit auch ältere App-Versionen nichts davon ablegen können, und bereinigt vorhandene Sicherungen einmal.
 
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
