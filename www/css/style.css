@@ -4792,5 +4792,7 @@ html body.kbd .player .osd.pa .cbtn.f:focus, html body.is-tv .player .osd.pa .cb
 html body.kbd .pv-next.f:focus, html body.is-tv .pv-next.f:focus { background: var(--focus); color: var(--focus-ink); box-shadow: var(--focus-lift); transform: none; }
 /* Live am Fernseher: der Abspielen/Pause-Knopf ist der Hauptknopf – weiß wie im Film-Player */
 html body .player .osd.pa .ctrl-side .cbtn.pa-pill[data-c="play"] { background: #fff; color: #15141f; box-shadow: none; }
+/* Markiert wird auch er lila (Box-Test 12.12.2026: die Regel darüber wog gleich schwer und stand später – Pause blieb weiß) */
+html body.kbd .player .osd.pa .ctrl-side .cbtn.pa-pill[data-c="play"].f:focus, html body.is-tv .player .osd.pa .ctrl-side .cbtn.pa-pill[data-c="play"].f:focus { background: var(--focus); color: var(--focus-ink); box-shadow: var(--focus-lift); }
 /* „Nächste Folge“ groß ist schon lila – markiert bekommt er zusätzlich einen weißen Rand */
 html body.kbd .pv-next.is-big.f:focus, html body.is-tv .pv-next.is-big.f:focus { box-shadow: 0 0 0 .2rem #fff, var(--focus-lift); }

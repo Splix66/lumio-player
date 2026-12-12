@@ -1,5 +1,9 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.21 – noch nicht veröffentlicht
+
+- **Live-Player am Fernseher: „Pause“ wird markiert wieder lila** (Box-Test 12.12.2026): Der weiße Hauptknopf blieb weiß, wenn er markiert war – man sah nicht, wo man steht. Jetzt wie alle anderen Knöpfe kräftig lila mit weißer Schrift.
+
 ## 1.15.20 – 2026-12-12 · Neues Aussehen mit lila Markierung, ruhigeres Umschalten, viele Fehler behoben
 
 **Aussehen** (Erays Wahl vom 12.12.2026)
