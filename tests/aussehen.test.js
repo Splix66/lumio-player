@@ -52,24 +52,13 @@
     });
   });
 
-  t(G, 'Statuszeichen: drei Symbole ohne Text in fester Reihenfolge; abgelaufene Playlist ist rot und anwählbar', function () {
+  // Erays Wunsch 12.12.2026: „mach die Status-Anzeigen komplett weg“
+  t(G, 'Kopfzeile: keine Status-Zeichen mehr; Datum ausgeschrieben neben der Uhr-Gruppe', function () {
     return withShell(function () {
-      var S = D.StatusLine, box = D.Shell.el.querySelector('.nb-status');
-      function keys() { return Array.prototype.map.call(box.children, function (c) { return c.getAttribute('data-key'); }); }
-      eq(keys(), ['net', 'playlist', 'player'], 'Internet, Playlist, Player');
-      eq(box.textContent.trim(), '', 'kein Text neben den Symbolen');
-      var now = Math.floor(Date.now() / 1000);
-      S.acctPid = 'tst-aussehen'; S.acctAt = Date.now();
-      S.acct = { expires: now + 3 * 86400, status: 'Active' }; S.paint();
-      var pl = box.querySelector('[data-key="playlist"]');
-      ok(pl.classList.contains('is-warn'), 'noch 3 Tage → Warnfarbe');
-      S.acct = { expires: now - 86400, status: 'Expired' }; S.paint();
-      pl = box.querySelector('[data-key="playlist"]');
-      ok(pl.classList.contains('is-off'), 'abgelaufen → rot');
-      eq(pl.tagName, 'BUTTON', 'bei einem Problem anwählbar (zeigt den Grund)');
-      ok(pl.getAttribute('aria-label').indexOf('abgelaufen') >= 0, 'Beschriftung für Vorleser: ' + pl.getAttribute('aria-label'));
-      eq(keys(), ['net', 'playlist', 'player'], 'Reihenfolge bleibt gleich');
-      S.acct = null; S.acctAt = 0;
+      ok(!D.Shell.el.querySelector('.nb-status'), 'keine Status-Zeichen');
+      var dt = D.Shell.el.querySelector('.nb-left > .nb-date');
+      ok(dt && dt.textContent.length > 6, 'Datum ausgeschrieben: ' + (dt && dt.textContent));
+      ok(!D.Shell.el.querySelector('.nb-clock .nb-date'), 'Datum nicht mehr in der Uhr (Uhr bleibt an ihrem Platz)');
     });
   });
 

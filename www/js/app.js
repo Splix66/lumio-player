@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.19',
+    version: '1.15.20',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -4534,9 +4534,12 @@
         return b;
       }
       var searchBtn = h('button', { class: 'nbtn f', title: T('Suche'), 'aria-label': T('Suche'), onclick: function () { QuickSearch.toggle(); } }, icon('search'));
-      self.clockEl = h('div', { class: 'nb-clock' }, h('b', { class: 'nb-time' }), h('span', { class: 'nb-date' }));
+      self.clockEl = h('div', { class: 'nb-clock' }, h('b', { class: 'nb-time' }));
+      // Datum ausgeschrieben („Samstag, 12. Dez.“) unter Logo und Uhr – nur auf der Startseite; die Uhr bleibt überall an
+      // derselben Stelle (Erays Wunsch 12.12.2026). Die Status-Zeichen daneben gibt es nicht mehr.
+      self.dateEl = h('span', { class: 'nb-date' });
       var head = h('header', { class: 'topnav nb' },
-        h('div', { class: 'nb-left' }, brandMark(), self.clockEl, StatusLine.el('nb-status')),
+        h('div', { class: 'nb-left' }, brandMark(), self.clockEl, self.dateEl),
         tabs,
         h('div', { class: 'nb-tools' }, searchBtn, reloadTop, tool('settings', T('Einstellungen'))));
       /* Markierung kommt in die Menüleiste (egal wie: Hoch, Zurück, Links …): die Startseite ganz nach oben – vorher
@@ -4634,7 +4637,7 @@
       var c = this.clockEl, d = new Date();
       if (!c) return;
       c.firstChild.textContent = clockStr(d);
-      c.lastChild.textContent = d.toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: 'short' });
+      if (this.dateEl) this.dateEl.textContent = d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'short' });
     }
   };
   var INPUT = { mode: 'key' };
