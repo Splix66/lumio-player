@@ -300,6 +300,7 @@ window.LUMIO_I18N["fr"] = {
   "Wiedergabe: {0}": "Lecture : {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Si des chaînes ou des films se figent, essayez un autre lecteur. Le lecteur TV est conçu pour les box Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Lecture impossible. Fermez avec « Retour ».",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Pas de son : cet appareil ne peut pas lire le format audio ({0}).",
   "Wiedergabe": "Lecture",
   "Android-Player": "Lecteur Android",
   "Telvo-Player": "Lecteur Telvo",

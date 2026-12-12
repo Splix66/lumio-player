@@ -45,6 +45,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.extractor.DefaultExtractorsFactory;
@@ -116,6 +117,89 @@ public class PlayerActivity extends Activity {
     private String digits = "";      // eingetippte Sendernummer
     private int lastIdx = -1;        // vorher geschauter Sender
     private boolean bySleep;         // vom Schlaf-Timer beendet
+    private int earlyEnds;           // vorzeitiges Ende (Server trennt mitten im Film) beim aktuellen Eintrag
+    private int earlyIdx = -1;       // … bei welchem Eintrag
+    private int seenIdx = -1;        // zuletzt beobachtet (Wächter, alle 2 s): Eintrag, Stelle und Länge –
+    private long seenPos, seenDur;   // nötig, weil der Player beim Sprung zur nächsten Folge nur die Länge als „alte Stelle“ nennt
+    private boolean keyRepeat;       // aktuelle Taste wird gehalten (Wiederholung)
+    private boolean zapHold;         // Hoch/Runter gehalten: nur blättern, geladen wird erst beim Loslassen
+    private long osdHidAt;           // wann sich die Bedienung von selbst ausgeblendet hat (0 = per Zurück geschlossen)
+    private boolean backHide;
+
+    private final Runnable zapCommit = new Runnable() {
+        @Override
+        public void run() {
+            commitZap();
+        }
+    };
+    private String txtNoAudio = "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).";
+    private String audioWarn;        // Hinweis „kein Ton“ für den aktuellen Eintrag
+    private boolean audioWarned;     // … schon gezeigt
+
+    /* Fortschritt sichern (seit 1.15.20): Bisher meldete der TV-Player die Stelle nur beim sauberen Schließen an die App.
+       Wurde die App hart beendet (Strom weg, Android räumt auf, Absturz), war „Weiterschauen“ für diesen Film verloren.
+       Jetzt legt der Player die Stelle alle 15 Sekunden ab; die App holt sie beim nächsten Start ab (takeProgress). */
+    static final String PROG_PREFS = "telvo_progress";
+    private static int openSeq, openId;   // welcher TV-Player gerade offen ist (0 = keiner)
+    private int myId;
+    private String progId = "";      // Kennung dieser Wiedergabe (von der App), damit nichts Altes zugeordnet wird
+
+    static boolean isOpen() { return openId != 0; }
+
+    private final Runnable progTick = new Runnable() {
+        @Override
+        public void run() {
+            saveProgress(false);
+            handler.postDelayed(this, 15000);
+        }
+    };
+
+    private void saveProgress(boolean atEnd) {
+        if (live || player == null || progId.isEmpty()) return;
+        try {
+            int st = player.getPlaybackState();
+            long d = player.getDuration(), p = player.getCurrentPosition();
+            if (d == C.TIME_UNSET || d <= 0) {
+                if (!atEnd) return;
+                d = 0;
+            }
+            if (!atEnd && st != Player.STATE_READY && st != Player.STATE_BUFFERING) return;
+            JSONObject o = new JSONObject();
+            o.put("sid", progId);
+            o.put("index", player.getCurrentMediaItemIndex());
+            o.put("positionMs", p);
+            o.put("durationMs", d);
+            o.put("ended", ended);
+            getSharedPreferences(PROG_PREFS, MODE_PRIVATE).edit().putString("last", o.toString()).apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /* Tonformat lesbar benennen (für den Hinweis „kein Ton“) */
+    private static String audioName(Format f) {
+        String m = f == null ? null : f.sampleMimeType;
+        if (m == null) return f != null && f.codecs != null ? f.codecs : "?";
+        if (m.equals(MimeTypes.AUDIO_E_AC3_JOC)) return "Dolby Atmos";
+        if (m.equals(MimeTypes.AUDIO_E_AC3)) return "Dolby Digital Plus";
+        if (m.equals(MimeTypes.AUDIO_AC3)) return "Dolby Digital";
+        if (m.equals(MimeTypes.AUDIO_AC4)) return "Dolby AC-4";
+        if (m.equals(MimeTypes.AUDIO_TRUEHD)) return "Dolby TrueHD";
+        if (m.equals(MimeTypes.AUDIO_DTS)) return "DTS";
+        if (m.equals(MimeTypes.AUDIO_DTS_HD) || m.equals(MimeTypes.AUDIO_DTS_EXPRESS)) return "DTS-HD";
+        if (m.equals(MimeTypes.AUDIO_AAC)) return "AAC";
+        if (m.equals(MimeTypes.AUDIO_MPEG_L2)) return "MP2";
+        return m.startsWith("audio/") ? m.substring(6).toUpperCase(java.util.Locale.ROOT) : m;
+    }
+
+    /* Der Stream hat Ton, aber dieses Gerät kann keine der Tonspuren abspielen (häufig Dolby/DTS auf günstigen Boxen):
+       Bisher lief das Bild einfach stumm. Jetzt steht kurz da, woran es liegt. Gezeigt wird erst, wenn das Bild läuft. */
+    private void showAudioWarn() {
+        if (audioWarn == null || audioWarned || player == null || player.getPlaybackState() != Player.STATE_READY) return;
+        audioWarned = true;
+        showStatus(audioWarn);
+        handler.removeCallbacks(hideStatus);
+        handler.postDelayed(hideStatus, 8000);
+    }
 
     private final Runnable sleepEnd = new Runnable() {
         @Override
@@ -155,6 +239,11 @@ public class PlayerActivity extends Activity {
         public void run() {
             if (player != null && !closing) {
                 long now = System.currentTimeMillis();
+                if (!live && player.getPlaybackState() == Player.STATE_READY && player.getDuration() != C.TIME_UNSET) {
+                    seenIdx = player.getCurrentMediaItemIndex();
+                    seenPos = player.getCurrentPosition();
+                    seenDur = player.getDuration();
+                }
                 if (player.getPlaybackState() == Player.STATE_BUFFERING && player.getPlayWhenReady()) {
                     if (bufferingSince == 0) bufferingSince = now;
                     else if (now - bufferingSince > (live ? 10000 : 20000)) {
@@ -210,6 +299,8 @@ public class PlayerActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        myId = ++openSeq;
+        openId = myId;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         Intent in = getIntent();
@@ -224,6 +315,10 @@ public class PlayerActivity extends Activity {
         if (t3 != null) txtNoChannel = t3;
         String t4 = in.getStringExtra("txtNext");
         if (t4 != null) txtNext = t4;
+        String t5 = in.getStringExtra("txtNoAudio");
+        if (t5 != null && !t5.isEmpty()) txtNoAudio = t5;
+        String pg = in.getStringExtra("progId");
+        if (pg != null) progId = pg;
         epgShift = in.getLongExtra("epgShift", 0L);
         try { String mt = in.getStringExtra("menuTexts"); if (mt != null) menuTexts = new JSONObject(mt); } catch (Exception ignored) { }
         String al = in.getStringExtra("lang");
@@ -294,7 +389,7 @@ public class PlayerActivity extends Activity {
             liveTag.setBackground(lt);
             GradientDrawable ld = new GradientDrawable();
             ld.setShape(GradientDrawable.OVAL);
-            ld.setColor(0xFFFF5B73);
+            ld.setColor(0xFFFF4D6D);
             ld.setSize(dp(8), dp(8));
             liveTag.setCompoundDrawablesRelativeWithIntrinsicBounds(ld, null, null, null);
             liveTag.setCompoundDrawablePadding(dp(7));
@@ -350,6 +445,8 @@ public class PlayerActivity extends Activity {
                 showOsdA();
                 paintFab();
             } else {
+                osdHidAt = backHide ? 0 : android.os.SystemClock.uptimeMillis();
+                backHide = false;
                 // Gerade erst umgeschaltet (kurze Anzeige ohne Knöpfe): die läuft selbst ab
                 if (osdA != null && !peek) osdA.setVisibility(View.GONE);
                 if (peek && aRow != null) aRow.setVisibility(View.INVISIBLE);
@@ -379,7 +476,9 @@ public class PlayerActivity extends Activity {
         // sonst ruckelt oder stockt das Bild bei manchen Satelliten-Sendern
         DefaultExtractorsFactory extractors = new DefaultExtractorsFactory()
                 .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES | DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS);
-        player = new ExoPlayer.Builder(this)
+        // Ersatz-Decoder erlauben: Scheitert der bevorzugte Decoder des Geräts (Bild oder Ton), nimmt der Player den nächsten
+        // passenden (z. B. den Software-Decoder von Android) statt mit einem Fehler aufzugeben.
+        player = new ExoPlayer.Builder(this, new DefaultRenderersFactory(this).setEnableDecoderFallback(true))
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(http, extractors))
                 .setLoadControl(load)
                 .build();
@@ -404,9 +503,72 @@ public class PlayerActivity extends Activity {
                     status.setVisibility(View.GONE);
                     retries = 0;
                     behindRetries = 0;
+                    showAudioWarn();
                 } else if (state == Player.STATE_ENDED && !live && !closing) {
-                    ended = true;
+                    // Server trennt mitten im Film: Das meldet der Player als „zu Ende“ – bisher galt der Film dann als gesehen
+                    // und die Stelle war weg. Jetzt an derselben Stelle neu verbinden (höchstens 2-mal); klappt das nicht,
+                    // schließt der Player und merkt sich die Stelle für „Weiterschauen“.
+                    long d = player.getDuration(), p = player.getCurrentPosition();
+                    boolean early = d != C.TIME_UNSET && d > 120000 && p < d - 90000 && p < d / 100 * 95;
+                    if (early) earlyIdx = player.getCurrentMediaItemIndex();
+                    if (early && earlyEnds < 2) {
+                        earlyEnds++;
+                        Log.i(TAG, "vorzeitiges Ende bei " + (p / 1000) + " von " + (d / 1000) + " s – neu verbinden (" + earlyEnds + ")");
+                        showStatus(txtReconnect);
+                        player.seekTo(p);
+                        player.prepare();
+                        player.play();
+                        return;
+                    }
+                    ended = !early;
                     finishWith();
+                }
+            }
+
+            /* Folge bricht mitten drin ab (Server trennt): Der Player hielt das für das Ende und sprang zur nächsten Folge –
+               die abgebrochene galt als gesehen. Jetzt: zurück an die Stelle und neu verbinden (höchstens 2-mal); klappt das
+               nicht, schließt der Player und merkt sich die Stelle. Die echte Stelle kommt vom Wächter (seenPos). */
+            @Override
+            public void onPositionDiscontinuity(Player.PositionInfo oldP, Player.PositionInfo newP, int reason) {
+                if (live || closing || player == null) return;
+                if (reason != Player.DISCONTINUITY_REASON_AUTO_TRANSITION) {
+                    // gespult oder Folge gewählt: beobachtete Stelle sofort nachziehen
+                    seenIdx = newP.mediaItemIndex;
+                    seenPos = newP.positionMs;
+                    seenDur = newP.mediaItemIndex == oldP.mediaItemIndex ? seenDur : 0;
+                    return;
+                }
+                int oi = oldP.mediaItemIndex;
+                long p = seenPos, d = seenDur;
+                if (oi != seenIdx || d <= 120000 || p >= d - 90000 || p >= d / 100 * 95) return;
+                earlyIdx = oi;
+                player.seekTo(oi, p);
+                if (earlyEnds < 2) {
+                    earlyEnds++;
+                    Log.i(TAG, "Folge bricht ab bei " + (p / 1000) + " von " + (d / 1000) + " s – neu verbinden (" + earlyEnds + ")");
+                    showStatus(txtReconnect);
+                    player.prepare();
+                    player.play();
+                    return;
+                }
+                ended = false;
+                finishWith();
+            }
+
+            @Override
+            public void onTracksChanged(Tracks tracks) {
+                audioWarn = null;
+                try {
+                    if (tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)) {
+                        String codec = "?";
+                        for (Tracks.Group g : tracks.getGroups()) {
+                            if (g.getType() == C.TRACK_TYPE_AUDIO && g.length > 0) { codec = audioName(g.getTrackFormat(0)); break; }
+                        }
+                        Log.i(TAG, "Ton nicht abspielbar: " + codec);
+                        audioWarn = txtNoAudio.replace("{0}", codec);
+                        showAudioWarn();
+                    }
+                } catch (Throwable ignored) {
                 }
             }
 
@@ -448,12 +610,13 @@ public class PlayerActivity extends Activity {
                 hangs = 0;
                 behindRetries = 0;
                 triedAlt = false;
+                if (player == null || player.getCurrentMediaItemIndex() != earlyIdx) { earlyEnds = 0; earlyIdx = -1; }
+                audioWarned = false;
+                // Wächter neu ansetzen: Die Zeit des vorigen Senders zählt nicht für den neuen (sonst verband er zu früh neu)
+                bufferingSince = 0;
+                stuckPos = -1;
                 // „Zuletzt gesehen“: der neue Sender steht vorn (für die Liste im Player)
-                if (live && player != null) {
-                    Integer ci = player.getCurrentMediaItemIndex();
-                    recentIdx.remove(ci); recentIdx.add(0, ci);
-                    visited.remove(ci); visited.add(ci);
-                }
+                if (!zapHold) noteVisited();   // beim Blättern (Taste gehalten) erst der Sender, bei dem man loslässt
                 showInfo();
             }
         });
@@ -462,6 +625,7 @@ public class PlayerActivity extends Activity {
         player.prepare();
         showInfo();
         handler.postDelayed(watchdog, 2000);
+        if (!live) handler.postDelayed(progTick, 15000);
     }
 
     /* Klang (Einstellungen → Wiedergabe → Klang): Android-Klangbearbeitung am Ton dieses Players (ab Android 9).
@@ -527,12 +691,33 @@ public class PlayerActivity extends Activity {
         return id == 0 || view == null ? null : view.findViewById(id);
     }
 
+    /* Ein Player-Stil für Live und Film (Erays Wahl 2, 12.12.2026): runde Glasknöpfe, der Hauptknopf (Pause) weiß,
+       eine Zeitleiste in einem Lila, Zeiten darunter. Markierung wie in der App (Wahl B): kräftige lila Fläche, weiße Schrift. */
+    static final int P_STRONG = 0xFF7C3AED, P_ACCENT = 0xFF8B5CF6, P_LIGHT = 0xFFA78BFA, INK_DARK = 0xFF15141F;
+
+    private StateListDrawable glassBg(boolean main, int radiusDp) {
+        StateListDrawable s = new StateListDrawable();
+        GradientDrawable on = new GradientDrawable();
+        on.setColor(P_STRONG);
+        on.setCornerRadius(dp(radiusDp));
+        GradientDrawable off = new GradientDrawable();
+        off.setCornerRadius(dp(radiusDp));
+        if (main) off.setColor(Color.WHITE);
+        else { off.setColor(0x24FFFFFF); off.setStroke(dp(1), 0x33FFFFFF); }
+        s.addState(new int[] { android.R.attr.state_focused }, on);
+        s.addState(new int[] { android.R.attr.state_pressed }, on);
+        s.addState(new int[] {}, off);
+        return s;
+    }
+
+    /* Farbe für Symbol und Schrift: auf dem weißen Hauptknopf dunkel, sonst (und markiert) weiß */
+    private static int glassInk(boolean main, boolean focused) { return focused || !main ? Color.WHITE : INK_DARK; }
+
     private StateListDrawable roundBg(boolean big) {
         StateListDrawable s = new StateListDrawable();
         GradientDrawable on = new GradientDrawable();
         on.setShape(GradientDrawable.OVAL);
-        on.setColor(Color.WHITE);
-        on.setStroke(dp(3), 0xFFC084FC);  // gewählt: weiß mit lila Ring – dieselbe Markierung wie in der App (1.15.10)
+        on.setColor(P_STRONG);            // gewählt: kräftige lila Fläche – dieselbe Markierung wie in der App (Wahl B, 12.12.2026)
         GradientDrawable off = new GradientDrawable();
         off.setShape(GradientDrawable.OVAL);
         off.setColor(big ? 0x40FFFFFF : 0x24FFFFFF);
@@ -553,7 +738,7 @@ public class PlayerActivity extends Activity {
         if (!v.isFocusable()) return;
         ColorStateList ink = new ColorStateList(
                 new int[][] { new int[] { android.R.attr.state_focused }, new int[] { android.R.attr.state_pressed }, new int[] {} },
-                new int[] { 0xFF120F1A, 0xFF120F1A, Color.WHITE });
+                new int[] { Color.WHITE, Color.WHITE, Color.WHITE });
         v.setBackground(roundBg(big));
         if (v instanceof ImageView) ((ImageView) v).setImageTintList(ink);
         if (v instanceof TextView) {
@@ -580,7 +765,7 @@ public class PlayerActivity extends Activity {
             View tb = exo("exo_progress");
             if (tb instanceof DefaultTimeBar) {
                 DefaultTimeBar t = (DefaultTimeBar) tb;
-                t.setPlayedColor(0xFFA855F7);
+                t.setPlayedColor(P_ACCENT);
                 t.setScrubberColor(Color.WHITE);
                 t.setBufferedColor(0x59FFFFFF);
                 t.setUnplayedColor(0x2EFFFFFF);
@@ -660,7 +845,7 @@ public class PlayerActivity extends Activity {
     /* Einfache Symbole, selbst gezeichnet (keine Bilddateien nötig) */
     static class Ico extends View {
         static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8, SPEAKER = 9, CC = 10, FRAME = 11, SKIP = 12, INFO = 13;
-        static final int RED = 0xFFFF3B30;   // gemerkt – dasselbe Rot wie in der App
+        static final int RED = 0xFFFF4D6D;   // gemerkt – dasselbe Rot wie in der App
         int kind;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Path path = new Path();
@@ -788,23 +973,13 @@ public class PlayerActivity extends Activity {
         b.setFocusable(true);
         b.setClickable(true);
         b.setContentDescription(label);
-        StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
-        on.setCornerRadius(dp(100));
-        on.setStroke(dp(3), 0xFFC084FC);
-        GradientDrawable off = new GradientDrawable();
-        off.setColor(0x24FFFFFF);
-        off.setCornerRadius(dp(100));
-        off.setStroke(dp(1), 0x38FFFFFF);
-        st.addState(new int[] { android.R.attr.state_focused }, on);
-        st.addState(new int[] { android.R.attr.state_pressed }, on);
-        st.addState(new int[] {}, off);
-        b.setBackground(st);
+        final boolean main = ico == Ico.PAUSE || ico == Ico.PLAY;
+        b.setBackground(glassBg(main, 100));
         final Ico ic = new Ico(this, ico);
+        ic.setColor(glassInk(main, false));
         int isz = ico == Ico.REW10 || ico == Ico.FWD10 ? dp(22) : dp(15);
         b.addView(ic, new android.widget.LinearLayout.LayoutParams(isz, isz));
-        final TextView t = round ? null : text(13, Color.WHITE, true);
+        final TextView t = round ? null : text(13, glassInk(main, false), true);
         if (t != null) {
             t.setText(label);
             android.widget.LinearLayout.LayoutParams lt = new android.widget.LinearLayout.LayoutParams(-2, -2);
@@ -813,7 +988,7 @@ public class PlayerActivity extends Activity {
             b.setPadding(dp(14), 0, dp(18), 0);
         }
         b.setOnFocusChangeListener((v, f) -> {
-            int c = f ? 0xFF120F1A : Color.WHITE;
+            int c = glassInk(main, f);
             ic.setColor(c);
             if (t != null) t.setTextColor(c);
         });
@@ -846,7 +1021,7 @@ public class PlayerActivity extends Activity {
             aLive.setBackground(lt);
             GradientDrawable ld = new GradientDrawable();
             ld.setShape(GradientDrawable.OVAL);
-            ld.setColor(0xFFFF5B73);
+            ld.setColor(0xFFFF4D6D);
             ld.setSize(dp(7), dp(7));
             aLive.setCompoundDrawablesRelativeWithIntrinsicBounds(ld, null, null, null);
             aLive.setCompoundDrawablePadding(dp(7));
@@ -909,7 +1084,7 @@ public class PlayerActivity extends Activity {
             android.widget.LinearLayout subRow = new android.widget.LinearLayout(this);
             subRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             subRow.setGravity(Gravity.CENTER_VERTICAL);
-            aSub = text(17, 0xFFC084FC, true);
+            aSub = text(17, P_LIGHT, true);
             aSub.setSingleLine(true);
             aSub.setEllipsize(android.text.TextUtils.TruncateAt.END);
             subRow.addView(aSub, new android.widget.LinearLayout.LayoutParams(-2, -2));
@@ -952,29 +1127,42 @@ public class PlayerActivity extends Activity {
         col.addView(aMeta, lm);
 
         if (live) {
+            // Zeitleiste wie im Film-Player: ein Lila, weißer Punkt, Beginn und Ende darunter (Erays Wahl 2, 12.12.2026)
             aBarRow = new android.widget.LinearLayout(this);
-            aBarRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            aBarRow.setGravity(Gravity.CENTER_VERTICAL);
-            aStart = text(11, 0xFFC9C9D3, false);
-            aEnd = text(11, 0xFFC9C9D3, false);
+            aBarRow.setOrientation(android.widget.LinearLayout.VERTICAL);
             android.widget.LinearLayout track = new android.widget.LinearLayout(this);
             track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            GradientDrawable tr = new GradientDrawable();
-            tr.setColor(0x2EFFFFFF);
-            tr.setCornerRadius(dp(3));
-            track.setBackground(tr);
+            track.setGravity(Gravity.CENTER_VERTICAL);
             aFill = new View(this);
-            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFFA855F7, 0xFFE9D5FF });
+            GradientDrawable fl = new GradientDrawable();
+            fl.setColor(P_ACCENT);
             fl.setCornerRadius(dp(3));
             aFill.setBackground(fl);
+            View knob = new View(this);
+            GradientDrawable kn = new GradientDrawable();
+            kn.setShape(GradientDrawable.OVAL);
+            kn.setColor(Color.WHITE);
+            kn.setStroke(dp(1), 0x33000000);
+            knob.setBackground(kn);
             aRest = new View(this);
-            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, -1, 0f));
-            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, -1, 1f));
-            android.widget.LinearLayout.LayoutParams ls = new android.widget.LinearLayout.LayoutParams(dp(52), -2);
-            aBarRow.addView(aStart, ls);
-            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(0, dp(4), 1f));
-            aEnd.setGravity(Gravity.END);
-            aBarRow.addView(aEnd, new android.widget.LinearLayout.LayoutParams(dp(60), -2));
+            GradientDrawable rs = new GradientDrawable();
+            rs.setColor(0x38FFFFFF);
+            rs.setCornerRadius(dp(3));
+            aRest.setBackground(rs);
+            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, dp(6), 0f));
+            android.widget.LinearLayout.LayoutParams lk = new android.widget.LinearLayout.LayoutParams(dp(16), dp(16));
+            lk.setMargins(-dp(8), 0, -dp(8), 0);
+            track.addView(knob, lk);
+            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, dp(6), 1f));
+            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(-1, dp(20)));
+            FrameLayout times = new FrameLayout(this);
+            aStart = text(14, Color.WHITE, true);
+            aEnd = text(14, Color.WHITE, true);
+            times.addView(aStart, new FrameLayout.LayoutParams(-2, -2, Gravity.START | Gravity.CENTER_VERTICAL));
+            times.addView(aEnd, new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
+            android.widget.LinearLayout.LayoutParams ltm = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            ltm.topMargin = dp(4);
+            aBarRow.addView(times, ltm);
             android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
             lb.topMargin = dp(14);
             col.addView(aBarRow, lb);
@@ -988,7 +1176,7 @@ public class PlayerActivity extends Activity {
                 GradientDrawable bon = new GradientDrawable();
                 bon.setColor(0x26FFFFFF);
                 bon.setCornerRadius(dp(100));
-                bon.setStroke(dp(2), 0xFFC084FC);
+                bon.setStroke(dp(2), P_LIGHT);
                 bst.addState(new int[] { android.R.attr.state_focused }, bon);
                 bst.addState(new int[] {}, new GradientDrawable());
                 aBarRow.setBackground(bst);
@@ -1050,14 +1238,15 @@ public class PlayerActivity extends Activity {
             track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             track.setGravity(Gravity.CENTER_VERTICAL);
             aFill = new View(this);
-            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFF9333EA, 0xFFA855F7 });
+            GradientDrawable fl = new GradientDrawable();
+            fl.setColor(P_ACCENT);
             fl.setCornerRadius(dp(4));
             aFill.setBackground(fl);
             aKnob = new View(this);
             GradientDrawable kn = new GradientDrawable();
             kn.setShape(GradientDrawable.OVAL);
             kn.setColor(Color.WHITE);
-            kn.setStroke(dp(3), 0x59A855F7);
+            kn.setStroke(dp(1), 0x33000000);
             aKnob.setBackground(kn);
             aRest = new View(this);
             GradientDrawable rs = new GradientDrawable();
@@ -1091,7 +1280,7 @@ public class PlayerActivity extends Activity {
             GradientDrawable bon = new GradientDrawable();
             bon.setColor(0x1FFFFFFF);
             bon.setCornerRadius(dp(14));
-            bon.setStroke(dp(2), 0xFFC084FC);
+            bon.setStroke(dp(2), P_LIGHT);
             bst.addState(new int[] { android.R.attr.state_focused }, bon);
             bst.addState(new int[] {}, new GradientDrawable());
             aBarRow.setBackground(bst);
@@ -1154,8 +1343,8 @@ public class PlayerActivity extends Activity {
         root.addView(osdA, new FrameLayout.LayoutParams(-1, -1));
     }
 
-    /* Knöpfe im neuen Film-/Folgen-Player: style 0 = abgerundetes Quadrat mit lila Rand (oben rechts),
-       1 = rund ohne Hintergrund (⟲10, 10⟳), 2 = rund mit lila Ring (Pause, Nächste Folge). Gewählt: weiß. */
+    /* Knöpfe im Film-/Folgen-Player: rund aus Glas, Pause weiß, markiert lila (Erays Wahl 2 und B, 12.12.2026).
+       style 1 = ⟲10 / 10⟳ (Symbol etwas kleiner), 0 und 2 = übrige Knöpfe. */
     private android.widget.LinearLayout vodBtn(int ico, String label, int style, int sizeDp, int iconDp, final Runnable onClick) {
         final android.widget.LinearLayout b = new android.widget.LinearLayout(this);
         b.setOrientation(android.widget.LinearLayout.HORIZONTAL);
@@ -1163,25 +1352,18 @@ public class PlayerActivity extends Activity {
         b.setFocusable(true);
         b.setClickable(true);
         b.setContentDescription(label);
-        StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
-        on.setCornerRadius(style == 0 ? dp(14) : dp(100));
-        on.setStroke(dp(3), 0xFFC084FC);
-        GradientDrawable off = new GradientDrawable();
-        off.setCornerRadius(style == 0 ? dp(14) : dp(100));
-        if (style == 0) { off.setColor(0x8C100D1C); off.setStroke(dp(1), 0x61C4A7FF); }
-        else if (style == 2) { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
-        else off.setColor(0x00000000);
-        st.addState(new int[] { android.R.attr.state_focused }, on);
-        st.addState(new int[] { android.R.attr.state_pressed }, on);
-        st.addState(new int[] {}, off);
-        b.setBackground(st);
+        // seit Erays Wahl 2 (12.12.2026) alle rund aus Glas; der Hauptknopf (Pause) weiß
+        final boolean main = ico == Ico.PAUSE || ico == Ico.PLAY;
+        b.setBackground(glassBg(main, 100));
         final Ico ic = ico >= 0 ? new Ico(this, ico) : null;
-        if (ic != null) b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)));
+        if (ic != null) {
+            ic.setColor(glassInk(main, false));
+            int isz = style == 1 ? Math.min(iconDp, 26) : iconDp;
+            b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(isz), dp(isz)));
+        }
         if (style == 2 && ico == Ico.SKIP) b.setPadding(dp(19), 0, dp(19), 0);
         b.setOnFocusChangeListener((v, f) -> {
-            int c = f ? 0xFF120F1A : Color.WHITE;
+            int c = glassInk(main, f);
             if (ic != null) ic.setColor(c);
             for (int i = 0; i < b.getChildCount(); i++) if (b.getChildAt(i) instanceof TextView) ((TextView) b.getChildAt(i)).setTextColor(c);
         });
@@ -1300,9 +1482,9 @@ public class PlayerActivity extends Activity {
     /* klein: lila Ring; groß (kurz vor Ende): lila gefüllt; gewählt jeweils weiß */
     private StateListDrawable fabBg(boolean big) {
         StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable(); on.setColor(Color.WHITE); on.setCornerRadius(dp(100)); on.setStroke(dp(3), 0xFFC084FC);
+        GradientDrawable on = new GradientDrawable(); on.setColor(P_STRONG); on.setCornerRadius(dp(100)); if (big) on.setStroke(dp(3), Color.WHITE);
         GradientDrawable off = new GradientDrawable(); off.setCornerRadius(dp(100));
-        if (big) { off.setColor(0xFF9333EA); off.setStroke(dp(3), 0x73C484FC); } else { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
+        if (big) off.setColor(P_STRONG); else { off.setColor(0x24FFFFFF); off.setStroke(dp(1), 0x33FFFFFF); }
         st.addState(new int[] { android.R.attr.state_focused }, on);
         st.addState(new int[] { android.R.attr.state_pressed }, on);
         st.addState(new int[] {}, off);
@@ -1715,7 +1897,7 @@ public class PlayerActivity extends Activity {
         track.setBackground(tr);
         bFill = new View(this);
         GradientDrawable fl = new GradientDrawable();
-        fl.setColor(0xFFA855F7);
+        fl.setColor(P_ACCENT);
         fl.setCornerRadius(dp(3));
         bFill.setBackground(fl);
         bRest = new View(this);
@@ -1951,18 +2133,18 @@ public class PlayerActivity extends Activity {
         r.setPadding(dp(12), dp(10), dp(12), dp(10));
         StateListDrawable s = new StateListDrawable();
         GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
+        on.setColor(P_STRONG);
         on.setCornerRadius(dp(10));
-        on.setStroke(dp(2), 0xFFC084FC);
         s.addState(new int[] { android.R.attr.state_focused }, on);
         s.addState(new int[] {}, new GradientDrawable());
         r.setBackground(s);
         r.setFocusable(enabled);
         r.setClickable(enabled);
         if (checked != null) {
-            TextView ck = text(16, 0xFFA855F7, true);
+            TextView ck = text(16, P_LIGHT, true);
             ck.setText(checked ? "✓" : "");
             ck.setDuplicateParentStateEnabled(true);
+            ck.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { Color.WHITE, P_LIGHT }));
             r.addView(ck, new android.widget.LinearLayout.LayoutParams(dp(24), -2));
         }
         android.widget.LinearLayout col = new android.widget.LinearLayout(this);
@@ -1972,14 +2154,14 @@ public class PlayerActivity extends Activity {
         t.setText(title);
         t.setDuplicateParentStateEnabled(true);
         t.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
-                new int[] { 0xFF120F1A, enabled ? Color.WHITE : 0x66FFFFFF }));
+                new int[] { Color.WHITE, enabled ? Color.WHITE : 0x66FFFFFF }));
         col.addView(t);
         if (value != null && value.length() > 0) {
             TextView v = text(13, 0x99FFFFFF, false);
             v.setText(value);
             v.setDuplicateParentStateEnabled(true);
             v.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
-                    new int[] { 0xFF4B4658, enabled ? 0x99FFFFFF : 0x59FFFFFF }));
+                    new int[] { 0xCCFFFFFF, enabled ? 0x99FFFFFF : 0x59FFFFFF }));
             col.addView(v);
         }
         r.addView(col, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
@@ -1987,7 +2169,7 @@ public class PlayerActivity extends Activity {
             TextView ar = text(18, Color.WHITE, false);
             ar.setText("›");
             ar.setDuplicateParentStateEnabled(true);
-            ar.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { 0xFF120F1A, 0x99FFFFFF }));
+            ar.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { Color.WHITE, 0x99FFFFFF }));
             r.addView(ar);
         }
         if (enabled) r.setOnClickListener(v -> onClick.run());
@@ -2242,14 +2424,49 @@ public class PlayerActivity extends Activity {
         showStatus(txtFailed);
     }
 
+    private void noteVisited() {
+        if (!live || player == null) return;
+        Integer ci = player.getCurrentMediaItemIndex();
+        recentIdx.remove(ci); recentIdx.add(0, ci);
+        visited.remove(ci); visited.add(ci);
+    }
+
+    /* Hoch/Runter (oder P+/P−) gedrückt halten: Bisher wurde jeder Sender auf dem Weg angeladen – viele Verbindungen in
+       kurzer Zeit (manche Anbieter sperren dann kurz), träges Blättern. Jetzt schaltet der erste Druck sofort um; solange
+       die Taste gehalten wird, läuft nur die Anzeige weiter (Player angehalten), geladen wird der Sender, bei dem man
+       loslässt. Sicherung: 0,7 s ohne weitere Wiederholung gilt als losgelassen. */
     private void zap(int d) {
         if (player == null) return;
         int n = player.getMediaItemCount();
         if (n < 2) return;
-        jumpTo((player.getCurrentMediaItemIndex() + d + n) % n);
+        int to = (player.getCurrentMediaItemIndex() + d + n) % n;
+        if (!keyRepeat || !live) { commitZap(); jumpTo(to); return; }
+        if (!zapHold) {
+            zapHold = true;
+            lastIdx = player.getCurrentMediaItemIndex();   // „Vorheriger Sender“ = der vor dem Blättern
+            player.stop();
+        }
+        status.setVisibility(View.GONE);
+        player.seekTo(to, C.TIME_UNSET);
+        showInfo();
+        handler.removeCallbacks(zapCommit);
+        handler.postDelayed(zapCommit, 700);
+    }
+
+    private void commitZap() {
+        handler.removeCallbacks(zapCommit);
+        if (!zapHold) return;
+        zapHold = false;
+        if (player == null || closing) return;
+        noteVisited();
+        zapAt = System.currentTimeMillis();
+        player.prepare();
+        player.play();
+        showInfo();
     }
 
     private void jumpTo(int i) {
+        commitZap();
         if (player == null || i < 0 || i >= player.getMediaItemCount()) return;
         int cur = player.getCurrentMediaItemIndex();
         if (i == cur) {
@@ -2425,8 +2642,10 @@ public class PlayerActivity extends Activity {
         }
         if (ev.getAction() == KeyEvent.ACTION_UP && k == consumedKey) {
             consumedKey = -1;
+            commitZap();   // gehaltene Umschalt-Taste losgelassen: jetzt den Sender laden
             return true;
         }
+        keyRepeat = ev.getAction() == KeyEvent.ACTION_DOWN && ev.getRepeatCount() > 0;
         // Gehaltenes OK, dessen erster Druck schon verarbeitet wurde (z. B. die Leiste geholt hat): die Wiederholungen
         // schlucken – sonst drückt das weiter gehaltene OK sofort „Pause“. Nur OK: Gehaltenes Hoch/Runter schaltet weiter
         // schnell um, gehaltenes Rechts/Links spult weiter.
@@ -2439,6 +2658,8 @@ public class PlayerActivity extends Activity {
             consumedKey = k;
             return true;
         }
+        // Gehaltene Play/Pause/Stop/Weiter-Taste: nur der erste Druck zählt (sonst wechselt Pause/Abspielen im Takt)
+        if (ev.getAction() == KeyEvent.ACTION_DOWN && ev.getRepeatCount() > 0 && isMediaKey(k)) return true;
         if (ev.getAction() == KeyEvent.ACTION_DOWN && view != null && handleKey(k)) {
             consumedKey = k;
             return true;
@@ -2461,18 +2682,50 @@ public class PlayerActivity extends Activity {
                 || k == KeyEvent.KEYCODE_DPAD_DOWN || k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER;
     }
 
+    private static boolean isMediaKey(int k) {
+        return k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE
+                || k == KeyEvent.KEYCODE_MEDIA_STOP || k == KeyEvent.KEYCODE_MEDIA_NEXT || k == KeyEvent.KEYCODE_MEDIA_PREVIOUS;
+    }
+
     private boolean handleKey(int k) {
         boolean controls = osd || view.isControllerFullyVisible();
+        // Medientasten der Fernbedienung (seit 1.15.20): Play/Pause, Play, Pause, Stop – vorher ohne Wirkung
+        if (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE) {
+            if (player == null) return true;
+            boolean want = k == KeyEvent.KEYCODE_MEDIA_PLAY || (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && !player.getPlayWhenReady());
+            if (want) player.play(); else player.pause();
+            paintPause();
+            return true;
+        }
+        if (k == KeyEvent.KEYCODE_MEDIA_STOP) { finishWith(); return true; }
         if (live) {
+            // Weiter/Zurück-Taste: nächster/voriger Sender
+            if (k == KeyEvent.KEYCODE_MEDIA_NEXT) { zap(1); return true; }
+            if (k == KeyEvent.KEYCODE_MEDIA_PREVIOUS) { zap(-1); return true; }
             if (k >= KeyEvent.KEYCODE_0 && k <= KeyEvent.KEYCODE_9) { typeDigit(k - KeyEvent.KEYCODE_0); return true; }
             if (k >= KeyEvent.KEYCODE_NUMPAD_0 && k <= KeyEvent.KEYCODE_NUMPAD_9) { typeDigit(k - KeyEvent.KEYCODE_NUMPAD_0); return true; }
             if (!digits.isEmpty() && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) { jumpToNumber(); return true; }
             if (k == KeyEvent.KEYCODE_LAST_CHANNEL) { if (lastIdx >= 0) jumpTo(lastIdx); return true; }
-            if (k == KeyEvent.KEYCODE_CHANNEL_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
-            if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
+            // Bedienung hat sich eben erst von selbst ausgeblendet (unter 1,2 s): Hoch/Runter war noch für die Knöpfe gedacht –
+            // Bedienung wieder zeigen statt versehentlich den Sender zu wechseln
+            if (!controls && !keyRepeat && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)
+                    && osdHidAt > 0 && android.os.SystemClock.uptimeMillis() - osdHidAt < 1200) {
+                osdHidAt = 0;
+                view.showController();
+                return true;
+            }
+            // P+/P−: Viele günstige Fernbedienungen (Android-Boxen) senden dafür „Bild auf/ab“ statt „Programm +/−“
+            if (k == KeyEvent.KEYCODE_CHANNEL_UP || k == KeyEvent.KEYCODE_PAGE_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
+            if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || k == KeyEvent.KEYCODE_PAGE_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
         } else {
             // „Nächste Folge“ groß (kurz vor Ende): OK startet sie gleich – auch ohne offene Bedienung
             if (fabBig && aNextFab != null && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) && (!controls || aNextFab.hasFocus())) { playNextEp(); return true; }
+            // Weiter/Zurück-Taste: nächste/vorige Folge (bei einem einzelnen Film ohne Wirkung)
+            if (k == KeyEvent.KEYCODE_MEDIA_NEXT) { playNextEp(); return true; }
+            if (k == KeyEvent.KEYCODE_MEDIA_PREVIOUS) {
+                if (player != null && player.hasPreviousMediaItem()) { fabReset(); player.seekToPreviousMediaItem(); player.play(); }
+                return true;
+            }
             if (k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) { seekNow(30000); return true; }
             if (k == KeyEvent.KEYCODE_MEDIA_REWIND) { seekNow(-15000); return true; }
             if (scrubTo >= 0) {
@@ -2505,6 +2758,7 @@ public class PlayerActivity extends Activity {
             return;
         }
         if (view != null && view.isControllerFullyVisible()) {
+            backHide = true;   // bewusst geschlossen: Hoch/Runter schaltet danach sofort wieder um
             view.hideController();
             return;
         }
@@ -2528,6 +2782,12 @@ public class PlayerActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        saveProgress(false);
+    }
+
     /* App in den Hintergrund (z. B. Home-Taste): Player schließen, damit der Zugang frei wird */
     @Override
     protected void onStop() {
@@ -2537,9 +2797,12 @@ public class PlayerActivity extends Activity {
 
     private void finishWith() {
         if (closing) return;
+        if (zapHold) { zapHold = false; noteVisited(); }
         closing = true;
+        if (openId == myId) openId = 0;
         Intent data = new Intent();
         if (player != null) {
+            saveProgress(true);   // kommt das Ergebnis nicht mehr bei der App an, holt sie die Stelle später ab
             data.putExtra("index", player.getCurrentMediaItemIndex());
             data.putExtra("positionMs", player.getCurrentPosition());
             long d = player.getDuration();
@@ -2568,6 +2831,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (openId == myId) openId = 0;
         handler.removeCallbacksAndMessages(null);
         io.shutdownNow();
         if (sound != null) {

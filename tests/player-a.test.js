@@ -125,6 +125,67 @@
     function cleanup() { D.NativePlayer.plugin = realPlugin; D.App.provider = realProv; D.Store.del('fav.none'); D.Store.del('recent.none'); D.Store.del('last.none'); }
   });
 
+  // Gesamtprüfung 12.12.2026: Der TV-Player meldete die Stelle nur beim sauberen Schließen. App hart beendet (Strom weg,
+  // Android räumt auf) = „Weiterschauen“ verloren. Seit 1.15.20 sichert der TV-Player die Stelle selbst, die App holt sie nach.
+  t(G, 'TV-Player (Android): App hart beendet – die gesicherte Stelle kommt beim nächsten Start in „Weiterschauen“', function () {
+    var realPlugin = D.NativePlayer.plugin, realProv = D.App.provider, wasActive = D.NativePlayer.active;
+    var sent = null, saved = null, takes = 0;
+    D.NativePlayer.plugin = function () {
+      return {
+        play: function (o) { sent = o; return new Promise(function () {}); },   // kommt nie zurück = App wurde beendet
+        takeProgress: function () { takes++; var r = saved || {}; saved = null; return Promise.resolve(r); }
+      };
+    };
+    D.App.provider = { streamUrl: function (it) { return { url: 'http://srv.example/series/' + it.id + '.mkv' }; } };
+    ['resume', 'seen', 'last', 'upnext', 'swatch'].forEach(function (k) { D.Store.del(k + '.none'); });
+    D.Store.del('npPending');
+    var eps = [];
+    for (var i = 0; i < 4; i++) eps.push({ kind: 'episode', id: 'pe' + i, name: 'Folge ' + (i + 1), season: 1, num: i + 1, seriesId: 'ps1', seriesName: 'Probe-Serie' });
+    function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
+    function resume() { return D.Store.get('resume.none', {}); }
+
+    D.NativePlayer.play(eps[1], { list: eps, index: 1 });
+    ok(sent && sent.progId, 'Kennung der Wiedergabe geht an den TV-Player');
+    ok(sent.txtNoAudio, 'Hinweis „kein Ton“ geht in der App-Sprache mit');
+    var pend = D.Store.get('npPending', null);
+    ok(pend && pend.id === sent.progId && pend.base === 1 && pend.list.length === 3, 'App merkt sich, was gespielt wird');
+
+    // TV-Player noch offen: nichts holen, Merker bleibt
+    D.NativePlayer.recover();
+    eq(takes, 0, 'während der Wiedergabe wird nichts abgeholt');
+    D.NativePlayer.active = false;   // ab hier: „App neu gestartet“
+    saved = { open: true };
+    D.NativePlayer.recover();
+    return tick().then(function () {
+      ok(D.Store.get('npPending', null), 'Player meldet „offen“: Merker bleibt');
+      // Stelle einer anderen (älteren) Wiedergabe: nicht eintragen
+      saved = { sid: 'alt', index: 1, positionMs: 900000, durationMs: 2400000, ended: false };
+      D.NativePlayer.recover();
+      return tick();
+    }).then(function () {
+      eq(Object.keys(resume()), [], 'fremde Stelle wird nicht eingetragen');
+      eq(D.Store.get('npPending', null), null, 'Merker ist weg');
+      // Richtiger Fall: Folge 2 gestartet, Folge 3 lief bei Minute 10, dann Strom weg
+      D.NativePlayer.active = true;
+      D.NativePlayer.play(eps[1], { list: eps, index: 1 });
+      D.NativePlayer.active = false;
+      saved = { sid: sent.progId, index: 2, positionMs: 600000, durationMs: 2400000, ended: false };
+      D.NativePlayer.recover();
+      return tick();
+    }).then(function () {
+      var r = resume()['episode:pe2'];
+      ok(r && r.t === 600 && r.d === 2400, 'Folge 3 steht mit Minute 10 in „Weiterschauen“');
+      ok(D.Store.get('seen.none', {})['episode:pe1'], 'die durchgelaufene Folge 2 gilt als gesehen');
+      eq(D.Store.get('npPending', null), null, 'Merker ist weg');
+      eq(saved, null, 'Stelle wurde abgeholt');
+    }).then(cleanup, function (e) { cleanup(); throw e; });
+    function cleanup() {
+      D.NativePlayer.plugin = realPlugin; D.App.provider = realProv; D.NativePlayer.active = wasActive;
+      ['resume', 'seen', 'last', 'upnext', 'swatch'].forEach(function (k) { D.Store.del(k + '.none'); });
+      D.Store.del('npPending');
+    }
+  });
+
   t(G, 'Merken ist überall nur ein Herz ohne Wort – im Player und im eingebauten Player', function () {
     return withPlayer('live', true, function (P) {
       var b = P.ctrlLeft.querySelector('[data-c="fav"]');

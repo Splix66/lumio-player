@@ -300,6 +300,7 @@ window.LUMIO_I18N["ro"] = {
   "Wiedergabe: {0}": "Redare: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Dacă secvențele sau filmele se blochează, încearcă alt player. Playerul TV este făcut pentru boxe Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Redarea nu este posibilă. Închide cu „Înapoi”.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Fără sunet: acest dispozitiv nu poate reda formatul audio ({0}).",
   "Wiedergabe": "Redare",
   "Android-Player": "Player Android",
   "Telvo-Player": "Player Telvo",

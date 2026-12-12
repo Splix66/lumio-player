@@ -1,0 +1,96 @@
+# Baut eine Test-APK, sobald auf einem Testzweig (rel-…) der Android-Teil geändert wird (TV-Player, Plugin).
+# Zweck: Der Java-Code wird übersetzt (Fehler fallen sofort auf) und es gibt eine APK für den Gerätetest.
+# Veröffentlicht NICHTS: Die APK liegt nur als Download am Lauf („Artifacts“). Kunden bekommen sie nicht.
+# Die Schritte sind dieselben wie in android-apk.yml (bis zum Signieren) – dort ändern heißt auch hier ändern.
+name: Android-Test-APK (Testzweige)
+
+on:
+  push:
+    branches: ['rel-*']
+    paths:
+      - 'platforms/android/**'
+      - 'scripts/patch-android.js'
+      - '.github/workflows/android-test-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projekt holen
+        uses: actions/checkout@v5
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Java einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Bausteine installieren
+        run: npm install
+
+      - name: Bilder erzeugen (Symbole, Banner)
+        run: |
+          pip install pillow fonttools
+          python3 scripts/make-icons.py
+
+      - name: Android-Projekt erzeugen
+        run: |
+          npx cap add android
+          node scripts/patch-android.js
+
+      - name: App-Symbole erzeugen
+        continue-on-error: true
+        run: npx capacitor-assets generate --android
+
+      - name: App-Dateien übertragen
+        run: |
+          node scripts/patch-android.js
+          npx cap sync android
+
+      - name: APK bauen
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: APK umbenennen und mit festem Schlüssel signieren
+        # Immer derselbe Schlüssel = Updates lassen sich über die alte Version installieren (ohne Deinstallieren).
+        # Schlüssel und Passwort liegen NICHT im Projekt, sondern nur im Secret LUMIO_SIGNING
+        # (Inhalt: PASSWORT:SCHLÜSSELDATEI-ALS-BASE64, eine Zeile).
+        env:
+          LUMIO_SIGNING: ${{ secrets.LUMIO_SIGNING }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk telvo-player.apk
+          if [ -n "$LUMIO_SIGNING" ]; then
+            S=$(printf '%s' "$LUMIO_SIGNING" | tr -d ' \r\n')
+            export LUMIO_KS_PW="${S%%:*}"
+            printf '%s' "${S#*:}" | base64 -d > "$RUNNER_TEMP/lumio.p12"
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/lumio.p12" --ks-key-alias lumio \
+              --ks-pass env:LUMIO_KS_PW --key-pass env:LUMIO_KS_PW telvo-player.apk
+            rm -f "$RUNNER_TEMP/lumio.p12"
+            "$BT/apksigner" verify --print-certs telvo-player.apk | head -n 3
+            echo "🔑 Mit dem festen Telvo-Schlüssel signiert – Updates ohne Deinstallieren möglich." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "⚠️ Secret LUMIO_SIGNING fehlt – APK hat einen wechselnden Test-Schlüssel (Updates nur nach Deinstallieren)." >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Test-APK als Download ablegen
+        uses: actions/upload-artifact@v5
+        with:
+          name: telvo-player-test-apk
+          path: telvo-player.apk
+
+      - name: Hinweis
+        run: |
+          echo "## 🧪 Test-APK fertig (nicht veröffentlicht)" >> $GITHUB_STEP_SUMMARY
+          echo "Download unten unter „Artifacts“ → telvo-player-test-apk. Die Version für Kunden wurde nicht verändert." >> $GITHUB_STEP_SUMMARY
