@@ -300,6 +300,7 @@ window.LUMIO_I18N["el"] = {
   "Wiedergabe: {0}": "Αναπαραγωγή: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Αν τα κανάλια ή οι ταινίες κολλάνε, δοκίμασε άλλο πρόγραμμα αναπαραγωγής. Το πρόγραμμα TV είναι φτιαγμένο για συσκευές Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Η αναπαραγωγή δεν είναι δυνατή. Κλείσε με «Πίσω».",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Χωρίς ήχο: αυτή η συσκευή δεν μπορεί να αναπαράγει τη μορφή ήχου ({0}).",
   "Wiedergabe": "Αναπαραγωγή",
   "Android-Player": "Πρόγραμμα Android",
   "Telvo-Player": "Πρόγραμμα Telvo",

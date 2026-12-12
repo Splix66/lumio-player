@@ -45,6 +45,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.extractor.DefaultExtractorsFactory;
@@ -116,6 +117,75 @@ public class PlayerActivity extends Activity {
     private String digits = "";      // eingetippte Sendernummer
     private int lastIdx = -1;        // vorher geschauter Sender
     private boolean bySleep;         // vom Schlaf-Timer beendet
+    private int earlyEnds;           // vorzeitiges Ende (Server trennt mitten im Film) beim aktuellen Eintrag
+    private String txtNoAudio = "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).";
+    private String audioWarn;        // Hinweis „kein Ton“ für den aktuellen Eintrag
+    private boolean audioWarned;     // … schon gezeigt
+
+    /* Fortschritt sichern (seit 1.15.20): Bisher meldete der TV-Player die Stelle nur beim sauberen Schließen an die App.
+       Wurde die App hart beendet (Strom weg, Android räumt auf, Absturz), war „Weiterschauen“ für diesen Film verloren.
+       Jetzt legt der Player die Stelle alle 15 Sekunden ab; die App holt sie beim nächsten Start ab (takeProgress). */
+    static final String PROG_PREFS = "telvo_progress";
+    private static int openSeq, openId;   // welcher TV-Player gerade offen ist (0 = keiner)
+    private int myId;
+    private String progId = "";      // Kennung dieser Wiedergabe (von der App), damit nichts Altes zugeordnet wird
+
+    static boolean isOpen() { return openId != 0; }
+
+    private final Runnable progTick = new Runnable() {
+        @Override
+        public void run() {
+            saveProgress(false);
+            handler.postDelayed(this, 15000);
+        }
+    };
+
+    private void saveProgress(boolean atEnd) {
+        if (live || player == null || progId.isEmpty()) return;
+        try {
+            int st = player.getPlaybackState();
+            long d = player.getDuration(), p = player.getCurrentPosition();
+            if (d == C.TIME_UNSET || d <= 0) {
+                if (!atEnd) return;
+                d = 0;
+            }
+            if (!atEnd && st != Player.STATE_READY && st != Player.STATE_BUFFERING) return;
+            JSONObject o = new JSONObject();
+            o.put("sid", progId);
+            o.put("index", player.getCurrentMediaItemIndex());
+            o.put("positionMs", p);
+            o.put("durationMs", d);
+            o.put("ended", ended);
+            getSharedPreferences(PROG_PREFS, MODE_PRIVATE).edit().putString("last", o.toString()).apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /* Tonformat lesbar benennen (für den Hinweis „kein Ton“) */
+    private static String audioName(Format f) {
+        String m = f == null ? null : f.sampleMimeType;
+        if (m == null) return f != null && f.codecs != null ? f.codecs : "?";
+        if (m.equals(MimeTypes.AUDIO_E_AC3_JOC)) return "Dolby Atmos";
+        if (m.equals(MimeTypes.AUDIO_E_AC3)) return "Dolby Digital Plus";
+        if (m.equals(MimeTypes.AUDIO_AC3)) return "Dolby Digital";
+        if (m.equals(MimeTypes.AUDIO_AC4)) return "Dolby AC-4";
+        if (m.equals(MimeTypes.AUDIO_TRUEHD)) return "Dolby TrueHD";
+        if (m.equals(MimeTypes.AUDIO_DTS)) return "DTS";
+        if (m.equals(MimeTypes.AUDIO_DTS_HD) || m.equals(MimeTypes.AUDIO_DTS_EXPRESS)) return "DTS-HD";
+        if (m.equals(MimeTypes.AUDIO_AAC)) return "AAC";
+        if (m.equals(MimeTypes.AUDIO_MPEG_L2)) return "MP2";
+        return m.startsWith("audio/") ? m.substring(6).toUpperCase(java.util.Locale.ROOT) : m;
+    }
+
+    /* Der Stream hat Ton, aber dieses Gerät kann keine der Tonspuren abspielen (häufig Dolby/DTS auf günstigen Boxen):
+       Bisher lief das Bild einfach stumm. Jetzt steht kurz da, woran es liegt. Gezeigt wird erst, wenn das Bild läuft. */
+    private void showAudioWarn() {
+        if (audioWarn == null || audioWarned || player == null || player.getPlaybackState() != Player.STATE_READY) return;
+        audioWarned = true;
+        showStatus(audioWarn);
+        handler.removeCallbacks(hideStatus);
+        handler.postDelayed(hideStatus, 8000);
+    }
 
     private final Runnable sleepEnd = new Runnable() {
         @Override
@@ -210,6 +280,8 @@ public class PlayerActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        myId = ++openSeq;
+        openId = myId;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         Intent in = getIntent();
@@ -224,6 +296,10 @@ public class PlayerActivity extends Activity {
         if (t3 != null) txtNoChannel = t3;
         String t4 = in.getStringExtra("txtNext");
         if (t4 != null) txtNext = t4;
+        String t5 = in.getStringExtra("txtNoAudio");
+        if (t5 != null && !t5.isEmpty()) txtNoAudio = t5;
+        String pg = in.getStringExtra("progId");
+        if (pg != null) progId = pg;
         epgShift = in.getLongExtra("epgShift", 0L);
         try { String mt = in.getStringExtra("menuTexts"); if (mt != null) menuTexts = new JSONObject(mt); } catch (Exception ignored) { }
         String al = in.getStringExtra("lang");
@@ -379,7 +455,9 @@ public class PlayerActivity extends Activity {
         // sonst ruckelt oder stockt das Bild bei manchen Satelliten-Sendern
         DefaultExtractorsFactory extractors = new DefaultExtractorsFactory()
                 .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES | DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS);
-        player = new ExoPlayer.Builder(this)
+        // Ersatz-Decoder erlauben: Scheitert der bevorzugte Decoder des Geräts (Bild oder Ton), nimmt der Player den nächsten
+        // passenden (z. B. den Software-Decoder von Android) statt mit einem Fehler aufzugeben.
+        player = new ExoPlayer.Builder(this, new DefaultRenderersFactory(this).setEnableDecoderFallback(true))
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(http, extractors))
                 .setLoadControl(load)
                 .build();
@@ -404,9 +482,41 @@ public class PlayerActivity extends Activity {
                     status.setVisibility(View.GONE);
                     retries = 0;
                     behindRetries = 0;
+                    showAudioWarn();
                 } else if (state == Player.STATE_ENDED && !live && !closing) {
-                    ended = true;
+                    // Server trennt mitten im Film: Das meldet der Player als „zu Ende“ – bisher galt der Film dann als gesehen
+                    // und die Stelle war weg. Jetzt an derselben Stelle neu verbinden (höchstens 2-mal); klappt das nicht,
+                    // schließt der Player und merkt sich die Stelle für „Weiterschauen“.
+                    long d = player.getDuration(), p = player.getCurrentPosition();
+                    boolean early = d != C.TIME_UNSET && d > 120000 && p < d - 90000 && p < d / 100 * 95;
+                    if (early && earlyEnds < 2) {
+                        earlyEnds++;
+                        Log.i(TAG, "vorzeitiges Ende bei " + (p / 1000) + " von " + (d / 1000) + " s – neu verbinden (" + earlyEnds + ")");
+                        showStatus(txtReconnect);
+                        player.seekTo(p);
+                        player.prepare();
+                        player.play();
+                        return;
+                    }
+                    ended = !early;
                     finishWith();
+                }
+            }
+
+            @Override
+            public void onTracksChanged(Tracks tracks) {
+                audioWarn = null;
+                try {
+                    if (tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)) {
+                        String codec = "?";
+                        for (Tracks.Group g : tracks.getGroups()) {
+                            if (g.getType() == C.TRACK_TYPE_AUDIO && g.length > 0) { codec = audioName(g.getTrackFormat(0)); break; }
+                        }
+                        Log.i(TAG, "Ton nicht abspielbar: " + codec);
+                        audioWarn = txtNoAudio.replace("{0}", codec);
+                        showAudioWarn();
+                    }
+                } catch (Throwable ignored) {
                 }
             }
 
@@ -448,6 +558,11 @@ public class PlayerActivity extends Activity {
                 hangs = 0;
                 behindRetries = 0;
                 triedAlt = false;
+                earlyEnds = 0;
+                audioWarned = false;
+                // Wächter neu ansetzen: Die Zeit des vorigen Senders zählt nicht für den neuen (sonst verband er zu früh neu)
+                bufferingSince = 0;
+                stuckPos = -1;
                 // „Zuletzt gesehen“: der neue Sender steht vorn (für die Liste im Player)
                 if (live && player != null) {
                     Integer ci = player.getCurrentMediaItemIndex();
@@ -462,6 +577,7 @@ public class PlayerActivity extends Activity {
         player.prepare();
         showInfo();
         handler.postDelayed(watchdog, 2000);
+        if (!live) handler.postDelayed(progTick, 15000);
     }
 
     /* Klang (Einstellungen → Wiedergabe → Klang): Android-Klangbearbeitung am Ton dieses Players (ab Android 9).
@@ -2439,6 +2555,8 @@ public class PlayerActivity extends Activity {
             consumedKey = k;
             return true;
         }
+        // Gehaltene Play/Pause/Stop/Weiter-Taste: nur der erste Druck zählt (sonst wechselt Pause/Abspielen im Takt)
+        if (ev.getAction() == KeyEvent.ACTION_DOWN && ev.getRepeatCount() > 0 && isMediaKey(k)) return true;
         if (ev.getAction() == KeyEvent.ACTION_DOWN && view != null && handleKey(k)) {
             consumedKey = k;
             return true;
@@ -2461,18 +2579,42 @@ public class PlayerActivity extends Activity {
                 || k == KeyEvent.KEYCODE_DPAD_DOWN || k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER;
     }
 
+    private static boolean isMediaKey(int k) {
+        return k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE
+                || k == KeyEvent.KEYCODE_MEDIA_STOP || k == KeyEvent.KEYCODE_MEDIA_NEXT || k == KeyEvent.KEYCODE_MEDIA_PREVIOUS;
+    }
+
     private boolean handleKey(int k) {
         boolean controls = osd || view.isControllerFullyVisible();
+        // Medientasten der Fernbedienung (seit 1.15.20): Play/Pause, Play, Pause, Stop – vorher ohne Wirkung
+        if (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE) {
+            if (player == null) return true;
+            boolean want = k == KeyEvent.KEYCODE_MEDIA_PLAY || (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && !player.getPlayWhenReady());
+            if (want) player.play(); else player.pause();
+            paintPause();
+            return true;
+        }
+        if (k == KeyEvent.KEYCODE_MEDIA_STOP) { finishWith(); return true; }
         if (live) {
+            // Weiter/Zurück-Taste: nächster/voriger Sender
+            if (k == KeyEvent.KEYCODE_MEDIA_NEXT) { zap(1); return true; }
+            if (k == KeyEvent.KEYCODE_MEDIA_PREVIOUS) { zap(-1); return true; }
             if (k >= KeyEvent.KEYCODE_0 && k <= KeyEvent.KEYCODE_9) { typeDigit(k - KeyEvent.KEYCODE_0); return true; }
             if (k >= KeyEvent.KEYCODE_NUMPAD_0 && k <= KeyEvent.KEYCODE_NUMPAD_9) { typeDigit(k - KeyEvent.KEYCODE_NUMPAD_0); return true; }
             if (!digits.isEmpty() && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) { jumpToNumber(); return true; }
             if (k == KeyEvent.KEYCODE_LAST_CHANNEL) { if (lastIdx >= 0) jumpTo(lastIdx); return true; }
-            if (k == KeyEvent.KEYCODE_CHANNEL_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
-            if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
+            // P+/P−: Viele günstige Fernbedienungen (Android-Boxen) senden dafür „Bild auf/ab“ statt „Programm +/−“
+            if (k == KeyEvent.KEYCODE_CHANNEL_UP || k == KeyEvent.KEYCODE_PAGE_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
+            if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || k == KeyEvent.KEYCODE_PAGE_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
         } else {
             // „Nächste Folge“ groß (kurz vor Ende): OK startet sie gleich – auch ohne offene Bedienung
             if (fabBig && aNextFab != null && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) && (!controls || aNextFab.hasFocus())) { playNextEp(); return true; }
+            // Weiter/Zurück-Taste: nächste/vorige Folge (bei einem einzelnen Film ohne Wirkung)
+            if (k == KeyEvent.KEYCODE_MEDIA_NEXT) { playNextEp(); return true; }
+            if (k == KeyEvent.KEYCODE_MEDIA_PREVIOUS) {
+                if (player != null && player.hasPreviousMediaItem()) { fabReset(); player.seekToPreviousMediaItem(); player.play(); }
+                return true;
+            }
             if (k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) { seekNow(30000); return true; }
             if (k == KeyEvent.KEYCODE_MEDIA_REWIND) { seekNow(-15000); return true; }
             if (scrubTo >= 0) {
@@ -2528,6 +2670,12 @@ public class PlayerActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        saveProgress(false);
+    }
+
     /* App in den Hintergrund (z. B. Home-Taste): Player schließen, damit der Zugang frei wird */
     @Override
     protected void onStop() {
@@ -2538,8 +2686,10 @@ public class PlayerActivity extends Activity {
     private void finishWith() {
         if (closing) return;
         closing = true;
+        if (openId == myId) openId = 0;
         Intent data = new Intent();
         if (player != null) {
+            saveProgress(true);   // kommt das Ergebnis nicht mehr bei der App an, holt sie die Stelle später ab
             data.putExtra("index", player.getCurrentMediaItemIndex());
             data.putExtra("positionMs", player.getCurrentPosition());
             long d = player.getDuration();
@@ -2568,6 +2718,7 @@ public class PlayerActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (openId == myId) openId = 0;
         handler.removeCallbacksAndMessages(null);
         io.shutdownNow();
         if (sound != null) {

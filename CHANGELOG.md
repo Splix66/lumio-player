@@ -1,5 +1,16 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
+## 1.15.20 – noch nicht veröffentlicht
+
+- **TV-Player merkt sich die Stelle auch bei hartem Ende** (Gesamtprüfung 12.12.2026): Bisher meldete der TV-Player die Stelle nur beim sauberen Schließen. Wurde die App hart beendet (Strom weg, Android räumt auf, Absturz), war „Weiterschauen“ für diesen Film verloren. Jetzt sichert der TV-Player die Stelle alle 15 Sekunden selbst; die App holt sie beim nächsten Start nach (auch durchgelaufene Folgen gelten dann als gesehen).
+- **P+/P− auf günstigen Fernbedienungen:** Viele Android-Boxen senden dafür „Bild auf/ab“ statt „Programm +/−“ – beides schaltet jetzt den Sender um.
+- **Medientasten wirken im TV-Player:** Play/Pause, Play, Pause, Stop (schließt den Player), Weiter/Zurück (Live: nächster/voriger Sender, Serie: nächste/vorige Folge).
+- **Kein Ton? Jetzt steht da, warum:** Kann das Gerät das Tonformat nicht abspielen (oft Dolby oder DTS auf günstigen Boxen), lief das Bild bisher einfach stumm. Jetzt erscheint kurz „Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen (Dolby Digital Plus)“. Außerdem darf der Player auf einen Ersatz-Decoder des Geräts ausweichen, wenn der bevorzugte scheitert (Bild und Ton).
+- **Film bricht mitten drin ab:** Trennt der Server mitten im Film, verbindet der TV-Player an derselben Stelle neu (höchstens 2-mal). Klappt das nicht, bleibt die Stelle in „Weiterschauen“ – vorher galt der Film als gesehen.
+- **Nach dem Umschalten** zählt die Wartezeit des vorigen Senders nicht mehr für den neuen (der Wächter verband sonst zu früh neu).
+- **Für die Entwicklung:** Auf Testzweigen (rel-…) baut GitHub bei Änderungen am Android-Teil automatisch eine Test-APK (nur Download am Lauf, keine Veröffentlichung).
+- Noch nicht auf einem Gerät geprüft (Box-Test steht aus).
+
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.

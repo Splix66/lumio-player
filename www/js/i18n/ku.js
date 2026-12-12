@@ -300,6 +300,7 @@ window.LUMIO_I18N["ku"] = {
   "Wiedergabe: {0}": "Lêdan: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Heke kanal an film asê dibin, lêdanerekî din biceribîne. Lêdana TV ji bo qutiyên Android hatiye çêkirin.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Lêdan nabe. Bi „Vegere“ bigire.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Deng tune: ev amûr nikare formata dengê lê bide ({0}).",
   "Wiedergabe": "Lêdan",
   "Android-Player": "Lêdanerê Android",
   "Telvo-Player": "Lêdanerê Telvo",

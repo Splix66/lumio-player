@@ -11,7 +11,7 @@
   /* ---------------- Einstellungen ---------------- */
   var CONFIG = {
     appName: 'Telvo Player',          // Name der App (auch in config-Dateien ändern)
-    version: '1.15.19',
+    version: '1.15.20',
     pageSize: 60,                     // So viele Einträge werden auf einmal gezeichnet
     /* Bibliotheken: werden beim Bauen nach www/lib kopiert (scripts/copy-libs.js) und von dort geladen.
        Nur wenn sie fehlen, aus dem Internet – mit fester Version und Prüfsumme (SRI): eine veränderte Datei
@@ -8914,6 +8914,44 @@
        Auf Android-Boxen ist der TV-Player voreingestellt. */
     engine: function () { var e = Settings.get('engine'); return e || (Platform.androidTV && this.available() ? 'native' : 'auto'); },
     use: function (item) { return item && item.kind !== 'series' && this.engine() === 'native' && this.available(); },
+    /* Fortschritt nachholen (seit 1.15.20): Der TV-Player meldet die Stelle erst beim Schließen. Wurde die App vorher hart
+       beendet (Strom weg, Android räumt auf, Absturz), war „Weiterschauen“ für diesen Film verloren. Jetzt merkt sich die
+       App vor dem Start, was gespielt wird („npPending“), der TV-Player sichert die Stelle alle 15 Sekunden, und beim
+       nächsten Start (oder wenn die App wieder sichtbar wird) holt recover() sie ab. */
+    recover: function () {
+      var self = this, np = self.plugin(), pend = Store.get('npPending', null);
+      if (!pend || self.active) return;
+      if (pend.r) { self.applyProgress(pend, pend.r); return; }
+      if (!np || typeof np.takeProgress !== 'function') { Store.del('npPending'); return; }
+      try {
+        np.takeProgress().then(function (r) {
+          if (r && r.open) return;                       // TV-Player läuft noch – später
+          var cur = Store.get('npPending', null);
+          if (!cur || cur.id !== pend.id) return;        // inzwischen wurde etwas anderes gestartet
+          self.applyProgress(pend, r);
+        }, function () {});
+      } catch (e) {}
+    },
+    applyProgress: function (pend, r) {
+      // gehört nicht zu dieser Wiedergabe (z. B. vor der ersten Sicherung beendet): nichts zu holen
+      if (!r || r.sid !== pend.id || typeof r.index !== 'number') { Store.del('npPending'); return false; }
+      // Playlist bzw. Person ist (noch) nicht die von damals: Stelle aufheben und später eintragen
+      if (pend.u !== uid()) { if (!pend.r) { pend.r = r; Store.set('npPending', pend); } return false; }
+      Store.del('npPending');
+      var list = pend.list || [], i = r.index - (pend.base || 0), cur = list[i];
+      if (!cur) return false;
+      for (var k = 0; k < i; k++) Seen.add(list[k]);    // automatisch weitergespielte Folgen
+      var t = (r.positionMs || 0) / 1000, d = (r.durationMs || 0) / 1000;
+      if (r.ended) { Resume.set(cur, 0, 0); Seen.add(cur); }
+      else if (d > 0) Resume.set(cur, t, d);
+      try {
+        var top = Screens.top();
+        if (top && top.onShow) top.onShow();
+        var v = Shell.view && Shell.view.firstChild;
+        if (v && v._refresh && (!top || top.name === 'shell')) v._refresh();
+      } catch (e) {}
+      return true;
+    },
     play: function (item, ctx) {
       var self = this, live = item.kind === 'live';
       var list = ctx && ctx.list && ctx.list.length ? ctx.list : [item];
@@ -8977,9 +9015,17 @@
       if (item.kind === 'episode') { UpNext.hint(full); SeriesWatch.touch(item.seriesId); }
       Last.set(item);
       var sub = SubStyle.native();
+      // Film/Folge: merken, was gespielt wird – damit ein später abgeholter Fortschritt zugeordnet werden kann (recover).
+      // Nur die Folge selbst und die nächsten 24 (mehr läuft ohne sauberes Schließen nicht durch).
+      var progId = '';
+      if (!live) {
+        progId = String(Date.now()) + '-' + Math.floor(Math.random() * 1e6);
+        Store.set('npPending', { id: progId, u: uid(), base: idx, list: list.slice(idx, idx + 25).map(slim) });
+      } else Store.del('npPending');
       self.active = true;   // TV-Player offen: Cloud.tick meldet weiter „online“, obwohl die Seite verdeckt ist
       return self.plugin().play({
-        items: items, index: idx, startMs: startMs, live: live,
+        items: items, index: idx, startMs: startMs, live: live, progId: progId,
+        txtNoAudio: T('Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).'),
         subScale: sub.subScale, subColor: sub.subColor, subBg: sub.subBg,
         txtReconnect: T('Verbindung wird wiederhergestellt …'),
         txtFailed: T('Wiedergabe nicht möglich. Mit „Zurück“ schließen.'),
@@ -9011,6 +9057,7 @@
         ping: Cloud.pingReq()
       }).then(function (res) {
         self.active = false;
+        Store.del('npPending');   // Ergebnis ist angekommen – nichts nachzuholen
         res = res || {};
         if (res.sleep) Sleep.fire(true);
         // TV-Player hat aufgegeben (z. B. „stuck“ = Quelle liefert kein Bild): ins Fehlerprotokoll
@@ -9049,7 +9096,7 @@
           var row = (v2 && v2._focusChan && v2._focusChan(cur.id)) || $('.chan[data-cid="' + String(cur.id).replace(/"/g, '') + '"]');
           if (row) Nav.focus(row);
         }, 120);
-      }, function (e) { self.active = false; throw e; });
+      }, function (e) { self.active = false; Store.del('npPending'); throw e; });
     }
   };
 
@@ -11480,6 +11527,11 @@
       // r.exit: Android hat die App sichtbar beendet (Speichermangel, Absturz im Browser-Teil, reagierte nicht) – „App hat sich plötzlich geschlossen“
       try { np.takeCrash().then(function (r) { if (r && r.crash) ErrLog.add('Absturz', r.crash); if (r && r.exit) ErrLog.add('Beendet', r.exit); }, function () {}); } catch (e) {}
     }
+    // TV-Player: Fortschritt nachholen, der die App nicht mehr erreicht hat (App hart beendet, Strom weg) – kurz nach dem
+    // Start, noch einmal etwas später (Playlist dann sicher geladen) und immer, wenn die App wieder sichtbar wird
+    setTimeout(function () { NativePlayer.recover(); }, 3000);
+    setTimeout(function () { NativePlayer.recover(); }, 20000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(function () { NativePlayer.recover(); }, 1500); });
     setTimeout(function () { ErrReport.flush(); }, 30000);
     // Fire TV: Video-Ebene der Amazon-WebView gleich belegen, damit die Live-TV-Vorschau ein Bild zeigt (siehe AwvHold)
     AwvHold.start();
