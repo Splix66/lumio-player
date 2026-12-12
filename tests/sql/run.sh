@@ -4,6 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 Q="psql -v ON_ERROR_STOP=1 -q"
+# Schlägt etwas fehl, die letzte Fehlermeldung als GitHub-Hinweis ausgeben – so ist sie auch ohne Anmeldung lesbar
+ERRLOG="$(mktemp)"
+exec 2> >(tee "$ERRLOG" >&2)
+trap 'sleep 1; echo "::error title=Datenbank-Test::$(tail -c 900 "$ERRLOG" | tr "\n" " ")"' ERR
 $Q <<'SQL'
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
@@ -30,6 +34,9 @@ $Q -f tests/sql/schutz.test.sql
 $Q -f server/grenzen-2026-11.sql
 $Q -f server/grenzen-2026-11.sql   # muss wiederholbar sein
 $Q -f tests/sql/grenzen.test.sql
+$Q -f server/sicherung-2026-12.sql
+$Q -f server/sicherung-2026-12.sql   # muss wiederholbar sein
+$Q -f tests/sql/sicherung2.test.sql
 $Q -f server/verschluesselung-2026-11.sql
 $Q -f server/verschluesselung-2026-11.sql   # muss wiederholbar sein
 $Q -f tests/sql/verschluesselung.test.sql

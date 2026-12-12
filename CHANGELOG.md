@@ -4,6 +4,8 @@
 
 - **Fehler behoben: „undefined ist nicht installiert … man kann nix machen“** (Erays Box, 12.12.2026): War als externer Player Kodi, Nova oder mpv gewählt und die App fehlt, stand dort „undefined“ und danach kam nur die (am Fernseher oft leere) Android-Auswahl. Jetzt steht der richtige Name da und Telvo spielt den Film/Sender selbst ab (bis zum nächsten App-Start).
 - **Kopfzeile aufgeräumt** (Erays Wunsch 12.12.2026): Die Status-Zeichen neben der Uhr (Internet, Playlist, Player) sind weg. Auf der Startseite steht das Datum ausgeschrieben („Samstag, 12. Dez.“) unter Logo und Uhr; die Uhr bleibt auf jeder Seite an derselben Stelle.
+- **Online-Sicherung ohne Sender-Adressen** (Gesamtprüfung 12.12.2026): Gemerkte Einträge (Favoriten, Weiterschauen, Zuletzt gesehen, Später ansehen, Nächste Folge) wurden mit ihrer Abspiel-Adresse gesichert – bei M3U-Playlists steht darin oft Benutzername und Passwort, bei Xtream in Archiv-Aufnahmen ebenso. Die App verspricht aber „keine Passwörter, keine Adressen“. Jetzt wird ohne Adressen gesichert; nach dem Wiederherstellen findet die App die Adresse über die Kennung in der Playlist. Archiv-Aufnahmen werden nicht mehr mitgesichert, Bild-Adressen mit Zugangsdaten auch nicht. Eine schon vorhandene Sicherung des Geräts wird nach dem Update einmal still durch eine saubere ersetzt.
+- **Online-Dienst (Datenbank-Skript `server/sicherung-2026-12.sql`, eingespielt am 12.12.2026 mit Erays Freigabe):** Der Dienst entfernt Adressen und Archiv-Aufnahmen beim Speichern selbst, damit auch ältere App-Versionen nichts davon ablegen können, und bereinigt vorhandene Sicherungen einmal.
 
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
