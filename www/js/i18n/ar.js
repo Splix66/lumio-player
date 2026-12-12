@@ -300,6 +300,7 @@ window.LUMIO_I18N["ar"] = {
   "Wiedergabe: {0}": "التشغيل: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "إذا توقفت القنوات أو الأفلام، جرّب مشغّلًا آخر. مشغّل التلفاز مصمم لأجهزة Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "تعذّر التشغيل. اضغط “رجوع” للإغلاق.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "لا يوجد صوت: هذا الجهاز لا يستطيع تشغيل صيغة الصوت ({0}).",
   "Wiedergabe": "التشغيل",
   "Android-Player": "مشغّل Android",
   "Telvo-Player": "مشغّل Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["ar"] = {
   "Noch einmal antippen für Vollbild": "انقر مرة أخرى لملء الشاشة",
   "Folgen": "الحلقات",
   "Nächste Folge in {0}": "الحلقة التالية خلال {0}",
-  "Keine weiteren Angaben vom Anbieter.": "لا توجد تفاصيل أخرى من المزوّد."
+  "Keine weiteren Angaben vom Anbieter.": "لا توجد تفاصيل أخرى من المزوّد.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} غير مثبّت – يشغّله Telvo. للتغيير: الإعدادات ← الأجهزة والاتصالات ← مشغّل خارجي."
 };

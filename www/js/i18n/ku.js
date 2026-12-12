@@ -300,6 +300,7 @@ window.LUMIO_I18N["ku"] = {
   "Wiedergabe: {0}": "Lêdan: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Heke kanal an film asê dibin, lêdanerekî din biceribîne. Lêdana TV ji bo qutiyên Android hatiye çêkirin.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Lêdan nabe. Bi „Vegere“ bigire.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Deng tune: ev amûr nikare formata dengê lê bide ({0}).",
   "Wiedergabe": "Lêdan",
   "Android-Player": "Lêdanerê Android",
   "Telvo-Player": "Lêdanerê Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["ku"] = {
   "Noch einmal antippen für Vollbild": "Ji bo dîmendera tije dîsa bitikîne",
   "Folgen": "Beş",
   "Nächste Folge in {0}": "Beşa din a {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Ji pêşkêşkerê agahiyên din tune ne."
+  "Keine weiteren Angaben vom Anbieter.": "Ji pêşkêşkerê agahiyên din tune ne.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nehatiye sazkirin – Telvo lê dide. Biguherîne: Mîheng → Amûr û girêdan → Lêdera derve."
 };

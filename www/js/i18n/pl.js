@@ -300,6 +300,7 @@ window.LUMIO_I18N["pl"] = {
   "Wiedergabe: {0}": "Odtwarzanie: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Jeśli kanały lub filmy się zacinają, wypróbuj inny odtwarzacz. Odtwarzacz TV jest stworzony dla boksów z Androidem.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Odtwarzanie niemożliwe. Zamknij przyciskiem „Wstecz”.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Brak dźwięku: to urządzenie nie odtwarza tego formatu dźwięku ({0}).",
   "Wiedergabe": "Odtwarzanie",
   "Android-Player": "Odtwarzacz Android",
   "Telvo-Player": "Odtwarzacz Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["pl"] = {
   "Noch einmal antippen für Vollbild": "Dotknij ponownie, aby włączyć pełny ekran",
   "Folgen": "Odcinki",
   "Nächste Folge in {0}": "Następny odcinek za {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Brak dalszych informacji od dostawcy."
+  "Keine weiteren Angaben vom Anbieter.": "Brak dalszych informacji od dostawcy.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nie jest zainstalowany – odtwarza Telvo. Zmień: Ustawienia → Urządzenia i połączenia → Zewnętrzny odtwarzacz."
 };

@@ -300,6 +300,7 @@ window.LUMIO_I18N["ro"] = {
   "Wiedergabe: {0}": "Redare: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Dacă secvențele sau filmele se blochează, încearcă alt player. Playerul TV este făcut pentru boxe Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Redarea nu este posibilă. Închide cu „Înapoi”.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Fără sunet: acest dispozitiv nu poate reda formatul audio ({0}).",
   "Wiedergabe": "Redare",
   "Android-Player": "Player Android",
   "Telvo-Player": "Player Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["ro"] = {
   "Noch einmal antippen für Vollbild": "Atinge din nou pentru ecran complet",
   "Folgen": "Episoade",
   "Nächste Folge in {0}": "Episodul următor în {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Furnizorul nu oferă alte detalii."
+  "Keine weiteren Angaben vom Anbieter.": "Furnizorul nu oferă alte detalii.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nu este instalat – Telvo îl redă. Schimbă: Setări → Dispozitive și conexiuni → Player extern."
 };

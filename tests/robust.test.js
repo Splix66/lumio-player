@@ -412,6 +412,60 @@
     }
   });
 
+  // Gesamtprüfung 12.12.2026: gemerkte Einträge trugen ihre Abspiel-Adresse (bei M3U mit Benutzername und Passwort) in die Sicherung
+  t('Sichern', 'Sicherung enthält keine Sender-Adressen; nach dem Wiederherstellen findet die M3U-Playlist die Adresse selbst', function () {
+    var S = D.Store, B = D.Backup, saved = {}, k;
+    for (k = 0; k < localStorage.length; k++) { var n = localStorage.key(k); if (n.indexOf('lumio.') === 0) saved[n] = localStorage.getItem(n); }
+    function restore() {
+      for (var i = localStorage.length - 1; i >= 0; i--) { var n2 = localStorage.key(i); if (n2.indexOf('lumio.') === 0) localStorage.removeItem(n2); }
+      Object.keys(saved).forEach(function (x) { localStorage.setItem(x, saved[x]); });
+    }
+    var Q = '?username=u&password=geheimM';
+    var m3u = '#EXTM3U\n' +
+      '#EXTINF:-1 group-title="Nachrichten",News 24\nhttp://s.invalid/live/1.ts' + Q + '\n' +
+      '#EXTINF:-1 group-title="Kino",Ein Film (2024)\nhttp://s.invalid/movie/7.mp4' + Q + '\n' +
+      '#EXTINF:-1 group-title="Serien",Meine Serie S01E01\nhttp://s.invalid/series/8.mkv' + Q + '\n';
+    var prof = { id: 'sichM', type: 'm3u', name: 'Liste', url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(m3u) };
+    var p = D.makeProvider(prof);
+    function cut(x) { var o = {}; ['kind', 'id', 'name', 'url', 'catId', 'seriesId'].forEach(function (f) { if (x[f] !== undefined) o[f] = x[f]; }); return o; }
+    return Promise.all([p.items('live'), p.items('movie'), p.items('series')]).then(function (r) {
+      return p.seriesInfo(r[2][0]).then(function (info) {
+        var live = cut(r[0][0]), movie = cut(r[1][0]), ep = cut(info.seasons[0].episodes[0]);
+        ok(/geheimM/.test(live.url) && /geheimM/.test(movie.url) && /geheimM/.test(ep.url), 'Ausgangslage: gemerkte Einträge tragen die Adresse');
+        D.Profiles.save([prof, { id: 'sichX', type: 'xtream', name: 'TV', server: 'http://srv.invalid:8080', username: 'Max', password: 'geheim123' }]);
+        S.set('fav.sichM', { live: [live], movie: [movie], series: [] });
+        S.set('recent.sichM', [live]);
+        S.set('last.sichM', { item: live, at: 1 });
+        S.set('later.sichM', [movie]);
+        S.set('resume.sichM', { 'episode:x': { t: 60, d: 600, at: 1, item: ep } });
+        S.set('upnext.sichM', { s1: { at: 1, done: ep, next: ep } });
+        S.set('cats.sichM', { hide: { live: { url: 1, alt: 1 } } });
+        var cu = { kind: 'catchup', id: '5@1', name: 'Archiv', url: 'http://srv.invalid:8080/timeshift/Max/geheim123/60/x/5.ts', alt: 'http://srv.invalid:8080/timeshift/Max/geheim123/60/x/5.m3u8' };
+        S.set('resume.sichX', { 'catchup:5@1': { t: 5, d: 60, at: 1, item: cu }, 'movie:9': { t: 5, d: 600, at: 1, item: { kind: 'movie', id: '9', name: 'Film 9', ext: 'mkv' } } });
+        S.set('recent.sichX', [cu, { kind: 'live', id: '3', name: 'Sender 3', logo: 'http://srv.invalid:8080/logo.png?username=Max&password=geheim123', backdrop: 'http://bild.invalid/a.jpg' }]);
+        var b = B.build(), js = JSON.stringify(b);
+        ok(js.indexOf('geheim') < 0, 'kein Passwort in der Sicherung');
+        ok(js.indexOf('s.invalid/') < 0 && js.indexOf('srv.invalid') < 0 && js.indexOf('timeshift') < 0, 'keine Sender- und Archiv-Adressen in der Sicherung');
+        var lm = b.lists.filter(function (l) { return l.type === 'm3u'; })[0], lx = b.lists.filter(function (l) { return l.type === 'xtream'; })[0];
+        eq(lm.d.fav.live[0].id, live.id, 'Favorit bleibt (mit Kennung und Name)');
+        eq(lm.d.fav.live[0].name, 'News 24');
+        ok(lm.d.resume['episode:x'] && lm.d.resume['episode:x'].t === 60, 'Weiterschauen bleibt');
+        ok(lm.d.cats.hide.live.url === 1 && lm.d.cats.hide.live.alt === 1, 'Kategorien namens „url“/„alt“ bleiben unangetastet');
+        ok(!lx.d.resume['catchup:5@1'] && lx.d.resume['movie:9'], 'Archiv-Aufnahme nicht gesichert, Film schon');
+        eq(lx.d.recent.length, 1, 'Archiv-Aufnahme auch nicht in „Zuletzt gesehen“');
+        ok(!lx.d.recent[0].logo && lx.d.recent[0].backdrop === 'http://bild.invalid/a.jpg', 'Bild-Adresse mit Zugangsdaten fällt weg, normale bleibt');
+        ok(/geheimM/.test(S.get('fav.sichM', {}).live[0].url), 'auf dem Gerät selbst bleibt alles, wie es war');
+        // Wiederherstellen: Einträge ohne Adresse spielen trotzdem – die Playlist kennt sie über die Kennung
+        eq(p.streamUrl(lm.d.fav.live[0]).url, live.url, 'Sender: Adresse gefunden');
+        eq(p.streamUrl(lm.d.later[0]).url, movie.url, 'Film: Adresse gefunden');
+        eq(p.streamUrl(lm.d.resume['episode:x'].item).url, ep.url, 'Folge: Adresse gefunden');
+        eq(p.streamUrl(lm.d.upnext.s1.next).url, ep.url, 'Nächste Folge: Adresse gefunden');
+        eq(p.streamUrl({ kind: 'movie', id: 'gibt-es-nicht' }).url, undefined, 'unbekannter Eintrag: keine falsche Adresse');
+        eq(p.streamUrl(live).url, live.url, 'Eintrag mit Adresse unverändert');
+      });
+    }).then(restore, function (e) { restore(); throw e; });
+  });
+
   t('Filme & Serien', 'Nächste Folge in „Weiterschauen“, „Neue Folgen“, Sortieren und Gesehene ausblenden', function () {
     var saved = {}, k, n;
     for (k = 0; k < localStorage.length; k++) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) saved[n] = localStorage.getItem(n); }
@@ -462,6 +516,35 @@
       for (k = localStorage.length - 1; k >= 0; k--) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) localStorage.removeItem(n); }
       Object.keys(saved).forEach(function (x) { localStorage.setItem(x, saved[x]); });
       D.Settings.data = JSON.parse(sBefore); D.App.profile = profBefore;
+    }
+  });
+  // Prüfung 12.12.2026: schickt der Anbieter statt des Films einen kurzen Ersatz-Clip, galt schon der Start als „gesehen“
+  t('Filme & Serien', 'Kurze Clips gelten nicht als gesehen; der Hinweis auf die nächste Folge geht nicht verloren', function () {
+    var saved = {}, k, n;
+    for (k = 0; k < localStorage.length; k++) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) saved[n] = localStorage.getItem(n); }
+    var profBefore = D.App.profile, hintsBefore = D.UpNext.hints;
+    try {
+      D.App.profile = { id: 'cliptest', type: 'xtream' };
+      D.UpNext.hints = {};
+      ['seen', 'resume', 'upnext'].forEach(function (x) { localStorage.removeItem('lumio.' + x + '.cliptest'); });
+      var clip = { kind: 'movie', id: 'clip', name: 'Ersatz-Clip' }, film = { kind: 'movie', id: 'film', name: 'Film' };
+      D.Resume.set(clip, 0, 45);
+      ok(!D.Seen.has(clip), '45-Sekunden-Clip beim Start: nicht gesehen');
+      D.Resume.set(clip, 40, 45);
+      ok(!D.Seen.has(clip), '45-Sekunden-Clip am Ende: nicht gesehen');
+      D.Resume.set(film, 5360, 5400);
+      ok(D.Seen.has(film), 'Film bis kurz vor Schluss: gesehen');
+      // Folge aus „Weiterschauen“ kam mit einer Ein-Folgen-Liste – der bekannte Hinweis „danach Folge 2“ wurde gelöscht
+      var eps = [1, 2].map(function (i) { return { kind: 'episode', id: 'c' + i, name: 'Folge ' + i, season: 1, num: i, seriesId: 's7', seriesName: 'Serie' }; });
+      D.UpNext.hint(eps);
+      D.UpNext.hint([eps[0]]);
+      D.Seen.add(eps[0]);
+      var e = D.UpNext.entries();
+      ok(e.length === 1 && e[0].item.id === 'c2', 'nächste Folge bleibt bekannt: ' + (e[0] && e[0].item && e[0].item.id));
+    } finally {
+      for (k = localStorage.length - 1; k >= 0; k--) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) localStorage.removeItem(n); }
+      Object.keys(saved).forEach(function (x) { localStorage.setItem(x, saved[x]); });
+      D.App.profile = profBefore; D.UpNext.hints = hintsBefore;
     }
   });
   t('Live TV', 'Erinnerungen (merken, fällig, verfallen) und Sendernummer → Sender', function () {

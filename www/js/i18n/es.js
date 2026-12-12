@@ -300,6 +300,7 @@ window.LUMIO_I18N["es"] = {
   "Wiedergabe: {0}": "Reproducción: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Si los canales o las películas se traban, prueba otro reproductor. El reproductor TV está pensado para cajas Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "No se puede reproducir. Pulsa «Atrás» para cerrar.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Sin sonido: este dispositivo no puede reproducir el formato de audio ({0}).",
   "Wiedergabe": "Reproducción",
   "Android-Player": "Reproductor Android",
   "Telvo-Player": "Reproductor Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["es"] = {
   "Noch einmal antippen für Vollbild": "Toca otra vez para pantalla completa",
   "Folgen": "Episodios",
   "Nächste Folge in {0}": "Siguiente episodio en {0}",
-  "Keine weiteren Angaben vom Anbieter.": "El proveedor no ofrece más datos."
+  "Keine weiteren Angaben vom Anbieter.": "El proveedor no ofrece más datos.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} no está instalado: Telvo lo reproduce. Cambiar: Ajustes → Dispositivos y conexiones → Reproductor externo."
 };

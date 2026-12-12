@@ -154,6 +154,30 @@ public class NativePlayerPlugin extends Plugin {
         }
     }
 
+    /**
+     * Fortschritt abholen, den der TV-Player zuletzt gesichert hat (alle 15 Sekunden und beim Schließen) – und löschen.
+     * Gebraucht, wenn das Ergebnis des Players die App nicht erreicht hat: App hart beendet, Strom weg, Absturz.
+     * Solange der TV-Player offen ist, kommt nur „open“ zurück (die Stelle ändert sich ja noch).
+     */
+    @PluginMethod
+    public void takeProgress(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            if (PlayerActivity.isOpen()) {
+                r.put("open", true);
+            } else {
+                android.content.SharedPreferences p = getContext().getSharedPreferences(PlayerActivity.PROG_PREFS, android.content.Context.MODE_PRIVATE);
+                String s = p.getString("last", null);
+                if (s != null) {
+                    r = new JSObject(s);
+                    p.edit().remove("last").apply();
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void isAvailable(PluginCall call) {
         JSObject r = new JSObject();
@@ -180,6 +204,9 @@ public class NativePlayerPlugin extends Plugin {
         intent.putExtra("txtFailed", call.getString("txtFailed", "Wiedergabe nicht möglich."));
         intent.putExtra("txtNoChannel", call.getString("txtNoChannel", "Sender {0} nicht gefunden"));
         intent.putExtra("txtNext", call.getString("txtNext", "Danach"));
+        intent.putExtra("txtNoAudio", call.getString("txtNoAudio", ""));
+        // Kennung dieser Wiedergabe: Damit ordnet die App einen später abgeholten Fortschritt (takeProgress) richtig zu
+        intent.putExtra("progId", call.getString("progId", ""));
         intent.putExtra("epgShift", call.getData().optLong("epgShift", 0L));
         // Einstellungsmenü des TV-Players: Texte und Sprache der App (nicht die Systemsprache des Geräts)
         org.json.JSONObject mt = call.getData().optJSONObject("menuTexts");
@@ -320,7 +347,11 @@ public class NativePlayerPlugin extends Plugin {
     @ActivityCallback
     private void onPlayerResult(PluginCall call, ActivityResult result) {
         stopBeat();
-        if (call == null) return;
+        if (call == null) return;   // App wurde inzwischen neu aufgebaut: Der gesicherte Fortschritt bleibt liegen (takeProgress)
+        try {
+            getContext().getSharedPreferences(PlayerActivity.PROG_PREFS, android.content.Context.MODE_PRIVATE).edit().remove("last").apply();
+        } catch (Exception ignored) {
+        }
         JSObject r = new JSObject();
         Intent data = result.getData();
         if (data != null) {

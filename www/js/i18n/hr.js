@@ -300,6 +300,7 @@ window.LUMIO_I18N["hr"] = {
   "Wiedergabe: {0}": "Reprodukcija: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Ako kanali ili filmovi zapinju, probaj drugi player. TV player je napravljen za Android uređaje.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Reprodukcija nije moguća. Zatvori s „Natrag“.",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Nema zvuka: ovaj uređaj ne može reproducirati format zvuka ({0}).",
   "Wiedergabe": "Reprodukcija",
   "Android-Player": "Android player",
   "Telvo-Player": "Telvo player",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["hr"] = {
   "Noch einmal antippen für Vollbild": "Dodirni ponovno za cijeli zaslon",
   "Folgen": "Epizode",
   "Nächste Folge in {0}": "Sljedeća epizoda za {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Pružatelj nema daljnjih podataka."
+  "Keine weiteren Angaben vom Anbieter.": "Pružatelj nema daljnjih podataka.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} nije instaliran – Telvo ga reproducira. Promijeni: Postavke → Uređaji i veze → Vanjski player."
 };

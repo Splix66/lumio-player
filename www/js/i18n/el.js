@@ -300,6 +300,7 @@ window.LUMIO_I18N["el"] = {
   "Wiedergabe: {0}": "Αναπαραγωγή: {0}",
   "Hängen Sender oder Filme, probiere einen anderen Player. Der TV-Player ist für Android-Boxen gemacht.": "Αν τα κανάλια ή οι ταινίες κολλάνε, δοκίμασε άλλο πρόγραμμα αναπαραγωγής. Το πρόγραμμα TV είναι φτιαγμένο για συσκευές Android.",
   "Wiedergabe nicht möglich. Mit „Zurück“ schließen.": "Η αναπαραγωγή δεν είναι δυνατή. Κλείσε με «Πίσω».",
+  "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).": "Χωρίς ήχο: αυτή η συσκευή δεν μπορεί να αναπαράγει τη μορφή ήχου ({0}).",
   "Wiedergabe": "Αναπαραγωγή",
   "Android-Player": "Πρόγραμμα Android",
   "Telvo-Player": "Πρόγραμμα Telvo",
@@ -1126,5 +1127,6 @@ window.LUMIO_I18N["el"] = {
   "Noch einmal antippen für Vollbild": "Πάτα ξανά για πλήρη οθόνη",
   "Folgen": "Επεισόδια",
   "Nächste Folge in {0}": "Επόμενο επεισόδιο σε {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Δεν υπάρχουν άλλες πληροφορίες από τον πάροχο."
+  "Keine weiteren Angaben vom Anbieter.": "Δεν υπάρχουν άλλες πληροφορίες από τον πάροχο.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "Το {0} δεν είναι εγκατεστημένο – παίζει το Telvo. Αλλαγή: Ρυθμίσεις → Συσκευές και συνδέσεις → Εξωτερικό πρόγραμμα."
 };
