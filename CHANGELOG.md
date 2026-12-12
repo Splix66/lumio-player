@@ -8,6 +8,9 @@
 - **Kein Ton? Jetzt steht da, warum:** Kann das Gerät das Tonformat nicht abspielen (oft Dolby oder DTS auf günstigen Boxen), lief das Bild bisher einfach stumm. Jetzt erscheint kurz „Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen (Dolby Digital Plus)“. Außerdem darf der Player auf einen Ersatz-Decoder des Geräts ausweichen, wenn der bevorzugte scheitert (Bild und Ton).
 - **Film bricht mitten drin ab:** Trennt der Server mitten im Film, verbindet der TV-Player an derselben Stelle neu (höchstens 2-mal). Klappt das nicht, bleibt die Stelle in „Weiterschauen“ – vorher galt der Film als gesehen.
 - **Nach dem Umschalten** zählt die Wartezeit des vorigen Senders nicht mehr für den neuen (der Wächter verband sonst zu früh neu).
+- **Sender durchblättern ohne Laden:** Hoch/Runter (oder P+/P−) gedrückt halten blättert nur die Anzeige weiter; geladen wird erst der Sender, bei dem man loslässt. Vorher wurde jeder Sender auf dem Weg angeladen, und alle landeten in „Zuletzt gesehen“.
+- **Kein versehentliches Umschalten:** Blendet sich die Bedienung gerade von selbst aus (unter 1,2 Sekunden her) und man drückt noch Hoch/Runter, kommt die Bedienung zurück, statt dass der Sender wechselt. Nach „Zurück“ schaltet Hoch/Runter wie gewohnt sofort um.
+- **Folge bricht mitten in der Staffel ab:** Der Player springt nicht mehr zur nächsten Folge, sondern verbindet an derselben Stelle neu (höchstens 2-mal); sonst bleibt die Stelle in „Weiterschauen“.
 - **Für die Entwicklung:** Auf Testzweigen (rel-…) baut GitHub bei Änderungen am Android-Teil automatisch eine Test-APK (nur Download am Lauf, keine Veröffentlichung).
 - Noch nicht auf einem Gerät geprüft (Box-Test steht aus).
 

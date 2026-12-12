@@ -118,6 +118,20 @@ public class PlayerActivity extends Activity {
     private int lastIdx = -1;        // vorher geschauter Sender
     private boolean bySleep;         // vom Schlaf-Timer beendet
     private int earlyEnds;           // vorzeitiges Ende (Server trennt mitten im Film) beim aktuellen Eintrag
+    private int earlyIdx = -1;       // … bei welchem Eintrag
+    private int seenIdx = -1;        // zuletzt beobachtet (Wächter, alle 2 s): Eintrag, Stelle und Länge –
+    private long seenPos, seenDur;   // nötig, weil der Player beim Sprung zur nächsten Folge nur die Länge als „alte Stelle“ nennt
+    private boolean keyRepeat;       // aktuelle Taste wird gehalten (Wiederholung)
+    private boolean zapHold;         // Hoch/Runter gehalten: nur blättern, geladen wird erst beim Loslassen
+    private long osdHidAt;           // wann sich die Bedienung von selbst ausgeblendet hat (0 = per Zurück geschlossen)
+    private boolean backHide;
+
+    private final Runnable zapCommit = new Runnable() {
+        @Override
+        public void run() {
+            commitZap();
+        }
+    };
     private String txtNoAudio = "Kein Ton: Dieses Gerät kann das Tonformat nicht abspielen ({0}).";
     private String audioWarn;        // Hinweis „kein Ton“ für den aktuellen Eintrag
     private boolean audioWarned;     // … schon gezeigt
@@ -225,6 +239,11 @@ public class PlayerActivity extends Activity {
         public void run() {
             if (player != null && !closing) {
                 long now = System.currentTimeMillis();
+                if (!live && player.getPlaybackState() == Player.STATE_READY && player.getDuration() != C.TIME_UNSET) {
+                    seenIdx = player.getCurrentMediaItemIndex();
+                    seenPos = player.getCurrentPosition();
+                    seenDur = player.getDuration();
+                }
                 if (player.getPlaybackState() == Player.STATE_BUFFERING && player.getPlayWhenReady()) {
                     if (bufferingSince == 0) bufferingSince = now;
                     else if (now - bufferingSince > (live ? 10000 : 20000)) {
@@ -426,6 +445,8 @@ public class PlayerActivity extends Activity {
                 showOsdA();
                 paintFab();
             } else {
+                osdHidAt = backHide ? 0 : android.os.SystemClock.uptimeMillis();
+                backHide = false;
                 // Gerade erst umgeschaltet (kurze Anzeige ohne Knöpfe): die läuft selbst ab
                 if (osdA != null && !peek) osdA.setVisibility(View.GONE);
                 if (peek && aRow != null) aRow.setVisibility(View.INVISIBLE);
@@ -489,6 +510,7 @@ public class PlayerActivity extends Activity {
                     // schließt der Player und merkt sich die Stelle für „Weiterschauen“.
                     long d = player.getDuration(), p = player.getCurrentPosition();
                     boolean early = d != C.TIME_UNSET && d > 120000 && p < d - 90000 && p < d / 100 * 95;
+                    if (early) earlyIdx = player.getCurrentMediaItemIndex();
                     if (early && earlyEnds < 2) {
                         earlyEnds++;
                         Log.i(TAG, "vorzeitiges Ende bei " + (p / 1000) + " von " + (d / 1000) + " s – neu verbinden (" + earlyEnds + ")");
@@ -501,6 +523,36 @@ public class PlayerActivity extends Activity {
                     ended = !early;
                     finishWith();
                 }
+            }
+
+            /* Folge bricht mitten drin ab (Server trennt): Der Player hielt das für das Ende und sprang zur nächsten Folge –
+               die abgebrochene galt als gesehen. Jetzt: zurück an die Stelle und neu verbinden (höchstens 2-mal); klappt das
+               nicht, schließt der Player und merkt sich die Stelle. Die echte Stelle kommt vom Wächter (seenPos). */
+            @Override
+            public void onPositionDiscontinuity(Player.PositionInfo oldP, Player.PositionInfo newP, int reason) {
+                if (live || closing || player == null) return;
+                if (reason != Player.DISCONTINUITY_REASON_AUTO_TRANSITION) {
+                    // gespult oder Folge gewählt: beobachtete Stelle sofort nachziehen
+                    seenIdx = newP.mediaItemIndex;
+                    seenPos = newP.positionMs;
+                    seenDur = newP.mediaItemIndex == oldP.mediaItemIndex ? seenDur : 0;
+                    return;
+                }
+                int oi = oldP.mediaItemIndex;
+                long p = seenPos, d = seenDur;
+                if (oi != seenIdx || d <= 120000 || p >= d - 90000 || p >= d / 100 * 95) return;
+                earlyIdx = oi;
+                player.seekTo(oi, p);
+                if (earlyEnds < 2) {
+                    earlyEnds++;
+                    Log.i(TAG, "Folge bricht ab bei " + (p / 1000) + " von " + (d / 1000) + " s – neu verbinden (" + earlyEnds + ")");
+                    showStatus(txtReconnect);
+                    player.prepare();
+                    player.play();
+                    return;
+                }
+                ended = false;
+                finishWith();
             }
 
             @Override
@@ -558,17 +610,13 @@ public class PlayerActivity extends Activity {
                 hangs = 0;
                 behindRetries = 0;
                 triedAlt = false;
-                earlyEnds = 0;
+                if (player == null || player.getCurrentMediaItemIndex() != earlyIdx) { earlyEnds = 0; earlyIdx = -1; }
                 audioWarned = false;
                 // Wächter neu ansetzen: Die Zeit des vorigen Senders zählt nicht für den neuen (sonst verband er zu früh neu)
                 bufferingSince = 0;
                 stuckPos = -1;
                 // „Zuletzt gesehen“: der neue Sender steht vorn (für die Liste im Player)
-                if (live && player != null) {
-                    Integer ci = player.getCurrentMediaItemIndex();
-                    recentIdx.remove(ci); recentIdx.add(0, ci);
-                    visited.remove(ci); visited.add(ci);
-                }
+                if (!zapHold) noteVisited();   // beim Blättern (Taste gehalten) erst der Sender, bei dem man loslässt
                 showInfo();
             }
         });
@@ -2358,14 +2406,48 @@ public class PlayerActivity extends Activity {
         showStatus(txtFailed);
     }
 
+    private void noteVisited() {
+        if (!live || player == null) return;
+        Integer ci = player.getCurrentMediaItemIndex();
+        recentIdx.remove(ci); recentIdx.add(0, ci);
+        visited.remove(ci); visited.add(ci);
+    }
+
+    /* Hoch/Runter (oder P+/P−) gedrückt halten: Bisher wurde jeder Sender auf dem Weg angeladen – viele Verbindungen in
+       kurzer Zeit (manche Anbieter sperren dann kurz), träges Blättern. Jetzt schaltet der erste Druck sofort um; solange
+       die Taste gehalten wird, läuft nur die Anzeige weiter (Player angehalten), geladen wird der Sender, bei dem man
+       loslässt. Sicherung: 0,7 s ohne weitere Wiederholung gilt als losgelassen. */
     private void zap(int d) {
         if (player == null) return;
         int n = player.getMediaItemCount();
         if (n < 2) return;
-        jumpTo((player.getCurrentMediaItemIndex() + d + n) % n);
+        int to = (player.getCurrentMediaItemIndex() + d + n) % n;
+        if (!keyRepeat || !live) { commitZap(); jumpTo(to); return; }
+        if (!zapHold) {
+            zapHold = true;
+            player.stop();
+        }
+        status.setVisibility(View.GONE);
+        player.seekTo(to, C.TIME_UNSET);
+        showInfo();
+        handler.removeCallbacks(zapCommit);
+        handler.postDelayed(zapCommit, 700);
+    }
+
+    private void commitZap() {
+        handler.removeCallbacks(zapCommit);
+        if (!zapHold) return;
+        zapHold = false;
+        if (player == null || closing) return;
+        noteVisited();
+        zapAt = System.currentTimeMillis();
+        player.prepare();
+        player.play();
+        showInfo();
     }
 
     private void jumpTo(int i) {
+        commitZap();
         if (player == null || i < 0 || i >= player.getMediaItemCount()) return;
         int cur = player.getCurrentMediaItemIndex();
         if (i == cur) {
@@ -2541,8 +2623,10 @@ public class PlayerActivity extends Activity {
         }
         if (ev.getAction() == KeyEvent.ACTION_UP && k == consumedKey) {
             consumedKey = -1;
+            commitZap();   // gehaltene Umschalt-Taste losgelassen: jetzt den Sender laden
             return true;
         }
+        keyRepeat = ev.getAction() == KeyEvent.ACTION_DOWN && ev.getRepeatCount() > 0;
         // Gehaltenes OK, dessen erster Druck schon verarbeitet wurde (z. B. die Leiste geholt hat): die Wiederholungen
         // schlucken – sonst drückt das weiter gehaltene OK sofort „Pause“. Nur OK: Gehaltenes Hoch/Runter schaltet weiter
         // schnell um, gehaltenes Rechts/Links spult weiter.
@@ -2603,6 +2687,14 @@ public class PlayerActivity extends Activity {
             if (k >= KeyEvent.KEYCODE_NUMPAD_0 && k <= KeyEvent.KEYCODE_NUMPAD_9) { typeDigit(k - KeyEvent.KEYCODE_NUMPAD_0); return true; }
             if (!digits.isEmpty() && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) { jumpToNumber(); return true; }
             if (k == KeyEvent.KEYCODE_LAST_CHANNEL) { if (lastIdx >= 0) jumpTo(lastIdx); return true; }
+            // Bedienung hat sich eben erst von selbst ausgeblendet (unter 1,2 s): Hoch/Runter war noch für die Knöpfe gedacht –
+            // Bedienung wieder zeigen statt versehentlich den Sender zu wechseln
+            if (!controls && !keyRepeat && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)
+                    && osdHidAt > 0 && android.os.SystemClock.uptimeMillis() - osdHidAt < 1200) {
+                osdHidAt = 0;
+                view.showController();
+                return true;
+            }
             // P+/P−: Viele günstige Fernbedienungen (Android-Boxen) senden dafür „Bild auf/ab“ statt „Programm +/−“
             if (k == KeyEvent.KEYCODE_CHANNEL_UP || k == KeyEvent.KEYCODE_PAGE_UP || (!controls && k == KeyEvent.KEYCODE_DPAD_UP)) { zap(-1); return true; }
             if (k == KeyEvent.KEYCODE_CHANNEL_DOWN || k == KeyEvent.KEYCODE_PAGE_DOWN || (!controls && k == KeyEvent.KEYCODE_DPAD_DOWN)) { zap(1); return true; }
@@ -2647,6 +2739,7 @@ public class PlayerActivity extends Activity {
             return;
         }
         if (view != null && view.isControllerFullyVisible()) {
+            backHide = true;   // bewusst geschlossen: Hoch/Runter schaltet danach sofort wieder um
             view.hideController();
             return;
         }
@@ -2685,6 +2778,7 @@ public class PlayerActivity extends Activity {
 
     private void finishWith() {
         if (closing) return;
+        if (zapHold) { zapHold = false; noteVisited(); }
         closing = true;
         if (openId == myId) openId = 0;
         Intent data = new Intent();
