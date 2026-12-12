@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["el"] = {
   "Noch einmal antippen für Vollbild": "Πάτα ξανά για πλήρη οθόνη",
   "Folgen": "Επεισόδια",
   "Nächste Folge in {0}": "Επόμενο επεισόδιο σε {0}",
-  "Keine weiteren Angaben vom Anbieter.": "Δεν υπάρχουν άλλες πληροφορίες από τον πάροχο."
+  "Keine weiteren Angaben vom Anbieter.": "Δεν υπάρχουν άλλες πληροφορίες από τον πάροχο.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "Το {0} δεν είναι εγκατεστημένο – παίζει το Telvo. Αλλαγή: Ρυθμίσεις → Συσκευές και συνδέσεις → Εξωτερικό πρόγραμμα."
 };

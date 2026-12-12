@@ -1126,5 +1126,6 @@ window.LUMIO_I18N["ar"] = {
   "Noch einmal antippen für Vollbild": "انقر مرة أخرى لملء الشاشة",
   "Folgen": "الحلقات",
   "Nächste Folge in {0}": "الحلقة التالية خلال {0}",
-  "Keine weiteren Angaben vom Anbieter.": "لا توجد تفاصيل أخرى من المزوّد."
+  "Keine weiteren Angaben vom Anbieter.": "لا توجد تفاصيل أخرى من المزوّد.",
+  "{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.": "{0} غير مثبّت – يشغّله Telvo. للتغيير: الإعدادات ← الأجهزة والاتصالات ← مشغّل خارجي."
 };

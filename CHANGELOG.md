@@ -2,6 +2,7 @@
 
 ## 1.15.20 – noch nicht veröffentlicht
 
+- **Fehler behoben: „undefined ist nicht installiert … man kann nix machen“** (Erays Box, 12.12.2026): War als externer Player Kodi, Nova oder mpv gewählt und die App fehlt, stand dort „undefined“ und danach kam nur die (am Fernseher oft leere) Android-Auswahl. Jetzt steht der richtige Name da und Telvo spielt den Film/Sender selbst ab (bis zum nächsten App-Start).
 - **Kopfzeile aufgeräumt** (Erays Wunsch 12.12.2026): Die Status-Zeichen neben der Uhr (Internet, Playlist, Player) sind weg. Auf der Startseite steht das Datum ausgeschrieben („Samstag, 12. Dez.“) unter Logo und Uhr; die Uhr bleibt auf jeder Seite an derselben Stelle.
 
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher

@@ -7525,7 +7525,9 @@
   /* ---------- Externer Player (Android): VLC, MX Player, Just Player oder Auswahl ---------- */
   var EXT_PLAYERS = { vlc: ['org.videolan.vlc'], mx: ['com.mxtech.videoplayer.ad', 'com.mxtech.videoplayer.pro'], just: ['com.brouken.player'],
     kodi: ['org.xbmc.kodi'], nova: ['org.courville.nova'], mpv: ['is.xyz.mpv'] };
-  var EXT_NAMES = { vlc: 'VLC', mx: 'MX Player', just: 'Just Player' };
+  var EXT_NAMES = { vlc: 'VLC', mx: 'MX Player', just: 'Just Player', kodi: 'Kodi', nova: 'Nova Video Player', mpv: 'mpv' };
+  // gewählte Player-App fehlt auf diesem Gerät: einmal je App-Start Bescheid geben, dann mit Telvo abspielen
+  var extMissing = {};
   /* Externer Player: Aus, „Jedes Mal fragen“ oder eine fest gewählte App (VLC, MX Player …) – die gewählte App bleibt fest
      (Erays Entscheidung 17.11.2026, 1.15.11). Unbekannter Wert → Android fragt. */
   function extMode() { var e = Settings.get('extPlayer'); return !e || e === 'off' ? 'off' : (EXT_PLAYERS[e] ? e : 'ask'); }
@@ -7535,8 +7537,8 @@
     if (Platform.tv) return true;
     try { return !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return true; }
   }
-  function extPlayerOn() { return extMode() !== 'off' && !!(Platform.android && NativePlayer.plugin()); }
-  function playExternal(item) {
+  function extPlayerOn() { var m = extMode(); return m !== 'off' && !extMissing[m] && !!(Platform.android && NativePlayer.plugin()); }
+  function playExternal(item, ctx) {
     var pl = NativePlayer.plugin(), e = extMode(), s = App.provider.streamUrl(item);
     var title = item.kind === 'episode' ? (item.seriesName ? item.seriesName + ' – ' : '') + 'S' + item.season + ' E' + item.num : item.name;
     var pk = (EXT_PLAYERS[e] || []).slice();
@@ -7550,8 +7552,11 @@
       if (!p) return chooser();
       return pl.openExternal({ url: s.url, type: 'video/*', pkg: p, title: title }).catch(function () {
         if (pk.length) return next();
-        toast(T('{0} ist nicht installiert. Bitte zuerst aus dem App-Store laden.', EXT_NAMES[e]), 5000);
-        return chooser();
+        /* Erays Box, 12.12.2026: „undefined ist nicht installiert … man kann nix machen“ – Name fehlte und danach kam
+           nur die (auf Fernsehern oft leere) Android-Auswahl. Jetzt: richtiger Name und gleich mit Telvo abspielen. */
+        extMissing[e] = true;
+        toast(T('{0} ist nicht installiert – Telvo spielt es ab. Ändern: Einstellungen → Geräte & Verbindungen → Externer Player.', EXT_NAMES[e] || e), 6000);
+        playItemNow(item, ctx || { list: [item], index: 0 });
       });
     }
     next();
@@ -9066,7 +9071,7 @@
     if (HeroPreview.halt()) { setTimeout(function () { playItemNow(item, ctx); }, 400); return; }
     if (extPlayerOn() && item.kind !== 'series') {
       if (Player.el) Player.close();
-      playExternal(item);
+      playExternal(item, ctx);
       return;
     }
     /* Fernseher (Fire TV, Android-Boxen), seit 1.15.10 – Erays Wunsch 16.11.2026: „das Bild soll ohne Neustart groß werden,
