@@ -47,8 +47,9 @@ end $$;
 
 -- Über die App-Funktion: eine ältere App schickt Adressen mit – gespeichert wird ohne
 set role anon;
-do $$ declare t text := 'abcdefabcdefabcdefabcdefabcdef12'; r json; a jsonb; begin
-  select data into a from probe;
+do $$ declare t text := 'abcdefabcdefabcdefabcdefabcdef12'; r json;
+  a jsonb := '{"v":1,"lists":[{"fp":"m1","type":"m3u","d":{"fav":{"live":[{"kind":"live","id":"l-1","name":"News","url":"http://s.invalid/live/1.ts?username=u&password=geheimM"}]},"recent":[{"kind":"catchup","id":"5@1","url":"http://s.invalid/x"}]}}]}';
+begin
   assert (public.app_register('EE:00:00:00:00:01', 'KEYEE1', t)->>'ok') = 'true', 'app_register';
   assert (public.app_save_backup('EE:00:00:00:00:01', t, a)->>'ok') = 'true', 'speichern';
   r := public.restore_backup('EE:00:00:00:00:01', 'KEYEE1');
