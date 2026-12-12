@@ -50,13 +50,13 @@ set role anon;
 do $$ declare t text := 'abcdefabcdefabcdefabcdefabcdef12'; r json;
   a jsonb := '{"v":1,"lists":[{"fp":"m1","type":"m3u","d":{"fav":{"live":[{"kind":"live","id":"l-1","name":"News","url":"http://s.invalid/live/1.ts?username=u&password=geheimM"}]},"recent":[{"kind":"catchup","id":"5@1","url":"http://s.invalid/x"}]}}]}';
 begin
-  assert (public.app_register('EE:00:00:00:00:01', 'KEYEE1', t)->>'ok') = 'true', 'app_register';
-  assert (public.app_save_backup('EE:00:00:00:00:01', t, a)->>'ok') = 'true', 'speichern';
-  r := public.restore_backup('EE:00:00:00:00:01', 'KEYEE1');
+  assert (public.app_register('FA:00:00:00:00:01', 'KEYFA1', t)->>'ok') = 'true', 'app_register';
+  assert (public.app_save_backup('FA:00:00:00:00:01', t, a)->>'ok') = 'true', 'speichern';
+  r := public.restore_backup('FA:00:00:00:00:01', 'KEYFA1');
   assert (r->'backup')::text not like '%geheim%' and (r->'backup')::text not like '%s.invalid%', 'gespeichert ohne Adressen';
   assert (r->'backup'->'lists'->0->'d'->'fav'->'live'->0->>'name') = 'News', 'Favorit kommt zurück';
-  assert (public.app_save_backup('EE:00:00:00:00:01', t, jsonb_build_object('x', repeat('a', 1100000)))->>'error') = 'Die Sicherung ist zu groß.', 'Größengrenze bleibt';
-  assert (public.app_save_backup('EE:00:00:00:00:01', 'ffffffffffffffffffffffffffffffff', a)->>'ok') = 'false', 'falscher Token';
+  assert (public.app_save_backup('FA:00:00:00:00:01', t, jsonb_build_object('x', repeat('a', 1100000)))->>'error') = 'Die Sicherung ist zu groß.', 'Größengrenze bleibt';
+  assert (public.app_save_backup('FA:00:00:00:00:01', 'ffffffffffffffffffffffffffffffff', a)->>'ok') = 'false', 'falscher Token';
   begin
     perform public.lumio_backup_clean('{}'::jsonb);
     assert false, 'anon darf die Hilfsfunktion nicht aufrufen';
@@ -66,10 +66,10 @@ end $$;
 reset role;
 
 -- Vorhandene Sicherung mit Adressen (wie vor dem Skript gespeichert): das Skript bereinigt sie beim erneuten Ausführen
-update public.backups set data = (select data from probe), updated_at = '2026-12-01 10:00+00' where mac = 'EE:00:00:00:00:01';
+update public.backups set data = (select data from probe), updated_at = '2026-12-01 10:00+00' where mac = 'FA:00:00:00:00:01';
 \i server/sicherung-2026-12.sql
 do $$ declare b public.backups; begin
-  select * into b from public.backups where mac = 'EE:00:00:00:00:01';
+  select * into b from public.backups where mac = 'FA:00:00:00:00:01';
   assert b.data::text not like '%geheim%' and b.data::text not like '%s.invalid%', 'vorhandene Sicherung bereinigt';
   assert b.bytes = octet_length(b.data::text), 'Größe nachgezogen';
   assert b.updated_at = '2026-12-01 10:00+00'::timestamptz, 'Zeitpunkt der Sicherung bleibt';
