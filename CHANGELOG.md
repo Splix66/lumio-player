@@ -1,6 +1,6 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
-## 1.15.19 – noch nicht veröffentlicht
+## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
 
 - **TV-Programm aufgeräumt** (Erays Box, 12.12.2026: „richtig verbuggt“): Programmdaten werden sortiert, doppelte und kaputte Einträge entfernt und Überschneidungen abgeschnitten (vorher lagen Kästen übereinander). Titel und Uhrzeit bleiben bei Sendungen, die links schon angefangen haben, lesbar. Lange Sendungen ragen nicht mehr über das Ende der Zeitleiste. Schon bekannte laufende Sendungen stehen sofort da, der Rest lädt schneller (5 statt 3 gleichzeitig). Jetzt-Linie dünner mit Punkt oben, Markierung auf dem Sender rund.
 - **Zurück aus dem Vollbild geht sofort:** Live TV bleibt unter dem großen Player aufgebaut (nur unsichtbar), statt beim Zurück alles neu aufzubauen und die laufenden Sendungen neu zu holen.
