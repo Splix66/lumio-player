@@ -518,6 +518,35 @@
       D.Settings.data = JSON.parse(sBefore); D.App.profile = profBefore;
     }
   });
+  // Prüfung 12.12.2026: schickt der Anbieter statt des Films einen kurzen Ersatz-Clip, galt schon der Start als „gesehen“
+  t('Filme & Serien', 'Kurze Clips gelten nicht als gesehen; der Hinweis auf die nächste Folge geht nicht verloren', function () {
+    var saved = {}, k, n;
+    for (k = 0; k < localStorage.length; k++) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) saved[n] = localStorage.getItem(n); }
+    var profBefore = D.App.profile, hintsBefore = D.UpNext.hints;
+    try {
+      D.App.profile = { id: 'cliptest', type: 'xtream' };
+      D.UpNext.hints = {};
+      ['seen', 'resume', 'upnext'].forEach(function (x) { localStorage.removeItem('lumio.' + x + '.cliptest'); });
+      var clip = { kind: 'movie', id: 'clip', name: 'Ersatz-Clip' }, film = { kind: 'movie', id: 'film', name: 'Film' };
+      D.Resume.set(clip, 0, 45);
+      ok(!D.Seen.has(clip), '45-Sekunden-Clip beim Start: nicht gesehen');
+      D.Resume.set(clip, 40, 45);
+      ok(!D.Seen.has(clip), '45-Sekunden-Clip am Ende: nicht gesehen');
+      D.Resume.set(film, 5360, 5400);
+      ok(D.Seen.has(film), 'Film bis kurz vor Schluss: gesehen');
+      // Folge aus „Weiterschauen“ kam mit einer Ein-Folgen-Liste – der bekannte Hinweis „danach Folge 2“ wurde gelöscht
+      var eps = [1, 2].map(function (i) { return { kind: 'episode', id: 'c' + i, name: 'Folge ' + i, season: 1, num: i, seriesId: 's7', seriesName: 'Serie' }; });
+      D.UpNext.hint(eps);
+      D.UpNext.hint([eps[0]]);
+      D.Seen.add(eps[0]);
+      var e = D.UpNext.entries();
+      ok(e.length === 1 && e[0].item.id === 'c2', 'nächste Folge bleibt bekannt: ' + (e[0] && e[0].item && e[0].item.id));
+    } finally {
+      for (k = localStorage.length - 1; k >= 0; k--) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) localStorage.removeItem(n); }
+      Object.keys(saved).forEach(function (x) { localStorage.setItem(x, saved[x]); });
+      D.App.profile = profBefore; D.UpNext.hints = hintsBefore;
+    }
+  });
   t('Live TV', 'Erinnerungen (merken, fällig, verfallen) und Sendernummer → Sender', function () {
     var saved = {}, k, n;
     for (k = 0; k < localStorage.length; k++) { n = localStorage.key(k); if (n.indexOf('lumio.') === 0) saved[n] = localStorage.getItem(n); }
