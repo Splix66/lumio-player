@@ -3240,10 +3240,13 @@
       // TMDB-Cover in der Größe laden, die hier gebraucht wird (342 px breit statt 600×900) – ca. ein Drittel der Daten,
       // die Cover erscheinen spürbar schneller. Klappt die kleine Fassung nicht, einmal das Original.
       var small = tmdbSized(item.logo, 'w342'), tried = small === item.logo;
-      art.appendChild(img(small, '', function (i) {
+      var pic = img(small, '', function (i) {
         if (!tried) { tried = true; i.src = item.logo; return; }
         if (i.parentNode) i.parentNode.removeChild(i);
-      }));
+      });
+      // Bild geladen: Platzhalter ausblenden – sonst schimmert sein Farbverlauf an den runden Ecken als heller Strich durch
+      pic.addEventListener('load', function () { art.classList.add('has-img'); });
+      art.appendChild(pic);
     }
     if (extra) add(art, extra);
     return art;

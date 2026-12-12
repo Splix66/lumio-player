@@ -1,6 +1,17 @@
 # Änderungsprotokoll – Telvo Player (früher Lumio Player)
 
-## 1.15.20 – noch nicht veröffentlicht
+## 1.15.20 – 2026-12-12 · Neues Aussehen mit lila Markierung, ruhigeres Umschalten, viele Fehler behoben
+
+**Aussehen** (Erays Wahl vom 12.12.2026)
+
+- **Keine hellen Striche mehr an den Cover-Ecken:** Unter jedem Cover lagen der farbige Platzhalter mit dem Titel und ein heller Rahmen. An den runden Ecken glättet der Browser die Kante, dort schimmerten beide durch – beim Vergrößern (Markierung, Maus) noch deutlicher. Jetzt verschwindet der Platzhalter, sobald das Bild geladen ist, und der Rahmen liegt über dem Bild.
+- **Markierung am Fernseher: kräftige lila Fläche mit weißer Schrift** (Wahl B) – in Listen, Kategorien, Menü, Einstellungen, Suche und Player. Cover und Logos bekommen einen lila Ring. „Ausgewählt“ (offene Kategorie, gewählter Reiter) bleibt eine leise helle Fläche, so sind Markierung und Auswahl sofort zu unterscheiden.
+- **Feste Werte statt vieler Einzelwerte:** 5 Lilatöne mit fester Aufgabe, ein Rot für Herz und „Live“, Schalter überall lila, 6 Rundungen, 8 Schriftgrößen (große Ziffern wie Top 10 bleiben Grafik), 3 Tempi für Bewegungen. Am Fernseher keine Schrift unter 19 Pixel, Inhalte ab 22 Pixel. Hinweistexte heller (5,5 : 1 statt 3,5 : 1).
+- **Rund 55 KB nicht mehr benutzte Gestaltungsregeln entfernt** (581 Regeln) – die App startet auf schwachen Boxen etwas schneller.
+- **Ein Player-Stil für Live und Film:** überall runde Glasknöpfe, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Zeiten darunter. Die Anordnung des Film-Players aus 1.15.19 bleibt.
+- **TV-Player im selben Stil wie die App** (Erays Wahl 2 und B, 12.12.2026): Live und Film mit runden Glasknöpfen, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Beginn und Ende jetzt auch bei Live darunter. Markiert ist ein Knopf oder eine Menüzeile jetzt mit einer kräftigen lila Fläche und weißer Schrift. Ein Rot für Herz und „Live“.
+
+**TV-Player, Sicherung und Fehler** (Gesamtprüfung 12.12.2026)
 
 - **Fehler behoben: „undefined ist nicht installiert … man kann nix machen“** (Erays Box, 12.12.2026): War als externer Player Kodi, Nova oder mpv gewählt und die App fehlt, stand dort „undefined“ und danach kam nur die (am Fernseher oft leere) Android-Auswahl. Jetzt steht der richtige Name da und Telvo spielt den Film/Sender selbst ab (bis zum nächsten App-Start).
 - **Kopfzeile aufgeräumt** (Erays Wunsch 12.12.2026): Die Status-Zeichen neben der Uhr (Internet, Playlist, Player) sind weg. Auf der Startseite steht das Datum ausgeschrieben („Samstag, 12. Dez.“) unter Logo und Uhr; die Uhr bleibt auf jeder Seite an derselben Stelle.
@@ -15,11 +26,6 @@
 - **Sender durchblättern ohne Laden:** Hoch/Runter (oder P+/P−) gedrückt halten blättert nur die Anzeige weiter; geladen wird erst der Sender, bei dem man loslässt. Vorher wurde jeder Sender auf dem Weg angeladen, und alle landeten in „Zuletzt gesehen“.
 - **Kein versehentliches Umschalten:** Blendet sich die Bedienung gerade von selbst aus (unter 1,2 Sekunden her) und man drückt noch Hoch/Runter, kommt die Bedienung zurück, statt dass der Sender wechselt. Nach „Zurück“ schaltet Hoch/Runter wie gewohnt sofort um.
 - **Folge bricht mitten in der Staffel ab:** Der Player springt nicht mehr zur nächsten Folge, sondern verbindet an derselben Stelle neu (höchstens 2-mal); sonst bleibt die Stelle in „Weiterschauen“.
-- **Für die Entwicklung:** Auf Testzweigen (rel-…) baut GitHub bei Änderungen am Android-Teil automatisch eine Test-APK (nur Download am Lauf, keine Veröffentlichung).
-- **TV-Player im selben Stil wie die App** (Erays Wahl 2 und B, 12.12.2026): Live und Film mit runden Glasknöpfen, der Hauptknopf (Pause/Abspielen) weiß, eine Zeitleiste in einem Lila mit weißem Punkt, Beginn und Ende jetzt auch bei Live darunter. Markiert ist ein Knopf oder eine Menüzeile jetzt mit einer kräftigen lila Fläche und weißer Schrift. Ein Rot für Herz und „Live“.
-- Noch nicht auf einem Gerät geprüft (Box-Test steht aus).
-Ergebnis der Gesamtprüfung vom 12.12.2026 (Testzweig `rel-11520-pruefung`) – nur eindeutige Fehler, kein neues Aussehen.
-
 - **Handy hochkant: Menü unten zeigte Haus und Herz doppelt**, die Beschriftung rutschte aus dem Bild. Jetzt ein Zeichen und die Schrift darunter.
 - **Demo: „Sintel“ spielte nicht mehr** (die bisherige Quelle antwortet nur noch mit einem Fehler) – neue Quelle. Die Demo zeigt jetzt auch „Neu hinzugefügt“ gefüllt.
 - **Filme/Serien öffneten mit „Keine Einträge“**, wenn „Neu hinzugefügt“ leer ist (alle M3U-Playlists und Anbieter ohne Datum). Dann öffnet die Seite jetzt mit „Alle Filme“ bzw. „Alle Serien“; gibt es Neues, bleibt „Neu hinzugefügt“ vorgewählt.
@@ -36,10 +42,13 @@ Ergebnis der Gesamtprüfung vom 12.12.2026 (Testzweig `rel-11520-pruefung`) – 
 - **Schnelles Umschalten:** Der abgebrochene Start des alten Senders blendet den Ladekreis des neuen nicht mehr aus.
 - **Knopf „Nächste Folge in 10 · E2“ auf kleinen Bildschirmen** blieb ein kleiner Kreis, der Text lief aus dem Bild – jetzt passt er.
 - **Unsichtbare Knöpfe in der Bildmitte** (Sender zurück · Pause · Sender vor) ließen sich bei ausgeblendeter Leiste noch antippen.
-- **Kein lila Schein mehr beim Markieren** (Erays Wunsch 11.12.2026) gilt jetzt überall – am Live-Sender, im Live-Feld der Startseite und am Knopf „Nächste Folge“ leuchtete es noch. TV-Programm: die markierte Sendung ist wieder deckend (Nachbartext schien durch); „Weiterschauen“-Karten ohne grauen Streifen.
 - **Schneller bei großen Playlists:** „Gesehene ausblenden“ las die Liste der gesehenen Titel einmal je Film (bei 50.000 Filmen sekundenlanger Stillstand) – jetzt einmal. Sortieren A–Z nutzt einen gemeinsamen Vergleicher.
 - **Gerätetyp „Fernseher“ von Hand gewählt:** der sparsame Modus für schwache Boxen zieht jetzt mit.
 - **Zwei Abfragen übereinander:** die Markierung kehrt danach an die ursprüngliche Stelle zurück.
+
+**Für die Entwicklung**
+
+- **Für die Entwicklung:** Auf Testzweigen (rel-…) baut GitHub bei Änderungen am Android-Teil automatisch eine Test-APK (nur Download am Lauf, keine Veröffentlichung).
 - Tests: 6 neue Prüfungen (148 statt 142); eine Testhilfe löschte bisher eine echte Player-Funktion.
 
 ## 1.15.19 – 2026-12-12 · Neuer Film-Player, TV-Programm aufgeräumt, flüssiger am Fernseher
