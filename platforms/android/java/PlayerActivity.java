@@ -2425,6 +2425,7 @@ public class PlayerActivity extends Activity {
         if (!keyRepeat || !live) { commitZap(); jumpTo(to); return; }
         if (!zapHold) {
             zapHold = true;
+            lastIdx = player.getCurrentMediaItemIndex();   // „Vorheriger Sender“ = der vor dem Blättern
             player.stop();
         }
         status.setVisibility(View.GONE);
