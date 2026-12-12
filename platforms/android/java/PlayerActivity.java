@@ -389,7 +389,7 @@ public class PlayerActivity extends Activity {
             liveTag.setBackground(lt);
             GradientDrawable ld = new GradientDrawable();
             ld.setShape(GradientDrawable.OVAL);
-            ld.setColor(0xFFFF5B73);
+            ld.setColor(0xFFFF4D6D);
             ld.setSize(dp(8), dp(8));
             liveTag.setCompoundDrawablesRelativeWithIntrinsicBounds(ld, null, null, null);
             liveTag.setCompoundDrawablePadding(dp(7));
@@ -691,12 +691,33 @@ public class PlayerActivity extends Activity {
         return id == 0 || view == null ? null : view.findViewById(id);
     }
 
+    /* Ein Player-Stil für Live und Film (Erays Wahl 2, 12.12.2026): runde Glasknöpfe, der Hauptknopf (Pause) weiß,
+       eine Zeitleiste in einem Lila, Zeiten darunter. Markierung wie in der App (Wahl B): kräftige lila Fläche, weiße Schrift. */
+    static final int P_STRONG = 0xFF7C3AED, P_ACCENT = 0xFF8B5CF6, P_LIGHT = 0xFFA78BFA, INK_DARK = 0xFF15141F;
+
+    private StateListDrawable glassBg(boolean main, int radiusDp) {
+        StateListDrawable s = new StateListDrawable();
+        GradientDrawable on = new GradientDrawable();
+        on.setColor(P_STRONG);
+        on.setCornerRadius(dp(radiusDp));
+        GradientDrawable off = new GradientDrawable();
+        off.setCornerRadius(dp(radiusDp));
+        if (main) off.setColor(Color.WHITE);
+        else { off.setColor(0x24FFFFFF); off.setStroke(dp(1), 0x33FFFFFF); }
+        s.addState(new int[] { android.R.attr.state_focused }, on);
+        s.addState(new int[] { android.R.attr.state_pressed }, on);
+        s.addState(new int[] {}, off);
+        return s;
+    }
+
+    /* Farbe für Symbol und Schrift: auf dem weißen Hauptknopf dunkel, sonst (und markiert) weiß */
+    private static int glassInk(boolean main, boolean focused) { return focused || !main ? Color.WHITE : INK_DARK; }
+
     private StateListDrawable roundBg(boolean big) {
         StateListDrawable s = new StateListDrawable();
         GradientDrawable on = new GradientDrawable();
         on.setShape(GradientDrawable.OVAL);
-        on.setColor(Color.WHITE);
-        on.setStroke(dp(3), 0xFFC084FC);  // gewählt: weiß mit lila Ring – dieselbe Markierung wie in der App (1.15.10)
+        on.setColor(P_STRONG);            // gewählt: kräftige lila Fläche – dieselbe Markierung wie in der App (Wahl B, 12.12.2026)
         GradientDrawable off = new GradientDrawable();
         off.setShape(GradientDrawable.OVAL);
         off.setColor(big ? 0x40FFFFFF : 0x24FFFFFF);
@@ -717,7 +738,7 @@ public class PlayerActivity extends Activity {
         if (!v.isFocusable()) return;
         ColorStateList ink = new ColorStateList(
                 new int[][] { new int[] { android.R.attr.state_focused }, new int[] { android.R.attr.state_pressed }, new int[] {} },
-                new int[] { 0xFF120F1A, 0xFF120F1A, Color.WHITE });
+                new int[] { Color.WHITE, Color.WHITE, Color.WHITE });
         v.setBackground(roundBg(big));
         if (v instanceof ImageView) ((ImageView) v).setImageTintList(ink);
         if (v instanceof TextView) {
@@ -744,7 +765,7 @@ public class PlayerActivity extends Activity {
             View tb = exo("exo_progress");
             if (tb instanceof DefaultTimeBar) {
                 DefaultTimeBar t = (DefaultTimeBar) tb;
-                t.setPlayedColor(0xFFA855F7);
+                t.setPlayedColor(P_ACCENT);
                 t.setScrubberColor(Color.WHITE);
                 t.setBufferedColor(0x59FFFFFF);
                 t.setUnplayedColor(0x2EFFFFFF);
@@ -824,7 +845,7 @@ public class PlayerActivity extends Activity {
     /* Einfache Symbole, selbst gezeichnet (keine Bilddateien nötig) */
     static class Ico extends View {
         static final int PLAY = 0, PAUSE = 1, LIST = 2, RECENT = 3, GEAR = 4, HEART = 5, HEART_FILL = 6, REW10 = 7, FWD10 = 8, SPEAKER = 9, CC = 10, FRAME = 11, SKIP = 12, INFO = 13;
-        static final int RED = 0xFFFF3B30;   // gemerkt – dasselbe Rot wie in der App
+        static final int RED = 0xFFFF4D6D;   // gemerkt – dasselbe Rot wie in der App
         int kind;
         final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Path path = new Path();
@@ -952,23 +973,13 @@ public class PlayerActivity extends Activity {
         b.setFocusable(true);
         b.setClickable(true);
         b.setContentDescription(label);
-        StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
-        on.setCornerRadius(dp(100));
-        on.setStroke(dp(3), 0xFFC084FC);
-        GradientDrawable off = new GradientDrawable();
-        off.setColor(0x24FFFFFF);
-        off.setCornerRadius(dp(100));
-        off.setStroke(dp(1), 0x38FFFFFF);
-        st.addState(new int[] { android.R.attr.state_focused }, on);
-        st.addState(new int[] { android.R.attr.state_pressed }, on);
-        st.addState(new int[] {}, off);
-        b.setBackground(st);
+        final boolean main = ico == Ico.PAUSE || ico == Ico.PLAY;
+        b.setBackground(glassBg(main, 100));
         final Ico ic = new Ico(this, ico);
+        ic.setColor(glassInk(main, false));
         int isz = ico == Ico.REW10 || ico == Ico.FWD10 ? dp(22) : dp(15);
         b.addView(ic, new android.widget.LinearLayout.LayoutParams(isz, isz));
-        final TextView t = round ? null : text(13, Color.WHITE, true);
+        final TextView t = round ? null : text(13, glassInk(main, false), true);
         if (t != null) {
             t.setText(label);
             android.widget.LinearLayout.LayoutParams lt = new android.widget.LinearLayout.LayoutParams(-2, -2);
@@ -977,7 +988,7 @@ public class PlayerActivity extends Activity {
             b.setPadding(dp(14), 0, dp(18), 0);
         }
         b.setOnFocusChangeListener((v, f) -> {
-            int c = f ? 0xFF120F1A : Color.WHITE;
+            int c = glassInk(main, f);
             ic.setColor(c);
             if (t != null) t.setTextColor(c);
         });
@@ -1010,7 +1021,7 @@ public class PlayerActivity extends Activity {
             aLive.setBackground(lt);
             GradientDrawable ld = new GradientDrawable();
             ld.setShape(GradientDrawable.OVAL);
-            ld.setColor(0xFFFF5B73);
+            ld.setColor(0xFFFF4D6D);
             ld.setSize(dp(7), dp(7));
             aLive.setCompoundDrawablesRelativeWithIntrinsicBounds(ld, null, null, null);
             aLive.setCompoundDrawablePadding(dp(7));
@@ -1073,7 +1084,7 @@ public class PlayerActivity extends Activity {
             android.widget.LinearLayout subRow = new android.widget.LinearLayout(this);
             subRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             subRow.setGravity(Gravity.CENTER_VERTICAL);
-            aSub = text(17, 0xFFC084FC, true);
+            aSub = text(17, P_LIGHT, true);
             aSub.setSingleLine(true);
             aSub.setEllipsize(android.text.TextUtils.TruncateAt.END);
             subRow.addView(aSub, new android.widget.LinearLayout.LayoutParams(-2, -2));
@@ -1116,29 +1127,42 @@ public class PlayerActivity extends Activity {
         col.addView(aMeta, lm);
 
         if (live) {
+            // Zeitleiste wie im Film-Player: ein Lila, weißer Punkt, Beginn und Ende darunter (Erays Wahl 2, 12.12.2026)
             aBarRow = new android.widget.LinearLayout(this);
-            aBarRow.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            aBarRow.setGravity(Gravity.CENTER_VERTICAL);
-            aStart = text(11, 0xFFC9C9D3, false);
-            aEnd = text(11, 0xFFC9C9D3, false);
+            aBarRow.setOrientation(android.widget.LinearLayout.VERTICAL);
             android.widget.LinearLayout track = new android.widget.LinearLayout(this);
             track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            GradientDrawable tr = new GradientDrawable();
-            tr.setColor(0x2EFFFFFF);
-            tr.setCornerRadius(dp(3));
-            track.setBackground(tr);
+            track.setGravity(Gravity.CENTER_VERTICAL);
             aFill = new View(this);
-            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFFA855F7, 0xFFE9D5FF });
+            GradientDrawable fl = new GradientDrawable();
+            fl.setColor(P_ACCENT);
             fl.setCornerRadius(dp(3));
             aFill.setBackground(fl);
+            View knob = new View(this);
+            GradientDrawable kn = new GradientDrawable();
+            kn.setShape(GradientDrawable.OVAL);
+            kn.setColor(Color.WHITE);
+            kn.setStroke(dp(1), 0x33000000);
+            knob.setBackground(kn);
             aRest = new View(this);
-            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, -1, 0f));
-            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, -1, 1f));
-            android.widget.LinearLayout.LayoutParams ls = new android.widget.LinearLayout.LayoutParams(dp(52), -2);
-            aBarRow.addView(aStart, ls);
-            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(0, dp(4), 1f));
-            aEnd.setGravity(Gravity.END);
-            aBarRow.addView(aEnd, new android.widget.LinearLayout.LayoutParams(dp(60), -2));
+            GradientDrawable rs = new GradientDrawable();
+            rs.setColor(0x38FFFFFF);
+            rs.setCornerRadius(dp(3));
+            aRest.setBackground(rs);
+            track.addView(aFill, new android.widget.LinearLayout.LayoutParams(0, dp(6), 0f));
+            android.widget.LinearLayout.LayoutParams lk = new android.widget.LinearLayout.LayoutParams(dp(16), dp(16));
+            lk.setMargins(-dp(8), 0, -dp(8), 0);
+            track.addView(knob, lk);
+            track.addView(aRest, new android.widget.LinearLayout.LayoutParams(0, dp(6), 1f));
+            aBarRow.addView(track, new android.widget.LinearLayout.LayoutParams(-1, dp(20)));
+            FrameLayout times = new FrameLayout(this);
+            aStart = text(14, Color.WHITE, true);
+            aEnd = text(14, Color.WHITE, true);
+            times.addView(aStart, new FrameLayout.LayoutParams(-2, -2, Gravity.START | Gravity.CENTER_VERTICAL));
+            times.addView(aEnd, new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
+            android.widget.LinearLayout.LayoutParams ltm = new android.widget.LinearLayout.LayoutParams(-1, -2);
+            ltm.topMargin = dp(4);
+            aBarRow.addView(times, ltm);
             android.widget.LinearLayout.LayoutParams lb = new android.widget.LinearLayout.LayoutParams(-1, -2);
             lb.topMargin = dp(14);
             col.addView(aBarRow, lb);
@@ -1152,7 +1176,7 @@ public class PlayerActivity extends Activity {
                 GradientDrawable bon = new GradientDrawable();
                 bon.setColor(0x26FFFFFF);
                 bon.setCornerRadius(dp(100));
-                bon.setStroke(dp(2), 0xFFC084FC);
+                bon.setStroke(dp(2), P_LIGHT);
                 bst.addState(new int[] { android.R.attr.state_focused }, bon);
                 bst.addState(new int[] {}, new GradientDrawable());
                 aBarRow.setBackground(bst);
@@ -1214,14 +1238,15 @@ public class PlayerActivity extends Activity {
             track.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             track.setGravity(Gravity.CENTER_VERTICAL);
             aFill = new View(this);
-            GradientDrawable fl = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[] { 0xFF9333EA, 0xFFA855F7 });
+            GradientDrawable fl = new GradientDrawable();
+            fl.setColor(P_ACCENT);
             fl.setCornerRadius(dp(4));
             aFill.setBackground(fl);
             aKnob = new View(this);
             GradientDrawable kn = new GradientDrawable();
             kn.setShape(GradientDrawable.OVAL);
             kn.setColor(Color.WHITE);
-            kn.setStroke(dp(3), 0x59A855F7);
+            kn.setStroke(dp(1), 0x33000000);
             aKnob.setBackground(kn);
             aRest = new View(this);
             GradientDrawable rs = new GradientDrawable();
@@ -1255,7 +1280,7 @@ public class PlayerActivity extends Activity {
             GradientDrawable bon = new GradientDrawable();
             bon.setColor(0x1FFFFFFF);
             bon.setCornerRadius(dp(14));
-            bon.setStroke(dp(2), 0xFFC084FC);
+            bon.setStroke(dp(2), P_LIGHT);
             bst.addState(new int[] { android.R.attr.state_focused }, bon);
             bst.addState(new int[] {}, new GradientDrawable());
             aBarRow.setBackground(bst);
@@ -1318,8 +1343,8 @@ public class PlayerActivity extends Activity {
         root.addView(osdA, new FrameLayout.LayoutParams(-1, -1));
     }
 
-    /* Knöpfe im neuen Film-/Folgen-Player: style 0 = abgerundetes Quadrat mit lila Rand (oben rechts),
-       1 = rund ohne Hintergrund (⟲10, 10⟳), 2 = rund mit lila Ring (Pause, Nächste Folge). Gewählt: weiß. */
+    /* Knöpfe im Film-/Folgen-Player: rund aus Glas, Pause weiß, markiert lila (Erays Wahl 2 und B, 12.12.2026).
+       style 1 = ⟲10 / 10⟳ (Symbol etwas kleiner), 0 und 2 = übrige Knöpfe. */
     private android.widget.LinearLayout vodBtn(int ico, String label, int style, int sizeDp, int iconDp, final Runnable onClick) {
         final android.widget.LinearLayout b = new android.widget.LinearLayout(this);
         b.setOrientation(android.widget.LinearLayout.HORIZONTAL);
@@ -1327,25 +1352,18 @@ public class PlayerActivity extends Activity {
         b.setFocusable(true);
         b.setClickable(true);
         b.setContentDescription(label);
-        StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
-        on.setCornerRadius(style == 0 ? dp(14) : dp(100));
-        on.setStroke(dp(3), 0xFFC084FC);
-        GradientDrawable off = new GradientDrawable();
-        off.setCornerRadius(style == 0 ? dp(14) : dp(100));
-        if (style == 0) { off.setColor(0x8C100D1C); off.setStroke(dp(1), 0x61C4A7FF); }
-        else if (style == 2) { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
-        else off.setColor(0x00000000);
-        st.addState(new int[] { android.R.attr.state_focused }, on);
-        st.addState(new int[] { android.R.attr.state_pressed }, on);
-        st.addState(new int[] {}, off);
-        b.setBackground(st);
+        // seit Erays Wahl 2 (12.12.2026) alle rund aus Glas; der Hauptknopf (Pause) weiß
+        final boolean main = ico == Ico.PAUSE || ico == Ico.PLAY;
+        b.setBackground(glassBg(main, 100));
         final Ico ic = ico >= 0 ? new Ico(this, ico) : null;
-        if (ic != null) b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)));
+        if (ic != null) {
+            ic.setColor(glassInk(main, false));
+            int isz = style == 1 ? Math.min(iconDp, 26) : iconDp;
+            b.addView(ic, new android.widget.LinearLayout.LayoutParams(dp(isz), dp(isz)));
+        }
         if (style == 2 && ico == Ico.SKIP) b.setPadding(dp(19), 0, dp(19), 0);
         b.setOnFocusChangeListener((v, f) -> {
-            int c = f ? 0xFF120F1A : Color.WHITE;
+            int c = glassInk(main, f);
             if (ic != null) ic.setColor(c);
             for (int i = 0; i < b.getChildCount(); i++) if (b.getChildAt(i) instanceof TextView) ((TextView) b.getChildAt(i)).setTextColor(c);
         });
@@ -1464,9 +1482,9 @@ public class PlayerActivity extends Activity {
     /* klein: lila Ring; groß (kurz vor Ende): lila gefüllt; gewählt jeweils weiß */
     private StateListDrawable fabBg(boolean big) {
         StateListDrawable st = new StateListDrawable();
-        GradientDrawable on = new GradientDrawable(); on.setColor(Color.WHITE); on.setCornerRadius(dp(100)); on.setStroke(dp(3), 0xFFC084FC);
+        GradientDrawable on = new GradientDrawable(); on.setColor(P_STRONG); on.setCornerRadius(dp(100)); if (big) on.setStroke(dp(3), Color.WHITE);
         GradientDrawable off = new GradientDrawable(); off.setCornerRadius(dp(100));
-        if (big) { off.setColor(0xFF9333EA); off.setStroke(dp(3), 0x73C484FC); } else { off.setColor(0x2E9333EA); off.setStroke(dp(3), 0xFFA855F7); }
+        if (big) off.setColor(P_STRONG); else { off.setColor(0x24FFFFFF); off.setStroke(dp(1), 0x33FFFFFF); }
         st.addState(new int[] { android.R.attr.state_focused }, on);
         st.addState(new int[] { android.R.attr.state_pressed }, on);
         st.addState(new int[] {}, off);
@@ -1879,7 +1897,7 @@ public class PlayerActivity extends Activity {
         track.setBackground(tr);
         bFill = new View(this);
         GradientDrawable fl = new GradientDrawable();
-        fl.setColor(0xFFA855F7);
+        fl.setColor(P_ACCENT);
         fl.setCornerRadius(dp(3));
         bFill.setBackground(fl);
         bRest = new View(this);
@@ -2115,18 +2133,18 @@ public class PlayerActivity extends Activity {
         r.setPadding(dp(12), dp(10), dp(12), dp(10));
         StateListDrawable s = new StateListDrawable();
         GradientDrawable on = new GradientDrawable();
-        on.setColor(Color.WHITE);
+        on.setColor(P_STRONG);
         on.setCornerRadius(dp(10));
-        on.setStroke(dp(2), 0xFFC084FC);
         s.addState(new int[] { android.R.attr.state_focused }, on);
         s.addState(new int[] {}, new GradientDrawable());
         r.setBackground(s);
         r.setFocusable(enabled);
         r.setClickable(enabled);
         if (checked != null) {
-            TextView ck = text(16, 0xFFA855F7, true);
+            TextView ck = text(16, P_LIGHT, true);
             ck.setText(checked ? "✓" : "");
             ck.setDuplicateParentStateEnabled(true);
+            ck.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { Color.WHITE, P_LIGHT }));
             r.addView(ck, new android.widget.LinearLayout.LayoutParams(dp(24), -2));
         }
         android.widget.LinearLayout col = new android.widget.LinearLayout(this);
@@ -2136,14 +2154,14 @@ public class PlayerActivity extends Activity {
         t.setText(title);
         t.setDuplicateParentStateEnabled(true);
         t.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
-                new int[] { 0xFF120F1A, enabled ? Color.WHITE : 0x66FFFFFF }));
+                new int[] { Color.WHITE, enabled ? Color.WHITE : 0x66FFFFFF }));
         col.addView(t);
         if (value != null && value.length() > 0) {
             TextView v = text(13, 0x99FFFFFF, false);
             v.setText(value);
             v.setDuplicateParentStateEnabled(true);
             v.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
-                    new int[] { 0xFF4B4658, enabled ? 0x99FFFFFF : 0x59FFFFFF }));
+                    new int[] { 0xCCFFFFFF, enabled ? 0x99FFFFFF : 0x59FFFFFF }));
             col.addView(v);
         }
         r.addView(col, new android.widget.LinearLayout.LayoutParams(0, -2, 1f));
@@ -2151,7 +2169,7 @@ public class PlayerActivity extends Activity {
             TextView ar = text(18, Color.WHITE, false);
             ar.setText("›");
             ar.setDuplicateParentStateEnabled(true);
-            ar.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { 0xFF120F1A, 0x99FFFFFF }));
+            ar.setTextColor(new ColorStateList(new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} }, new int[] { Color.WHITE, 0x99FFFFFF }));
             r.addView(ar);
         }
         if (enabled) r.setOnClickListener(v -> onClick.run());
