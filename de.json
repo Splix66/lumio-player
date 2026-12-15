@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-13T21:57:54.311Z",
+ "generated": "2026-12-15T02:14:05.039Z",
  "services": [
   {
    "id": "netflix",
@@ -171,7 +171,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -228,13 +228,6 @@
     },
     {
      "rank": 7,
-     "title": "The Dark Knight",
-     "season": "",
-     "tmdb": 155,
-     "year": 2008
-    },
-    {
-     "rank": 8,
      "title": "Harry Potter und der Stein der Weisen",
      "season": "",
      "tmdb": 671,
@@ -244,7 +237,7 @@
      "year": 2001
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -254,7 +247,7 @@
      "year": 2001
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Der Herr der Ringe - Die Rückkehr des Königs",
      "season": "",
      "tmdb": 122,
@@ -262,6 +255,16 @@
       "The Lord of the Rings: The Return of the King"
      ],
      "year": 2003
+    },
+    {
+     "rank": 10,
+     "title": "Liebe braucht keine Ferien",
+     "season": "",
+     "tmdb": 1581,
+     "aka": [
+      "The Holiday"
+     ],
+     "year": 2006
     }
    ],
    "series": [
@@ -281,6 +284,13 @@
     },
     {
      "rank": 3,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 4,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -288,13 +298,6 @@
       "ポケットモンスター"
      ],
      "year": 1997
-    },
-    {
-     "rank": 4,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     },
     {
      "rank": 5,
@@ -308,13 +311,20 @@
     },
     {
      "rank": 6,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 7,
      "title": "Tatort",
      "season": "",
      "tmdb": 3034,
      "year": 1970
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Dr. House",
      "season": "",
      "tmdb": 1408,
@@ -322,13 +332,6 @@
       "House"
      ],
      "year": 2004
-    },
-    {
-     "rank": 8,
-     "title": "FROM",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
     },
     {
      "rank": 9,
@@ -356,7 +359,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -399,23 +402,13 @@
     },
     {
      "rank": 5,
-     "title": "Der Herr der Ringe - Die Gefährten",
-     "season": "",
-     "tmdb": 120,
-     "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
-     ],
-     "year": 2001
-    },
-    {
-     "rank": 6,
      "title": "Avengers: Endgame",
      "season": "",
      "tmdb": 299534,
      "year": 2019
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "Kevin - Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -425,25 +418,35 @@
      "year": 1992
     },
     {
-     "rank": 8,
-     "title": "Fight Club",
+     "rank": 7,
+     "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
-     "tmdb": 550,
-     "year": 1999
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "The Fantastic 4: First Steps",
      "season": "",
      "tmdb": 617126,
      "year": 2025
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
+    },
+    {
+     "rank": 10,
+     "title": "Fight Club",
+     "season": "",
+     "tmdb": 550,
+     "year": 1999
     }
    ],
    "series": [
@@ -483,17 +486,17 @@
     },
     {
      "rank": 5,
-     "title": "The Walking Dead",
-     "season": "",
-     "tmdb": 1402,
-     "year": 2010
-    },
-    {
-     "rank": 6,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
+    },
+    {
+     "rank": 6,
+     "title": "The Walking Dead",
+     "season": "",
+     "tmdb": 1402,
+     "year": 2010
     },
     {
      "rank": 7,
@@ -521,10 +524,10 @@
     },
     {
      "rank": 10,
-     "title": "Tracker",
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 211288,
-     "year": 2024
+     "tmdb": 79744,
+     "year": 2018
     }
    ]
   },
@@ -532,7 +535,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -582,6 +585,13 @@
     },
     {
      "rank": 6,
+     "title": "Gladiator",
+     "season": "",
+     "tmdb": 98,
+     "year": 2000
+    },
+    {
+     "rank": 7,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -591,29 +601,22 @@
      "year": 2026
     },
     {
-     "rank": 7,
-     "title": "Mission: Impossible – The Final Reckoning",
-     "season": "",
-     "tmdb": 575265,
-     "aka": [
-      "Mission: Impossible - The Final Reckoning"
-     ],
-     "year": 2025
-    },
-    {
      "rank": 8,
-     "title": "Gladiator",
-     "season": "",
-     "tmdb": 98,
-     "year": 2000
-    },
-    {
-     "rank": 9,
      "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
      "tmdb": 1419406,
      "aka": [
       "捕风追影"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 9,
+     "title": "Mission: Impossible – The Final Reckoning",
+     "season": "",
+     "tmdb": 575265,
+     "aka": [
+      "Mission: Impossible - The Final Reckoning"
      ],
      "year": 2025
     },
@@ -672,24 +675,24 @@
     },
     {
      "rank": 6,
+     "title": "NCIS: Los Angeles",
+     "season": "",
+     "tmdb": 17610,
+     "year": 2009
+    },
+    {
+     "rank": 7,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
-    },
-    {
-     "rank": 8,
-     "title": "NCIS: Los Angeles",
-     "season": "",
-     "tmdb": 17610,
-     "year": 2009
     },
     {
      "rank": 9,
@@ -700,10 +703,10 @@
     },
     {
      "rank": 10,
-     "title": "Hawaii Five-0",
+     "title": "Teen Titans Go!",
      "season": "",
-     "tmdb": 32798,
-     "year": 2010
+     "tmdb": 45140,
+     "year": 2013
     }
    ]
   },
@@ -711,7 +714,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -795,11 +798,11 @@
     },
     {
      "rank": 10,
-     "title": "Die Truman Show",
+     "title": "Der Soldat James Ryan",
      "season": "",
-     "tmdb": 37165,
+     "tmdb": 857,
      "aka": [
-      "The Truman Show"
+      "Saving Private Ryan"
      ],
      "year": 1998
     }
@@ -841,17 +844,17 @@
     },
     {
      "rank": 5,
-     "title": "Frasier",
-     "season": "",
-     "tmdb": 3452,
-     "year": 1993
-    },
-    {
-     "rank": 6,
      "title": "FROM",
      "season": "",
      "tmdb": 124364,
      "year": 2022
+    },
+    {
+     "rank": 6,
+     "title": "Frasier",
+     "season": "",
+     "tmdb": 3452,
+     "year": 1993
     },
     {
      "rank": 7,
@@ -862,13 +865,6 @@
     },
     {
      "rank": 8,
-     "title": "South Park",
-     "season": "",
-     "tmdb": 2190,
-     "year": 1997
-    },
-    {
-     "rank": 9,
      "title": "MobLand: Familie bis aufs Blut",
      "season": "",
      "tmdb": 247718,
@@ -876,6 +872,13 @@
       "MobLand"
      ],
      "year": 2025
+    },
+    {
+     "rank": 9,
+     "title": "South Park",
+     "season": "",
+     "tmdb": 2190,
+     "year": 1997
     },
     {
      "rank": 10,
@@ -890,7 +893,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1054,13 +1057,6 @@
     },
     {
      "rank": 9,
-     "title": "Chicago P.D.",
-     "season": "",
-     "tmdb": 58841,
-     "year": 2014
-    },
-    {
-     "rank": 10,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -1068,6 +1064,13 @@
       "PAW Patrol"
      ],
      "year": 2013
+    },
+    {
+     "rank": 10,
+     "title": "Chicago P.D.",
+     "season": "",
+     "tmdb": 58841,
+     "year": 2014
     }
    ]
   }
