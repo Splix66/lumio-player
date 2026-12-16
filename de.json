@@ -1,23 +1,22 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-15T02:14:05.039Z",
+ "generated": "2026-12-16T02:29:24.885Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-12-06",
+   "week": "2026-12-13",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
-     "title": "Spider-Man: Brand New Day",
+     "title": "Bad Day",
      "season": "",
-     "wd": "Q113244935",
-     "year": 2026,
-     "tmdb": 969681
+     "wd": "Q136410908",
+     "year": 2026
     },
     {
      "rank": 2,
@@ -29,24 +28,38 @@
     },
     {
      "rank": 3,
-     "title": "Final Destination: Bloodlines",
+     "title": "Spider-Man: Brand New Day",
      "season": "",
-     "wd": "Q118212751",
-     "aka": [
-      "Final Destination 6"
-     ],
-     "year": 2025
+     "wd": "Q113244935",
+     "year": 2026,
+     "tmdb": 969681
     },
     {
      "rank": 4,
-     "title": "The Hunchback, Soul of Paris",
+     "title": "Proxies",
      "season": "",
-     "wd": "Q139784580",
-     "de": "Quasimodo, die Seele von Paris",
-     "year": 2026
+     "wd": "Q142082562"
     },
     {
      "rank": 5,
+     "title": "Nobody",
+     "season": "",
+     "tmdb": 1304434,
+     "de": "浪浪山小妖怪",
+     "year": 2025
+    },
+    {
+     "rank": 6,
+     "title": "Dr. Seuss' The Grinch",
+     "season": ""
+    },
+    {
+     "rank": 7,
+     "title": "Krampus",
+     "season": ""
+    },
+    {
+     "rank": 8,
      "title": "Guarding Stars",
      "season": "",
      "wd": "Q141189422",
@@ -54,46 +67,16 @@
      "tmdb": 1551025
     },
     {
-     "rank": 6,
+     "rank": 9,
+     "title": "Permafrost",
+     "season": ""
+    },
+    {
+     "rank": 10,
      "title": "The Christmas Switch",
      "season": "",
      "wd": "Q137722520",
      "de": "Nur bis Weihnachten",
-     "year": 2026
-    },
-    {
-     "rank": 7,
-     "title": "Dr. Seuss' The Grinch",
-     "season": ""
-    },
-    {
-     "rank": 8,
-     "title": "The Polar Express",
-     "season": "",
-     "wd": "Q862197",
-     "de": "Der Polarexpress",
-     "aka": [
-      "Polar Express",
-      "Polarexpress"
-     ],
-     "year": 2004
-    },
-    {
-     "rank": 9,
-     "title": "The Mosquito Bowl",
-     "season": "",
-     "wd": "Q137826900",
-     "year": 2026,
-     "tmdb": 1458300
-    },
-    {
-     "rank": 10,
-     "title": "Steps",
-     "season": "",
-     "wd": "Q140324214",
-     "aka": [
-      "Steps (2026)"
-     ],
      "year": 2026
     }
    ],
@@ -116,9 +99,10 @@
     },
     {
      "rank": 3,
-     "title": "Salish's 12 Games of Christmas",
-     "season": "Salish's 12 Games of Christmas: Season 1",
-     "tmdb": 341600,
+     "title": "The Murder of JonBenét Ramsey",
+     "season": "The Murder of JonBenét Ramsey: Limited Series",
+     "wd": "Q134437778",
+     "tmdb": 270596,
      "year": 2026
     },
     {
@@ -130,15 +114,9 @@
      "year": 2022
     },
     {
-     "rank": 6,
-     "title": "Toos: The Van der Valk Kidnapping",
-     "season": "Toos: The Van der Valk Kidnapping: Limited Series",
-     "tmdb": 302837,
-     "de": "Die Entführung von Toos van der Valk",
-     "year": 2026,
-     "aka": [
-      "Toos: De van der valk ontvoering"
-     ]
+     "rank": 7,
+     "title": "Gabby’s Dollhouse: Makers and Bakers Holiday",
+     "season": "Gabby’s Dollhouse: Makers and Bakers Holiday: Season 1"
     },
     {
      "rank": 8,
@@ -148,21 +126,26 @@
     },
     {
      "rank": 9,
-     "title": "The Trials of Karen Read",
-     "season": "The Trials of Karen Read: Season 1",
-     "tmdb": 340615,
-     "de": "Der Fall Karen Read",
-     "year": 2026
+     "title": "The Riot",
+     "season": "The Riot: Season 1",
+     "wd": "Q142571573",
+     "tmdb": 338215,
+     "de": "Der Aufruhr",
+     "year": 2026,
+     "aka": [
+      "Bunt"
+     ]
     },
     {
      "rank": 10,
-     "title": "Always on Call",
-     "season": "Always on Call: Season 1",
-     "tmdb": 338930,
-     "de": "Die Notaufnahme",
+     "title": "Grifters",
+     "season": "Grifters: Season 1",
+     "wd": "Q140695807",
+     "tmdb": 336108,
+     "de": "Rauls - Die Scammer",
      "year": 2026,
      "aka": [
-      "Legevakta"
+      "Rauls"
      ]
     }
    ]
@@ -171,12 +154,19 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
+     "title": "Dune: Part Two",
+     "season": "",
+     "tmdb": 693134,
+     "year": 2024
+    },
+    {
+     "rank": 2,
      "title": "Geklaute Weihnachten",
      "season": "",
      "tmdb": 1137888,
@@ -184,13 +174,6 @@
       "The Man with the Bag"
      ],
      "year": 2026
-    },
-    {
-     "rank": 2,
-     "title": "Dune: Part Two",
-     "season": "",
-     "tmdb": 693134,
-     "year": 2024
     },
     {
      "rank": 3,
@@ -258,13 +241,13 @@
     },
     {
      "rank": 10,
-     "title": "Liebe braucht keine Ferien",
+     "title": "Der Grinch",
      "season": "",
-     "tmdb": 1581,
+     "tmdb": 8871,
      "aka": [
-      "The Holiday"
+      "How the Grinch Stole Christmas"
      ],
-     "year": 2006
+     "year": 2000
     }
    ],
    "series": [
@@ -325,16 +308,6 @@
     },
     {
      "rank": 8,
-     "title": "Dr. House",
-     "season": "",
-     "tmdb": 1408,
-     "aka": [
-      "House"
-     ],
-     "year": 2004
-    },
-    {
-     "rank": 9,
      "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
      "tmdb": 34307,
@@ -342,6 +315,16 @@
       "Shameless"
      ],
      "year": 2011
+    },
+    {
+     "rank": 9,
+     "title": "Dr. House",
+     "season": "",
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
     },
     {
      "rank": 10,
@@ -359,7 +342,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -375,7 +358,7 @@
     },
     {
      "rank": 2,
-     "title": "Kevin - Allein zu Haus",
+     "title": "Kevin – Allein zu Haus",
      "season": "",
      "tmdb": 771,
      "aka": [
@@ -402,20 +385,17 @@
     },
     {
      "rank": 5,
+     "title": "The Fantastic 4: First Steps",
+     "season": "",
+     "tmdb": 617126,
+     "year": 2025
+    },
+    {
+     "rank": 6,
      "title": "Avengers: Endgame",
      "season": "",
      "tmdb": 299534,
      "year": 2019
-    },
-    {
-     "rank": 6,
-     "title": "Kevin - Allein in New York",
-     "season": "",
-     "tmdb": 772,
-     "aka": [
-      "Home Alone 2: Lost in New York"
-     ],
-     "year": 1992
     },
     {
      "rank": 7,
@@ -429,10 +409,13 @@
     },
     {
      "rank": 8,
-     "title": "The Fantastic 4: First Steps",
+     "title": "Kevin – Allein in New York",
      "season": "",
-     "tmdb": 617126,
-     "year": 2025
+     "tmdb": 772,
+     "aka": [
+      "Home Alone 2: Lost in New York"
+     ],
+     "year": 1992
     },
     {
      "rank": 9,
@@ -452,13 +435,6 @@
    "series": [
     {
      "rank": 1,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 2,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -468,7 +444,7 @@
      "year": 2003
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "Die Simpsons",
      "season": "",
      "tmdb": 456,
@@ -476,6 +452,13 @@
       "The Simpsons"
      ],
      "year": 1989
+    },
+    {
+     "rank": 3,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
     },
     {
      "rank": 4,
@@ -493,16 +476,16 @@
     },
     {
      "rank": 6,
-     "title": "The Walking Dead",
-     "season": "",
-     "tmdb": 1402,
-     "year": 2010
-    },
-    {
-     "rank": 7,
      "title": "Grey's Anatomy",
      "season": "",
      "tmdb": 1416,
+     "year": 2005
+    },
+    {
+     "rank": 7,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
      "year": 2005
     },
     {
@@ -517,17 +500,17 @@
     },
     {
      "rank": 9,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 10,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
+    },
+    {
+     "rank": 10,
+     "title": "Tracker",
+     "season": "",
+     "tmdb": 211288,
+     "year": 2024
     }
    ]
   },
@@ -535,22 +518,12 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
-     "title": "Liebe braucht keine Ferien",
-     "season": "",
-     "tmdb": 1581,
-     "aka": [
-      "The Holiday"
-     ],
-     "year": 2006
-    },
-    {
-     "rank": 2,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -558,6 +531,16 @@
       "How the Grinch Stole Christmas"
      ],
      "year": 2000
+    },
+    {
+     "rank": 2,
+     "title": "Liebe braucht keine Ferien",
+     "season": "",
+     "tmdb": 1581,
+     "aka": [
+      "The Holiday"
+     ],
+     "year": 2006
     },
     {
      "rank": 3,
@@ -592,16 +575,6 @@
     },
     {
      "rank": 7,
-     "title": "Der Super Mario Galaxy Film",
-     "season": "",
-     "tmdb": 1226863,
-     "aka": [
-      "The Super Mario Galaxy Movie"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 8,
      "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
      "tmdb": 1419406,
@@ -611,17 +584,17 @@
      "year": 2025
     },
     {
-     "rank": 9,
-     "title": "Mission: Impossible – The Final Reckoning",
+     "rank": 8,
+     "title": "Der Super Mario Galaxy Film",
      "season": "",
-     "tmdb": 575265,
+     "tmdb": 1226863,
      "aka": [
-      "Mission: Impossible - The Final Reckoning"
+      "The Super Mario Galaxy Movie"
      ],
-     "year": 2025
+     "year": 2026
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Drachenzähmen leicht gemacht",
      "season": "",
      "tmdb": 1087192,
@@ -629,18 +602,21 @@
       "How to Train Your Dragon"
      ],
      "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "Der Soldat James Ryan",
+     "season": "",
+     "tmdb": 857,
+     "aka": [
+      "Saving Private Ryan"
+     ],
+     "year": 1998
     }
    ],
    "series": [
     {
      "rank": 1,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 2,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -648,6 +624,13 @@
       "NCIS"
      ],
      "year": 2003
+    },
+    {
+     "rank": 2,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
     },
     {
      "rank": 3,
@@ -675,38 +658,38 @@
     },
     {
      "rank": 6,
-     "title": "NCIS: Los Angeles",
+     "title": "Call the Midwife",
      "season": "",
-     "tmdb": 17610,
-     "year": 2009
+     "tmdb": 39793,
+     "year": 2012
     },
     {
      "rank": 7,
-     "title": "The Blacklist",
-     "season": "",
-     "tmdb": 46952,
-     "year": 2013
-    },
-    {
-     "rank": 8,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
     },
     {
-     "rank": 9,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
-    },
-    {
-     "rank": 10,
+     "rank": 8,
      "title": "Teen Titans Go!",
      "season": "",
      "tmdb": 45140,
      "year": 2013
+    },
+    {
+     "rank": 9,
+     "title": "NCIS: Los Angeles",
+     "season": "",
+     "tmdb": 17610,
+     "year": 2009
+    },
+    {
+     "rank": 10,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -714,7 +697,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -761,13 +744,6 @@
     },
     {
      "rank": 6,
-     "title": "Top Gun: Maverick",
-     "season": "",
-     "tmdb": 361743,
-     "year": 2022
-    },
-    {
-     "rank": 7,
      "title": "Der Pate - Teil II",
      "season": "",
      "tmdb": 240,
@@ -777,14 +753,21 @@
      "year": 1974
     },
     {
-     "rank": 8,
-     "title": "Mission: Impossible – The Final Reckoning",
+     "rank": 7,
+     "title": "Top Gun: Maverick",
      "season": "",
-     "tmdb": 575265,
+     "tmdb": 361743,
+     "year": 2022
+    },
+    {
+     "rank": 8,
+     "title": "Die Truman Show",
+     "season": "",
+     "tmdb": 37165,
      "aka": [
-      "Mission: Impossible - The Final Reckoning"
+      "The Truman Show"
      ],
-     "year": 2025
+     "year": 1998
     },
     {
      "rank": 9,
@@ -820,6 +803,20 @@
     },
     {
      "rank": 2,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
+    },
+    {
+     "rank": 3,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
+    },
+    {
+     "rank": 4,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -827,20 +824,6 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
-    },
-    {
-     "rank": 3,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 4,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
     },
     {
      "rank": 5,
@@ -893,7 +876,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1050,13 +1033,6 @@
     },
     {
      "rank": 8,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
-    },
-    {
-     "rank": 9,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -1064,6 +1040,13 @@
       "PAW Patrol"
      ],
      "year": 2013
+    },
+    {
+     "rank": 9,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
     },
     {
      "rank": 10,
