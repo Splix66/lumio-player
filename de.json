@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-16T02:29:24.885Z",
+ "generated": "2026-12-16T17:25:55.033Z",
  "services": [
   {
    "id": "netflix",
@@ -167,13 +167,10 @@
     },
     {
      "rank": 2,
-     "title": "Geklaute Weihnachten",
+     "title": "Dune",
      "season": "",
-     "tmdb": 1137888,
-     "aka": [
-      "The Man with the Bag"
-     ],
-     "year": 2026
+     "tmdb": 438631,
+     "year": 2021
     },
     {
      "rank": 3,
@@ -187,10 +184,13 @@
     },
     {
      "rank": 4,
-     "title": "Dune",
+     "title": "Geklaute Weihnachten",
      "season": "",
-     "tmdb": 438631,
-     "year": 2021
+     "tmdb": 1137888,
+     "aka": [
+      "The Man with the Bag"
+     ],
+     "year": 2026
     },
     {
      "rank": 5,
@@ -284,6 +284,13 @@
     },
     {
      "rank": 5,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 6,
      "title": "Bones - Die Knochenjägerin",
      "season": "",
      "tmdb": 1911,
@@ -291,13 +298,6 @@
       "Bones"
      ],
      "year": 2005
-    },
-    {
-     "rank": 6,
-     "title": "FROM",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
     },
     {
      "rank": 7,
@@ -318,16 +318,6 @@
     },
     {
      "rank": 9,
-     "title": "Dr. House",
-     "season": "",
-     "tmdb": 1408,
-     "aka": [
-      "House"
-     ],
-     "year": 2004
-    },
-    {
-     "rank": 10,
      "title": "Hunter x Hunter",
      "season": "",
      "tmdb": 46298,
@@ -335,6 +325,16 @@
       "HUNTER×HUNTER"
      ],
      "year": 2011
+    },
+    {
+     "rank": 10,
+     "title": "Dr. House",
+     "season": "",
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
     }
    ]
   },
@@ -409,6 +409,13 @@
     },
     {
      "rank": 8,
+     "title": "Fight Club",
+     "season": "",
+     "tmdb": 550,
+     "year": 1999
+    },
+    {
+     "rank": 9,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -418,18 +425,11 @@
      "year": 1992
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
-    },
-    {
-     "rank": 10,
-     "title": "Fight Club",
-     "season": "",
-     "tmdb": 550,
-     "year": 1999
     }
    ],
    "series": [
@@ -462,17 +462,17 @@
     },
     {
      "rank": 4,
-     "title": "Sturm der Liebe",
-     "season": "",
-     "tmdb": 45789,
-     "year": 2005
-    },
-    {
-     "rank": 5,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
+    },
+    {
+     "rank": 5,
+     "title": "Sturm der Liebe",
+     "season": "",
+     "tmdb": 45789,
+     "year": 2005
     },
     {
      "rank": 6,
@@ -490,6 +490,13 @@
     },
     {
      "rank": 8,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 9,
      "title": "American Dad",
      "season": "",
      "tmdb": 1433,
@@ -499,18 +506,11 @@
      "year": 2005
     },
     {
-     "rank": 9,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
      "rank": 10,
-     "title": "Tracker",
+     "title": "Only Murders in the Building",
      "season": "",
-     "tmdb": 211288,
-     "year": 2024
+     "tmdb": 107113,
+     "year": 2021
     }
    ]
   },
@@ -575,16 +575,6 @@
     },
     {
      "rank": 7,
-     "title": "Shadow Chase - Im Netz der Diebe",
-     "season": "",
-     "tmdb": 1419406,
-     "aka": [
-      "捕风追影"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 8,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -592,6 +582,13 @@
       "The Super Mario Galaxy Movie"
      ],
      "year": 2026
+    },
+    {
+     "rank": 8,
+     "title": "World War Z",
+     "season": "",
+     "tmdb": 72190,
+     "year": 2013
     },
     {
      "rank": 9,
@@ -605,13 +602,13 @@
     },
     {
      "rank": 10,
-     "title": "Der Soldat James Ryan",
+     "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
-     "tmdb": 857,
+     "tmdb": 1419406,
      "aka": [
-      "Saving Private Ryan"
+      "捕风追影"
      ],
-     "year": 1998
+     "year": 2025
     }
    ],
    "series": [
@@ -658,38 +655,41 @@
     },
     {
      "rank": 6,
-     "title": "Call the Midwife",
-     "season": "",
-     "tmdb": 39793,
-     "year": 2012
-    },
-    {
-     "rank": 7,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
     },
     {
-     "rank": 8,
-     "title": "Teen Titans Go!",
+     "rank": 7,
+     "title": "Call the Midwife",
      "season": "",
-     "tmdb": 45140,
-     "year": 2013
+     "tmdb": 39793,
+     "year": 2012
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "NCIS: Los Angeles",
      "season": "",
      "tmdb": 17610,
      "year": 2009
     },
     {
-     "rank": 10,
-     "title": "Blue Bloods",
+     "rank": 9,
+     "title": "Teen Titans Go!",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 45140,
+     "year": 2013
+    },
+    {
+     "rank": 10,
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "season": "",
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
     }
    ]
   },
@@ -727,6 +727,13 @@
     },
     {
      "rank": 4,
+     "title": "X",
+     "season": "",
+     "tmdb": 760104,
+     "year": 2022
+    },
+    {
+     "rank": 5,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -736,14 +743,14 @@
      "year": 2026
     },
     {
-     "rank": 5,
-     "title": "X",
+     "rank": 6,
+     "title": "Top Gun: Maverick",
      "season": "",
-     "tmdb": 760104,
+     "tmdb": 361743,
      "year": 2022
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Der Pate - Teil II",
      "season": "",
      "tmdb": 240,
@@ -751,13 +758,6 @@
       "The Godfather Part II"
      ],
      "year": 1974
-    },
-    {
-     "rank": 7,
-     "title": "Top Gun: Maverick",
-     "season": "",
-     "tmdb": 361743,
-     "year": 2022
     },
     {
      "rank": 8,
@@ -771,23 +771,20 @@
     },
     {
      "rank": 9,
-     "title": "Léon - Der Profi",
+     "title": "World War Z",
      "season": "",
-     "tmdb": 101,
-     "aka": [
-      "Léon"
-     ],
-     "year": 1994
+     "tmdb": 72190,
+     "year": 2013
     },
     {
      "rank": 10,
-     "title": "Der Soldat James Ryan",
+     "title": "Mission: Impossible – The Final Reckoning",
      "season": "",
-     "tmdb": 857,
+     "tmdb": 575265,
      "aka": [
-      "Saving Private Ryan"
+      "Mission: Impossible - The Final Reckoning"
      ],
-     "year": 1998
+     "year": 2025
     }
    ],
    "series": [
@@ -834,20 +831,13 @@
     },
     {
      "rank": 6,
-     "title": "Frasier",
+     "title": "South Park",
      "season": "",
-     "tmdb": 3452,
-     "year": 1993
+     "tmdb": 2190,
+     "year": 1997
     },
     {
      "rank": 7,
-     "title": "NCIS: Los Angeles",
-     "season": "",
-     "tmdb": 17610,
-     "year": 2009
-    },
-    {
-     "rank": 8,
      "title": "MobLand: Familie bis aufs Blut",
      "season": "",
      "tmdb": 247718,
@@ -857,18 +847,25 @@
      "year": 2025
     },
     {
-     "rank": 9,
-     "title": "South Park",
+     "rank": 8,
+     "title": "Frasier",
      "season": "",
-     "tmdb": 2190,
-     "year": 1997
+     "tmdb": 3452,
+     "year": 1993
+    },
+    {
+     "rank": 9,
+     "title": "NCIS: Los Angeles",
+     "season": "",
+     "tmdb": 17610,
+     "year": 2009
     },
     {
      "rank": 10,
-     "title": "Blue Bloods",
+     "title": "Dexter",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 1405,
+     "year": 2006
     }
    ]
   },
