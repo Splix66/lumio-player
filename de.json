@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-16T17:25:55.033Z",
+ "generated": "2026-12-17T13:30:44.932Z",
  "services": [
   {
    "id": "netflix",
@@ -154,7 +154,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -253,24 +253,24 @@
    "series": [
     {
      "rank": 1,
+     "title": "Eşref Tek",
+     "season": "",
+     "tmdb": 337372,
+     "year": 2026
+    },
+    {
+     "rank": 2,
      "title": "The Mentalist",
      "season": "",
      "tmdb": 5920,
      "year": 2008
     },
     {
-     "rank": 2,
+     "rank": 3,
      "title": "Supernatural",
      "season": "",
      "tmdb": 1622,
      "year": 2005
-    },
-    {
-     "rank": 3,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     },
     {
      "rank": 4,
@@ -284,10 +284,10 @@
     },
     {
      "rank": 5,
-     "title": "FROM",
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 124364,
-     "year": 2022
+     "tmdb": 79744,
+     "year": 2018
     },
     {
      "rank": 6,
@@ -301,20 +301,17 @@
     },
     {
      "rank": 7,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 8,
      "title": "Tatort",
      "season": "",
      "tmdb": 3034,
      "year": 1970
-    },
-    {
-     "rank": 8,
-     "title": "Shameless - Nicht ganz nüchtern",
-     "season": "",
-     "tmdb": 34307,
-     "aka": [
-      "Shameless"
-     ],
-     "year": 2011
     },
     {
      "rank": 9,
@@ -342,7 +339,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -435,16 +432,6 @@
    "series": [
     {
      "rank": 1,
-     "title": "Navy CIS",
-     "season": "",
-     "tmdb": 4614,
-     "aka": [
-      "NCIS"
-     ],
-     "year": 2003
-    },
-    {
-     "rank": 2,
      "title": "Die Simpsons",
      "season": "",
      "tmdb": 456,
@@ -452,6 +439,16 @@
       "The Simpsons"
      ],
      "year": 1989
+    },
+    {
+     "rank": 2,
+     "title": "Navy CIS",
+     "season": "",
+     "tmdb": 4614,
+     "aka": [
+      "NCIS"
+     ],
+     "year": 2003
     },
     {
      "rank": 3,
@@ -462,17 +459,17 @@
     },
     {
      "rank": 4,
-     "title": "Family Guy",
-     "season": "",
-     "tmdb": 1434,
-     "year": 1999
-    },
-    {
-     "rank": 5,
      "title": "Sturm der Liebe",
      "season": "",
      "tmdb": 45789,
      "year": 2005
+    },
+    {
+     "rank": 5,
+     "title": "Family Guy",
+     "season": "",
+     "tmdb": 1434,
+     "year": 1999
     },
     {
      "rank": 6,
@@ -490,10 +487,10 @@
     },
     {
      "rank": 8,
-     "title": "The Rookie",
+     "title": "Only Murders in the Building",
      "season": "",
-     "tmdb": 79744,
-     "year": 2018
+     "tmdb": 107113,
+     "year": 2021
     },
     {
      "rank": 9,
@@ -507,10 +504,10 @@
     },
     {
      "rank": 10,
-     "title": "Only Murders in the Building",
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 107113,
-     "year": 2021
+     "tmdb": 79744,
+     "year": 2018
     }
    ]
   },
@@ -518,7 +515,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -655,24 +652,24 @@
     },
     {
      "rank": 6,
-     "title": "Chicago Fire",
-     "season": "",
-     "tmdb": 44006,
-     "year": 2012
-    },
-    {
-     "rank": 7,
      "title": "Call the Midwife",
      "season": "",
      "tmdb": 39793,
      "year": 2012
     },
     {
-     "rank": 8,
-     "title": "NCIS: Los Angeles",
+     "rank": 7,
+     "title": "Chicago Fire",
      "season": "",
-     "tmdb": 17610,
-     "year": 2009
+     "tmdb": 44006,
+     "year": 2012
+    },
+    {
+     "rank": 8,
+     "title": "Hawaii Five-0",
+     "season": "",
+     "tmdb": 32798,
+     "year": 2010
     },
     {
      "rank": 9,
@@ -683,13 +680,10 @@
     },
     {
      "rank": 10,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 57532,
-     "aka": [
-      "PAW Patrol"
-     ],
-     "year": 2013
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -697,7 +691,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -807,13 +801,6 @@
     },
     {
      "rank": 3,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
-    },
-    {
-     "rank": 4,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -821,6 +808,13 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
+    },
+    {
+     "rank": 4,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
     },
     {
      "rank": 5,
@@ -838,34 +832,31 @@
     },
     {
      "rank": 7,
-     "title": "MobLand: Familie bis aufs Blut",
+     "title": "Dexter",
      "season": "",
-     "tmdb": 247718,
-     "aka": [
-      "MobLand"
-     ],
-     "year": 2025
+     "tmdb": 1405,
+     "year": 2006
     },
     {
      "rank": 8,
-     "title": "Frasier",
-     "season": "",
-     "tmdb": 3452,
-     "year": 1993
-    },
-    {
-     "rank": 9,
      "title": "NCIS: Los Angeles",
      "season": "",
      "tmdb": 17610,
      "year": 2009
     },
     {
-     "rank": 10,
-     "title": "Dexter",
+     "rank": 9,
+     "title": "Frasier",
      "season": "",
-     "tmdb": 1405,
-     "year": 2006
+     "tmdb": 3452,
+     "year": 1993
+    },
+    {
+     "rank": 10,
+     "title": "Hawaii Five-0",
+     "season": "",
+     "tmdb": 32798,
+     "year": 2010
     }
    ]
   },
@@ -873,7 +864,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1010,16 +1001,6 @@
     },
     {
      "rank": 6,
-     "title": "Shameless - Nicht ganz nüchtern",
-     "season": "",
-     "tmdb": 34307,
-     "aka": [
-      "Shameless"
-     ],
-     "year": 2011
-    },
-    {
-     "rank": 7,
      "title": "Hunter x Hunter",
      "season": "",
      "tmdb": 46298,
@@ -1029,7 +1010,24 @@
      "year": 2011
     },
     {
+     "rank": 7,
+     "title": "Shameless - Nicht ganz nüchtern",
+     "season": "",
+     "tmdb": 34307,
+     "aka": [
+      "Shameless"
+     ],
+     "year": 2011
+    },
+    {
      "rank": 8,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
+    },
+    {
+     "rank": 9,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -1039,18 +1037,14 @@
      "year": 2013
     },
     {
-     "rank": 9,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
-    },
-    {
      "rank": 10,
-     "title": "Chicago P.D.",
+     "title": "JUJUTSU KAISEN",
      "season": "",
-     "tmdb": 58841,
-     "year": 2014
+     "tmdb": 95479,
+     "aka": [
+      "呪術廻戦"
+     ],
+     "year": 2020
     }
    ]
   }
