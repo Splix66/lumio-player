@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15141f">
+  <meta name="robots" content="noindex">
+  <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
+       Neue externe Adressen müssen hier ergänzt werden, sonst blockiert der Browser sie. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Telvo Player – Kundenbereich</title>
+  <meta name="description" content="Telvo Player spielt deine eigene Playlist auf Fire TV, Android-Boxen, Handy, Tablet, Windows und Mac. Playlist bequem im Browser hochladen, App kostenlos herunterladen.">
+  <link rel="canonical" href="https://splix66.github.io/lumio-player/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telvo Player">
+  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:description" content="Der Player für deine eigene Playlist. Für Fire TV, Android, Windows und Mac.">
+  <meta property="og:url" content="https://splix66.github.io/lumio-player/">
+  <meta property="og:image" content="https://splix66.github.io/lumio-player/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs><linearGradient id="lumioPlay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06cff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.8"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path d="M2 19h20l-1.5-4h-17z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.8M12 17.2h.01"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 11h16v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 11L3.4 7.9a1.3 1.3 0 0 1 1-1.5l13.4-2.5a1.3 1.3 0 0 1 1.5 1l.5 2.5z"/><path d="M8.2 6.1l2.7 3.3M13.2 5.2l2.7 3.3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.6-9 4.6-9-4.6z"/><path d="M3.6 12.2L12 16.5l8.4-4.3"/><path d="M3.6 16.2L12 20.5l8.4-4.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.3-9.2C1.5 7.8 3.6 4.6 7 4.6c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.4 0 5.5 3.2 4.3 6.5-1.7 4.6-9.3 9.2-9.3 9.2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-resume" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M10.5 9.2l4.5 2.8-4.5 2.8z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="8" rx="2"/><path d="M7 12.5h.01M15 12.5h3"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="11.5" rx="2.2"/><path d="M6.5 8.5L17 3.5"/><circle cx="15.6" cy="14.2" r="2.7"/><path d="M6.8 12.2h3.6M6.8 15.2h3.6"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.6 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6"/></symbol>
+    <symbol id="i-aspect" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6.5 11.5V9h3M17.5 12.5V15h-3"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.2 16.5a8.2 8.2 0 1 1 15.6 0"/><path d="M12 13l3.6-3.8"/><circle cx="12" cy="13.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-hq" viewBox="0 0 24 24"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.6"/><path d="M7 9.5v5M10.4 9.5v5M7 12h3.4"/><path d="M13.6 9.5v5h1.5a2.5 2.5 0 0 0 0-5z"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3.5 10v4M6.8 7.5v9M10.1 10.5v3"/><circle cx="16.8" cy="12" r="4.3"/><path d="M16.8 9.9v2.3l1.5 1"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5z" fill="currentColor" stroke="none"/><path d="M18 5.5v13"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7.5 4 4 7.5 7.5 11"/><path d="M4 7.5h14"/><path d="M16.5 13l3.5 3.5-3.5 3.5"/><path d="M20 16.5H6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><circle cx="17" cy="9.5" r="2.8"/><path d="M15.6 14.2a5 5 0 0 1 5.6 5.3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2.2H4.4z"/><path d="M10 20.6a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-playlist" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15.5 14v6.5l5-3.25z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18.5z"/><path d="M12 11v5M9.8 13.2 12 11l2.2 2.2"/></symbol>
+    <symbol id="i-chevup" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  </svg>
+
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="./">
+        <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
+        <span>Telvo</span><span>Player</span>
+      </a>
+      <nav class="nav" aria-label="Hauptmenü">
+        <a href="#start" id="tabHome" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-t>Start</span></a>
+        <a href="#playlist" id="tabMain"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg><span class="long" id="tabMainLabel" data-t>Playlist hochladen</span><span class="short" data-t>Playlists</span><span class="count" id="plCount"></span></a>
+        <a href="#download" id="tabDl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-t>Download</span></a>
+        <a href="#hilfe" id="tabHelp"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span class="long" data-t>Hilfe &amp; Support</span><span class="short" data-t>Hilfe</span></a>
+      </nav>
+      <div class="lang" id="langPick">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" title="Sprache / Language">
+          <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-name" id="langName">Deutsch</span><span class="lang-code" id="langCode" aria-hidden="true">DE</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="menu" aria-label="Sprache / Language" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Start -->
+    <section id="viewHome">
+      <div class="hero">
+        <div class="hero-txt">
+          <p class="pill" data-t>Media-Player – ohne Sender</p>
+          <h1 data-t>Live TV, Filme und Serien auf jedem Bildschirm</h1>
+          <p class="lead" data-t>Telvo Player spielt deine eigene Playlist ab – auf Fire TV, Android-Boxen, Handy, Tablet, Windows und Mac. Die Playlist lädst du einmal hier hoch, den Rest erledigt die App.</p>
+          <div class="cta">
+            <button type="button" class="primary big" data-go="main"><svg class="i"><use href="#i-up"/></svg><span data-t>Playlist hochladen</span></button>
+            <button type="button" class="ghost big" data-go="dl"><svg class="i"><use href="#i-down"/></svg><span data-t>App herunterladen</span></button>
+          </div>
+        </div>
+        <!-- Abbild des Startbildschirms der App, davor der Player im Bild-in-Bild -->
+        <div class="hero-art" aria-hidden="true">
+          <!-- Echtes Bild der App (Startseite im neuen Aussehen seit 1.15.10, mit Beispieldaten) statt der gezeichneten Attrappe mit den drei Kacheln -->
+          <div class="screen is-shot"><img src="assets/app-start.webp" alt="" width="1280" height="720" decoding="async"></div>
+          <div class="stand"></div>
+          <div class="pip-card">
+            <div class="pc-video"><i class="sun"></i><i class="hill1"></i><i class="hill2"></i></div>
+            <div class="pc-top"><span class="pc-live"><i></i>LIVE</span><span class="pc-q">1080p</span></div>
+            <div class="pc-dock"><span><svg class="i"><use href="#i-playlist"/></svg><svg class="i"><use href="#i-heart"/></svg></span><b><svg class="i"><use href="#i-pause"/></svg></b><span><svg class="i"><use href="#i-pip"/></svg><svg class="i"><use href="#i-gear"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="avail">
+        <h2 data-t>Verfügbar für</h2>
+        <div class="devices">
+          <button type="button" data-go="dl"><svg class="i"><use href="#i-tv"/></svg><span>Fire TV</span></button>
+          <button type="button" data-go="dl"><svg class="i"><use href="#i-box"/></svg><span data-t>Android-TV-Boxen</span></button>
+          <button type="button" data-go="dl"><svg class="i"><use href="#i-phone"/></svg><span data-t>Android-Handy und Tablet</span></button>
+          <button type="button" data-go="dl"><svg class="i"><use href="#i-monitor"/></svg><span>Windows</span></button>
+          <button type="button" data-go="dl"><svg class="i"><use href="#i-laptop"/></svg><span>Mac</span></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 data-t>So funktioniert’s</h2>
+        <ol class="steps">
+          <li><b data-t>App installieren</b><p data-t>Auf Fire TV und Android-Boxen mit der App „Downloader“ und dem Code 5619512, sonst über „Download“.</p></li>
+          <li><b data-t>QR-Code scannen</b><p data-t>Beim ersten Start zeigt die App einen QR-Code mit MAC-Adresse und KEY. Scanne ihn mit dem Handy.</p></li>
+          <li><b data-t>Playlist eintragen</b><p data-t>M3U-Link oder Xtream-Zugang eingeben – nach etwa 30 Sekunden ist alles in der App.</p></li>
+        </ol>
+      </div>
+
+      <div class="block player-show">
+        <div class="ps-txt">
+          <p class="pill" data-t>Neu</p>
+          <h2 data-t>Der neue Player</h2>
+          <p class="lead" data-t>Alles, was du beim Schauen brauchst – und nur das, was dein Stream wirklich kann.</p>
+          <ul class="ps-chips">
+            <li class="c-violet"><svg class="i"><use href="#i-cc"/></svg><span data-t>Ton &amp; Untertitel</span></li>
+            <li class="c-blue"><svg class="i"><use href="#i-aspect"/></svg><span data-t>Bildformat</span></li>
+            <li class="c-amber"><svg class="i"><use href="#i-speed"/></svg><span data-t>Geschwindigkeit</span></li>
+            <li class="c-green"><svg class="i"><use href="#i-hq"/></svg><span data-t>Qualität</span></li>
+            <li class="c-pink"><svg class="i"><use href="#i-sync"/></svg><span data-t>Ton-Verzögerung</span></li>
+            <li class="c-blue"><svg class="i"><use href="#i-skip"/></svg><span data-t>Nächste Folge automatisch</span></li>
+            <li class="c-amber"><svg class="i"><use href="#i-timer"/></svg><span data-t>Schlaf-Timer</span></li>
+            <li class="c-green"><svg class="i"><use href="#i-playlist"/></svg><span data-t>Senderliste</span></li>
+            <li class="c-pink"><svg class="i"><use href="#i-pause"/></svg><span data-t>Pause-Bildschirm</span></li>
+          </ul>
+        </div>
+        <!-- Abbild des Players: Kopfzeile, Sendung, Knopf-Dock und die Auswahl „Bild &amp; Wiedergabe“ -->
+        <div class="ps-art" aria-hidden="true">
+          <div class="pv">
+            <div class="pv-video"><i class="sun"></i><i class="hill1"></i><i class="hill2"></i></div>
+            <div class="pv-top">
+              <span class="pv-round"><svg class="i"><use href="#i-back"/></svg></span>
+              <span class="pv-logo">T1</span>
+              <b class="pv-title">Telvo One</b>
+              <span class="pc-live"><i></i>LIVE</span><span class="pc-q">1080p</span>
+              <span class="pv-clock">20:15</span>
+            </div>
+            <div class="pv-panel">
+              <span class="pv-sec"><svg class="i"><use href="#i-aspect"/></svg><span data-t>Bildformat</span></span>
+              <span class="pv-chips"><b class="on" data-t>Original</b><b>16:9</b><b data-t>Zoom</b></span>
+              <span class="pv-sec"><svg class="i"><use href="#i-hq"/></svg><span data-t>Qualität</span></span>
+              <span class="pv-chips"><b class="on" data-t>Auto</b><b>1080p</b><b>720p</b></span>
+              <span class="pv-sec"><svg class="i"><use href="#i-vol"/></svg><span data-t>Tonspur</span></span>
+              <span class="pv-chips"><b class="on" data-t>Deutsch</b><b data-t>Englisch</b></span>
+            </div>
+            <div class="pv-bottom">
+              <span class="pv-now"><span class="pv-time">20:15 – 21:45</span><b data-t>Der große Abendfilm</b></span>
+              <span class="pv-bar"><i></i></span>
+              <span class="pv-dock">
+                <span class="pv-cap"><svg class="i"><use href="#i-playlist"/></svg><svg class="i"><use href="#i-swap"/></svg><svg class="i"><use href="#i-heart"/></svg></span>
+                <span class="pv-mid"><i><svg class="i"><use href="#i-chevup"/></svg></i><b><svg class="i"><use href="#i-pause"/></svg></b><i><svg class="i"><use href="#i-chev"/></svg></i></span>
+                <span class="pv-cap"><svg class="i"><use href="#i-pip"/></svg><svg class="i"><use href="#i-timer"/></svg><svg class="i on"><use href="#i-gear"/></svg><svg class="i"><use href="#i-cc"/></svg></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 data-t>Was die App kann</h2>
+        <div class="features">
+          <div class="feat c-violet"><svg class="i"><use href="#i-tv"/></svg><b data-t>Einfache Bedienung</b><p data-t>Ein klarer Startbildschirm mit Live TV, Filmen und Serien – gemacht für die Fernbedienung.</p></div>
+          <div class="feat c-violet"><svg class="i"><use href="#i-live"/></svg><b data-t>Live TV mit Programm</b><p data-t>Senderliste, Vorschau und TV-Programm auf einen Blick. Umschalten mit Hoch und Runter.</p></div>
+          <div class="feat c-amber"><svg class="i"><use href="#i-film"/></svg><b data-t>Filme und Serien</b><p data-t>Cover, Beschreibungen, Staffeln und Folgen – sortiert nach Sprachen.</p></div>
+          <div class="feat c-blue"><svg class="i"><use href="#i-archive"/></svg><b data-t>Verpasste Sendungen</b><p data-t>Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.</p></div>
+          <div class="feat c-pink"><svg class="i"><use href="#i-bell"/></svg><b data-t>Erinnerungen</b><p data-t>Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.</p></div>
+          <div class="feat c-blue"><svg class="i"><use href="#i-resume"/></svg><b data-t>Weiterschauen</b><p data-t>Filme und Folgen laufen dort weiter, wo du aufgehört hast.</p></div>
+          <div class="feat c-green"><svg class="i"><use href="#i-users"/></svg><b data-t>Benutzer &amp; Kinderprofil</b><p data-t>Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.</p></div>
+          <div class="feat c-pink"><svg class="i"><use href="#i-heart"/></svg><b data-t>Favoriten</b><p data-t>Lieblingssender, Filme und Serien mit einem Klick merken.</p></div>
+          <div class="feat c-violet"><svg class="i"><use href="#i-search"/></svg><b data-t>Suche</b><p data-t>Sender, Filme und Serien in der ganzen Playlist finden.</p></div>
+          <div class="feat c-amber"><svg class="i"><use href="#i-bolt"/></svg><b data-t>Stabiler TV-Player</b><p data-t>Eigener Video-Player für Android-Boxen, der hängende Streams selbst neu verbindet.</p></div>
+          <div class="feat c-blue"><svg class="i"><use href="#i-server"/></svg><b data-t>Mehrere Playlists</b><p data-t>Bis zu 10 Playlists pro Gerät – bequem hier im Browser verwalten.</p></div>
+          <div class="feat c-green"><svg class="i"><use href="#i-cloud"/></svg><b data-t>Sichern &amp; Wiederherstellen</b><p data-t>Einstellungen und Favoriten online sichern – ohne Passwörter.</p></div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <h2><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t>Wichtig</span></h2>
+        <ul>
+          <li data-t>Telvo Player ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</li>
+          <li data-t>Für Live TV, Filme und Serien brauchst du eine eigene Playlist.</li>
+          <li data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</li>
+        </ul>
+      </div>
+      <div class="cta-band">
+        <div>
+          <h2 data-t>Bereit loszulegen?</h2>
+          <p data-t>App installieren, QR-Code scannen, Playlist eintragen – in wenigen Minuten läuft dein Programm.</p>
+        </div>
+        <div class="cta">
+          <button type="button" class="primary big" data-go="dl"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-t>App herunterladen</span></button>
+          <button type="button" class="ghost big" data-go="main"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg><span data-t>Playlist hochladen</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playlist hochladen -->
+    <section id="viewMain">
+      <div class="page-head">
+        <h1 data-t>Playlist hochladen</h1>
+        <p class="lead" data-t>Gib MAC-Adresse und KEY aus der App ein. Danach kannst du Playlists hinzufügen, ändern oder löschen – ohne mühsames Tippen mit der Fernbedienung.</p>
+      </div>
+        <div class="connect" id="connect">
+          <form class="card" id="loginForm" novalidate>
+            <div class="grid2">
+              <label><span data-t>MAC-Adresse</span><input class="mono" id="mac" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF" maxlength="40" inputmode="text"></label>
+              <label>KEY<input class="mono" id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123" maxlength="12"></label>
+            </div>
+            <button class="primary" id="loginBtn" type="submit" data-t>Verbinden</button>
+            <p class="msg" id="loginMsg" role="status"></p>
+          </form>
+          <div class="where">
+            <div class="tv is-profile" aria-hidden="true"><div class="tv-path"><svg class="i"><use href="#i-gear"/></svg><i></i><svg class="i"><use href="#i-users"/></svg></div><div class="tv-ids"><div class="tv-id"><small data-t>MAC-Adresse</small><b class="hl">AA:BB:CC:DD:EE:FF</b></div><div class="tv-id"><small>KEY</small><b class="hl">ABC123</b></div></div></div>
+            <p data-t>MAC-Adresse und KEY stehen auf der Willkommensseite der App und unter Einstellungen → Profil.</p>
+            <p data-t>Hast du den QR-Code in der App gescannt, ist beides schon eingetragen.</p>
+          </div>
+        </div>
+
+        <div id="dash" class="dash" hidden>
+          <div class="card device">
+            <span class="ic"><svg class="i"><use href="#i-tv"/></svg></span>
+            <div class="who"><small data-t>Verbunden mit Gerät</small><b id="devMac"></b></div>
+            <button type="button" class="ghost small" id="logoutBtn"><svg class="i"><use href="#i-out"/></svg><span data-t>Anderes Gerät</span></button>
+          </div>
+
+          <div class="pl-head mt-16">
+            <h2 data-t>Auf diesem Gerät</h2>
+            <button type="button" class="primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg><span data-t>Playlist hinzufügen</span></button>
+          </div>
+
+          <form class="card stack editor" id="editor" novalidate hidden>
+            <div>
+              <h2 id="edTitle"></h2>
+              <p class="hint" id="edNote"></p>
+            </div>
+            <div class="seg" role="tablist" aria-label="Typ">
+              <button type="button" role="tab" id="modeM3u" aria-selected="true" data-t>M3U-Link</button>
+              <button type="button" role="tab" id="modeXt" aria-selected="false">Xtream Codes</button>
+            </div>
+            <label><span data-t>Name</span><input id="name" maxlength="60" data-tp placeholder="z. B. Wohnzimmer" autocomplete="off"></label>
+            <div id="m3uFields" class="stack">
+              <label><span data-t>M3U-Link</span><input id="url" type="url" inputmode="url" placeholder="http://…/playlist.m3u" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <p class="hint" data-t>Tipp: Ein kompletter Xtream-Link (…/get.php?username=…&password=…) wird automatisch erkannt.</p>
+            </div>
+            <div id="xtFields" class="stack" hidden>
+              <label><span data-t>Server-Adresse</span><input id="server" type="url" inputmode="url" placeholder="http://beispiel.de:8080" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <div class="grid2">
+                <label><span data-t>Benutzername</span><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+                <label><span data-t>Passwort</span><span class="field-pass"><input id="pass" type="password" autocomplete="new-password"><button type="button" id="showPass" data-t>Anzeigen</button></span></label>
+              </div>
+            </div>
+            <div class="row-btns">
+              <button class="primary" id="saveBtn" type="submit"></button>
+              <button type="button" class="ghost" id="cancelBtn" data-t>Abbrechen</button>
+            </div>
+            <p class="msg" id="edMsg" role="status"></p>
+          </form>
+
+          <p class="loading" id="loading" data-t>Playlists werden geladen …</p>
+          <ul class="pl-list" id="list"></ul>
+          <div class="card empty" id="empty" hidden>
+            <svg class="i"><use href="#i-list"/></svg>
+            <b data-t>Noch keine Playlist auf diesem Gerät</b>
+            <p data-t>Füge deinen M3U-Link oder Xtream-Zugang hinzu – er erscheint nach etwa 30 Sekunden in der App.</p>
+          </div>
+          <p class="hint mt-10" data-t>Änderungen erscheinen nach etwa 30 Sekunden in der App, solange sie geöffnet und mit dem Internet verbunden ist.</p>
+        </div>
+    </section>
+
+    <!-- Download: die Links zeigen immer auf die neueste Version (Releases „neueste“ und „pc“) -->
+    <section id="viewDl">
+      <div class="page-head">
+        <h1 data-t>Telvo Player herunterladen</h1>
+        <p class="lead" data-t>Für Fire TV, Android-Boxen, Handys, Tablets, Windows und Mac. Die Links laden immer die neueste Version.</p>
+      </div>
+      <div class="dl">
+        <div class="dl-top">
+          <div class="card dl-tv">
+            <div class="head">
+              <span class="ic"><svg class="i"><use href="#i-tv"/></svg></span>
+              <h2 class="m-0" data-t>Fire TV und Android-TV-Box</h2>
+            </div>
+            <p data-t>Öffne auf dem Fernseher die App „Downloader“ und gib diesen Code ein:</p>
+            <div class="keys" id="dlKeys" role="img" aria-label="5619512"></div>
+            <p data-t>Der Download startet von selbst. Danach auf „Installieren“ und „Öffnen“ drücken.</p>
+            <p class="hint" data-t>Downloader fehlt? Im App-Store des Fernsehers nach „Downloader“ suchen und kostenlos installieren. Statt des Codes geht auch die Adresse splix66.github.io/lumio-player/app.</p>
+          </div>
+
+          <div>
+            <h2 data-t>Alle Geräte</h2>
+            <p class="card dl-note" id="dlIos" hidden data-t>Für iPhone und iPad gibt es im Moment keinen Download. Playlists für deine anderen Geräte kannst du hier trotzdem verwalten.</p>
+            <ul class="pl-list" id="dlList"></ul>
+            <p class="hint mt-08" data-t>Die Links laden immer die neueste Version. Zum Aktualisieren einfach erneut herunterladen und installieren.</p>
+          </div>
+
+        </div>
+          <div class="req-wrap">
+            <h2 data-t>Systemanforderungen</h2>
+            <p class="lead" data-t>Das brauchst du mindestens, damit Telvo Player läuft.</p>
+            <div class="req-grid">
+              <div class="req"><div class="head"><svg class="i"><use href="#i-tv"/></svg><b>Fire TV</b></div><ul>
+                <li data-t>Fire OS 6 oder neuer</li>
+                <li data-t>Fire TV Stick 4K (ab 2018), Fire TV Stick 3. Generation und Lite (ab 2020), Fire TV Stick 4K Max, Fire TV Cube</li>
+                <li class="no" data-t>Nicht möglich: alte Fire TV Sticks mit Fire OS 5 (2. Generation und Basic Edition, bis 2019)</li>
+                <li class="no" data-t>Nicht möglich: neue Modelle mit Vega OS (Fire TV Stick 4K Select 2025, Fire TV Stick HD 2026, Fire TV Stick 4K 3. Generation 2026) – darauf lassen sich keine Android-Apps installieren</li>
+              </ul></div>
+              <div class="req"><div class="head"><svg class="i"><use href="#i-box"/></svg><b data-t>Android-TV-Box und Google TV</b></div><ul>
+                <li data-t>Android 6.0 oder neuer</li>
+                <li data-t>Mindestens 1 GB Arbeitsspeicher, empfohlen 2 GB</li>
+                <li data-t>Etwa 50 MB freier Speicher</li>
+              </ul></div>
+              <div class="req"><div class="head"><svg class="i"><use href="#i-phone"/></svg><b data-t>Android-Handy und Tablet</b></div><ul>
+                <li data-t>Android 6.0 oder neuer</li>
+                <li data-t>Etwa 50 MB freier Speicher</li>
+                <li class="no" data-t>iPhone und iPad: noch nicht verfügbar</li>
+              </ul></div>
+              <div class="req"><div class="head"><svg class="i"><use href="#i-monitor"/></svg><b>Windows</b></div><ul>
+                <li data-t>Windows 10 oder 11, 64 Bit</li>
+                <li data-t>Mindestens 4 GB Arbeitsspeicher</li>
+                <li data-t>Etwa 300 MB freier Speicher</li>
+              </ul></div>
+              <div class="req"><div class="head"><svg class="i"><use href="#i-laptop"/></svg><b>Mac</b></div><ul>
+                <li data-t>macOS 11 Big Sur oder neuer</li>
+                <li data-t>Apple-Chip (M1 bis M4) oder Intel</li>
+                <li data-t>Etwa 400 MB freier Speicher</li>
+              </ul></div>
+              <div class="req"><div class="head"><svg class="i"><use href="#i-bolt"/></svg><b data-t>Internet</b></div><ul>
+                <li data-t>Mindestens 10 Mbit/s für HD, 25 Mbit/s für 4K</li>
+                <li data-t>Am besten per LAN-Kabel oder WLAN mit 5 GHz</li>
+                <li data-t>Eine eigene Playlist (M3U-Link oder Xtream-Zugang)</li>
+              </ul></div>
+            </div>
+          </div>
+          <div>
+            <h2 data-t>Hilfe bei der Installation</h2>
+            <div class="faq" id="dlFaq"></div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Hilfe & Support -->
+    <section id="viewHelp">
+      <div class="page-head">
+        <h1 data-t>Hilfe &amp; Support</h1>
+        <p class="lead" data-t>Antworten auf häufige Fragen – und wenn etwas nicht klappt, schreib uns direkt.</p>
+      </div>
+        <div class="help-grid">
+          <div>
+            <h2 data-t>Häufige Fragen</h2>
+            <div class="faq" id="faq"></div>
+          </div>
+          <div>
+            <h2 data-t>Support kontaktieren</h2>
+            <div class="card" id="supNeedDevice">
+              <p class="lead mb-10" data-t>Verbinde zuerst dein Gerät, damit wir wissen, worum es geht.</p>
+              <button type="button" class="primary" id="goConnect" data-t>Gerät verbinden</button>
+            </div>
+            <form class="card stack" id="supForm" novalidate hidden>
+              <label><span data-t>Worum geht es?</span>
+                <select id="supTopic">
+                  <option value="Playlist erscheint nicht" data-t>Playlist erscheint nicht in der App</option>
+                  <option value="Wiedergabe" data-t>Sender oder Filme starten nicht</option>
+                  <option value="Ruckeln" data-t>Bild ruckelt oder bleibt hängen</option>
+                  <option value="Frage" data-t>Frage zur App</option>
+                  <option value="Feedback" data-t>Feedback oder Idee</option>
+                  <option value="Sonstiges" data-t>Sonstiges</option>
+                </select>
+              </label>
+              <label><span data-t>Deine Nachricht</span><textarea id="supMsg" maxlength="2000" data-tp placeholder="Was ist passiert? Auf welchem Gerät (z. B. Samsung-TV, Fire TV, Handy)?"></textarea></label>
+              <p class="counter" id="supCount">0 / 2000</p>
+              <label><span data-t>E-Mail oder Telefon (optional)</span><input id="supContact" maxlength="200" autocomplete="email" data-tp placeholder="Nur nötig, wenn wir dir antworten sollen"></label>
+              <button class="primary" id="supBtn" type="submit" data-t>Nachricht senden</button>
+              <p class="msg" id="supState" role="status"></p>
+              <p class="hint"><span data-t>Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.</span> <a href="datenschutz.html" data-t>Datenschutz</a></p>
+            </form>
+            <!-- Kontakt per E-Mail – erscheint automatisch, sobald CONTACT_EMAIL in assets/site.js eingetragen ist -->
+            <div class="card contact-mail" id="contactMail" hidden>
+              <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <div>
+                <b data-t>Noch keine App installiert?</b>
+                <p data-t>Schreib uns eine E-Mail – wir antworten so schnell wie möglich.</p>
+                <a class="btn small" id="contactMailLink" href="#"><span data-t>E-Mail schreiben</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#start">
+          <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
+          <span>Telvo</span><span>Player</span>
+        </a>
+        <p data-t>Der Player für deine eigene Playlist – auf Fire TV, Android, Windows und Mac.</p>
+      </div>
+      <nav class="foot-col" aria-labelledby="footProd">
+        <h2 id="footProd" data-t>Produkt</h2>
+        <a href="#download" data-t>Download</a>
+        <a href="#playlist" data-t>Playlist hochladen</a>
+        <a href="#hilfe" data-t>Hilfe &amp; Support</a>
+      </nav>
+      <nav class="foot-col" aria-labelledby="footLegal">
+        <h2 id="footLegal" data-t>Rechtliches</h2>
+        <a href="impressum.html" data-t>Impressum</a>
+        <a href="datenschutz.html" data-t>Datenschutz</a>
+        <a href="nutzungsbedingungen.html" data-t>Nutzungsbedingungen</a>
+      </nav>
+    </div>
+    <div class="wrap foot-bottom">
+      <p data-t>Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.</p>
+      <p>© 2026 Telvo Player</p>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
