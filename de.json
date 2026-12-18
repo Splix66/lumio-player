@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-17T13:30:44.932Z",
+ "generated": "2026-12-18T13:03:32.357Z",
  "services": [
   {
    "id": "netflix",
@@ -154,7 +154,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -260,20 +260,30 @@
     },
     {
      "rank": 2,
+     "title": "Dr. House",
+     "season": "",
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
+    },
+    {
+     "rank": 3,
      "title": "The Mentalist",
      "season": "",
      "tmdb": 5920,
      "year": 2008
     },
     {
-     "rank": 3,
+     "rank": 4,
      "title": "Supernatural",
      "season": "",
      "tmdb": 1622,
      "year": 2005
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -283,14 +293,14 @@
      "year": 1997
     },
     {
-     "rank": 5,
+     "rank": 6,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Bones - Die Knochenjägerin",
      "season": "",
      "tmdb": 1911,
@@ -300,21 +310,21 @@
      "year": 2005
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "FROM",
      "season": "",
      "tmdb": 124364,
      "year": 2022
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Tatort",
      "season": "",
      "tmdb": 3034,
      "year": 1970
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Hunter x Hunter",
      "season": "",
      "tmdb": 46298,
@@ -322,16 +332,6 @@
       "HUNTER×HUNTER"
      ],
      "year": 2011
-    },
-    {
-     "rank": 10,
-     "title": "Dr. House",
-     "season": "",
-     "tmdb": 1408,
-     "aka": [
-      "House"
-     ],
-     "year": 2004
     }
    ]
   },
@@ -339,7 +339,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -382,17 +382,17 @@
     },
     {
      "rank": 5,
-     "title": "The Fantastic 4: First Steps",
-     "season": "",
-     "tmdb": 617126,
-     "year": 2025
-    },
-    {
-     "rank": 6,
      "title": "Avengers: Endgame",
      "season": "",
      "tmdb": 299534,
      "year": 2019
+    },
+    {
+     "rank": 6,
+     "title": "The Fantastic 4: First Steps",
+     "season": "",
+     "tmdb": 617126,
+     "year": 2025
     },
     {
      "rank": 7,
@@ -406,10 +406,10 @@
     },
     {
      "rank": 8,
-     "title": "Fight Club",
+     "title": "Spider-Man: No Way Home",
      "season": "",
-     "tmdb": 550,
-     "year": 1999
+     "tmdb": 634649,
+     "year": 2021
     },
     {
      "rank": 9,
@@ -423,10 +423,10 @@
     },
     {
      "rank": 10,
-     "title": "Spider-Man: No Way Home",
+     "title": "Thunderbolts*",
      "season": "",
-     "tmdb": 634649,
-     "year": 2021
+     "tmdb": 986056,
+     "year": 2025
     }
    ],
    "series": [
@@ -442,6 +442,20 @@
     },
     {
      "rank": 2,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 3,
+     "title": "Sturm der Liebe",
+     "season": "",
+     "tmdb": 45789,
+     "year": 2005
+    },
+    {
+     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -449,20 +463,6 @@
       "NCIS"
      ],
      "year": 2003
-    },
-    {
-     "rank": 3,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 4,
-     "title": "Sturm der Liebe",
-     "season": "",
-     "tmdb": 45789,
-     "year": 2005
     },
     {
      "rank": 5,
@@ -494,6 +494,13 @@
     },
     {
      "rank": 9,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 10,
      "title": "American Dad",
      "season": "",
      "tmdb": 1433,
@@ -501,13 +508,6 @@
       "American Dad!"
      ],
      "year": 2005
-    },
-    {
-     "rank": 10,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     }
    ]
   },
@@ -515,7 +515,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -555,6 +555,13 @@
     },
     {
      "rank": 5,
+     "title": "Gladiator",
+     "season": "",
+     "tmdb": 98,
+     "year": 2000
+    },
+    {
+     "rank": 6,
      "title": "Schindlers Liste",
      "season": "",
      "tmdb": 424,
@@ -564,31 +571,7 @@
      "year": 1993
     },
     {
-     "rank": 6,
-     "title": "Gladiator",
-     "season": "",
-     "tmdb": 98,
-     "year": 2000
-    },
-    {
      "rank": 7,
-     "title": "Der Super Mario Galaxy Film",
-     "season": "",
-     "tmdb": 1226863,
-     "aka": [
-      "The Super Mario Galaxy Movie"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 8,
-     "title": "World War Z",
-     "season": "",
-     "tmdb": 72190,
-     "year": 2013
-    },
-    {
-     "rank": 9,
      "title": "Drachenzähmen leicht gemacht",
      "season": "",
      "tmdb": 1087192,
@@ -598,7 +581,17 @@
      "year": 2025
     },
     {
-     "rank": 10,
+     "rank": 8,
+     "title": "Der Super Mario Galaxy Film",
+     "season": "",
+     "tmdb": 1226863,
+     "aka": [
+      "The Super Mario Galaxy Movie"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 9,
      "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
      "tmdb": 1419406,
@@ -606,11 +599,35 @@
       "捕风追影"
      ],
      "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "Herz aus Stahl",
+     "season": "",
+     "tmdb": 228150,
+     "aka": [
+      "Fury"
+     ],
+     "year": 2014
     }
    ],
    "series": [
     {
      "rank": 1,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 2,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 3,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -618,20 +635,6 @@
       "NCIS"
      ],
      "year": 2003
-    },
-    {
-     "rank": 2,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 3,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
     },
     {
      "rank": 4,
@@ -652,10 +655,13 @@
     },
     {
      "rank": 6,
-     "title": "Call the Midwife",
+     "title": "Die fantastische Welt von Gumball",
      "season": "",
-     "tmdb": 39793,
-     "year": 2012
+     "tmdb": 37606,
+     "aka": [
+      "The Amazing World of Gumball"
+     ],
+     "year": 2011
     },
     {
      "rank": 7,
@@ -666,24 +672,27 @@
     },
     {
      "rank": 8,
-     "title": "Hawaii Five-0",
+     "title": "NCIS: Los Angeles",
      "season": "",
-     "tmdb": 32798,
-     "year": 2010
+     "tmdb": 17610,
+     "year": 2009
     },
     {
      "rank": 9,
-     "title": "Teen Titans Go!",
+     "title": "The Blacklist",
      "season": "",
-     "tmdb": 45140,
+     "tmdb": 46952,
      "year": 2013
     },
     {
      "rank": 10,
-     "title": "Blue Bloods",
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
     }
    ]
   },
@@ -691,7 +700,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -721,13 +730,6 @@
     },
     {
      "rank": 4,
-     "title": "X",
-     "season": "",
-     "tmdb": 760104,
-     "year": 2022
-    },
-    {
-     "rank": 5,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -737,14 +739,14 @@
      "year": 2026
     },
     {
-     "rank": 6,
-     "title": "Top Gun: Maverick",
+     "rank": 5,
+     "title": "X",
      "season": "",
-     "tmdb": 361743,
+     "tmdb": 760104,
      "year": 2022
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "Der Pate - Teil II",
      "season": "",
      "tmdb": 240,
@@ -752,6 +754,13 @@
       "The Godfather Part II"
      ],
      "year": 1974
+    },
+    {
+     "rank": 7,
+     "title": "Top Gun: Maverick",
+     "season": "",
+     "tmdb": 361743,
+     "year": 2022
     },
     {
      "rank": 8,
@@ -765,10 +774,13 @@
     },
     {
      "rank": 9,
-     "title": "World War Z",
+     "title": "Léon - Der Profi",
      "season": "",
-     "tmdb": 72190,
-     "year": 2013
+     "tmdb": 101,
+     "aka": [
+      "Léon"
+     ],
+     "year": 1994
     },
     {
      "rank": 10,
@@ -825,17 +837,17 @@
     },
     {
      "rank": 6,
-     "title": "South Park",
-     "season": "",
-     "tmdb": 2190,
-     "year": 1997
-    },
-    {
-     "rank": 7,
      "title": "Dexter",
      "season": "",
      "tmdb": 1405,
      "year": 2006
+    },
+    {
+     "rank": 7,
+     "title": "South Park",
+     "season": "",
+     "tmdb": 2190,
+     "year": 1997
     },
     {
      "rank": 8,
@@ -846,16 +858,19 @@
     },
     {
      "rank": 9,
-     "title": "Frasier",
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
-     "tmdb": 3452,
-     "year": 1993
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
     },
     {
      "rank": 10,
-     "title": "Hawaii Five-0",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 32798,
+     "tmdb": 32692,
      "year": 2010
     }
    ]
@@ -864,7 +879,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -967,30 +982,20 @@
     },
     {
      "rank": 2,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
-    },
-    {
-     "rank": 3,
      "title": "Gute Zeiten, schlechte Zeiten",
      "season": "",
      "tmdb": 13945,
      "year": 1992
     },
     {
-     "rank": 4,
-     "title": "CSI - Den Tätern auf der Spur",
+     "rank": 3,
+     "title": "Law & Order",
      "season": "",
-     "tmdb": 1431,
-     "aka": [
-      "CSI: Crime Scene Investigation"
-     ],
-     "year": 2000
+     "tmdb": 549,
+     "year": 1990
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -998,6 +1003,16 @@
       "ポケットモンスター"
      ],
      "year": 1997
+    },
+    {
+     "rank": 5,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
+     ],
+     "year": 2000
     },
     {
      "rank": 6,
@@ -1011,6 +1026,13 @@
     },
     {
      "rank": 7,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
+    },
+    {
+     "rank": 8,
      "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
      "tmdb": 34307,
@@ -1018,13 +1040,6 @@
       "Shameless"
      ],
      "year": 2011
-    },
-    {
-     "rank": 8,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
     },
     {
      "rank": 9,
@@ -1038,13 +1053,10 @@
     },
     {
      "rank": 10,
-     "title": "JUJUTSU KAISEN",
+     "title": "Chicago P.D.",
      "season": "",
-     "tmdb": 95479,
-     "aka": [
-      "呪術廻戦"
-     ],
-     "year": 2020
+     "tmdb": 58841,
+     "year": 2014
     }
    ]
   }
