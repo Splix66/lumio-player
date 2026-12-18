@@ -14,7 +14,7 @@
   var FAQ = [
     ['Wie installiere ich die App auf Fire TV oder einer Android-Box?', [
       'Installiere aus dem App-Store die kostenlose App „Downloader“ und öffne sie.',
-      'Gib dort den Code 5619512 ein (oder die Adresse splix66.github.io/lumio-player/app). Der Download startet von selbst, danach auf „Installieren“ drücken.',
+      'Gib dort den Code 5619512 ein (oder die Adresse telvoplayer.de/app). Der Download startet von selbst, danach auf „Installieren“ drücken.',
       'Fire TV fragt beim ersten Mal nach einer Erlaubnis: unter Einstellungen → Mein Fire TV → Entwickleroptionen → „Apps unbekannter Herkunft installieren“ für Downloader einschalten. Fehlen die Entwickleroptionen, unter Mein Fire TV → Info 7-mal auf den Gerätenamen drücken.']],
     ['Wo finde ich MAC-Adresse und KEY?', [
       'Öffne Telvo Player auf deinem Fernseher oder Handy. MAC und KEY stehen auf der Willkommensseite und unter Einstellungen → Profil.',
@@ -44,7 +44,7 @@
   /* ---------- Download: feste Links, die immer auf die neueste Version zeigen ---------- */
   var DL_BASE = 'https://github.com/Splix66/lumio-player/releases/download/';
   var DL = [
-    { id: 'apk', icon: 'phone', name: 'Android', sub: 'Handy, Tablet und TV-Box', tag: 'neueste', file: 'telvo-player.apk', old: 'lumio-player.apk', share: 'https://splix66.github.io/lumio-player/app' },
+    { id: 'apk', icon: 'phone', name: 'Android', sub: 'Handy, Tablet und TV-Box', tag: 'neueste', file: 'telvo-player.apk', old: 'lumio-player.apk', share: 'https://telvoplayer.de/app' },
     // old: früherer Dateiname – wird nur verlinkt, solange auf GitHub noch keine Datei mit neuem Namen liegt
     { id: 'win', icon: 'monitor', name: 'Windows', sub: 'Windows 10 und 11', tag: 'pc', file: 'telvo-player-setup.exe', old: 'lumio-player-setup.exe' },
     { id: 'mac', icon: 'laptop', name: 'Mac', sub: 'Apple-Chip und Intel', tag: 'pc', file: 'telvo-player-mac.dmg', old: 'lumio-player-mac.dmg' }
