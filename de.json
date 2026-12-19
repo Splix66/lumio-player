@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-18T13:03:32.357Z",
+ "generated": "2026-12-19T12:33:16.250Z",
  "services": [
   {
    "id": "netflix",
@@ -154,7 +154,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -194,6 +194,13 @@
     },
     {
      "rank": 5,
+     "title": "Inception",
+     "season": "",
+     "tmdb": 27205,
+     "year": 2010
+    },
+    {
+     "rank": 6,
      "title": "Der Astronaut – Project Hail Mary",
      "season": "",
      "tmdb": 687163,
@@ -203,29 +210,22 @@
      "year": 2026
     },
     {
-     "rank": 6,
-     "title": "Inception",
-     "season": "",
-     "tmdb": 27205,
-     "year": 2010
-    },
-    {
      "rank": 7,
-     "title": "Harry Potter und der Stein der Weisen",
-     "season": "",
-     "tmdb": 671,
-     "aka": [
-      "Harry Potter and the Philosopher's Stone"
-     ],
-     "year": 2001
-    },
-    {
-     "rank": 8,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
      "aka": [
       "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 8,
+     "title": "Harry Potter und der Stein der Weisen",
+     "season": "",
+     "tmdb": 671,
+     "aka": [
+      "Harry Potter and the Philosopher's Stone"
      ],
      "year": 2001
     },
@@ -325,13 +325,10 @@
     },
     {
      "rank": 10,
-     "title": "Hunter x Hunter",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 46298,
-     "aka": [
-      "HUNTER×HUNTER"
-     ],
-     "year": 2011
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -339,7 +336,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -396,6 +393,13 @@
     },
     {
      "rank": 7,
+     "title": "Free Guy",
+     "season": "",
+     "tmdb": 550988,
+     "year": 2021
+    },
+    {
+     "rank": 8,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -405,33 +409,30 @@
      "year": 2001
     },
     {
-     "rank": 8,
-     "title": "Spider-Man: No Way Home",
-     "season": "",
-     "tmdb": 634649,
-     "year": 2021
-    },
-    {
      "rank": 9,
-     "title": "Kevin – Allein in New York",
-     "season": "",
-     "tmdb": 772,
-     "aka": [
-      "Home Alone 2: Lost in New York"
-     ],
-     "year": 1992
-    },
-    {
-     "rank": 10,
      "title": "Thunderbolts*",
      "season": "",
      "tmdb": 986056,
      "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
     }
    ],
    "series": [
     {
      "rank": 1,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 2,
      "title": "Die Simpsons",
      "season": "",
      "tmdb": 456,
@@ -439,13 +440,6 @@
       "The Simpsons"
      ],
      "year": 1989
-    },
-    {
-     "rank": 2,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
     },
     {
      "rank": 3,
@@ -480,17 +474,17 @@
     },
     {
      "rank": 7,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 8,
      "title": "Only Murders in the Building",
      "season": "",
      "tmdb": 107113,
      "year": 2021
+    },
+    {
+     "rank": 8,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
     },
     {
      "rank": 9,
@@ -515,7 +509,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -531,6 +525,13 @@
     },
     {
      "rank": 2,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
+    },
+    {
+     "rank": 3,
      "title": "Liebe braucht keine Ferien",
      "season": "",
      "tmdb": 1581,
@@ -538,13 +539,6 @@
       "The Holiday"
      ],
      "year": 2006
-    },
-    {
-     "rank": 3,
-     "title": "Forrest Gump",
-     "season": "",
-     "tmdb": 13,
-     "year": 1994
     },
     {
      "rank": 4,
@@ -572,16 +566,6 @@
     },
     {
      "rank": 7,
-     "title": "Drachenzähmen leicht gemacht",
-     "season": "",
-     "tmdb": 1087192,
-     "aka": [
-      "How to Train Your Dragon"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 8,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -589,6 +573,16 @@
       "The Super Mario Galaxy Movie"
      ],
      "year": 2026
+    },
+    {
+     "rank": 8,
+     "title": "Drachenzähmen leicht gemacht",
+     "season": "",
+     "tmdb": 1087192,
+     "aka": [
+      "How to Train Your Dragon"
+     ],
+     "year": 2025
     },
     {
      "rank": 9,
@@ -645,16 +639,6 @@
     },
     {
      "rank": 5,
-     "title": "Bones - Die Knochenjägerin",
-     "season": "",
-     "tmdb": 1911,
-     "aka": [
-      "Bones"
-     ],
-     "year": 2005
-    },
-    {
-     "rank": 6,
      "title": "Die fantastische Welt von Gumball",
      "season": "",
      "tmdb": 37606,
@@ -662,6 +646,16 @@
       "The Amazing World of Gumball"
      ],
      "year": 2011
+    },
+    {
+     "rank": 6,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
+     ],
+     "year": 2005
     },
     {
      "rank": 7,
@@ -672,27 +666,24 @@
     },
     {
      "rank": 8,
-     "title": "NCIS: Los Angeles",
-     "season": "",
-     "tmdb": 17610,
-     "year": 2009
-    },
-    {
-     "rank": 9,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
     },
     {
-     "rank": 10,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "rank": 9,
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 57532,
-     "aka": [
-      "PAW Patrol"
-     ],
-     "year": 2013
+     "tmdb": 32692,
+     "year": 2010
+    },
+    {
+     "rank": 10,
+     "title": "Hawaii Five-0",
+     "season": "",
+     "tmdb": 32798,
+     "year": 2010
     }
    ]
   },
@@ -700,7 +691,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -747,6 +738,13 @@
     },
     {
      "rank": 6,
+     "title": "Top Gun: Maverick",
+     "season": "",
+     "tmdb": 361743,
+     "year": 2022
+    },
+    {
+     "rank": 7,
      "title": "Der Pate - Teil II",
      "season": "",
      "tmdb": 240,
@@ -756,14 +754,17 @@
      "year": 1974
     },
     {
-     "rank": 7,
-     "title": "Top Gun: Maverick",
+     "rank": 8,
+     "title": "Mission: Impossible – The Final Reckoning",
      "season": "",
-     "tmdb": 361743,
-     "year": 2022
+     "tmdb": 575265,
+     "aka": [
+      "Mission: Impossible - The Final Reckoning"
+     ],
+     "year": 2025
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Die Truman Show",
      "season": "",
      "tmdb": 37165,
@@ -773,7 +774,7 @@
      "year": 1998
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Léon - Der Profi",
      "season": "",
      "tmdb": 101,
@@ -781,16 +782,6 @@
       "Léon"
      ],
      "year": 1994
-    },
-    {
-     "rank": 10,
-     "title": "Mission: Impossible – The Final Reckoning",
-     "season": "",
-     "tmdb": 575265,
-     "aka": [
-      "Mission: Impossible - The Final Reckoning"
-     ],
-     "year": 2025
     }
    ],
    "series": [
@@ -813,6 +804,13 @@
     },
     {
      "rank": 3,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
+    },
+    {
+     "rank": 4,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -820,13 +818,6 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
-    },
-    {
-     "rank": 4,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
     },
     {
      "rank": 5,
@@ -851,13 +842,20 @@
     },
     {
      "rank": 8,
-     "title": "NCIS: Los Angeles",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 17610,
-     "year": 2009
+     "tmdb": 32692,
+     "year": 2010
     },
     {
      "rank": 9,
+     "title": "Hawaii Five-0",
+     "season": "",
+     "tmdb": 32798,
+     "year": 2010
+    },
+    {
+     "rank": 10,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -865,13 +863,6 @@
       "PAW Patrol"
      ],
      "year": 2013
-    },
-    {
-     "rank": 10,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
     }
    ]
   },
@@ -879,7 +870,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1016,13 +1007,13 @@
     },
     {
      "rank": 6,
-     "title": "Hunter x Hunter",
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
-     "tmdb": 46298,
+     "tmdb": 57532,
      "aka": [
-      "HUNTER×HUNTER"
+      "PAW Patrol"
      ],
-     "year": 2011
+     "year": 2013
     },
     {
      "rank": 7,
@@ -1043,13 +1034,13 @@
     },
     {
      "rank": 9,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "title": "Hunter x Hunter",
      "season": "",
-     "tmdb": 57532,
+     "tmdb": 46298,
      "aka": [
-      "PAW Patrol"
+      "HUNTER×HUNTER"
      ],
-     "year": 2013
+     "year": 2011
     },
     {
      "rank": 10,
