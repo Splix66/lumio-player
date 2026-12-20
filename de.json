@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-19T12:33:16.250Z",
+ "generated": "2026-12-20T12:39:15.317Z",
  "services": [
   {
    "id": "netflix",
@@ -154,7 +154,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -184,23 +184,13 @@
     },
     {
      "rank": 4,
-     "title": "Geklaute Weihnachten",
-     "season": "",
-     "tmdb": 1137888,
-     "aka": [
-      "The Man with the Bag"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 5,
      "title": "Inception",
      "season": "",
      "tmdb": 27205,
      "year": 2010
     },
     {
-     "rank": 6,
+     "rank": 5,
      "title": "Der Astronaut – Project Hail Mary",
      "season": "",
      "tmdb": 687163,
@@ -210,17 +200,17 @@
      "year": 2026
     },
     {
-     "rank": 7,
-     "title": "Der Herr der Ringe - Die Gefährten",
+     "rank": 6,
+     "title": "Geklaute Weihnachten",
      "season": "",
-     "tmdb": 120,
+     "tmdb": 1137888,
      "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
+      "The Man with the Bag"
      ],
-     "year": 2001
+     "year": 2026
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Harry Potter und der Stein der Weisen",
      "season": "",
      "tmdb": 671,
@@ -230,17 +220,17 @@
      "year": 2001
     },
     {
-     "rank": 9,
-     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "rank": 8,
+     "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
-     "tmdb": 122,
+     "tmdb": 120,
      "aka": [
-      "The Lord of the Rings: The Return of the King"
+      "The Lord of the Rings: The Fellowship of the Ring"
      ],
-     "year": 2003
+     "year": 2001
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -248,6 +238,16 @@
       "How the Grinch Stole Christmas"
      ],
      "year": 2000
+    },
+    {
+     "rank": 10,
+     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "season": "",
+     "tmdb": 122,
+     "aka": [
+      "The Lord of the Rings: The Return of the King"
+     ],
+     "year": 2003
     }
    ],
    "series": [
@@ -336,7 +336,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -393,10 +393,10 @@
     },
     {
      "rank": 7,
-     "title": "Free Guy",
+     "title": "Thunderbolts*",
      "season": "",
-     "tmdb": 550988,
-     "year": 2021
+     "tmdb": 986056,
+     "year": 2025
     },
     {
      "rank": 8,
@@ -410,17 +410,20 @@
     },
     {
      "rank": 9,
-     "title": "Thunderbolts*",
-     "season": "",
-     "tmdb": 986056,
-     "year": 2025
-    },
-    {
-     "rank": 10,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
+    },
+    {
+     "rank": 10,
+     "title": "Kevin – Allein in New York",
+     "season": "",
+     "tmdb": 772,
+     "aka": [
+      "Home Alone 2: Lost in New York"
+     ],
+     "year": 1992
     }
    ],
    "series": [
@@ -488,13 +491,6 @@
     },
     {
      "rank": 9,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
-     "rank": 10,
      "title": "American Dad",
      "season": "",
      "tmdb": 1433,
@@ -502,6 +498,13 @@
       "American Dad!"
      ],
      "year": 2005
+    },
+    {
+     "rank": 10,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
     }
    ]
   },
@@ -509,7 +512,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -566,6 +569,16 @@
     },
     {
      "rank": 7,
+     "title": "Der Hobbit - Die Schlacht der fünf Heere",
+     "season": "",
+     "tmdb": 122917,
+     "aka": [
+      "The Hobbit: The Battle of the Five Armies"
+     ],
+     "year": 2014
+    },
+    {
+     "rank": 8,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -573,16 +586,6 @@
       "The Super Mario Galaxy Movie"
      ],
      "year": 2026
-    },
-    {
-     "rank": 8,
-     "title": "Drachenzähmen leicht gemacht",
-     "season": "",
-     "tmdb": 1087192,
-     "aka": [
-      "How to Train Your Dragon"
-     ],
-     "year": 2025
     },
     {
      "rank": 9,
@@ -596,13 +599,13 @@
     },
     {
      "rank": 10,
-     "title": "Herz aus Stahl",
+     "title": "Drachenzähmen leicht gemacht",
      "season": "",
-     "tmdb": 228150,
+     "tmdb": 1087192,
      "aka": [
-      "Fury"
+      "How to Train Your Dragon"
      ],
-     "year": 2014
+     "year": 2025
     }
    ],
    "series": [
@@ -632,13 +635,6 @@
     },
     {
      "rank": 4,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
-     "rank": 5,
      "title": "Die fantastische Welt von Gumball",
      "season": "",
      "tmdb": 37606,
@@ -646,6 +642,13 @@
       "The Amazing World of Gumball"
      ],
      "year": 2011
+    },
+    {
+     "rank": 5,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
     },
     {
      "rank": 6,
@@ -659,30 +662,33 @@
     },
     {
      "rank": 7,
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "season": "",
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
+    },
+    {
+     "rank": 8,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
     },
     {
-     "rank": 8,
-     "title": "The Blacklist",
+     "rank": 9,
+     "title": "Teen Titans Go!",
      "season": "",
-     "tmdb": 46952,
+     "tmdb": 45140,
      "year": 2013
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Blue Bloods",
      "season": "",
      "tmdb": 32692,
-     "year": 2010
-    },
-    {
-     "rank": 10,
-     "title": "Hawaii Five-0",
-     "season": "",
-     "tmdb": 32798,
      "year": 2010
     }
    ]
@@ -691,7 +697,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -721,6 +727,13 @@
     },
     {
      "rank": 4,
+     "title": "X",
+     "season": "",
+     "tmdb": 760104,
+     "year": 2022
+    },
+    {
+     "rank": 5,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -728,13 +741,6 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
-    },
-    {
-     "rank": 5,
-     "title": "X",
-     "season": "",
-     "tmdb": 760104,
-     "year": 2022
     },
     {
      "rank": 6,
@@ -755,16 +761,6 @@
     },
     {
      "rank": 8,
-     "title": "Mission: Impossible – The Final Reckoning",
-     "season": "",
-     "tmdb": 575265,
-     "aka": [
-      "Mission: Impossible - The Final Reckoning"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 9,
      "title": "Die Truman Show",
      "season": "",
      "tmdb": 37165,
@@ -774,7 +770,7 @@
      "year": 1998
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Léon - Der Profi",
      "season": "",
      "tmdb": 101,
@@ -782,6 +778,13 @@
       "Léon"
      ],
      "year": 1994
+    },
+    {
+     "rank": 10,
+     "title": "Good Will Hunting",
+     "season": "",
+     "tmdb": 489,
+     "year": 1997
     }
    ],
    "series": [
@@ -797,17 +800,17 @@
     },
     {
      "rank": 2,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 3,
      "title": "Tulsa King",
      "season": "",
      "tmdb": 153312,
      "year": 2022
+    },
+    {
+     "rank": 3,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
     },
     {
      "rank": 4,
@@ -828,34 +831,20 @@
     },
     {
      "rank": 6,
-     "title": "Dexter",
-     "season": "",
-     "tmdb": 1405,
-     "year": 2006
-    },
-    {
-     "rank": 7,
      "title": "South Park",
      "season": "",
      "tmdb": 2190,
      "year": 1997
     },
     {
+     "rank": 7,
+     "title": "Dexter",
+     "season": "",
+     "tmdb": 1405,
+     "year": 2006
+    },
+    {
      "rank": 8,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
-    },
-    {
-     "rank": 9,
-     "title": "Hawaii Five-0",
-     "season": "",
-     "tmdb": 32798,
-     "year": 2010
-    },
-    {
-     "rank": 10,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -863,6 +852,20 @@
       "PAW Patrol"
      ],
      "year": 2013
+    },
+    {
+     "rank": 9,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
+    },
+    {
+     "rank": 10,
+     "title": "Hawaii Five-0",
+     "season": "",
+     "tmdb": 32798,
+     "year": 2010
     }
    ]
   },
@@ -870,7 +873,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -954,13 +957,13 @@
     },
     {
      "rank": 10,
-     "title": "Der Herr der Ringe - Die zwei Türme",
+     "title": "Der Polarexpress",
      "season": "",
-     "tmdb": 121,
+     "tmdb": 5255,
      "aka": [
-      "The Lord of the Rings: The Two Towers"
+      "The Polar Express"
      ],
-     "year": 2002
+     "year": 2004
     }
    ],
    "series": [
@@ -1044,10 +1047,10 @@
     },
     {
      "rank": 10,
-     "title": "Chicago P.D.",
+     "title": "Two and a Half Men",
      "season": "",
-     "tmdb": 58841,
-     "year": 2014
+     "tmdb": 2691,
+     "year": 2003
     }
    ]
   }
