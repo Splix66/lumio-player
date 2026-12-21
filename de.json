@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-20T12:39:15.317Z",
+ "generated": "2026-12-21T15:52:40.215Z",
  "services": [
   {
    "id": "netflix",
@@ -14,31 +14,26 @@
     {
      "rank": 1,
      "title": "Bad Day",
-     "season": "",
-     "wd": "Q136410908",
-     "year": 2026
+     "season": ""
     },
     {
      "rank": 2,
      "title": "In a Holidaze",
      "season": "",
-     "wd": "Q141967110",
-     "year": 2026,
-     "tmdb": 1588626
+     "tmdb": 1588626,
+     "year": 2026
     },
     {
      "rank": 3,
      "title": "Spider-Man: Brand New Day",
      "season": "",
-     "wd": "Q113244935",
-     "year": 2026,
-     "tmdb": 969681
+     "tmdb": 969681,
+     "year": 2026
     },
     {
      "rank": 4,
      "title": "Proxies",
-     "season": "",
-     "wd": "Q142082562"
+     "season": ""
     },
     {
      "rank": 5,
@@ -62,9 +57,8 @@
      "rank": 8,
      "title": "Guarding Stars",
      "season": "",
-     "wd": "Q141189422",
-     "year": 2026,
-     "tmdb": 1551025
+     "tmdb": 1551025,
+     "year": 2026
     },
     {
      "rank": 9,
@@ -74,10 +68,7 @@
     {
      "rank": 10,
      "title": "The Christmas Switch",
-     "season": "",
-     "wd": "Q137722520",
-     "de": "Nur bis Weihnachten",
-     "year": 2026
+     "season": ""
     }
    ],
    "series": [
@@ -85,7 +76,6 @@
      "rank": 1,
      "title": "Trinity",
      "season": "Trinity: Season 1",
-     "wd": "Q136031855",
      "tmdb": 294607,
      "year": 2026
     },
@@ -101,7 +91,6 @@
      "rank": 3,
      "title": "The Murder of JonBenét Ramsey",
      "season": "The Murder of JonBenét Ramsey: Limited Series",
-     "wd": "Q134437778",
      "tmdb": 270596,
      "year": 2026
     },
@@ -109,7 +98,6 @@
      "rank": 4,
      "title": "From",
      "season": "From: Season 1",
-     "wd": "Q107072432",
      "tmdb": 124364,
      "year": 2022
     },
@@ -121,14 +109,12 @@
     {
      "rank": 8,
      "title": "The Body",
-     "season": "The Body: Season 1",
-     "wd": "Q137794773"
+     "season": "The Body: Season 1"
     },
     {
      "rank": 9,
      "title": "The Riot",
      "season": "The Riot: Season 1",
-     "wd": "Q142571573",
      "tmdb": 338215,
      "de": "Der Aufruhr",
      "year": 2026,
@@ -140,7 +126,6 @@
      "rank": 10,
      "title": "Grifters",
      "season": "Grifters: Season 1",
-     "wd": "Q140695807",
      "tmdb": 336108,
      "de": "Rauls - Die Scammer",
      "year": 2026,
@@ -154,7 +139,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -301,6 +286,13 @@
     },
     {
      "rank": 7,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 8,
      "title": "Bones - Die Knochenjägerin",
      "season": "",
      "tmdb": 1911,
@@ -308,13 +300,6 @@
       "Bones"
      ],
      "year": 2005
-    },
-    {
-     "rank": 8,
-     "title": "FROM",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
     },
     {
      "rank": 9,
@@ -336,7 +321,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -393,10 +378,13 @@
     },
     {
      "rank": 7,
-     "title": "Thunderbolts*",
+     "title": "Kevin – Allein in New York",
      "season": "",
-     "tmdb": 986056,
-     "year": 2025
+     "tmdb": 772,
+     "aka": [
+      "Home Alone 2: Lost in New York"
+     ],
+     "year": 1992
     },
     {
      "rank": 8,
@@ -410,20 +398,17 @@
     },
     {
      "rank": 9,
-     "title": "Spider-Man: No Way Home",
+     "title": "Iron Man",
      "season": "",
-     "tmdb": 634649,
-     "year": 2021
+     "tmdb": 1726,
+     "year": 2008
     },
     {
      "rank": 10,
-     "title": "Kevin – Allein in New York",
+     "title": "Thunderbolts*",
      "season": "",
-     "tmdb": 772,
-     "aka": [
-      "Home Alone 2: Lost in New York"
-     ],
-     "year": 1992
+     "tmdb": 986056,
+     "year": 2025
     }
    ],
    "series": [
@@ -512,7 +497,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -528,13 +513,6 @@
     },
     {
      "rank": 2,
-     "title": "Forrest Gump",
-     "season": "",
-     "tmdb": 13,
-     "year": 1994
-    },
-    {
-     "rank": 3,
      "title": "Liebe braucht keine Ferien",
      "season": "",
      "tmdb": 1581,
@@ -542,6 +520,13 @@
       "The Holiday"
      ],
      "year": 2006
+    },
+    {
+     "rank": 3,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
     },
     {
      "rank": 4,
@@ -559,16 +544,6 @@
     },
     {
      "rank": 6,
-     "title": "Schindlers Liste",
-     "season": "",
-     "tmdb": 424,
-     "aka": [
-      "Schindler's List"
-     ],
-     "year": 1993
-    },
-    {
-     "rank": 7,
      "title": "Der Hobbit - Die Schlacht der fünf Heere",
      "season": "",
      "tmdb": 122917,
@@ -578,7 +553,7 @@
      "year": 2014
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -588,22 +563,32 @@
      "year": 2026
     },
     {
+     "rank": 8,
+     "title": "Schindlers Liste",
+     "season": "",
+     "tmdb": 424,
+     "aka": [
+      "Schindler's List"
+     ],
+     "year": 1993
+    },
+    {
      "rank": 9,
+     "title": "Der Hobbit - Eine unerwartete Reise",
+     "season": "",
+     "tmdb": 49051,
+     "aka": [
+      "The Hobbit: An Unexpected Journey"
+     ],
+     "year": 2012
+    },
+    {
+     "rank": 10,
      "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
      "tmdb": 1419406,
      "aka": [
       "捕风追影"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 10,
-     "title": "Drachenzähmen leicht gemacht",
-     "season": "",
-     "tmdb": 1087192,
-     "aka": [
-      "How to Train Your Dragon"
      ],
      "year": 2025
     }
@@ -672,24 +657,24 @@
     },
     {
      "rank": 8,
-     "title": "Chicago Fire",
-     "season": "",
-     "tmdb": 44006,
-     "year": 2012
-    },
-    {
-     "rank": 9,
      "title": "Teen Titans Go!",
      "season": "",
      "tmdb": 45140,
      "year": 2013
     },
     {
-     "rank": 10,
-     "title": "Blue Bloods",
+     "rank": 9,
+     "title": "Chicago Fire",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 44006,
+     "year": 2012
+    },
+    {
+     "rank": 10,
+     "title": "The Blacklist",
+     "season": "",
+     "tmdb": 46952,
+     "year": 2013
     }
    ]
   },
@@ -697,7 +682,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -727,13 +712,6 @@
     },
     {
      "rank": 4,
-     "title": "X",
-     "season": "",
-     "tmdb": 760104,
-     "year": 2022
-    },
-    {
-     "rank": 5,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -741,6 +719,13 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
+    },
+    {
+     "rank": 5,
+     "title": "X",
+     "season": "",
+     "tmdb": 760104,
+     "year": 2022
     },
     {
      "rank": 6,
@@ -771,20 +756,20 @@
     },
     {
      "rank": 9,
-     "title": "Léon - Der Profi",
+     "title": "Der Soldat James Ryan",
      "season": "",
-     "tmdb": 101,
+     "tmdb": 857,
      "aka": [
-      "Léon"
+      "Saving Private Ryan"
      ],
-     "year": 1994
+     "year": 1998
     },
     {
      "rank": 10,
-     "title": "Good Will Hunting",
+     "title": "The Substance",
      "season": "",
-     "tmdb": 489,
-     "year": 1997
+     "tmdb": 933260,
+     "year": 2024
     }
    ],
    "series": [
@@ -855,16 +840,19 @@
     },
     {
      "rank": 9,
-     "title": "Blue Bloods",
+     "title": "Dexter: Wiedererwachen",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 259909,
+     "aka": [
+      "Dexter: Resurrection"
+     ],
+     "year": 2025
     },
     {
      "rank": 10,
-     "title": "Hawaii Five-0",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 32798,
+     "tmdb": 32692,
      "year": 2010
     }
    ]
@@ -873,7 +861,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -947,16 +935,6 @@
     },
     {
      "rank": 9,
-     "title": "Sieben",
-     "season": "",
-     "tmdb": 807,
-     "aka": [
-      "Se7en"
-     ],
-     "year": 1995
-    },
-    {
-     "rank": 10,
      "title": "Der Polarexpress",
      "season": "",
      "tmdb": 5255,
@@ -964,6 +942,16 @@
       "The Polar Express"
      ],
      "year": 2004
+    },
+    {
+     "rank": 10,
+     "title": "Der Herr der Ringe - Die zwei Türme",
+     "season": "",
+     "tmdb": 121,
+     "aka": [
+      "The Lord of the Rings: The Two Towers"
+     ],
+     "year": 2002
     }
    ],
    "series": [
