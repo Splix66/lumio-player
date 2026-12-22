@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-21T15:52:40.215Z",
+ "generated": "2026-12-22T14:23:15.479Z",
  "services": [
   {
    "id": "netflix",
@@ -14,26 +14,32 @@
     {
      "rank": 1,
      "title": "Bad Day",
-     "season": ""
+     "season": "",
+     "wd": "Q136410908",
+     "year": 2026
     },
     {
      "rank": 2,
      "title": "In a Holidaze",
      "season": "",
-     "tmdb": 1588626,
-     "year": 2026
+     "wd": "Q141967110",
+     "year": 2026,
+     "tmdb": 1588626
     },
     {
      "rank": 3,
      "title": "Spider-Man: Brand New Day",
      "season": "",
-     "tmdb": 969681,
-     "year": 2026
+     "wd": "Q113244935",
+     "year": 2026,
+     "tmdb": 969681
     },
     {
      "rank": 4,
      "title": "Proxies",
-     "season": ""
+     "season": "",
+     "wd": "Q142082562",
+     "de": "Im Namen der Anderen"
     },
     {
      "rank": 5,
@@ -57,8 +63,9 @@
      "rank": 8,
      "title": "Guarding Stars",
      "season": "",
-     "tmdb": 1551025,
-     "year": 2026
+     "wd": "Q141189422",
+     "year": 2026,
+     "tmdb": 1551025
     },
     {
      "rank": 9,
@@ -68,7 +75,10 @@
     {
      "rank": 10,
      "title": "The Christmas Switch",
-     "season": ""
+     "season": "",
+     "wd": "Q137722520",
+     "de": "Nur bis Weihnachten",
+     "year": 2026
     }
    ],
    "series": [
@@ -76,6 +86,7 @@
      "rank": 1,
      "title": "Trinity",
      "season": "Trinity: Season 1",
+     "wd": "Q136031855",
      "tmdb": 294607,
      "year": 2026
     },
@@ -91,6 +102,7 @@
      "rank": 3,
      "title": "The Murder of JonBenét Ramsey",
      "season": "The Murder of JonBenét Ramsey: Limited Series",
+     "wd": "Q134437778",
      "tmdb": 270596,
      "year": 2026
     },
@@ -98,6 +110,7 @@
      "rank": 4,
      "title": "From",
      "season": "From: Season 1",
+     "wd": "Q107072432",
      "tmdb": 124364,
      "year": 2022
     },
@@ -109,12 +122,14 @@
     {
      "rank": 8,
      "title": "The Body",
-     "season": "The Body: Season 1"
+     "season": "The Body: Season 1",
+     "wd": "Q137794773"
     },
     {
      "rank": 9,
      "title": "The Riot",
      "season": "The Riot: Season 1",
+     "wd": "Q142571573",
      "tmdb": 338215,
      "de": "Der Aufruhr",
      "year": 2026,
@@ -126,6 +141,7 @@
      "rank": 10,
      "title": "Grifters",
      "season": "Grifters: Season 1",
+     "wd": "Q140695807",
      "tmdb": 336108,
      "de": "Rauls - Die Scammer",
      "year": 2026,
@@ -139,7 +155,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -269,6 +285,13 @@
     },
     {
      "rank": 5,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 6,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -276,13 +299,6 @@
       "ポケットモンスター"
      ],
      "year": 1997
-    },
-    {
-     "rank": 6,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     },
     {
      "rank": 7,
@@ -310,10 +326,10 @@
     },
     {
      "rank": 10,
-     "title": "Blue Bloods",
+     "title": "Reacher",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 108978,
+     "year": 2022
     }
    ]
   },
@@ -321,7 +337,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -388,13 +404,10 @@
     },
     {
      "rank": 8,
-     "title": "Der Herr der Ringe - Die Gefährten",
+     "title": "Spider-Man: No Way Home",
      "season": "",
-     "tmdb": 120,
-     "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
-     ],
-     "year": 2001
+     "tmdb": 634649,
+     "year": 2021
     },
     {
      "rank": 9,
@@ -405,10 +418,13 @@
     },
     {
      "rank": 10,
-     "title": "Thunderbolts*",
+     "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
-     "tmdb": 986056,
-     "year": 2025
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
     }
    ],
    "series": [
@@ -476,6 +492,13 @@
     },
     {
      "rank": 9,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 10,
      "title": "American Dad",
      "season": "",
      "tmdb": 1433,
@@ -483,13 +506,6 @@
       "American Dad!"
      ],
      "year": 2005
-    },
-    {
-     "rank": 10,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     }
    ]
   },
@@ -497,7 +513,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -544,16 +560,6 @@
     },
     {
      "rank": 6,
-     "title": "Der Hobbit - Die Schlacht der fünf Heere",
-     "season": "",
-     "tmdb": 122917,
-     "aka": [
-      "The Hobbit: The Battle of the Five Armies"
-     ],
-     "year": 2014
-    },
-    {
-     "rank": 7,
      "title": "Der Super Mario Galaxy Film",
      "season": "",
      "tmdb": 1226863,
@@ -561,6 +567,16 @@
       "The Super Mario Galaxy Movie"
      ],
      "year": 2026
+    },
+    {
+     "rank": 7,
+     "title": "Der Hobbit - Die Schlacht der fünf Heere",
+     "season": "",
+     "tmdb": 122917,
+     "aka": [
+      "The Hobbit: The Battle of the Five Armies"
+     ],
+     "year": 2014
     },
     {
      "rank": 8,
@@ -584,13 +600,10 @@
     },
     {
      "rank": 10,
-     "title": "Shadow Chase - Im Netz der Diebe",
+     "title": "Django Unchained",
      "season": "",
-     "tmdb": 1419406,
-     "aka": [
-      "捕风追影"
-     ],
-     "year": 2025
+     "tmdb": 68718,
+     "year": 2012
     }
    ],
    "series": [
@@ -647,19 +660,19 @@
     },
     {
      "rank": 7,
+     "title": "The Gilded Age",
+     "season": "",
+     "tmdb": 81723,
+     "year": 2022
+    },
+    {
+     "rank": 8,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
      "aka": [
       "PAW Patrol"
      ],
-     "year": 2013
-    },
-    {
-     "rank": 8,
-     "title": "Teen Titans Go!",
-     "season": "",
-     "tmdb": 45140,
      "year": 2013
     },
     {
@@ -671,9 +684,9 @@
     },
     {
      "rank": 10,
-     "title": "The Blacklist",
+     "title": "Teen Titans Go!",
      "season": "",
-     "tmdb": 46952,
+     "tmdb": 45140,
      "year": 2013
     }
    ]
@@ -682,7 +695,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -756,6 +769,16 @@
     },
     {
      "rank": 9,
+     "title": "Léon - Der Profi",
+     "season": "",
+     "tmdb": 101,
+     "aka": [
+      "Léon"
+     ],
+     "year": 1994
+    },
+    {
+     "rank": 10,
      "title": "Der Soldat James Ryan",
      "season": "",
      "tmdb": 857,
@@ -763,13 +786,6 @@
       "Saving Private Ryan"
      ],
      "year": 1998
-    },
-    {
-     "rank": 10,
-     "title": "The Substance",
-     "season": "",
-     "tmdb": 933260,
-     "year": 2024
     }
    ],
    "series": [
@@ -816,10 +832,13 @@
     },
     {
      "rank": 6,
-     "title": "South Park",
+     "title": "Dexter: Wiedererwachen",
      "season": "",
-     "tmdb": 2190,
-     "year": 1997
+     "tmdb": 259909,
+     "aka": [
+      "Dexter: Resurrection"
+     ],
+     "year": 2025
     },
     {
      "rank": 7,
@@ -830,6 +849,13 @@
     },
     {
      "rank": 8,
+     "title": "South Park",
+     "season": "",
+     "tmdb": 2190,
+     "year": 1997
+    },
+    {
+     "rank": 9,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -837,16 +863,6 @@
       "PAW Patrol"
      ],
      "year": 2013
-    },
-    {
-     "rank": 9,
-     "title": "Dexter: Wiedererwachen",
-     "season": "",
-     "tmdb": 259909,
-     "aka": [
-      "Dexter: Resurrection"
-     ],
-     "year": 2025
     },
     {
      "rank": 10,
@@ -861,7 +877,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1008,13 +1024,23 @@
     },
     {
      "rank": 7,
+     "title": "Naruto",
+     "season": "",
+     "tmdb": 46260,
+     "aka": [
+      "ナルト"
+     ],
+     "year": 2002
+    },
+    {
+     "rank": 8,
      "title": "CSI: Miami",
      "season": "",
      "tmdb": 1620,
      "year": 2002
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
      "tmdb": 34307,
@@ -1024,7 +1050,7 @@
      "year": 2011
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Hunter x Hunter",
      "season": "",
      "tmdb": 46298,
@@ -1032,13 +1058,6 @@
       "HUNTER×HUNTER"
      ],
      "year": 2011
-    },
-    {
-     "rank": 10,
-     "title": "Two and a Half Men",
-     "season": "",
-     "tmdb": 2691,
-     "year": 2003
     }
    ]
   }
