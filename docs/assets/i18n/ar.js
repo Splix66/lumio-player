@@ -22,7 +22,7 @@ window.LUMIO_I18N["ar"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 أو 11، إصدار 64 بت",
   "Mindestens 4 GB Arbeitsspeicher": "ذاكرة RAM لا تقل عن 4 GB",
   "Etwa 300 MB freier Speicher": "حوالي 300 MB من مساحة التخزين الفارغة",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur أو أحدث",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura أو أحدث",
   "Apple-Chip (M1 bis M4) oder Intel": "شريحة Apple (من M1 إلى M4) أو Intel",
   "Etwa 400 MB freier Speicher": "حوالي 400 MB من مساحة التخزين الفارغة",
   "Internet": "الإنترنت",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["ar"] = {
   "Nachricht senden": "إرسال الرسالة",
   "Danke! Deine Nachricht ist angekommen.": "شكرًا! وصلتنا رسالتك.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "نحفظ رسالتك مع عنوان MAC الخاص بجهازك.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "لا يحتوي Telvo Player على أي قنوات أو محتوى. استخدم فقط الاشتراكات التي يحق لك استخدامها. تُنقل جميع البيانات مشفّرة.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "لا يحتوي Telvo Player على أي قنوات أو محتوى. استخدم فقط الاشتراكات التي يحق لك استخدامها.",
   "Impressum": "البيانات القانونية",
   "Datenschutz": "الخصوصية",
   "Nutzungsbedingungen": "شروط الاستخدام",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["ar"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "شاهد برامج الأيام الأخيرة – إذا كانت قائمة التشغيل تدعم ذلك.",
   "Erinnerungen": "التذكيرات",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "يذكّرك Telvo قبل البدء بدقيقة – ضغطة واحدة وتشاهد.",
-  "Benutzer & Kinderprofil": "المستخدمون وملف الأطفال",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "حتى 6 ملفات شخصية بمفضلات خاصة. يرى الأطفال المسموح به فقط.",
+  "Kindersicherung": "الرقابة الأبوية",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "اقفل الفئات برمز PIN – يرى الأطفال فقط ما هو مسموح به.",
   "Sichern & Wiederherstellen": "النسخ الاحتياطي والاستعادة",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "احفظ الإعدادات والمفضلة عبر الإنترنت – بدون كلمات مرور."
 };

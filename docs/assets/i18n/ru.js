@@ -22,7 +22,7 @@ window.LUMIO_I18N["ru"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 или 11, 64-бит",
   "Mindestens 4 GB Arbeitsspeicher": "Не менее 4 ГБ ОЗУ",
   "Etwa 300 MB freier Speicher": "Около 300 МБ свободного места",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur или новее",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura или новее",
   "Apple-Chip (M1 bis M4) oder Intel": "Чип Apple (M1–M4) или Intel",
   "Etwa 400 MB freier Speicher": "Около 400 МБ свободного места",
   "Internet": "Интернет",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["ru"] = {
   "Nachricht senden": "Отправить сообщение",
   "Danke! Deine Nachricht ist angekommen.": "Спасибо! Ваше сообщение получено.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Мы сохраняем ваше сообщение вместе с MAC-адресом вашего устройства.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player не содержит каналов или контента. Используйте только те доступы, на которые у вас есть права. Все данные передаются в зашифрованном виде.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player не содержит каналов или контента. Используйте только те доступы, на которые у вас есть права.",
   "Impressum": "Выходные данные",
   "Datenschutz": "Конфиденциальность",
   "Nutzungsbedingungen": "Условия использования",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["ru"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Смотри передачи последних дней – если плейлист это поддерживает.",
   "Erinnerungen": "Напоминания",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo напомнит за минуту до начала – одно нажатие, и ты смотришь.",
-  "Benutzer & Kinderprofil": "Пользователи и детский профиль",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "До 6 профилей со своим избранным. Дети видят только разрешённое.",
+  "Kindersicherung": "Родительский контроль",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Закройте категории PIN-кодом – дети видят только разрешённое.",
   "Sichern & Wiederherstellen": "Резервная копия и восстановление",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Резервная копия настроек и избранного онлайн – без паролей."
 };

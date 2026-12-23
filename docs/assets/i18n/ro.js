@@ -22,7 +22,7 @@ window.LUMIO_I18N["ro"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 sau 11, 64 de biți",
   "Mindestens 4 GB Arbeitsspeicher": "Minimum 4 GB RAM",
   "Etwa 300 MB freier Speicher": "Aproximativ 300 MB spațiu liber",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur sau mai nou",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura sau mai nou",
   "Apple-Chip (M1 bis M4) oder Intel": "Cip Apple (M1 până la M4) sau Intel",
   "Etwa 400 MB freier Speicher": "Aproximativ 400 MB spațiu liber",
   "Internet": "Internet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["ro"] = {
   "Nachricht senden": "Trimite mesajul",
   "Danke! Deine Nachricht ist angekommen.": "Mulțumim! Mesajul tău a ajuns.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Salvăm mesajul tău împreună cu adresa MAC a dispozitivului.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player nu conține canale sau conținut. Folosește doar conturi pentru care ai drept de acces. Toate datele sunt transmise criptat.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player nu conține canale sau conținut. Folosește doar conturi pentru care ai drept de acces.",
   "Impressum": "Informații legale",
   "Datenschutz": "Confidențialitate",
   "Nutzungsbedingungen": "Termeni de utilizare",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["ro"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Urmărește emisiunile din ultimele zile – dacă lista ta permite asta.",
   "Erinnerungen": "Mementouri",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo îți amintește cu un minut înainte de început – o apăsare și te uiți.",
-  "Benutzer & Kinderprofil": "Utilizatori și profil pentru copii",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Până la 6 profiluri cu favorite proprii. Copiii văd doar ce e permis.",
+  "Kindersicherung": "Control parental",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Blochează categorii cu un PIN – copiii văd doar ce este permis.",
   "Sichern & Wiederherstellen": "Copie de rezervă și restaurare",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Salvează online setările și favoritele – fără parole."
 };

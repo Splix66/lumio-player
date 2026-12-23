@@ -22,7 +22,7 @@ window.LUMIO_I18N["fr"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 ou 11, 64 bits",
   "Mindestens 4 GB Arbeitsspeicher": "Au moins 4 Go de RAM",
   "Etwa 300 MB freier Speicher": "Environ 300 Mo d’espace libre",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur ou plus récent",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura ou plus récent",
   "Apple-Chip (M1 bis M4) oder Intel": "Puce Apple (M1 à M4) ou Intel",
   "Etwa 400 MB freier Speicher": "Environ 400 Mo d’espace libre",
   "Internet": "Internet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["fr"] = {
   "Nachricht senden": "Envoyer le message",
   "Danke! Deine Nachricht ist angekommen.": "Merci ! Votre message a bien été reçu.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Nous enregistrons votre message avec l’adresse MAC de votre appareil.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player ne contient ni chaînes ni contenus. N’utilisez que des accès pour lesquels vous disposez d’une autorisation. Toutes les données sont transmises de manière chiffrée.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player ne contient ni chaînes ni contenus. N’utilisez que des accès pour lesquels vous disposez d’une autorisation.",
   "Impressum": "Mentions légales",
   "Datenschutz": "Confidentialité",
   "Nutzungsbedingungen": "Conditions d’utilisation",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["fr"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Rattrape les émissions des derniers jours – si ta playlist le permet.",
   "Erinnerungen": "Rappels",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo te prévient une minute avant le début – une pression et tu regardes.",
-  "Benutzer & Kinderprofil": "Utilisateurs et profil enfant",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Jusqu'à 6 profils avec leurs propres favoris. Les enfants ne voient que ce qui est autorisé.",
+  "Kindersicherung": "Contrôle parental",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Verrouillez des catégories avec un code PIN – les enfants ne voient que ce qui est autorisé.",
   "Sichern & Wiederherstellen": "Sauvegarde et restauration",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Sauvegarde tes réglages et favoris en ligne – sans mots de passe."
 };

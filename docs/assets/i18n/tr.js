@@ -22,7 +22,7 @@ window.LUMIO_I18N["tr"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 veya 11, 64 bit",
   "Mindestens 4 GB Arbeitsspeicher": "En az 4 GB RAM",
   "Etwa 300 MB freier Speicher": "Yaklaşık 300 MB boş alan",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur veya daha yeni",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura veya daha yeni",
   "Apple-Chip (M1 bis M4) oder Intel": "Apple çipi (M1–M4) veya Intel",
   "Etwa 400 MB freier Speicher": "Yaklaşık 400 MB boş alan",
   "Internet": "İnternet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["tr"] = {
   "Nachricht senden": "Mesaj gönder",
   "Danke! Deine Nachricht ist angekommen.": "Teşekkürler! Mesajın ulaştı.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Mesajını cihazının MAC adresiyle birlikte saklarız.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player kanal veya içerik içermez. Yalnızca izin sahibi olduğun erişimleri kullan. Tüm veriler şifreli iletilir.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player kanal veya içerik içermez. Yalnızca izin sahibi olduğun erişimleri kullan.",
   "Impressum": "Künye",
   "Datenschutz": "Gizlilik",
   "Nutzungsbedingungen": "Kullanım koşulları",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["tr"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Son günlerin programlarını sonradan izle – listen destekliyorsa.",
   "Erinnerungen": "Hatırlatıcılar",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo başlamadan bir dakika önce hatırlatır – bir tuşla izlemeye başlarsın.",
-  "Benutzer & Kinderprofil": "Kullanıcılar ve çocuk profili",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Kendi favorileriyle 6 profile kadar. Çocuklar yalnızca izin verilenleri görür.",
+  "Kindersicherung": "Ebeveyn kilidi",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Kategorileri PIN ile kilitle – çocuklar yalnızca izin verilenleri görür.",
   "Sichern & Wiederherstellen": "Yedekle ve geri yükle",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Ayarları ve favorileri çevrimiçi yedekle – şifreler olmadan."
 };

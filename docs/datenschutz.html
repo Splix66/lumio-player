@@ -21,7 +21,7 @@
   </header>
   <main>
     <h1>Datenschutzerklärung</h1>
-    <p class="meta">Stand: November 2026</p>
+    <p class="meta">Stand: Dezember 2026</p>
 
     <h2>1. Verantwortlicher</h2>
     <p>[VORNAME NACHNAME]<br>[STRASSE HAUSNUMMER]<br>[PLZ ORT]<br>E-Mail: <a href="mailto:telvo.support@gmail.com">telvo.support@gmail.com</a></p>
@@ -35,13 +35,19 @@
     <p>Die App speichert deine Playlists, Favoriten, den Wiedergabe-Verlauf und Einstellungen <strong>auf deinem Gerät</strong>.
       Zugangsdaten einer Playlist werden zusätzlich online gespeichert, wenn du die Playlist über diese Webseite sendest
       oder sie in der App anlegst – damit du sie auf der Webseite verwalten kannst (siehe Abschnitt 4). Playlists, bei denen
-      du das in einer älteren App-Version ausgeschaltet hattest, bleiben weiter nur auf deinem Gerät.</p>
+      du das in einer älteren App-Version ausgeschaltet hattest, bleiben weiter nur auf deinem Gerät.
+      Auf dem Gerät liegen diese Daten im Speicher der App und sind dort nicht zusätzlich verschlüsselt – wer Zugriff auf
+      dein entsperrtes Gerät hat, kann die App mit deinen Playlists benutzen.</p>
     <p>Beim ersten Start erzeugt die App zufällig eine Geräte-Kennung im Format einer MAC-Adresse und einen Geräteschlüssel (Key).
       Das ist nicht die echte Hardware-Adresse deines Geräts. Damit du Playlists per Handy senden kannst, meldet sich die App
       beim Start mit dieser Kennung bei unserem Online-Dienst an und fragt etwa alle 30 Sekunden nach neuen Playlists
       (dabei werden keine Playlist-Daten aus der App übertragen).</p>
     <p>Beim Abspielen verbindet sich die App direkt mit den Servern der Playlist, die du selbst eingetragen hast.
-      Auf die Datenverarbeitung durch deren Betreiber haben wir keinen Einfluss; es gelten dessen Datenschutzbestimmungen.</p>
+      Auf die Datenverarbeitung durch deren Betreiber haben wir keinen Einfluss; es gelten dessen Datenschutzbestimmungen.
+      <strong>Ob diese Verbindung verschlüsselt ist, bestimmt die Adresse deines Anbieters:</strong> Beginnt sie mit
+      <code>https://</code>, ist sie verschlüsselt. Beginnt sie mit <code>http://</code> – oder trägst du eine Server-Adresse
+      ohne diesen Anfang ein, dann verwendet die App <code>http://</code> –, werden Benutzername, Passwort und Abrufe
+      unverschlüsselt an deinen Anbieter übertragen. Viele Anbieter bieten nur <code>http://</code> an.</p>
     <p>Falls Programmbibliotheken nicht in der App enthalten sind, lädt die App sie vom Dienst jsDelivr nach
       (Videowiedergabe, QR-Code). Dabei wird deine IP-Adresse an jsDelivr übermittelt.</p>
     <p><strong>Update-Prüfung:</strong> Einmal täglich fragt die App bei GitHub (api.github.com) nach, ob es eine neue Version gibt.
@@ -71,11 +77,15 @@
     <p><strong>Zweck:</strong> Die Daten werden ausschließlich gespeichert, damit dein Gerät die Playlist abrufen kann.
       <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir gewünschten Funktion).</p>
     <p><strong>Wichtig:</strong> Zugangsdaten (z. B. das Passwort deines Xtream-Zugangs) müssen an dein Gerät übergeben werden
-      und liegen deshalb lesbar in der Datenbank. Abrufen kann sie nur, wer Geräte-Kennung <em>und</em> Schlüssel kennt.
-      Nach 20 falschen Schlüsseln wird ein Gerät für eine Stunde gesperrt. Alle Verbindungen sind verschlüsselt (HTTPS).</p>
-    <p><strong>Online-Kopie löschen:</strong> In der App unter Playlists bei der jeweiligen Playlist „Webseite: aus“ wählen –
-      die Online-Kopie samt Zugangsdaten wird gelöscht, die Playlist bleibt auf deinem Gerät. Auf dieser Webseite kannst du
-      Playlists ebenfalls löschen.</p>
+      können. Das Passwort und der M3U-Link liegen deshalb verschlüsselt in der Datenbank; entschlüsselt werden sie nur,
+      wenn dein Gerät oder du auf dieser Webseite sie abrufst. Abrufen kann sie nur, wer Geräte-Kennung <em>und</em> Schlüssel kennt.
+      Nach 20 falschen Schlüsseln wird ein Gerät für eine Stunde gesperrt. Die Verbindungen zwischen App bzw. Webseite und
+      unserem Online-Dienst sind verschlüsselt (HTTPS). Für die Verbindung zu deinem Playlist-Anbieter gilt Abschnitt 3.</p>
+    <p><strong>Playlist löschen:</strong> Löschst du eine Playlist in der App (Profil → „Playlist löschen“), wird sie
+      <strong>auf deinem Gerät und online</strong> samt Zugangsdaten gelöscht. Ist das Gerät gerade offline, wird die
+      Online-Kopie gelöscht, sobald die App wieder Verbindung hat. Löschst du eine Playlist auf dieser Webseite, wird die
+      Online-Kopie sofort gelöscht und beim nächsten Abgleich auch vom Gerät entfernt. Nur die Online-Kopie zu löschen und
+      die Playlist auf dem Gerät zu behalten, ist nicht möglich.</p>
 
     <h3>Support-Nachrichten</h3>
     <p>Schreibst du uns über die Webseite oder in der App („Problem melden“, „Feedback geben“) eine Nachricht, speichern wir das
@@ -83,7 +93,8 @@
       dir antworten können. In der App kannst du zusätzlich technische Angaben anhängen (abschaltbar und vorher ansehbar):
       App-Version, Gerätetyp und Betriebssystem, Bildschirmgröße, Sprache, gewählter Player und die letzten Fehlermeldungen –
       ohne Links, Benutzernamen und Passwörter.
-      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO. Erledigte Nachrichten werden automatisch nach 30 Tagen gelöscht.</p>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO. Erledigte Nachrichten werden automatisch gelöscht, sobald sie älter als 30 Tage sind
+      (gerechnet ab dem Eingang; das Aufräumen läuft einmal täglich).</p>
 
     <h3>Automatische Fehlerberichte</h3>
     <p>Damit wir Fehler schnell finden und beheben können, schickt die App Fehlermeldungen und Abstürze automatisch an uns.
@@ -98,8 +109,7 @@
     <h3>Sichern &amp; Wiederherstellen</h3>
     <p>Wählst du in der App „Jetzt sichern“ (oder schaltest „Täglich automatisch sichern“ ein), speichern wir zu deiner
       Geräte-Kennung eine Sicherung: Einstellungen, Favoriten, „Weiterschauen“, „Später ansehen“, Verlauf, gesehene Titel,
-      Kategorie-Einstellungen, ausgeblendete Sender, die Namen deiner Playlists und – wenn du in der App mehrere Benutzer
-      angelegt hast – deren Vornamen bzw. Spitznamen samt ihren eigenen Favoriten und Listen. <strong>Nicht</strong> gespeichert werden Passwörter, Playlist-Links
+      Kategorie-Einstellungen, ausgeblendete Sender und die Namen deiner Playlists. <strong>Nicht</strong> gespeichert werden Passwörter, Playlist-Links
       und PINs – Playlists werden nur über einen Prüfwert wiedererkannt. Wiederherstellen kann nur, wer Geräte-Kennung
       <em>und</em> Schlüssel kennt (auch auf einem neuen Gerät). <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO.
       Die Sicherung wird gelöscht, wenn du in der App „Sicherung löschen“ wählst, und automatisch mit dem Gerät
@@ -129,7 +139,7 @@
       nur für die Dauer des geöffneten Browser-Tabs (Session-Speicher), damit du nicht alles neu eingeben musst.</p>
 
     <h2>7. Speicherdauer</h2>
-    <p>Online gespeicherte Playlists bleiben, bis du sie auf dieser Webseite löschst oder in der App „Webseite: aus“ wählst.
+    <p>Online gespeicherte Playlists bleiben, bis du sie auf dieser Webseite oder in der App löschst.
       Geräte, die sich 12 Monate lang nicht mehr verbunden haben, löschen wir automatisch samt ihren Playlists,
       Support-Nachrichten und Sicherungen. Auf Anfrage löschen wir alle Daten zu deiner Geräte-Kennung sofort vollständig.</p>
 

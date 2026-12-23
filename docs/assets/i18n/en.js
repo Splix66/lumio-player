@@ -22,7 +22,7 @@ window.LUMIO_I18N["en"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 or 11, 64-bit",
   "Mindestens 4 GB Arbeitsspeicher": "At least 4 GB of RAM",
   "Etwa 300 MB freier Speicher": "About 300 MB of free storage",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur or newer",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura or newer",
   "Apple-Chip (M1 bis M4) oder Intel": "Apple silicon (M1 to M4) or Intel",
   "Etwa 400 MB freier Speicher": "About 400 MB of free storage",
   "Internet": "Internet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["en"] = {
   "Nachricht senden": "Send message",
   "Danke! Deine Nachricht ist angekommen.": "Thank you! Your message has arrived.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "We store your message together with your device’s MAC address.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player contains no channels or content. Only use logins you are entitled to. All data is transmitted encrypted.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player contains no channels or content. Only use logins you are entitled to.",
   "Impressum": "Legal notice",
   "Datenschutz": "Privacy",
   "Nutzungsbedingungen": "Terms of use",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["en"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Catch up on shows from the last few days – if your playlist supports it.",
   "Erinnerungen": "Reminders",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo reminds you one minute before the start – one press and you're watching.",
-  "Benutzer & Kinderprofil": "Users & kids profile",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Up to 6 profiles with their own favourites. Kids only see what's allowed.",
+  "Kindersicherung": "Parental control",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Lock categories with a PIN – kids only see what's allowed.",
   "Sichern & Wiederherstellen": "Backup & restore",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Back up settings and favourites online – without passwords."
 };

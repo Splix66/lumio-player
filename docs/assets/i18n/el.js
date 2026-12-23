@@ -22,7 +22,7 @@ window.LUMIO_I18N["el"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 ή 11, 64 bit",
   "Mindestens 4 GB Arbeitsspeicher": "Τουλάχιστον 4 GB RAM",
   "Etwa 300 MB freier Speicher": "Περίπου 300 MB ελεύθερος χώρος",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur ή νεότερο",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura ή νεότερο",
   "Apple-Chip (M1 bis M4) oder Intel": "Τσιπ Apple (M1 έως M4) ή Intel",
   "Etwa 400 MB freier Speicher": "Περίπου 400 MB ελεύθερος χώρος",
   "Internet": "Ίντερνετ",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["el"] = {
   "Nachricht senden": "Αποστολή μηνύματος",
   "Danke! Deine Nachricht ist angekommen.": "Ευχαριστούμε! Το μήνυμά σου ελήφθη.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Αποθηκεύουμε το μήνυμά σου μαζί με τη διεύθυνση MAC της συσκευής σου.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Το Telvo Player δεν περιέχει κανάλια ή περιεχόμενο. Χρησιμοποίησε μόνο συνδρομές για τις οποίες έχεις δικαίωμα. Όλα τα δεδομένα μεταδίδονται κρυπτογραφημένα.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Το Telvo Player δεν περιέχει κανάλια ή περιεχόμενο. Χρησιμοποίησε μόνο συνδρομές για τις οποίες έχεις δικαίωμα.",
   "Impressum": "Νομικές πληροφορίες",
   "Datenschutz": "Απόρρητο",
   "Nutzungsbedingungen": "Όροι χρήσης",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["el"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Δες εκπομπές των τελευταίων ημερών – αν η playlist σου το υποστηρίζει.",
   "Erinnerungen": "Υπενθυμίσεις",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Το Telvo σε ειδοποιεί ένα λεπτό πριν την έναρξη – ένα πάτημα και βλέπεις.",
-  "Benutzer & Kinderprofil": "Χρήστες & παιδικό προφίλ",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Έως 6 προφίλ με δικά τους αγαπημένα. Τα παιδιά βλέπουν μόνο ό,τι επιτρέπεται.",
+  "Kindersicherung": "Γονικός έλεγχος",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Κλείδωσε κατηγορίες με PIN – τα παιδιά βλέπουν μόνο ό,τι επιτρέπεται.",
   "Sichern & Wiederherstellen": "Αντίγραφο ασφαλείας και επαναφορά",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Αποθήκευσε ρυθμίσεις και αγαπημένα online – χωρίς κωδικούς."
 };

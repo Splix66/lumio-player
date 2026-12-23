@@ -22,7 +22,7 @@ window.LUMIO_I18N["it"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 o 11, 64 bit",
   "Mindestens 4 GB Arbeitsspeicher": "Almeno 4 GB di RAM",
   "Etwa 300 MB freier Speicher": "Circa 300 MB di spazio libero",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur o successivo",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura o successivo",
   "Apple-Chip (M1 bis M4) oder Intel": "Chip Apple (da M1 a M4) o Intel",
   "Etwa 400 MB freier Speicher": "Circa 400 MB di spazio libero",
   "Internet": "Internet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["it"] = {
   "Nachricht senden": "Invia messaggio",
   "Danke! Deine Nachricht ist angekommen.": "Grazie! Il tuo messaggio è arrivato.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Salviamo il tuo messaggio insieme all’indirizzo MAC del tuo dispositivo.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player non contiene canali né contenuti. Usa solo accessi per cui hai un’autorizzazione. Tutti i dati vengono trasmessi in forma crittografata.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player non contiene canali né contenuti. Usa solo accessi per cui hai un’autorizzazione.",
   "Impressum": "Note legali",
   "Datenschutz": "Privacy",
   "Nutzungsbedingungen": "Condizioni d’uso",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["it"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Recupera i programmi degli ultimi giorni – se la tua playlist lo supporta.",
   "Erinnerungen": "Promemoria",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo te lo ricorda un minuto prima dell'inizio – un tasto e sei dentro.",
-  "Benutzer & Kinderprofil": "Utenti e profilo bambini",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Fino a 6 profili con preferiti propri. I bambini vedono solo ciò che è consentito.",
+  "Kindersicherung": "Controllo parentale",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Blocca le categorie con un PIN: i bambini vedono solo ciò che è consentito.",
   "Sichern & Wiederherstellen": "Backup e ripristino",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Salva online impostazioni e preferiti – senza password."
 };

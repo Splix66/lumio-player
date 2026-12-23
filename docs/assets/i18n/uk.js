@@ -22,7 +22,7 @@ window.LUMIO_I18N["uk"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 або 11, 64-біт",
   "Mindestens 4 GB Arbeitsspeicher": "Щонайменше 4 ГБ ОЗП",
   "Etwa 300 MB freier Speicher": "Близько 300 МБ вільного місця",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur або новіша",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura або новіша",
   "Apple-Chip (M1 bis M4) oder Intel": "Чип Apple (M1–M4) або Intel",
   "Etwa 400 MB freier Speicher": "Близько 400 МБ вільного місця",
   "Internet": "Інтернет",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["uk"] = {
   "Nachricht senden": "Надіслати повідомлення",
   "Danke! Deine Nachricht ist angekommen.": "Дякуємо! Ваше повідомлення отримано.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Ми зберігаємо ваше повідомлення разом із MAC-адресою вашого пристрою.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player не містить каналів чи контенту. Використовуйте лише ті доступи, на які у вас є права. Усі дані передаються в зашифрованому вигляді.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player не містить каналів чи контенту. Використовуйте лише ті доступи, на які у вас є права.",
   "Impressum": "Вихідні дані",
   "Datenschutz": "Конфіденційність",
   "Nutzungsbedingungen": "Умови використання",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["uk"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Дивись передачі останніх днів – якщо плейлист це підтримує.",
   "Erinnerungen": "Нагадування",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo нагадає за хвилину до початку – одне натискання, і ти дивишся.",
-  "Benutzer & Kinderprofil": "Користувачі та дитячий профіль",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "До 6 профілів із власним обраним. Діти бачать лише дозволене.",
+  "Kindersicherung": "Батьківський контроль",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Закрийте категорії PIN-кодом – діти бачать лише дозволене.",
   "Sichern & Wiederherstellen": "Резервна копія та відновлення",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Резервна копія налаштувань і обраного онлайн – без паролів."
 };

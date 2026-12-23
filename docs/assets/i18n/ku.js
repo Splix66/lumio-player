@@ -22,7 +22,7 @@ window.LUMIO_I18N["ku"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 an 11, 64 bit",
   "Mindestens 4 GB Arbeitsspeicher": "Herî kêm 4 GB RAM",
   "Etwa 300 MB freier Speicher": "Nêzî 300 MB cihê vala",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur an nûtir",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura an nûtir",
   "Apple-Chip (M1 bis M4) oder Intel": "Çîpa Apple (M1 heta M4) an Intel",
   "Etwa 400 MB freier Speicher": "Nêzî 400 MB cihê vala",
   "Internet": "Înternet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["ku"] = {
   "Nachricht senden": "Peyamê bişîne",
   "Danke! Deine Nachricht ist angekommen.": "Spas! Peyama te gihîşt.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Em peyama te bi navnîşana MAC ya cîhaza te re tomar dikin.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Di Telvo Player de ti kanal an naverok tune ne. Tenê gihîştinên ku mafê te yê bikaranînê heye bikar bîne. Hemû dane bi şîfrekirî têne veguhestin.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Di Telvo Player de ti kanal an naverok tune ne. Tenê gihîştinên ku mafê te yê bikaranînê heye bikar bîne.",
   "Impressum": "Agahiyên hiqûqî",
   "Datenschutz": "Nepenî",
   "Nutzungsbedingungen": "Mercên bikaranînê",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["ku"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Bernameyên rojên dawî paşê temaşe bike – heke playlista te piştgirî dike.",
   "Erinnerungen": "Bibîrxistin",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo deqeyek berî destpêkê bi bîra te tîne – bi pêlekê tu temaşe dikî.",
-  "Benutzer & Kinderprofil": "Bikarhêner û profîla zarokan",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Heta 6 profîl bi bijareyên xwe. Zarok tenê tiştên destûrdayî dibînin.",
+  "Kindersicherung": "Parastina zarokan",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Kategoriyan bi PIN-ê kilît bike – zarok tenê tiştên destûrdayî dibînin.",
   "Sichern & Wiederherstellen": "Paşkeftî û vegerandin",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Mîheng û bijareyan serhêl biparêze – bê şîfre."
 };

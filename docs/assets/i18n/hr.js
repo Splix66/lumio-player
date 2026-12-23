@@ -22,7 +22,7 @@ window.LUMIO_I18N["hr"] = {
   "Windows 10 oder 11, 64 Bit": "Windows 10 ili 11, 64-bitni",
   "Mindestens 4 GB Arbeitsspeicher": "Najmanje 4 GB RAM-a",
   "Etwa 300 MB freier Speicher": "Oko 300 MB slobodnog prostora",
-  "macOS 11 Big Sur oder neuer": "macOS 11 Big Sur ili noviji",
+  "macOS 13 Ventura oder neuer": "macOS 13 Ventura ili noviji",
   "Apple-Chip (M1 bis M4) oder Intel": "Apple čip (M1 do M4) ili Intel",
   "Etwa 400 MB freier Speicher": "Oko 400 MB slobodnog prostora",
   "Internet": "Internet",
@@ -173,7 +173,7 @@ window.LUMIO_I18N["hr"] = {
   "Nachricht senden": "Pošalji poruku",
   "Danke! Deine Nachricht ist angekommen.": "Hvala! Tvoja poruka je stigla.",
   "Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.": "Tvoju poruku spremamo zajedno s MAC adresom tvog uređaja.",
-  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast. Alle Daten werden verschlüsselt übertragen.": "Telvo Player ne sadrži kanale ni sadržaje. Koristi samo pristupe za koje imaš dopuštenje. Svi se podaci prenose šifrirano.",
+  "Telvo Player enthält keine Sender oder Inhalte. Nutze nur Zugänge, für die du eine Berechtigung hast.": "Telvo Player ne sadrži kanale ni sadržaje. Koristi samo pristupe za koje imaš dopuštenje.",
   "Impressum": "Impresum",
   "Datenschutz": "Zaštita podataka",
   "Nutzungsbedingungen": "Uvjeti korištenja",
@@ -248,8 +248,8 @@ window.LUMIO_I18N["hr"] = {
   "Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.": "Pogledaj emisije iz zadnjih dana – ako tvoja playlista to podržava.",
   "Erinnerungen": "Podsjetnici",
   "Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.": "Telvo te podsjeti minutu prije početka – jedan pritisak i gledaš.",
-  "Benutzer & Kinderprofil": "Korisnici i dječji profil",
-  "Bis zu 6 Profile mit eigenen Favoriten. Kinder sehen nur, was freigegeben ist.": "Do 6 profila s vlastitim favoritima. Djeca vide samo ono što je dopušteno.",
+  "Kindersicherung": "Roditeljski nadzor",
+  "Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.": "Zaključaj kategorije PIN-om – djeca vide samo ono što je dopušteno.",
   "Sichern & Wiederherstellen": "Sigurnosna kopija i vraćanje",
   "Einstellungen und Favoriten online sichern – ohne Passwörter.": "Spremi postavke i favorite online – bez lozinki."
 };
