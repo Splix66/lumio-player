@@ -1,33 +1,64 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-22T14:23:15.479Z",
+ "generated": "2026-12-23T14:03:55.968Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-12-13",
+   "week": "2026-12-20",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
+     "title": "Proxies",
+     "season": "",
+     "wd": "Q142082562",
+     "de": "Im Namen der Anderen"
+    },
+    {
+     "rank": 2,
      "title": "Bad Day",
      "season": "",
      "wd": "Q136410908",
      "year": 2026
     },
     {
-     "rank": 2,
-     "title": "In a Holidaze",
+     "rank": 3,
+     "title": "Give Me Some Sugah",
      "season": "",
-     "wd": "Q141967110",
-     "year": 2026,
-     "tmdb": 1588626
+     "wd": "Q140736382",
+     "tmdb": 1559982,
+     "year": 2026
     },
     {
-     "rank": 3,
+     "rank": 4,
+     "title": "Mission: Impossible - The Final Reckoning",
+     "season": "",
+     "wd": "Q61876374",
+     "de": "Mission: Impossible – The Final Reckoning",
+     "aka": [
+      "Mission: Impossible – Dead Reckoning Teil zwei",
+      "Mission: Impossible 8"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 5,
+     "title": "Die Ältern",
+     "season": "",
+     "tmdb": 1373956,
+     "year": 2026
+    },
+    {
+     "rank": 6,
+     "title": "Permafrost",
+     "season": ""
+    },
+    {
+     "rank": 7,
      "title": "Spider-Man: Brand New Day",
      "season": "",
      "wd": "Q113244935",
@@ -35,59 +66,39 @@
      "tmdb": 969681
     },
     {
-     "rank": 4,
-     "title": "Proxies",
-     "season": "",
-     "wd": "Q142082562",
-     "de": "Im Namen der Anderen"
-    },
-    {
-     "rank": 5,
-     "title": "Nobody",
-     "season": "",
-     "tmdb": 1304434,
-     "de": "浪浪山小妖怪",
-     "year": 2025
-    },
-    {
-     "rank": 6,
+     "rank": 8,
      "title": "Dr. Seuss' The Grinch",
      "season": ""
     },
     {
-     "rank": 7,
-     "title": "Krampus",
-     "season": ""
-    },
-    {
-     "rank": 8,
-     "title": "Guarding Stars",
-     "season": "",
-     "wd": "Q141189422",
-     "year": 2026,
-     "tmdb": 1551025
-    },
-    {
      "rank": 9,
-     "title": "Permafrost",
-     "season": ""
+     "title": "Kandahar",
+     "season": "",
+     "wd": "Q785496",
+     "de": "Reise nach Kandahar",
+     "year": 2001
     },
     {
      "rank": 10,
-     "title": "The Christmas Switch",
+     "title": "Insidious: Out of the Further",
      "season": "",
-     "wd": "Q137722520",
-     "de": "Nur bis Weihnachten",
-     "year": 2026
+     "wd": "Q136311783",
+     "aka": [
+      "Insidious 6",
+      "Insidious: The Bleeding World",
+      "Insidious 6: Out Of The Further"
+     ],
+     "year": 2026,
+     "tmdb": 1291595
     }
    ],
    "series": [
     {
      "rank": 1,
-     "title": "Trinity",
-     "season": "Trinity: Season 1",
-     "wd": "Q136031855",
-     "tmdb": 294607,
+     "title": "The Murder of JonBenét Ramsey",
+     "season": "The Murder of JonBenét Ramsey: Limited Series",
+     "wd": "Q134437778",
+     "tmdb": 270596,
      "year": 2026
     },
     {
@@ -100,45 +111,14 @@
     },
     {
      "rank": 3,
-     "title": "The Murder of JonBenét Ramsey",
-     "season": "The Murder of JonBenét Ramsey: Limited Series",
-     "wd": "Q134437778",
-     "tmdb": 270596,
+     "title": "Trinity",
+     "season": "Trinity: Season 1",
+     "wd": "Q136031855",
+     "tmdb": 294607,
      "year": 2026
     },
     {
      "rank": 4,
-     "title": "From",
-     "season": "From: Season 1",
-     "wd": "Q107072432",
-     "tmdb": 124364,
-     "year": 2022
-    },
-    {
-     "rank": 7,
-     "title": "Gabby’s Dollhouse: Makers and Bakers Holiday",
-     "season": "Gabby’s Dollhouse: Makers and Bakers Holiday: Season 1"
-    },
-    {
-     "rank": 8,
-     "title": "The Body",
-     "season": "The Body: Season 1",
-     "wd": "Q137794773"
-    },
-    {
-     "rank": 9,
-     "title": "The Riot",
-     "season": "The Riot: Season 1",
-     "wd": "Q142571573",
-     "tmdb": 338215,
-     "de": "Der Aufruhr",
-     "year": 2026,
-     "aka": [
-      "Bunt"
-     ]
-    },
-    {
-     "rank": 10,
      "title": "Grifters",
      "season": "Grifters: Season 1",
      "wd": "Q140695807",
@@ -148,6 +128,37 @@
      "aka": [
       "Rauls"
      ]
+    },
+    {
+     "rank": 5,
+     "title": "From",
+     "season": "From: Season 1",
+     "wd": "Q107072432",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 6,
+     "title": "Hide and See!",
+     "season": "Hide and See!: Limited Series",
+     "tmdb": 320759,
+     "de": "Was zutage tritt",
+     "year": 2026,
+     "aka": [
+      "Sonra Gözler Görür"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "The Cage",
+     "season": "The Cage: Season 2",
+     "wd": "Q114356166"
+    },
+    {
+     "rank": 10,
+     "title": "The Body",
+     "season": "The Body: Season 1",
+     "wd": "Q137794773"
     }
    ]
   },
@@ -155,7 +166,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -319,17 +330,17 @@
     },
     {
      "rank": 9,
-     "title": "Tatort",
-     "season": "",
-     "tmdb": 3034,
-     "year": 1970
-    },
-    {
-     "rank": 10,
      "title": "Reacher",
      "season": "",
      "tmdb": 108978,
      "year": 2022
+    },
+    {
+     "rank": 10,
+     "title": "Tatort",
+     "season": "",
+     "tmdb": 3034,
+     "year": 1970
     }
    ]
   },
@@ -337,7 +348,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -394,6 +405,13 @@
     },
     {
      "rank": 7,
+     "title": "Iron Man",
+     "season": "",
+     "tmdb": 1726,
+     "year": 2008
+    },
+    {
+     "rank": 8,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -403,18 +421,11 @@
      "year": 1992
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
-    },
-    {
-     "rank": 9,
-     "title": "Iron Man",
-     "season": "",
-     "tmdb": 1726,
-     "year": 2008
     },
     {
      "rank": 10,
@@ -464,10 +475,10 @@
     },
     {
      "rank": 5,
-     "title": "Family Guy",
+     "title": "Only Murders in the Building",
      "season": "",
-     "tmdb": 1434,
-     "year": 1999
+     "tmdb": 107113,
+     "year": 2021
     },
     {
      "rank": 6,
@@ -478,10 +489,10 @@
     },
     {
      "rank": 7,
-     "title": "Only Murders in the Building",
+     "title": "Family Guy",
      "season": "",
-     "tmdb": 107113,
-     "year": 2021
+     "tmdb": 1434,
+     "year": 1999
     },
     {
      "rank": 8,
@@ -513,7 +524,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -660,13 +671,6 @@
     },
     {
      "rank": 7,
-     "title": "The Gilded Age",
-     "season": "",
-     "tmdb": 81723,
-     "year": 2022
-    },
-    {
-     "rank": 8,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -674,6 +678,13 @@
       "PAW Patrol"
      ],
      "year": 2013
+    },
+    {
+     "rank": 8,
+     "title": "The Gilded Age",
+     "season": "",
+     "tmdb": 81723,
+     "year": 2022
     },
     {
      "rank": 9,
@@ -695,7 +706,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -815,6 +826,13 @@
     },
     {
      "rank": 4,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 5,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -822,13 +840,6 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
-    },
-    {
-     "rank": 5,
-     "title": "FROM",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
     },
     {
      "rank": 6,
@@ -849,13 +860,6 @@
     },
     {
      "rank": 8,
-     "title": "South Park",
-     "season": "",
-     "tmdb": 2190,
-     "year": 1997
-    },
-    {
-     "rank": 9,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -865,11 +869,21 @@
      "year": 2013
     },
     {
-     "rank": 10,
-     "title": "Blue Bloods",
+     "rank": 9,
+     "title": "South Park",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 2190,
+     "year": 1997
+    },
+    {
+     "rank": 10,
+     "title": "MobLand: Familie bis aufs Blut",
+     "season": "",
+     "tmdb": 247718,
+     "aka": [
+      "MobLand"
+     ],
+     "year": 2025
     }
    ]
   },
@@ -877,7 +891,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1024,13 +1038,13 @@
     },
     {
      "rank": 7,
-     "title": "Naruto",
+     "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
-     "tmdb": 46260,
+     "tmdb": 34307,
      "aka": [
-      "ナルト"
+      "Shameless"
      ],
-     "year": 2002
+     "year": 2011
     },
     {
      "rank": 8,
@@ -1041,23 +1055,23 @@
     },
     {
      "rank": 9,
-     "title": "Shameless - Nicht ganz nüchtern",
+     "title": "JUJUTSU KAISEN",
      "season": "",
-     "tmdb": 34307,
+     "tmdb": 95479,
      "aka": [
-      "Shameless"
+      "呪術廻戦"
      ],
-     "year": 2011
+     "year": 2020
     },
     {
      "rank": 10,
-     "title": "Hunter x Hunter",
+     "title": "Naruto",
      "season": "",
-     "tmdb": 46298,
+     "tmdb": 46260,
      "aka": [
-      "HUNTER×HUNTER"
+      "ナルト"
      ],
-     "year": 2011
+     "year": 2002
     }
    ]
   }
