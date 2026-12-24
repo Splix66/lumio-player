@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-23T14:03:55.968Z",
+ "generated": "2026-12-24T14:07:12.729Z",
  "services": [
   {
    "id": "netflix",
@@ -141,6 +141,7 @@
      "rank": 6,
      "title": "Hide and See!",
      "season": "Hide and See!: Limited Series",
+     "wd": "Q142919170",
      "tmdb": 320759,
      "de": "Was zutage tritt",
      "year": 2026,
@@ -166,7 +167,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -213,16 +214,6 @@
     },
     {
      "rank": 6,
-     "title": "Geklaute Weihnachten",
-     "season": "",
-     "tmdb": 1137888,
-     "aka": [
-      "The Man with the Bag"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 7,
      "title": "Harry Potter und der Stein der Weisen",
      "season": "",
      "tmdb": 671,
@@ -232,7 +223,7 @@
      "year": 2001
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -240,6 +231,16 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
+    },
+    {
+     "rank": 8,
+     "title": "Geklaute Weihnachten",
+     "season": "",
+     "tmdb": 1137888,
+     "aka": [
+      "The Man with the Bag"
+     ],
+     "year": 2026
     },
     {
      "rank": 9,
@@ -272,6 +273,13 @@
     },
     {
      "rank": 2,
+     "title": "The Mentalist",
+     "season": "",
+     "tmdb": 5920,
+     "year": 2008
+    },
+    {
+     "rank": 3,
      "title": "Dr. House",
      "season": "",
      "tmdb": 1408,
@@ -279,13 +287,6 @@
       "House"
      ],
      "year": 2004
-    },
-    {
-     "rank": 3,
-     "title": "The Mentalist",
-     "season": "",
-     "tmdb": 5920,
-     "year": 2008
     },
     {
      "rank": 4,
@@ -303,6 +304,13 @@
     },
     {
      "rank": 6,
+     "title": "FROM",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 7,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -310,13 +318,6 @@
       "ポケットモンスター"
      ],
      "year": 1997
-    },
-    {
-     "rank": 7,
-     "title": "FROM",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
     },
     {
      "rank": 8,
@@ -348,7 +349,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -405,13 +406,6 @@
     },
     {
      "rank": 7,
-     "title": "Iron Man",
-     "season": "",
-     "tmdb": 1726,
-     "year": 2008
-    },
-    {
-     "rank": 8,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -421,14 +415,14 @@
      "year": 1992
     },
     {
-     "rank": 9,
-     "title": "Spider-Man: No Way Home",
+     "rank": 8,
+     "title": "Iron Man",
      "season": "",
-     "tmdb": 634649,
-     "year": 2021
+     "tmdb": 1726,
+     "year": 2008
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -436,6 +430,13 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
+    },
+    {
+     "rank": 10,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
     }
    ],
    "series": [
@@ -458,13 +459,6 @@
     },
     {
      "rank": 3,
-     "title": "Sturm der Liebe",
-     "season": "",
-     "tmdb": 45789,
-     "year": 2005
-    },
-    {
-     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -474,39 +468,46 @@
      "year": 2003
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Only Murders in the Building",
      "season": "",
      "tmdb": 107113,
      "year": 2021
     },
     {
-     "rank": 6,
+     "rank": 5,
      "title": "Grey's Anatomy",
      "season": "",
      "tmdb": 1416,
      "year": 2005
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
     },
     {
-     "rank": 8,
-     "title": "Criminal Minds",
+     "rank": 7,
+     "title": "Sturm der Liebe",
      "season": "",
-     "tmdb": 4057,
+     "tmdb": 45789,
      "year": 2005
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
+    },
+    {
+     "rank": 9,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
     },
     {
      "rank": 10,
@@ -524,7 +525,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -601,19 +602,22 @@
     },
     {
      "rank": 9,
+     "title": "Shadow Chase - Im Netz der Diebe",
+     "season": "",
+     "tmdb": 1419406,
+     "aka": [
+      "捕风追影"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 10,
      "title": "Der Hobbit - Eine unerwartete Reise",
      "season": "",
      "tmdb": 49051,
      "aka": [
       "The Hobbit: An Unexpected Journey"
      ],
-     "year": 2012
-    },
-    {
-     "rank": 10,
-     "title": "Django Unchained",
-     "season": "",
-     "tmdb": 68718,
      "year": 2012
     }
    ],
@@ -706,7 +710,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -746,16 +750,16 @@
     },
     {
      "rank": 5,
-     "title": "X",
+     "title": "Top Gun: Maverick",
      "season": "",
-     "tmdb": 760104,
+     "tmdb": 361743,
      "year": 2022
     },
     {
      "rank": 6,
-     "title": "Top Gun: Maverick",
+     "title": "X",
      "season": "",
-     "tmdb": 361743,
+     "tmdb": 760104,
      "year": 2022
     },
     {
@@ -790,13 +794,10 @@
     },
     {
      "rank": 10,
-     "title": "Der Soldat James Ryan",
+     "title": "Good Will Hunting",
      "season": "",
-     "tmdb": 857,
-     "aka": [
-      "Saving Private Ryan"
-     ],
-     "year": 1998
+     "tmdb": 489,
+     "year": 1997
     }
    ],
    "series": [
@@ -833,16 +834,6 @@
     },
     {
      "rank": 5,
-     "title": "CSI - Den Tätern auf der Spur",
-     "season": "",
-     "tmdb": 1431,
-     "aka": [
-      "CSI: Crime Scene Investigation"
-     ],
-     "year": 2000
-    },
-    {
-     "rank": 6,
      "title": "Dexter: Wiedererwachen",
      "season": "",
      "tmdb": 259909,
@@ -850,6 +841,16 @@
       "Dexter: Resurrection"
      ],
      "year": 2025
+    },
+    {
+     "rank": 6,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
+     ],
+     "year": 2000
     },
     {
      "rank": 7,
@@ -860,6 +861,13 @@
     },
     {
      "rank": 8,
+     "title": "South Park",
+     "season": "",
+     "tmdb": 2190,
+     "year": 1997
+    },
+    {
+     "rank": 9,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -867,13 +875,6 @@
       "PAW Patrol"
      ],
      "year": 2013
-    },
-    {
-     "rank": 9,
-     "title": "South Park",
-     "season": "",
-     "tmdb": 2190,
-     "year": 1997
     },
     {
      "rank": 10,
@@ -891,7 +892,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1065,13 +1066,10 @@
     },
     {
      "rank": 10,
-     "title": "Naruto",
+     "title": "Chicago P.D.",
      "season": "",
-     "tmdb": 46260,
-     "aka": [
-      "ナルト"
-     ],
-     "year": 2002
+     "tmdb": 58841,
+     "year": 2014
     }
    ]
   }
