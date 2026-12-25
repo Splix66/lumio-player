@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-24T14:07:12.729Z",
+ "generated": "2026-12-25T14:04:06.690Z",
  "services": [
   {
    "id": "netflix",
@@ -167,7 +167,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -197,13 +197,6 @@
     },
     {
      "rank": 4,
-     "title": "Inception",
-     "season": "",
-     "tmdb": 27205,
-     "year": 2010
-    },
-    {
-     "rank": 5,
      "title": "Der Astronaut – Project Hail Mary",
      "season": "",
      "tmdb": 687163,
@@ -211,6 +204,13 @@
       "Project Hail Mary"
      ],
      "year": 2026
+    },
+    {
+     "rank": 5,
+     "title": "Inception",
+     "season": "",
+     "tmdb": 27205,
+     "year": 2010
     },
     {
      "rank": 6,
@@ -224,16 +224,6 @@
     },
     {
      "rank": 7,
-     "title": "Der Herr der Ringe - Die Gefährten",
-     "season": "",
-     "tmdb": 120,
-     "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
-     ],
-     "year": 2001
-    },
-    {
-     "rank": 8,
      "title": "Geklaute Weihnachten",
      "season": "",
      "tmdb": 1137888,
@@ -241,6 +231,16 @@
       "The Man with the Bag"
      ],
      "year": 2026
+    },
+    {
+     "rank": 8,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
     },
     {
      "rank": 9,
@@ -280,13 +280,10 @@
     },
     {
      "rank": 3,
-     "title": "Dr. House",
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 1408,
-     "aka": [
-      "House"
-     ],
-     "year": 2004
+     "tmdb": 79744,
+     "year": 2018
     },
     {
      "rank": 4,
@@ -297,20 +294,13 @@
     },
     {
      "rank": 5,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
-     "rank": 6,
-     "title": "FROM",
+     "title": "From",
      "season": "",
      "tmdb": 124364,
      "year": 2022
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -318,6 +308,16 @@
       "ポケットモンスター"
      ],
      "year": 1997
+    },
+    {
+     "rank": 7,
+     "title": "Dr. House",
+     "season": "",
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
     },
     {
      "rank": 8,
@@ -349,7 +349,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -416,13 +416,20 @@
     },
     {
      "rank": 8,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
+    },
+    {
+     "rank": 9,
      "title": "Iron Man",
      "season": "",
      "tmdb": 1726,
      "year": 2008
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -430,13 +437,6 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
-    },
-    {
-     "rank": 10,
-     "title": "Spider-Man: No Way Home",
-     "season": "",
-     "tmdb": 634649,
-     "year": 2021
     }
    ],
    "series": [
@@ -459,6 +459,13 @@
     },
     {
      "rank": 3,
+     "title": "Grey's Anatomy",
+     "season": "",
+     "tmdb": 1416,
+     "year": 2005
+    },
+    {
+     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -468,45 +475,38 @@
      "year": 2003
     },
     {
-     "rank": 4,
-     "title": "Only Murders in the Building",
-     "season": "",
-     "tmdb": 107113,
-     "year": 2021
-    },
-    {
      "rank": 5,
-     "title": "Grey's Anatomy",
-     "season": "",
-     "tmdb": 1416,
-     "year": 2005
-    },
-    {
-     "rank": 6,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
     },
     {
-     "rank": 7,
-     "title": "Sturm der Liebe",
+     "rank": 6,
+     "title": "Only Murders in the Building",
      "season": "",
-     "tmdb": 45789,
-     "year": 2005
+     "tmdb": 107113,
+     "year": 2021
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "Criminal Minds",
      "season": "",
      "tmdb": 4057,
+     "year": 2005
+    },
+    {
+     "rank": 9,
+     "title": "Sturm der Liebe",
+     "season": "",
+     "tmdb": 45789,
      "year": 2005
     },
     {
@@ -525,7 +525,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -631,23 +631,6 @@
     },
     {
      "rank": 2,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
-    },
-    {
-     "rank": 3,
-     "title": "Navy CIS",
-     "season": "",
-     "tmdb": 4614,
-     "aka": [
-      "NCIS"
-     ],
-     "year": 2003
-    },
-    {
-     "rank": 4,
      "title": "Die fantastische Welt von Gumball",
      "season": "",
      "tmdb": 37606,
@@ -655,6 +638,23 @@
       "The Amazing World of Gumball"
      ],
      "year": 2011
+    },
+    {
+     "rank": 3,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 4,
+     "title": "Navy CIS",
+     "season": "",
+     "tmdb": 4614,
+     "aka": [
+      "NCIS"
+     ],
+     "year": 2003
     },
     {
      "rank": 5,
@@ -692,17 +692,17 @@
     },
     {
      "rank": 9,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
+    },
+    {
+     "rank": 10,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
-    },
-    {
-     "rank": 10,
-     "title": "Teen Titans Go!",
-     "season": "",
-     "tmdb": 45140,
-     "year": 2013
     }
    ]
   },
@@ -710,7 +710,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -827,7 +827,7 @@
     },
     {
      "rank": 4,
-     "title": "FROM",
+     "title": "From",
      "season": "",
      "tmdb": 124364,
      "year": 2022
@@ -854,17 +854,17 @@
     },
     {
      "rank": 7,
-     "title": "Dexter",
-     "season": "",
-     "tmdb": 1405,
-     "year": 2006
-    },
-    {
-     "rank": 8,
      "title": "South Park",
      "season": "",
      "tmdb": 2190,
      "year": 1997
+    },
+    {
+     "rank": 8,
+     "title": "Dexter",
+     "season": "",
+     "tmdb": 1405,
+     "year": 2006
     },
     {
      "rank": 9,
@@ -878,13 +878,10 @@
     },
     {
      "rank": 10,
-     "title": "MobLand: Familie bis aufs Blut",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 247718,
-     "aka": [
-      "MobLand"
-     ],
-     "year": 2025
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -892,7 +889,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -1009,16 +1006,6 @@
     },
     {
      "rank": 4,
-     "title": "Pokémon",
-     "season": "",
-     "tmdb": 60572,
-     "aka": [
-      "ポケットモンスター"
-     ],
-     "year": 1997
-    },
-    {
-     "rank": 5,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -1026,6 +1013,16 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
+    },
+    {
+     "rank": 5,
+     "title": "Pokémon",
+     "season": "",
+     "tmdb": 60572,
+     "aka": [
+      "ポケットモンスター"
+     ],
+     "year": 1997
     },
     {
      "rank": 6,
@@ -1049,13 +1046,6 @@
     },
     {
      "rank": 8,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
-    },
-    {
-     "rank": 9,
      "title": "JUJUTSU KAISEN",
      "season": "",
      "tmdb": 95479,
@@ -1065,11 +1055,21 @@
      "year": 2020
     },
     {
-     "rank": 10,
-     "title": "Chicago P.D.",
+     "rank": 9,
+     "title": "Yu-Gi-Oh!",
      "season": "",
-     "tmdb": 58841,
-     "year": 2014
+     "tmdb": 902,
+     "aka": [
+      "遊☆戯☆王デュエルモンスターズ"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 10,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
     }
    ]
   }
