@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-25T14:04:06.690Z",
+ "generated": "2026-12-26T13:28:24.197Z",
  "services": [
   {
    "id": "netflix",
@@ -16,7 +16,8 @@
      "title": "Proxies",
      "season": "",
      "wd": "Q142082562",
-     "de": "Im Namen der Anderen"
+     "de": "Im Namen der Anderen",
+     "year": 2026
     },
     {
      "rank": 2,
@@ -167,7 +168,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -224,26 +225,6 @@
     },
     {
      "rank": 7,
-     "title": "Geklaute Weihnachten",
-     "season": "",
-     "tmdb": 1137888,
-     "aka": [
-      "The Man with the Bag"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 8,
-     "title": "Der Herr der Ringe - Die Gefährten",
-     "season": "",
-     "tmdb": 120,
-     "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
-     ],
-     "year": 2001
-    },
-    {
-     "rank": 9,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -253,12 +234,32 @@
      "year": 2000
     },
     {
-     "rank": 10,
-     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "rank": 8,
+     "title": "Geklaute Weihnachten",
      "season": "",
-     "tmdb": 122,
+     "tmdb": 1137888,
      "aka": [
-      "The Lord of the Rings: The Return of the King"
+      "The Man with the Bag"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 9,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 10,
+     "title": "Tatsächlich... Liebe",
+     "season": "",
+     "tmdb": 508,
+     "aka": [
+      "Love Actually"
      ],
      "year": 2003
     }
@@ -301,6 +302,16 @@
     },
     {
      "rank": 6,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
+     ],
+     "year": 2005
+    },
+    {
+     "rank": 7,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -310,7 +321,7 @@
      "year": 1997
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Dr. House",
      "season": "",
      "tmdb": 1408,
@@ -318,16 +329,6 @@
       "House"
      ],
      "year": 2004
-    },
-    {
-     "rank": 8,
-     "title": "Bones - Die Knochenjägerin",
-     "season": "",
-     "tmdb": 1911,
-     "aka": [
-      "Bones"
-     ],
-     "year": 2005
     },
     {
      "rank": 9,
@@ -349,22 +350,12 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
-     "title": "Recep Ivedik 8 Teil 1",
-     "season": "",
-     "tmdb": 1584720,
-     "aka": [
-      "Recep İvedik 8 - Bölüm 1: Veresiye"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 2,
      "title": "Kevin – Allein zu Haus",
      "season": "",
      "tmdb": 771,
@@ -372,6 +363,16 @@
       "Home Alone"
      ],
      "year": 1990
+    },
+    {
+     "rank": 2,
+     "title": "Recep Ivedik 8 Teil 1",
+     "season": "",
+     "tmdb": 1584720,
+     "aka": [
+      "Recep İvedik 8 - Bölüm 1: Veresiye"
+     ],
+     "year": 2026
     },
     {
      "rank": 3,
@@ -392,20 +393,6 @@
     },
     {
      "rank": 5,
-     "title": "Avengers: Endgame",
-     "season": "",
-     "tmdb": 299534,
-     "year": 2019
-    },
-    {
-     "rank": 6,
-     "title": "The Fantastic 4: First Steps",
-     "season": "",
-     "tmdb": 617126,
-     "year": 2025
-    },
-    {
-     "rank": 7,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -415,21 +402,21 @@
      "year": 1992
     },
     {
+     "rank": 6,
+     "title": "Avengers: Endgame",
+     "season": "",
+     "tmdb": 299534,
+     "year": 2019
+    },
+    {
+     "rank": 7,
+     "title": "The Fantastic 4: First Steps",
+     "season": "",
+     "tmdb": 617126,
+     "year": 2025
+    },
+    {
      "rank": 8,
-     "title": "Spider-Man: No Way Home",
-     "season": "",
-     "tmdb": 634649,
-     "year": 2021
-    },
-    {
-     "rank": 9,
-     "title": "Iron Man",
-     "season": "",
-     "tmdb": 1726,
-     "year": 2008
-    },
-    {
-     "rank": 10,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -437,6 +424,23 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
+    },
+    {
+     "rank": 9,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
+    },
+    {
+     "rank": 10,
+     "title": "Der Grinch",
+     "season": "",
+     "tmdb": 8871,
+     "aka": [
+      "How the Grinch Stole Christmas"
+     ],
+     "year": 2000
     }
    ],
    "series": [
@@ -476,24 +480,24 @@
     },
     {
      "rank": 5,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 6,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Only Murders in the Building",
      "season": "",
      "tmdb": 107113,
      "year": 2021
-    },
-    {
-     "rank": 7,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
     },
     {
      "rank": 8,
@@ -504,18 +508,21 @@
     },
     {
      "rank": 9,
-     "title": "Sturm der Liebe",
-     "season": "",
-     "tmdb": 45789,
-     "year": 2005
-    },
-    {
-     "rank": 10,
      "title": "American Dad",
      "season": "",
      "tmdb": 1433,
      "aka": [
       "American Dad!"
+     ],
+     "year": 2005
+    },
+    {
+     "rank": 10,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
      ],
      "year": 2005
     }
@@ -525,7 +532,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -551,17 +558,17 @@
     },
     {
      "rank": 3,
-     "title": "Forrest Gump",
-     "season": "",
-     "tmdb": 13,
-     "year": 1994
-    },
-    {
-     "rank": 4,
      "title": "Michael",
      "season": "",
      "tmdb": 936075,
      "year": 2026
+    },
+    {
+     "rank": 4,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
     },
     {
      "rank": 5,
@@ -612,13 +619,13 @@
     },
     {
      "rank": 10,
-     "title": "Der Hobbit - Eine unerwartete Reise",
+     "title": "Herz aus Stahl",
      "season": "",
-     "tmdb": 49051,
+     "tmdb": 228150,
      "aka": [
-      "The Hobbit: An Unexpected Journey"
+      "Fury"
      ],
-     "year": 2012
+     "year": 2014
     }
    ],
    "series": [
@@ -631,6 +638,13 @@
     },
     {
      "rank": 2,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 3,
      "title": "Die fantastische Welt von Gumball",
      "season": "",
      "tmdb": 37606,
@@ -638,13 +652,6 @@
       "The Amazing World of Gumball"
      ],
      "year": 2011
-    },
-    {
-     "rank": 3,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
     },
     {
      "rank": 4,
@@ -675,13 +682,10 @@
     },
     {
      "rank": 7,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 57532,
-     "aka": [
-      "PAW Patrol"
-     ],
-     "year": 2013
+     "tmdb": 32692,
+     "year": 2010
     },
     {
      "rank": 8,
@@ -692,17 +696,17 @@
     },
     {
      "rank": 9,
-     "title": "Blue Bloods",
+     "title": "The Blacklist",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 46952,
+     "year": 2013
     },
     {
      "rank": 10,
-     "title": "Chicago Fire",
+     "title": "Teen Titans Go!",
      "season": "",
-     "tmdb": 44006,
-     "year": 2012
+     "tmdb": 45140,
+     "year": 2013
     }
    ]
   },
@@ -710,7 +714,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -733,13 +737,6 @@
     },
     {
      "rank": 3,
-     "title": "Forrest Gump",
-     "season": "",
-     "tmdb": 13,
-     "year": 1994
-    },
-    {
-     "rank": 4,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -747,6 +744,13 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
+    },
+    {
+     "rank": 4,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
     },
     {
      "rank": 5,
@@ -794,10 +798,13 @@
     },
     {
      "rank": 10,
-     "title": "Good Will Hunting",
+     "title": "Der Soldat James Ryan",
      "season": "",
-     "tmdb": 489,
-     "year": 1997
+     "tmdb": 857,
+     "aka": [
+      "Saving Private Ryan"
+     ],
+     "year": 1998
     }
    ],
    "series": [
@@ -813,17 +820,17 @@
     },
     {
      "rank": 2,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
-    },
-    {
-     "rank": 3,
      "title": "Criminal Minds",
      "season": "",
      "tmdb": 4057,
      "year": 2005
+    },
+    {
+     "rank": 3,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
     },
     {
      "rank": 4,
@@ -854,27 +861,27 @@
     },
     {
      "rank": 7,
-     "title": "South Park",
-     "season": "",
-     "tmdb": 2190,
-     "year": 1997
-    },
-    {
-     "rank": 8,
      "title": "Dexter",
      "season": "",
      "tmdb": 1405,
      "year": 2006
     },
     {
-     "rank": 9,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "rank": 8,
+     "title": "South Park",
      "season": "",
-     "tmdb": 57532,
+     "tmdb": 2190,
+     "year": 1997
+    },
+    {
+     "rank": 9,
+     "title": "MobLand: Familie bis aufs Blut",
+     "season": "",
+     "tmdb": 247718,
      "aka": [
-      "PAW Patrol"
+      "MobLand"
      ],
-     "year": 2013
+     "year": 2025
     },
     {
      "rank": 10,
@@ -889,7 +896,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -953,16 +960,6 @@
     },
     {
      "rank": 8,
-     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
-     "season": "",
-     "tmdb": 122,
-     "aka": [
-      "The Lord of the Rings: The Return of the King"
-     ],
-     "year": 2003
-    },
-    {
-     "rank": 9,
      "title": "Der Polarexpress",
      "season": "",
      "tmdb": 5255,
@@ -970,6 +967,16 @@
       "The Polar Express"
      ],
      "year": 2004
+    },
+    {
+     "rank": 9,
+     "title": "Der Herr der Ringe - Die Rückkehr des Königs",
+     "season": "",
+     "tmdb": 122,
+     "aka": [
+      "The Lord of the Rings: The Return of the King"
+     ],
+     "year": 2003
     },
     {
      "rank": 10,
@@ -1026,16 +1033,6 @@
     },
     {
      "rank": 6,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
-     "season": "",
-     "tmdb": 57532,
-     "aka": [
-      "PAW Patrol"
-     ],
-     "year": 2013
-    },
-    {
-     "rank": 7,
      "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
      "tmdb": 34307,
@@ -1045,17 +1042,7 @@
      "year": 2011
     },
     {
-     "rank": 8,
-     "title": "JUJUTSU KAISEN",
-     "season": "",
-     "tmdb": 95479,
-     "aka": [
-      "呪術廻戦"
-     ],
-     "year": 2020
-    },
-    {
-     "rank": 9,
+     "rank": 7,
      "title": "Yu-Gi-Oh!",
      "season": "",
      "tmdb": 902,
@@ -1063,6 +1050,26 @@
       "遊☆戯☆王デュエルモンスターズ"
      ],
      "year": 2000
+    },
+    {
+     "rank": 8,
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "season": "",
+     "tmdb": 57532,
+     "aka": [
+      "PAW Patrol"
+     ],
+     "year": 2013
+    },
+    {
+     "rank": 9,
+     "title": "JUJUTSU KAISEN",
+     "season": "",
+     "tmdb": 95479,
+     "aka": [
+      "呪術廻戦"
+     ],
+     "year": 2020
     },
     {
      "rank": 10,
