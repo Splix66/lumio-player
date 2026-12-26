@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15141f">
+  <meta name="robots" content="noindex">
+  <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
+       Neue externe Adressen müssen hier in allen fünf Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Funktionen – Telvo Player</title>
+  <meta name="description" content="Live TV mit Programm, verpasste Sendungen, Filme und Serien: das kann der Telvo Player.">
+  <link rel="canonical" href="https://telvoplayer.de/funktionen.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telvo Player">
+  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:description" content="Live TV mit Programm, verpasste Sendungen, Filme und Serien: das kann der Telvo Player.">
+  <meta property="og:url" content="https://telvoplayer.de/funktionen.html">
+  <meta property="og:image" content="https://telvoplayer.de/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/start.js"></script>
+</head>
+<body>
+  <header class="w kopf">
+    <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+    <nav aria-label="Hauptmenü">
+      <a href="funktionen.html" aria-current="page" data-t>Funktionen</a>
+      <a href="download.html" data-t>Download</a>
+      <a href="playlist.html" data-t>Playlist</a>
+      <a href="hilfe.html" data-t>Hilfe</a>
+    </nav>
+    <div class="sprache" id="langPick">
+      <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
+      <ul id="langMenu" role="menu" aria-label="Sprache / Language" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+<section class="w anfang"><h1 data-t>Alles, was du zum Schauen brauchst</h1><p data-t>Eine App für Live TV, Filme und Serien. Gemacht für die Fernbedienung.</p></section>
+    <section class="live">
+      <div class="text">
+        <h2 data-t>Live TV mit Programm</h2><p data-t>Sender, Vorschau und Programm auf einem Bild.</p>
+        <ul class="liste">
+          <li><b data-t>Verpasste Sendungen</b><span data-t>Sendungen der letzten Tage nachschauen – wenn deine Playlist das unterstützt.</span></li>
+          <li><b data-t>Erinnerungen</b><span data-t>Eine Minute vor Beginn erinnert dich Telvo – ein Druck, und du bist dabei.</span></li>
+        </ul>
+      </div>
+      <div class="bild"><img src="assets/bild/tv-live.webp" width="1920" height="1080" data-ta alt="Live TV mit Programm" decoding="async"></div>
+    </section>
+    <section class="w neben2"><div><h2 data-t>Filme und Serien</h2><p class="neben" data-t>Telvo merkt sich, wo du aufgehört hast, und startet die nächste Folge von selbst.</p></div><div class="bild"><img src="assets/bild/tv-filme.webp" width="1400" height="788" data-ta alt="Filme und Serien" loading=lazy decoding="async"></div></section>
+    <section class="w paar">
+      <div><div class="bild reihe"><img src="assets/bild/weiterschauen.webp" width="1500" height="266" data-ta alt="Weiterschauen" loading=lazy decoding="async"></div><h3 data-t>Weiterschauen</h3><p data-t>Filme und Folgen laufen dort weiter, wo du aufgehört hast.</p></div>
+      <div><div class="bild vier"><img src="assets/bild/multiview.webp" width="1200" height="676" alt="MultiView" loading=lazy decoding="async"></div><h3>MultiView</h3><p><span data-t>Bis zu vier Sender gleichzeitig sehen.</span> <span class="bald" data-t>Kommt mit dem nächsten Update.</span></p></div>
+    </section>
+    <section class="w">
+      <h2 data-t>Was Telvo noch kann</h2>
+      <ul class="mehr">
+        <li><h3 data-t>Playlist ordnen</h3><p data-t>Kategorien nach oben setzen, umbenennen oder ausblenden.</p></li>
+        <li><h3 data-t>TV-Programm</h3><p data-t>Alle Sender mit Uhrzeit untereinander, für die nächsten 12 Stunden.</p></li>
+        <li><h3 data-t>Sortieren</h3><p data-t>Filme und Serien nach Name, Jahr, Bewertung oder Neuheit.</p></li>
+        <li><h3 data-t>Favoriten</h3><p data-t>Lieblingssender, Filme und Serien mit einem Klick merken.</p></li>
+        <li><h3 data-t>Suche</h3><p data-t>Sender, Filme und Serien in der ganzen Playlist finden.</p></li>
+        <li><h3 data-t>Kindersicherung</h3><p data-t>Kategorien mit einer PIN sperren – Kinder sehen nur, was freigegeben ist.</p></li>
+        <li><h3 data-t>Mehrere Playlists</h3><p data-t>Bis zu 10 Playlists pro Gerät – bequem hier im Browser verwalten.</p></li>
+        <li><h3 data-t>Ton &amp; Untertitel</h3><p data-t>Sprache, Bildformat und Tempo beim Schauen ändern.</p></li>
+        <li><h3 data-t>Schlaf-Timer</h3><p data-t>Stoppt die Wiedergabe nach der Zeit, die du einstellst.</p></li>
+        <li><h3 data-t>Stabiler TV-Player</h3><p data-t>Eigener Video-Player für Android-Boxen, der hängende Streams selbst neu verbindet.</p></li>
+        <li><h3 data-t>Sichern &amp; Wiederherstellen</h3><p data-t>Einstellungen und Favoriten online sichern – ohne Passwörter.</p></li>
+      </ul>
+      <div class="tasten"><a class="btn" href="download.html" data-t>App herunterladen</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p class="wichtig"><span data-t>Telvo Player ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</span> <span data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</span></p>
+      <p class="nenn"><span data-t>Filme in den Bildern:</span> © Blender Foundation, <a href="https://studio.blender.org" rel="noopener">studio.blender.org</a>, Creative Commons BY. <span data-t>Bilder zugeschnitten.</span> <span data-t>Sender und Playlists sind Beispiele. Android, Google TV, Fire TV, Mac und Windows sind Marken ihrer Inhaber.</span></p>
+      <div class="fuss">
+        <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+        <a href="impressum.html" data-t>Impressum</a>
+        <a href="datenschutz.html" data-t>Datenschutz</a>
+        <a href="nutzungsbedingungen.html" data-t>Nutzungsbedingungen</a>
+        <span>© 2026 Telvo Player</span>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15141f">
+  <meta name="robots" content="noindex">
+  <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
+       Neue externe Adressen müssen hier in allen fünf Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Playlist – Telvo Player</title>
+  <meta name="description" content="Playlist im Browser eintragen: MAC-Adresse und KEY aus der App eingeben, M3U-Link oder Xtream-Zugang speichern.">
+  <link rel="canonical" href="https://telvoplayer.de/playlist.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telvo Player">
+  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:description" content="Playlist im Browser eintragen: MAC-Adresse und KEY aus der App eingeben, M3U-Link oder Xtream-Zugang speichern.">
+  <meta property="og:url" content="https://telvoplayer.de/playlist.html">
+  <meta property="og:image" content="https://telvoplayer.de/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/start.js"></script>
+</head>
+<body>
+  <header class="w kopf">
+    <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+    <nav aria-label="Hauptmenü">
+      <a href="funktionen.html" data-t>Funktionen</a>
+      <a href="download.html" data-t>Download</a>
+      <a href="playlist.html" aria-current="page" data-t>Playlist</a>
+      <a href="hilfe.html" data-t>Hilfe</a>
+    </nav>
+    <div class="sprache" id="langPick">
+      <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
+      <ul id="langMenu" role="menu" aria-label="Sprache / Language" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+<div id="viewMain">
+      <section class="w anfang" id="connect">
+        <h1 data-t>Playlist eintragen</h1>
+        <div class="zweigleich verbinden">
+          <div class="finden">
+            <div class="tvbild"><img src="assets/bild/tv-willkommen.webp" width="1280" height="720" alt="" decoding="async"><span class="ring"></span></div>
+            <div class="lupe"><img src="assets/bild/kennung.webp" width="590" height="106" data-ta alt="MAC-Adresse und KEY stehen auf der Willkommensseite der App und unter Einstellungen → Profil." decoding="async"></div>
+            <p class="klein" data-t>Beides steht am Fernseher oben rechts. Mit dem QR-Code ist es schon ausgefüllt.</p>
+          </div>
+          <form class="feld" id="loginForm" novalidate>
+            <div class="stufen"><span aria-current=step><b>1</b><span data-t>Dein Gerät</span></span><span><b>2</b><span data-t>Deine Playlists</span></span></div>
+            <label><span data-t>MAC-Adresse</span><input id="mac" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF" maxlength="40" inputmode="text"></label>
+            <label>KEY<input id="key" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123" maxlength="12"></label>
+            <button class="btn voll" id="loginBtn" type="submit" data-t>Verbinden</button>
+            <p class="msg" id="loginMsg" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="w anfang" id="dash" hidden>
+        <div class="stufen"><span><b>1</b><span data-t>Dein Gerät</span></span><span aria-current=step><b>2</b><span data-t>Deine Playlists</span></span></div>
+        <h1 data-t>Deine Playlists</h1>
+        <p class="mit"><span data-t>Verbunden mit Gerät</span> <bdi id="devMac"></bdi> <button type="button" class="link" id="logoutBtn" data-t>Anderes Gerät</button></p>
+        <p class="loading" id="loading" data-t>Playlists werden geladen …</p>
+        <ul class="zeilen pl" id="list"></ul>
+        <div class="leer" id="empty" hidden><h3 data-t>Noch keine Playlist auf diesem Gerät</h3><p data-t>Füge deinen M3U-Link oder Xtream-Zugang hinzu – er erscheint nach etwa 30 Sekunden in der App.</p></div>
+        <div class="tasten"><button type="button" class="btn" id="newBtn" data-t>Playlist hinzufügen</button></div>
+        <form class="feld" id="editor" novalidate hidden>
+          <h2 id="edTitle"></h2>
+          <p class="klein" id="edNote"></p>
+          <div class="wahl" role="tablist" aria-label="Typ">
+            <button type="button" role="tab" id="modeXt" aria-selected="true">Xtream Codes</button>
+            <button type="button" role="tab" id="modeM3u" aria-selected="false" data-t>M3U-Link</button>
+          </div>
+          <label><span data-t>Name</span><input id="name" maxlength="60" data-tp placeholder="z. B. Wohnzimmer" autocomplete="off"></label>
+          <div id="xtFields">
+            <label><span data-t>Server-Adresse</span><input id="server" dir="ltr" type="url" inputmode="url" placeholder="http://beispiel.de:8080" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <div class="formular">
+              <label><span data-t>Benutzername</span><input id="user" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <div class="mitknopf"><label><span data-t>Passwort</span><input id="pass" dir="ltr" type="password" autocomplete="new-password"></label><button type="button" class="link" id="showPass">Anzeigen</button></div>
+            </div>
+          </div>
+          <div id="m3uFields" hidden>
+            <label><span data-t>M3U-Link</span><input id="url" dir="ltr" type="url" inputmode="url" placeholder="http://…/playlist.m3u" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <p class="klein tipp" data-t>Tipp: Ein kompletter Xtream-Link (…/get.php?username=…&amp;password=…) wird automatisch erkannt.</p>
+          </div>
+          <div class="tasten"><button class="btn" id="saveBtn" type="submit"></button><button type="button" class="btn grau" id="cancelBtn" data-t>Abbrechen</button></div>
+          <p class="msg" id="edMsg" role="status"></p>
+        </form>
+        <p class="neben klein" data-t>Änderungen erscheinen nach etwa 30 Sekunden in der App, solange sie geöffnet und mit dem Internet verbunden ist.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p class="wichtig"><span data-t>Telvo Player ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</span> <span data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</span></p>
+      <p class="nenn"><span data-t>Filme in den Bildern:</span> © Blender Foundation, <a href="https://studio.blender.org" rel="noopener">studio.blender.org</a>, Creative Commons BY. <span data-t>Bilder zugeschnitten.</span> <span data-t>Sender und Playlists sind Beispiele. Android, Google TV, Fire TV, Mac und Windows sind Marken ihrer Inhaber.</span></p>
+      <div class="fuss">
+        <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+        <a href="impressum.html" data-t>Impressum</a>
+        <a href="datenschutz.html" data-t>Datenschutz</a>
+        <a href="nutzungsbedingungen.html" data-t>Nutzungsbedingungen</a>
+        <span>© 2026 Telvo Player</span>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
