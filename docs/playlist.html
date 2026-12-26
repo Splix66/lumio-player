@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15141f">
   <meta name="robots" content="noindex">
   <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
-       Neue externe Adressen müssen hier in allen fünf Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+       Neue externe Adressen müssen hier in allen sechs Seiten ergänzt werden, sonst blockiert der Browser sie. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Playlist – Telvo Player</title>
@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Telvo Player">
-  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:title" content="Playlist – Telvo Player">
   <meta property="og:description" content="Playlist im Browser eintragen: MAC-Adresse und KEY aus der App eingeben, M3U-Link oder Xtream-Zugang speichern.">
   <meta property="og:url" content="https://telvoplayer.de/playlist.html">
   <meta property="og:image" content="https://telvoplayer.de/og-image.png">
@@ -36,6 +36,7 @@
       <a href="download.html" data-t>Download</a>
       <a href="playlist.html" aria-current="page" data-t>Playlist</a>
       <a href="hilfe.html" data-t>Hilfe</a>
+      <a href="kontakt.html" data-t>Kontakt</a>
     </nav>
     <div class="sprache" id="langPick">
       <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
@@ -66,19 +67,21 @@
       <section class="w anfang" id="dash" hidden>
         <div class="stufen"><span><b>1</b><span data-t>Dein Gerät</span></span><span aria-current=step><b>2</b><span data-t>Deine Playlists</span></span></div>
         <h1 data-t>Deine Playlists</h1>
-        <p class="mit"><span data-t>Verbunden mit Gerät</span> <bdi id="devMac"></bdi> <button type="button" class="link" id="logoutBtn" data-t>Anderes Gerät</button></p>
-        <p class="loading" id="loading" data-t>Playlists werden geladen …</p>
-        <ul class="zeilen pl" id="list"></ul>
-        <div class="leer" id="empty" hidden><h3 data-t>Noch keine Playlist auf diesem Gerät</h3><p data-t>Füge deinen M3U-Link oder Xtream-Zugang hinzu – er erscheint nach etwa 30 Sekunden in der App.</p></div>
-        <div class="tasten"><button type="button" class="btn" id="newBtn" data-t>Playlist hinzufügen</button></div>
+        <div class="dreier meine">
+          <div class="ger mein"><img class="logo" src="assets/geraet/tv.svg" alt="" width="48" height="48"><small class="dein" data-t>Verbunden mit Gerät</small><h3><bdi id="devMac"></bdi></h3><button type="button" class="btn grau k" id="logoutBtn" data-t>Anderes Gerät</button></div>
+          <p class="loading" id="loading" data-t>Playlists werden geladen …</p>
+          <ul id="list"></ul>
+          <div class="leer" id="empty" hidden><h3 data-t>Noch keine Playlist auf diesem Gerät</h3><p data-t>Füge deinen M3U-Link oder Xtream-Zugang hinzu – er erscheint nach etwa 30 Sekunden in der App.</p></div>
+          <div class="neu"><button type="button" class="btn" id="newBtn" data-t>Playlist hinzufügen</button></div>
+        </div>
         <form class="feld" id="editor" novalidate hidden>
-          <h2 id="edTitle"></h2>
+          <div><h2 id="edTitle"></h2>
           <p class="klein" id="edNote"></p>
           <div class="wahl" role="tablist" aria-label="Typ">
             <button type="button" role="tab" id="modeXt" aria-selected="true">Xtream Codes</button>
             <button type="button" role="tab" id="modeM3u" aria-selected="false" data-t>M3U-Link</button>
-          </div>
-          <label><span data-t>Name</span><input id="name" maxlength="60" data-tp placeholder="z. B. Wohnzimmer" autocomplete="off"></label>
+          </div></div>
+          <div>          <label><span data-t>Name</span><input id="name" maxlength="60" data-tp placeholder="z. B. Wohnzimmer" autocomplete="off"></label>
           <div id="xtFields">
             <label><span data-t>Server-Adresse</span><input id="server" dir="ltr" type="url" inputmode="url" placeholder="http://beispiel.de:8080" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
             <div class="formular">
@@ -91,9 +94,14 @@
             <p class="klein tipp" data-t>Tipp: Ein kompletter Xtream-Link (…/get.php?username=…&amp;password=…) wird automatisch erkannt.</p>
           </div>
           <div class="tasten"><button class="btn" id="saveBtn" type="submit"></button><button type="button" class="btn grau" id="cancelBtn" data-t>Abbrechen</button></div>
-          <p class="msg" id="edMsg" role="status"></p>
+          <p class="msg" id="edMsg" role="status"></p></div>
         </form>
         <p class="neben klein" data-t>Änderungen erscheinen nach etwa 30 Sekunden in der App, solange sie geöffnet und mit dem Internet verbunden ist.</p>
+      </section>
+
+      <section class="w zwei">
+        <div><h2 data-t>Häufige Fragen</h2><a class="link" href="hilfe.html" data-t>Alle Fragen ansehen</a></div>
+        <div id="plFaq"></div>
       </section>
     </div>
   </main>

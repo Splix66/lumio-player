@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15141f">
-  <meta name="robots" content="noindex">
   <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
-       Neue externe Adressen müssen hier in allen fünf Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+       Neue externe Adressen müssen hier in allen sechs Seiten ergänzt werden, sonst blockiert der Browser sie. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Hilfe – Telvo Player</title>
@@ -16,7 +15,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Telvo Player">
-  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:title" content="Hilfe – Telvo Player">
   <meta property="og:description" content="Hilfe zum Telvo Player: Antworten auf häufige Fragen und Kontakt.">
   <meta property="og:url" content="https://telvoplayer.de/hilfe.html">
   <meta property="og:image" content="https://telvoplayer.de/og-image.png">
@@ -36,6 +35,7 @@
       <a href="download.html" data-t>Download</a>
       <a href="playlist.html" data-t>Playlist</a>
       <a href="hilfe.html" aria-current="page" data-t>Hilfe</a>
+      <a href="kontakt.html" data-t>Kontakt</a>
     </nav>
     <div class="sprache" id="langPick">
       <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
@@ -46,42 +46,13 @@
   <main>
 <div id="viewHelp">
       <section class="w anfang"><h1 data-t>Hilfe</h1><p data-t>Antworten auf häufige Fragen – und wenn etwas nicht klappt, schreib uns direkt.</p></section>
-      <div class="w fragen" id="faq"></div>
+      <div class="w fragen">
+        <div class="zwei"><h2 data-t>Einrichten</h2><div id="faq1"></div></div>
+        <div class="zwei"><h2 data-t>Wenn etwas nicht klappt</h2><div id="faq2"></div></div>
+        <div class="zwei"><h2 data-t>Gut zu wissen</h2><div id="faq3"></div></div>
+      </div>
       <div class="w abst" id="schreiben">
-        <h2 data-t>Schreib uns</h2>
-        <div class="zweigleich">
-          <div class="feld" id="supNeedDevice">
-            <h3 data-t>Support kontaktieren</h3>
-            <p data-t>Verbinde zuerst dein Gerät, damit wir wissen, worum es geht.</p>
-            <a class="btn" id="goConnect" href="playlist.html#zur-hilfe" data-t>Gerät verbinden</a>
-          </div>
-          <form class="feld ganz" id="supForm" novalidate hidden>
-            <div class="formular">
-              <label><span data-t>Worum geht es?</span>
-                <select id="supTopic">
-                  <option value="Playlist erscheint nicht" data-t>Playlist erscheint nicht in der App</option>
-                  <option value="Wiedergabe" data-t>Sender oder Filme starten nicht</option>
-                  <option value="Ruckeln" data-t>Bild ruckelt oder bleibt hängen</option>
-                  <option value="Frage" data-t>Frage zur App</option>
-                  <option value="Feedback" data-t>Feedback oder Idee</option>
-                  <option value="Sonstiges" data-t>Sonstiges</option>
-                </select>
-              </label>
-              <label><span data-t>E-Mail oder Telefon (optional)</span><input id="supContact" maxlength="200" autocomplete="email" data-tp placeholder="Nur nötig, wenn wir dir antworten sollen"></label>
-              <label class="ganz"><span data-t>Deine Nachricht</span><textarea id="supMsg" maxlength="2000" data-tp placeholder="Was ist passiert? Auf welchem Gerät (z. B. Samsung-TV, Fire TV, Handy)?"></textarea></label>
-            </div>
-            <p class="zahl" id="supCount">0 / 2000</p>
-            <button class="btn" id="supBtn" type="submit" data-t>Nachricht senden</button>
-            <p class="msg" id="supState" role="status"></p>
-            <p class="klein"><span data-t>Wir speichern deine Nachricht zusammen mit der MAC-Adresse deines Geräts.</span> <a class="link" href="datenschutz.html" data-t>Datenschutz</a></p>
-          </form>
-          <!-- erscheint, sobald CONTACT_EMAIL in assets/site.js eingetragen ist -->
-          <div class="feld" id="contactMail" hidden>
-            <h3 data-t>Noch keine App installiert?</h3>
-            <p data-t>Schreib uns eine E-Mail – wir antworten so schnell wie möglich.</p>
-            <a class="btn grau" id="contactMailLink" href="#" data-t>E-Mail schreiben</a>
-          </div>
-        </div>
+        <div class="feld lila zeile"><div><h2 data-t>Nichts Passendes dabei?</h2><p data-t>Schreib uns. Wir antworten dir per E-Mail.</p></div><a class="btn" href="kontakt.html" data-t>Kontakt aufnehmen</a></div>
       </div>
     </div>
   </main>

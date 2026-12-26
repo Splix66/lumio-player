@@ -7,7 +7,7 @@
   var API ='https://oofzhklrbrpxjoicwbsf.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_cx6n8buREFat_yE7kKW6FA_SnMsOQX7';
   // Support-Adresse für Besucher ohne App (z. B. 'support@lumio-player.de'). Leer = Kontakt-Kasten bleibt ausgeblendet.
-  var CONTACT_EMAIL = 'telvo.support@gmail.com';
+  var CONTACT_EMAIL = 'support@telvoplayer.de';
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Häufige Fragen (Deutsch ist die Grundsprache, Übersetzungen unten) ---------- */
@@ -22,10 +22,9 @@
     ['Meine Playlist erscheint nicht in der App', [
       'Die App fragt alle 30 Sekunden nach neuen Playlists, solange sie geöffnet und mit dem Internet verbunden ist. Warte kurz oder starte die App neu.',
       'Prüfe, ob MAC und KEY hier genau mit denen in der App übereinstimmen. Jedes Gerät hat eigene Werte.']],
-    ['Sender oder Filme starten nicht', [
-      'Prüfe zuerst, ob dein Zugang noch läuft: Die Restlaufzeit steht in der App unten rechts. Ist er abgelaufen, muss er verlängert werden.',
-      'Bei Live-Sendern hilft oft ein anderes Format: In der App unter Einstellungen → Live-Stream-Format zwischen HLS und MPEG-TS wechseln.',
-      'Hat sich das Passwort geändert, kannst du die Playlist hier unter „Playlist“ bearbeiten.']],
+    ['In der App steht „Anmeldung abgelehnt“', [
+      'Dein Anbieter lässt den Zugang gerade nicht herein. Meist ist er abgelaufen, oder Benutzername und Passwort stimmen nicht mehr.',
+      'Frag bei deinem Anbieter nach, ob der Zugang noch läuft. Hast du neue Daten bekommen, trage sie hier unter „Playlist“ ein.']],
     ['Das Bild ruckelt oder bleibt hängen', [
       'Meist liegt es an der Internetverbindung oder am Server der Playlist. Ein Netzwerkkabel statt WLAN hilft beim Fernseher oft spürbar.',
       'Viele Zugänge erlauben nur eine Verbindung gleichzeitig. Läuft derselbe Zugang auf einem zweiten Gerät, bricht das Bild ab.']],
@@ -38,7 +37,13 @@
       'Alle Daten werden verschlüsselt übertragen. Abrufen kann sie nur, wer MAC-Adresse und KEY deines Geräts kennt. Nach 20 falschen Versuchen wird das Gerät für eine Stunde gesperrt.',
       'Gib MAC und KEY deshalb nicht an Fremde weiter.']],
     ['Woher bekomme ich Sender?', [
-      'Telvo Player ist nur der Player und enthält keine Sender oder Inhalte. Die Playlist bringst du selbst mit.']]
+      'Telvo Player ist nur der Player und enthält keine Sender oder Inhalte. Die Playlist bringst du selbst mit.']],
+    ['In der App steht „Der Stream ist nicht erreichbar“', [
+      'Geht nur ein einzelner Sender nicht, liegt es meist am Anbieter. Versuche es später noch einmal.',
+      'Geht gar kein Sender, drücke in der App oben auf „Playlist aktualisieren“. Bei Xtream hilft oft auch ein anderes Format: Einstellungen → Erweitert → Live-Stream-Format, dort zwischen HLS und MPEG-TS wechseln.']],
+    ['In der App steht „Das Video konnte nicht abgespielt werden“', [
+      'Versuche zuerst einen anderen Film. Geht der, kommt dein Gerät mit dem Format des ersten nicht zurecht.',
+      'Auf Fire TV und Android kannst du ihn dann mit einer anderen App wie VLC öffnen: Einstellungen → Geräte & Verbindungen → Externer Player.']]
   ];
 
   var DL_FAQ = [
@@ -122,8 +127,11 @@
       el.setAttribute(a, tr(el.getAttribute('data-ka')));
     });
     paintLangPicker();
-    if ($('faq')) buildFaq($('faq'), FAQ);
+    if ($('faq1')) { buildFaq($('faq1'), [FAQ[0], FAQ[1], FAQ[5]]); buildFaq($('faq2'), [FAQ[2], FAQ[3], FAQ[9], FAQ[10], FAQ[4]]); buildFaq($('faq3'), [FAQ[8], FAQ[6], FAQ[7]]); }
+    if ($('homeFaq')) buildFaq($('homeFaq'), [FAQ[8], FAQ[5], FAQ[7], FAQ[6]]);   // Sender, M3U/Xtream, Sicherheit, Favoriten
+    if ($('plFaq')) buildFaq($('plFaq'), [FAQ[1], FAQ[5], FAQ[2], FAQ[7]]);   // MAC und KEY, M3U/Xtream, erscheint nicht, Sicherheit
     if ($('dlFaq')) { buildFaq($('dlFaq'), DL_FAQ); paintReleases(); }
+    if ($('viewKontakt') && repaintPortal) repaintPortal();
     if ($('viewMain')) { $('showPass').textContent = tr($('pass').type === 'password' ? 'Anzeigen' : 'Verbergen'); if (device && repaintPortal) repaintPortal(); }
     root.classList.remove('wartet');
   }
@@ -212,7 +220,8 @@
   function myPlatform() {
     var ua = navigator.userAgent || '';
     if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
-    if (/Android|AFT|Silk/i.test(ua)) return 'apk';
+    if (/AFT|TV/.test(ua)) return '';   // Fernseher: dafür ist der Kasten mit dem Code da
+    if (/Android|Silk/i.test(ua)) return 'apk';
     if (/Windows/.test(ua)) return 'win';
     if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
     return '';
@@ -233,7 +242,7 @@
     each('[data-rel]', function (n) {
       var i = relInfo[n.getAttribute('data-rel')];
       if (!i || !i.v) return;
-      n.textContent = tr('Version {0} vom {1}').replace('{0}', i.v).replace('{1}', new Date(i.date).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }));
+      n.textContent = tr('Version {0} vom {1}').replace('{0}', i.v).replace('{1}', new Date(i.date).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }));
       n.hidden = false;
     });
   }
@@ -280,14 +289,12 @@
   /* ---------- Playlist-Seite: Gerät verbinden, Playlists verwalten ---------- */
   function saveDevice() { try { if (device) sessionStorage.setItem('lumio.device', JSON.stringify(device)); else sessionStorage.removeItem('lumio.device'); } catch (e) {} }
   function savedDevice() { try { var d = JSON.parse(sessionStorage.getItem('lumio.device') || 'null'); return d && d.mac && d.key ? d : null; } catch (e) { return null; } }
-  function initPortal() {
-    var toHelp = location.hash === '#zur-hilfe';
-    repaintPortal = function () { render(); paintEditor(); };
+  function macFeld(feld) {
     // Doppelpunkte automatisch setzen, während man tippt. Eingefügtes „MAC: AA:BB:…“ ohne die Beschriftung lesen
     // (A und C sind Hex-Ziffern), Cursor an derselben Ziffer lassen (sprang ans Ende) und Rücktaste direkt hinter
     // einem Doppelpunkt löscht die Ziffer davor (vorher passierte nichts).
-    $('mac').addEventListener('beforeinput', function () { this._old = this.value; });
-    $('mac').addEventListener('input', function (e) {
+    feld.addEventListener('beforeinput', function () { this._old = this.value; });
+    feld.addEventListener('input', function (e) {
       var raw = this.value.replace(/^\s*MAC(-Adresse)?\s*[:=]?\s*/i, '');
       var cut = this.value.length - raw.length;
       var pos = this.selectionStart == null ? raw.length : Math.max(0, this.selectionStart - cut);
@@ -301,6 +308,10 @@
       var c = before ? Math.min(v.length, before + Math.floor((before - 1) / 2)) : 0;
       try { if (document.activeElement === this) this.setSelectionRange(c, c); } catch (x) {}
     });
+  }
+  function initPortal() {
+    repaintPortal = function () { render(); paintEditor(); };
+    macFeld($('mac'));
     function setConnected(on) { $('connect').hidden = on; $('dash').hidden = !on; window.scrollTo(0, 0); }
     function connect(mac, key, quiet) {
       var btn = $('loginBtn');
@@ -317,7 +328,6 @@
         say($('loginMsg'), '');
         device = { mac: mac, key: key };
         saveDevice();
-        if (toHelp) { location.href = 'hilfe.html#schreiben'; return; }   // kam von „Gerät verbinden“ auf der Hilfe-Seite
         $('devMac').textContent = mac;
         items = r.items || [];
         setConnected(true);
@@ -357,15 +367,16 @@
       list.textContent = '';
       $('empty').hidden = items.length > 0 || !$('editor').hidden;
       items.forEach(function (it) {
-        var li = el('li', editing && editing.id === it.id ? 'is-editing' : null);
+        var li = el('li', 'ger' + (editing && editing.id === it.id ? ' is-editing' : ''));
+        var bu = el('span', 'bu', (Array.from(String(it.name).trim())[0] || '?').toUpperCase()); bu.setAttribute('aria-hidden', 'true');
         var txt = el('div');
         var nm = el('h3', null, it.name); nm.setAttribute('dir', 'auto'); txt.appendChild(nm);
         var line = el('p', null, (it.type === 'xtream' ? 'Xtream' : 'M3U') + ' · ' + hostOf(it.type === 'xtream' ? it.server : it.url));
         line.setAttribute('dir', 'auto'); txt.appendChild(line);   // lateinische Namen/Adressen auch auf Arabisch vom Anfang her
         if (it.type === 'xtream' && it.username) txt.appendChild(el('p', null, tr('Benutzer') + ': ' + it.username));
-        var edit = el('button', 'link', tr('Bearbeiten')); edit.type = 'button';
+        var edit = el('button', 'btn grau k', tr('Bearbeiten')); edit.type = 'button';
         edit.addEventListener('click', function () { openEditor(it); });
-        var del = el('button', 'link weg-damit', tr('Löschen')); del.type = 'button';
+        var del = el('button', 'btn grau k weg-damit', tr('Löschen')); del.type = 'button';
         var disarm = null;
         del.addEventListener('click', function () {
           if (!del.classList.contains('is-armed')) {
@@ -382,7 +393,8 @@
             refresh();
           });
         });
-        li.appendChild(txt); li.appendChild(edit); li.appendChild(del);
+        var tun = el('div', 'tun'); tun.appendChild(edit); tun.appendChild(del);
+        li.appendChild(bu); li.appendChild(txt); li.appendChild(tun);
         list.appendChild(li);
       });
     }
@@ -481,36 +493,70 @@
     else if (saved) connect(saved.mac, saved.key, true);
   }
 
-  /* ---------- Hilfe-Seite ---------- */
-  function initHelp() {
-    device = savedDevice();
-    $('supNeedDevice').hidden = !!device; $('supForm').hidden = !device;
-    /* ---------- Kontakt per E-Mail (für alle ohne App) ---------- */
+  /* ---------- Kontakt-Seite ---------- */
+  function initKontakt() {
     if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(CONTACT_EMAIL)) {
       $('contactMail').hidden = false;
       $('contactMailLink').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Telvo Player');
     }
+    device = savedDevice();
+    if (device) $('koMac').value = device.mac;
+    macFeld($('koMac'));
 
-    /* ---------- Support-Nachricht ---------- */
-    $('supMsg').addEventListener('input', function () { $('supCount').textContent = this.value.length + ' / 2000'; });
-    $('supForm').addEventListener('submit', function (e) {
+    var dateien = [], ARTEN = $('koDatei').accept.split(',');
+    function zeigDateien() {
+      $('koListe').textContent = '';
+      dateien.forEach(function (d, i) {
+        var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button');
+        s.textContent = d.name; s.dir = 'auto'; b.type = 'button'; b.textContent = tr('Entfernen'); b.setAttribute('aria-label', tr('Entfernen') + ': ' + d.name);
+        b.addEventListener('click', function () { dateien.splice(i, 1); zeigDateien(); $('koDatei').focus(); });
+        li.appendChild(s); li.appendChild(b); $('koListe').appendChild(li);
+      });
+    }
+    repaintPortal = zeigDateien;
+    $('koDatei').addEventListener('change', function () {
+      var falsch = false;
+      Array.prototype.forEach.call(this.files, function (d) {
+        if (dateien.length < 3 && d.size && d.size <= 50 * 1024 * 1024 && ARTEN.indexOf(d.type) >= 0) dateien.push(d); else falsch = true;
+      });
+      this.value = '';
+      say($('koMsg'), falsch ? 'Das geht leider nicht: nur Fotos und Videos, höchstens 3 Dateien mit je 50 MB.' : '', 'bad');
+      zeigDateien();
+    });
+    // Anhänge kommen erst nach der Nachricht: Der Speicher nimmt nur Dateien zu einer gerade eingegangenen Nachricht an.
+    function ladeHoch(id, liste) {
+      return liste.reduce(function (vorher, d, i) {
+        return vorher.then(function (gut) {
+          return fetch(API.replace('rest/v1/rpc/', 'storage/v1/object/kontakt/') + id + '/' + (i + 1), {
+            method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': d.type }, body: d
+          }).then(function (r) { return gut && r.ok; }, function () { return false; });
+        });
+      }, Promise.resolve(true));
+    }
+    $('koForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var text = $('supMsg').value.trim();
-      if (text.length < 5) { say($('supState'), 'Bitte beschreibe dein Anliegen etwas genauer.', 'bad'); $('supMsg').focus(); return; }
-      var btn = $('supBtn');
-      btn.disabled = true; btn.textContent = tr('Sende …');
-      rpc('send_support', { p_mac: device.mac, p_key: device.key, p_topic: $('supTopic').value, p_message: text, p_contact: $('supContact').value.trim() }).then(function (r) {
-        btn.disabled = false; btn.textContent = tr('Nachricht senden');
-        if (!r.ok) { say($('supState'), r.error, 'bad'); return; }
-        say($('supState'), 'Danke! Deine Nachricht ist angekommen.', 'ok');
-        $('supMsg').value = ''; $('supCount').textContent = '0 / 2000';
+      var btn = $('koBtn'), thema = document.querySelector('[name="thema"]:checked'), mac = $('koMac').value, liste = dateien;
+      function fehlt(feld, text) { say($('koMsg'), text, 'bad'); feld.focus(); }
+      if (btn.disabled) return;
+      if (!$('koName').value.trim()) return fehlt($('koName'), 'Bitte gib deinen Namen ein.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test($('koMail').value.trim())) return fehlt($('koMail'), 'Bitte gib eine gültige E-Mail-Adresse ein.');
+      if (!thema) return fehlt(document.querySelector('[name="thema"]'), 'Bitte wähle ein Thema.');
+      if ($('koText').value.trim().length < 5) return fehlt($('koText'), 'Bitte beschreibe dein Anliegen etwas genauer.');
+      if (mac && mac.length !== 17) return fehlt($('koMac'), 'Bitte eine vollständige MAC-Adresse eingeben (12 Zeichen).');
+      btn.disabled = true; btn.textContent = tr('Sende …'); say($('koMsg'), '');
+      function fertig() { btn.disabled = false; btn.textContent = tr('Nachricht senden'); }
+      rpc('kontakt_senden', { p_name: $('koName').value.trim(), p_email: $('koMail').value.trim(), p_topic: thema.value, p_message: $('koText').value.trim(), p_mac: mac || null, p_dateien: liste.length }).then(function (r) {
+        if (!r.ok) { fertig(); say($('koMsg'), r.error, 'bad'); return; }
+        return ladeHoch(r.id, liste).then(function (gut) {
+          fertig(); $('koForm').reset(); dateien = []; zeigDateien();
+          if (gut) say($('koMsg'), 'Danke! Deine Nachricht ist angekommen.', 'ok');
+          else say($('koMsg'), 'Deine Nachricht ist angekommen, aber nicht jeder Anhang. Schick ihn uns bitte per E-Mail.', 'bad');
+        });
       });
     });
-
-    if (location.hash === '#schreiben') $('schreiben').scrollIntoView();
   }
 
   if ($('viewMain')) initPortal();
-  if ($('viewHelp')) initHelp();
+  if ($('viewKontakt')) initKontakt();
   setLang(T0.lang, false);
 })();

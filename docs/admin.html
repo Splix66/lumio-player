@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <!-- Sicherheit: Skripte und Styles nur aus eigenen Dateien, Verbindungen nur zum Online-Dienst -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://oofzhklrbrpxjoicwbsf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Telvo Admin</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,10 +15,8 @@
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true">
-    <defs><linearGradient id="lumioPlay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06cff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
-    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/></symbol>
     <symbol id="i-log" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
@@ -32,18 +30,13 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 11a8.5 8.5 0 0 0-15.3-4.6L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M3.5 13a8.5 8.5 0 0 0 15.3 4.6l1.7-2.1"/><path d="M20.5 20.5v-5h-5"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></symbol>
   </svg>
 
   <!-- ---------- Anmeldung ---------- -->
   <main id="login" class="login" hidden>
     <form id="loginForm" class="login-card" novalidate>
-      <div class="brand">
-        <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
-        <span>Telvo</span><span>Admin</span>
-      </div>
-      <h1>Verwaltung</h1>
-      <p class="muted">Nur für Administratoren. Melde dich mit deinem Supabase-Konto an.</p>
+      <div class="marke"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Admin</span></span></div>
+      <h1>Anmelden</h1>
       <label>E-Mail <input id="email" type="email" autocomplete="username" required></label>
       <label>Passwort <input id="password" type="password" autocomplete="current-password" required></label>
       <p id="loginMsg" class="msg" role="alert"></p>
@@ -54,10 +47,7 @@
 
     <!-- Passwort vergessen: Link per E-Mail anfordern -->
     <form id="forgotForm" class="login-card" novalidate hidden>
-      <div class="brand">
-        <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
-        <span>Telvo</span><span>Admin</span>
-      </div>
+      <div class="marke"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Admin</span></span></div>
       <h1>Passwort vergessen</h1>
       <p class="muted">Gib die E-Mail-Adresse deines Admin-Kontos ein. Du bekommst einen Link, mit dem du ein neues Passwort setzt.</p>
       <label>E-Mail <input id="forgotEmail" type="email" autocomplete="username" required></label>
@@ -68,10 +58,7 @@
 
     <!-- Neues Passwort setzen (nach dem Link aus der E-Mail) -->
     <form id="newPwForm" class="login-card" novalidate hidden>
-      <div class="brand">
-        <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
-        <span>Telvo</span><span>Admin</span>
-      </div>
+      <div class="marke"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Admin</span></span></div>
       <h1>Neues Passwort</h1>
       <p class="muted">Mindestens 10 Zeichen. Speichere es danach in deinem Passwort-Manager.</p>
       <label>Neues Passwort <input id="newPw" type="password" autocomplete="new-password" minlength="10" required></label>
@@ -82,24 +69,22 @@
     </form>
   </main>
 
-  <!-- ---------- Verwaltung ---------- -->
+  <!-- ---------- Admin-Bereich ---------- -->
   <div id="app" hidden>
     <header class="head">
       <div class="head-in wrap">
-        <div class="brand">
-          <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 25H70a12 12 0 0 1 12 12M42 25v50" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="play" transform="translate(16.5 11.5) scale(.78)" d="M50 38.5c0-3.3 3.6-5.3 6.4-3.6l25.4 15.6c2.7 1.7 2.7 5.6 0 7.2L56.4 73.4C53.6 75.1 50 73.1 50 69.8z"/><path class="star" d="M92 0L94 7L101 9L94 11L92 18L90 11L83 9L90 7Z"/></svg></span>
-          <span>Telvo</span><span>Admin</span>
-        </div>
+        <div class="marke"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Admin</span></span></div>
         <nav class="nav" role="tablist" aria-label="Bereiche">
-          <button role="tab" data-tab="overview" aria-selected="true"><svg class="i"><use href="#i-grid"/></svg><span>Übersicht</span></button>
-          <button role="tab" data-tab="support" aria-selected="false"><svg class="i"><use href="#i-mail"/></svg><span>Support</span><span class="count" id="supportCount"></span></button>
-          <button role="tab" data-tab="devices" aria-selected="false"><svg class="i"><use href="#i-tv"/></svg><span>Geräte</span></button>
-          <button role="tab" data-tab="log" aria-selected="false"><svg class="i"><use href="#i-log"/></svg><span>Protokoll</span></button>
+          <button role="tab" data-tab="overview" aria-selected="true"><span>Übersicht</span></button>
+          <button role="tab" data-tab="support" aria-selected="false"><span>Support</span><span class="count" id="supportCount"></span></button>
+          <button role="tab" data-tab="devices" aria-selected="false"><span>Geräte</span></button>
+          <button role="tab" data-tab="hints" aria-selected="false"><span>Hinweise</span></button>
+          <button role="tab" data-tab="log" aria-selected="false"><span>Protokoll</span></button>
         </nav>
         <div class="who">
           <span id="demoBadge" class="badge warn" hidden>Demo</span>
           <span id="whoEmail" class="who-mail"></span>
-          <button id="logoutBtn" class="ghost small" type="button" title="Abmelden" aria-label="Abmelden"><svg class="i"><use href="#i-out"/></svg><span class="hide-sm">Abmelden</span></button>
+          <button id="logoutBtn" class="small" type="button" title="Abmelden" aria-label="Abmelden"><svg class="i"><use href="#i-out"/></svg><span class="hide-sm">Abmelden</span></button>
         </div>
       </div>
     </header>
@@ -114,13 +99,21 @@
         <div id="kpis" class="kpis" aria-live="polite"></div>
         <div class="grid-2">
           <div class="card">
+            <div class="card-head"><h2>Offene Nachrichten</h2><button class="link" type="button" data-go="support">Alle ansehen</button></div>
+            <ul id="latestSupport" class="mini-list"></ul>
+          </div>
+          <div class="card">
             <div class="card-head"><h2>Neue Geräte pro Tag</h2><span class="hint">letzte 14 Tage</span></div>
             <div id="chart" class="chart"></div>
             <details class="table-view"><summary>Als Tabelle anzeigen</summary><table id="chartTable"></table></details>
           </div>
           <div class="card">
-            <div class="card-head"><h2>Offene Support-Anfragen</h2><button class="link" type="button" data-go="support">Alle ansehen</button></div>
-            <ul id="latestSupport" class="mini-list"></ul>
+            <div class="card-head"><h2>App-Versionen</h2><span class="hint">aktiv in 30 Tagen</span></div>
+            <ul id="versionen"></ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Häufigste Fehler</h2><span class="hint">letzte 30 Tage</span></div>
+            <ul id="fehler" class="mini-list"></ul>
           </div>
         </div>
       </section>
@@ -137,7 +130,7 @@
           <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="supportSearch" type="search" placeholder="Suchen: MAC, Text, Kontakt …" aria-label="Support durchsuchen"></label>
         </div>
         <p id="supportInfo" class="hint"></p>
-        <div id="supportList" class="stack"></div>
+        <div id="supportList" class="post"></div>
         <button id="supportMore" class="ghost more" type="button" hidden>Weitere laden</button>
       </section>
 
@@ -157,16 +150,66 @@
         <p id="deviceInfo" class="hint"></p>
         <div class="table-wrap">
           <table class="data">
-            <thead><tr><th>MAC-Adresse</th><th>Zuletzt aktiv</th><th>Angelegt</th><th class="num">Playlists</th><th>Status</th></tr></thead>
+            <thead><tr><th>MAC-Adresse</th><th>Gerät</th><th>Zuletzt aktiv</th><th>Angelegt</th><th class="num">Playlists</th><th>Status</th></tr></thead>
             <tbody id="deviceRows"></tbody>
           </table>
         </div>
         <button id="deviceMore" class="ghost more" type="button" hidden>Weitere laden</button>
       </section>
 
+      <!-- Hinweise -->
+      <section id="tab-hints" class="tab" hidden>
+        <div class="page-head"><h1>Hinweise</h1></div>
+        <div class="grid-2 hinweis">
+          <form id="hForm" class="card">
+            <label>Überschrift<input id="hTitel" maxlength="60" required></label>
+            <label>Text<textarea id="hText" maxlength="400" required></textarea></label>
+            <div>
+              <h2>Wer sieht den Hinweis?</h2>
+              <div class="seg" role="group" aria-label="Wer sieht den Hinweis?">
+                <button type="button" data-hziel="alle" aria-pressed="false">Alle</button>
+                <button type="button" data-hziel="alt" aria-pressed="false">Alte Versionen</button>
+                <button type="button" data-hziel="art" aria-pressed="false">Nach Gerät</button>
+                <button type="button" data-hziel="mac" aria-pressed="true">Einzelne Geräte</button>
+              </div>
+              <div id="hMacs" class="h-wahl">
+                <ul id="hMacListe" class="plist"></ul>
+                <div class="notiz"><input id="hMac" placeholder="MAC-Adresse eingeben" aria-label="MAC-Adresse eingeben" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17"><button id="hMacPlus" type="button">Hinzufügen</button></div>
+              </div>
+              <div id="hArten" class="h-wahl" hidden>
+                <div class="seg" role="group" aria-label="Geräte">
+                  <button type="button" data-hart="firetv" aria-pressed="false">Fire TV</button>
+                  <button type="button" data-hart="androidtv" aria-pressed="false">Android TV</button>
+                  <button type="button" data-hart="android ios" aria-pressed="false">Handy und Tablet</button>
+                  <button type="button" data-hart="windows" aria-pressed="false">Windows</button>
+                  <button type="button" data-hart="mac" aria-pressed="false">Mac</button>
+                </div>
+                <p class="hint">Mehrere möglich.</p>
+              </div>
+            </div>
+            <div>
+              <h2>Wie lange?</h2>
+              <div class="seg" role="group" aria-label="Wie lange?">
+                <button type="button" data-htage="1" aria-pressed="false">Heute</button>
+                <button type="button" data-htage="3" aria-pressed="true">3 Tage</button>
+                <button type="button" data-htage="7" aria-pressed="false">7 Tage</button>
+              </div>
+            </div>
+            <div class="tasten"><button id="hSenden" type="button" class="primary" disabled><span>Senden</span></button><span class="hint">Jedes Gerät zeigt ihn einmal.</span></div>
+            <p id="hMsg" class="msg" role="status">Hinweise erscheinen nur auf Geräten ab App 1.15.31.</p>
+          </form>
+          <div>
+            <h2>So sieht es am Fernseher aus</h2>
+            <div class="tv-bild"><div class="tv-pop"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M108,84a16,16,0,1,1,16,16A16,16,0,0,1,108,84Zm128,44A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Zm-72,36.68V132a20,20,0,0,0-20-20,12,12,0,0,0-4,23.32V168a20,20,0,0,0,20,20,12,12,0,0,0,4-23.32Z"/></svg><b id="hvTitel"></b><p id="hvText"></p><span>Verstanden</span></div></div>
+            <h2>Bisher gesendet</h2>
+            <ul id="hListe" class="plist"></ul>
+          </div>
+        </div>
+      </section>
+
       <!-- Protokoll -->
       <section id="tab-log" class="tab" hidden>
-        <div class="page-head"><h1>Protokoll</h1><p class="muted">Alle Änderungen im Verwaltungsbereich – wer hat wann was getan.</p></div>
+        <div class="page-head"><h1>Protokoll</h1><p class="muted">Alle Änderungen im Admin-Bereich – wer hat wann was getan.</p></div>
         <div class="table-wrap">
           <table class="data">
             <thead><tr><th>Zeitpunkt</th><th>Administrator</th><th>Aktion</th><th>Ziel</th></tr></thead>

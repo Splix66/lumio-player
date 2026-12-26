@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15141f">
-  <meta name="robots" content="noindex">
   <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
-       Neue externe Adressen müssen hier in allen fünf Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+       Neue externe Adressen müssen hier in allen sechs Seiten ergänzt werden, sonst blockiert der Browser sie. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Download – Telvo Player</title>
@@ -16,7 +15,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Telvo Player">
-  <meta property="og:title" content="Telvo Player – Live TV, Filme und Serien auf jedem Bildschirm">
+  <meta property="og:title" content="Download – Telvo Player">
   <meta property="og:description" content="Telvo Player herunterladen: für Fire TV, Android, Windows und Mac.">
   <meta property="og:url" content="https://telvoplayer.de/download.html">
   <meta property="og:image" content="https://telvoplayer.de/og-image.png">
@@ -36,6 +35,7 @@
       <a href="download.html" aria-current="page" data-t>Download</a>
       <a href="playlist.html" data-t>Playlist</a>
       <a href="hilfe.html" data-t>Hilfe</a>
+      <a href="kontakt.html" data-t>Kontakt</a>
     </nav>
     <div class="sprache" id="langPick">
       <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
@@ -51,24 +51,28 @@
           <div class="ger tv">
             <div class="wer"><span><img class="logo" src="assets/geraet/stick.svg" alt="" width="48" height="48">Fire TV Stick</span><span><img class="logo" src="assets/geraet/box.svg" alt="" width="48" height="48">Android TV Box</span><span><img class="logo" src="assets/geraet/tv.svg" alt="" width="48" height="48">Google TV</span></div>
             <ol class="weg"><li data-t>App „Downloader“ herunterladen</li><li data-t>Dort diesen Code ins Suchfeld eintragen:</li></ol>
-            <div class="kopie nr"><div class="code" role="img" aria-label="5619512"><span>5</span><span>6</span><span>1</span><span>9</span><span>5</span><span>1</span><span>2</span></div><button type="button" class="kop" data-kopie="5619512" data-ta aria-label="Code kopieren"><svg class="ab" aria-hidden="true"><use href="assets/zeichen.svg#kopie"/></svg><svg class="ok" aria-hidden="true"><use href="assets/zeichen.svg#haken"/></svg></button></div>
+            <div class="kopie nr"><div class="code">5619512</div><button type="button" class="kop" data-kopie="5619512" data-ta aria-label="Code kopieren"><svg class="ab" aria-hidden="true"><use href="assets/zeichen.svg#kopie"/></svg><svg class="ok" aria-hidden="true"><use href="assets/zeichen.svg#haken"/></svg></button></div>
             <p class="oder" data-t>Oder diese Adresse:</p>
             <div class="kopie"><div class="adr">telvoplayer.de/app</div><button type="button" class="kop" data-kopie="https://telvoplayer.de/app" data-ta aria-label="Link kopieren"><svg class="ab" aria-hidden="true"><use href="assets/zeichen.svg#kopie"/></svg><svg class="ok" aria-hidden="true"><use href="assets/zeichen.svg#haken"/></svg></button></div>
           </div>
-          <div class="ger win" data-geraet="win"><img class="logo" src="assets/geraet/win.svg" alt="" width="48" height="48"><h3>Windows</h3><p><span data-t>Windows 10 und 11</span><small class="fassung" data-rel="win" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/pc/telvo-player-setup.exe" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Windows</span></a></div>
-          <div class="ger mac" data-geraet="mac"><img class="logo" src="assets/geraet/mac.svg" alt="" width="48" height="48"><h3>Mac</h3><p><span data-t>Apple-Chip und Intel</span><small class="fassung" data-rel="mac" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/pc/telvo-player-mac.dmg" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Mac</span></a></div>
-          <div class="ger and" data-geraet="apk"><img class="logo" src="assets/geraet/and.svg" alt="" width="48" height="48"><h3>Android</h3><p><span data-t>Handy und Tablet</span><small class="fassung" data-rel="apk" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/neueste/telvo-player.apk" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Android</span></a></div>
+          <div class="dreier">
+          <div class="ger win" data-geraet="win"><img class="logo" src="assets/geraet/win.svg" alt="" width="48" height="48"><small class="dein" data-t>Dein Gerät</small><h3>Windows</h3><p><span data-t>Windows 10 und 11</span><small class="fassung" data-rel="win" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/pc/telvo-player-setup.exe" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Windows</span></a></div>
+          <div class="ger mac" data-geraet="mac"><img class="logo" src="assets/geraet/mac.svg" alt="" width="48" height="48"><small class="dein" data-t>Dein Gerät</small><h3>Mac</h3><p><span data-t>Apple-Chip und Intel</span><small class="fassung" data-rel="mac" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/pc/telvo-player-mac.dmg" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Mac</span></a></div>
+          <div class="ger and" data-geraet="apk"><img class="logo" src="assets/geraet/and.svg" alt="" width="48" height="48"><small class="dein" data-t>Dein Gerät</small><h3>Android</h3><p><span data-t>Handy und Tablet</span><small class="fassung" data-rel="apk" hidden></small></p><a class="btn grau k" href="https://github.com/Splix66/lumio-player/releases/download/neueste/telvo-player.apk" download><span data-t>Herunterladen</span><span class="vh"> Telvo Player – Android</span></a></div>
+          </div>
         </div>
         <p class="neben klein" id="dlIos" hidden data-t>Für iPhone und iPad gibt es im Moment keinen Download. Playlists für deine anderen Geräte kannst du hier trotzdem verwalten.</p>
-        <div class="abst zwei"><h2 data-t>Hilfe bei der Installation</h2><div id="dlFaq"></div></div>
-        <div class="abst zwei"><h2 data-t>Das braucht dein Gerät</h2><div>
+        <div class="abst zwei mehr"><h2 data-t>Hilfe bei der Installation</h2><div id="dlFaq"></div>
+          <div class="dazu"><h3 data-t>Schon installiert?</h3><p data-t>Dann trag jetzt deine Playlist ein.</p><a class="btn grau k" href="playlist.html" data-t>Jetzt eintragen</a></div></div>
+        <div class="abst zwei mehr"><h2 data-t>Das braucht dein Gerät</h2><div>
           <details><summary>Fire TV</summary><ul><li data-t>Fire OS 6 oder neuer</li><li data-t>Fire TV Stick 4K (ab 2018), Fire TV Stick 3. Generation und Lite (ab 2020), Fire TV Stick 4K Max, Fire TV Cube</li><li data-t>Nicht möglich: alte Fire TV Sticks mit Fire OS 5 (2. Generation und Basic Edition, bis 2019)</li><li data-t>Nicht möglich: neue Modelle mit Vega OS (Fire TV Stick 4K Select 2025, Fire TV Stick HD 2026, Fire TV Stick 4K 3. Generation 2026) – darauf lassen sich keine Android-Apps installieren</li></ul></details>
           <details><summary data-t>Android-TV-Box und Google TV</summary><ul><li data-t>Android 6.0 oder neuer</li><li data-t>Mindestens 1 GB Arbeitsspeicher, empfohlen 2 GB</li><li data-t>Etwa 50 MB freier Speicher</li></ul></details>
           <details><summary data-t>Android-Handy und Tablet</summary><ul><li data-t>Android 6.0 oder neuer</li><li data-t>Etwa 50 MB freier Speicher</li><li data-t>iPhone und iPad: noch nicht verfügbar</li></ul></details>
           <details><summary>Windows</summary><ul><li data-t>Windows 10 oder 11, 64 Bit</li><li data-t>Mindestens 4 GB Arbeitsspeicher</li><li data-t>Etwa 300 MB freier Speicher</li></ul></details>
           <details><summary>Mac</summary><ul><li data-t>macOS 13 Ventura oder neuer</li><li id="macAlt" hidden><a href="https://github.com/Splix66/lumio-player/releases/download/pc/telvo-player-mac-alt.dmg" download data-t>macOS 11 und 12: eigene Fassung laden</a></li><li data-t>Apple-Chip (M1 bis M4) oder Intel</li><li data-t>Etwa 400 MB freier Speicher</li></ul></details>
           <details><summary data-t>Internet</summary><ul><li data-t>Mindestens 10 Mbit/s für HD, 25 Mbit/s für 4K</li><li data-t>Am besten per LAN-Kabel oder WLAN mit 5 GHz</li><li data-t>Eine eigene Playlist (M3U-Link oder Xtream-Zugang)</li></ul></details>
-        </div></div>
+        </div>
+          <div class="dazu"><h3 data-t>Nicht sicher, ob dein Gerät passt?</h3><p data-t>Schreib uns das Modell. Wir sagen dir, ob Telvo darauf läuft.</p><a class="btn grau k" href="kontakt.html" data-t>Kontakt aufnehmen</a></div></div>
       </div>
     </div>
   </main>

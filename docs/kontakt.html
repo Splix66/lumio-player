@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15141f">
+  <!-- Sicherheit: nur eigene Skripte/Styles/Schriften; Verbindungen nur zum Online-Dienst (Supabase) und zu GitHub (Versionsanzeige).
+       Neue externe Adressen müssen hier in allen sechs Seiten ergänzt werden, sonst blockiert der Browser sie. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oofzhklrbrpxjoicwbsf.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Kontakt – Telvo Player</title>
+  <meta name="description" content="Kontakt zum Telvo Player: Problem melden, Wunsch oder Frage schicken.">
+  <link rel="canonical" href="https://telvoplayer.de/kontakt.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telvo Player">
+  <meta property="og:title" content="Kontakt – Telvo Player">
+  <meta property="og:description" content="Kontakt zum Telvo Player: Problem melden, Wunsch oder Frage schicken.">
+  <meta property="og:url" content="https://telvoplayer.de/kontakt.html">
+  <meta property="og:image" content="https://telvoplayer.de/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/start.js"></script>
+</head>
+<body>
+  <header class="w kopf">
+    <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+    <nav aria-label="Hauptmenü">
+      <a href="funktionen.html" data-t>Funktionen</a>
+      <a href="download.html" data-t>Download</a>
+      <a href="playlist.html" data-t>Playlist</a>
+      <a href="hilfe.html" data-t>Hilfe</a>
+      <a href="kontakt.html" aria-current="page" data-t>Kontakt</a>
+    </nav>
+    <div class="sprache" id="langPick">
+      <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
+      <ul id="langMenu" role="menu" aria-label="Sprache / Language" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+<div id="viewKontakt">
+      <section class="w anfang"><h1 data-t>Kontakt</h1><p data-t>Schreib uns. Wir antworten dir per E-Mail.</p>
+        <div class="zweigleich kontakt">
+          <form class="feld lila" id="koForm" novalidate>
+            <div class="formular">
+              <label><span data-t>Name</span><input id="koName" maxlength="80" autocomplete="name" required></label>
+              <label><span data-t>E-Mail-Adresse</span><input id="koMail" type="email" dir="ltr" maxlength="200" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+              <fieldset class="ganz themen"><legend data-t>Thema</legend>
+                <label><input type="radio" name="thema" value="Problem" required><span data-t>Probleme</span></label>
+                <label><input type="radio" name="thema" value="Wunsch"><span data-t>Wünsche</span></label>
+                <label><input type="radio" name="thema" value="Feedback"><span data-t>Feedback</span></label>
+                <label><input type="radio" name="thema" value="Frage"><span data-t>Fragen</span></label>
+                <label><input type="radio" name="thema" value="Sonstiges"><span data-t>Sonstiges</span></label>
+              </fieldset>
+              <label class="ganz"><span data-t>Deine Nachricht</span><textarea id="koText" maxlength="2000" required data-tp placeholder="Was ist passiert? Auf welchem Gerät (z. B. Samsung-TV, Fire TV, Handy)?"></textarea></label>
+              <label class="ganz"><span data-t>MAC-Adresse (optional)</span><input id="koMac" class="mac" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF" maxlength="40"></label>
+              <div class="ganz anhang"><b id="koDateiT" data-t>Fotos oder Videos (optional)</b>
+                <input class="vh" id="koDatei" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" aria-labelledby="koDateiT" aria-describedby="koDateiH">
+                <label class="btn grau k" for="koDatei" data-t>Dateien auswählen</label>
+                <p class="klein" id="koDateiH" data-t>Bis zu 3 Dateien, je höchstens 50 MB.</p>
+                <ul id="koListe"></ul>
+              </div>
+            </div>
+            <button class="btn voll" id="koBtn" type="submit" data-t>Nachricht senden</button>
+            <p class="msg" id="koMsg" role="status"></p>
+            <p class="klein neben"><span data-t>Wir speichern deine Angaben, damit wir dir antworten können.</span> <a class="link" href="datenschutz.html" data-t>Datenschutz</a></p>
+          </form>
+          <div class="seitlich">
+            <div class="feld"><h3 data-t>Schnelle Antworten</h3><p data-t>Die häufigsten Fragen haben wir schon beantwortet.</p><a class="btn grau k" href="hilfe.html" data-t>Hilfe</a></div>
+            <!-- erscheint, sobald CONTACT_EMAIL in assets/site.js eingetragen ist -->
+            <div class="feld" id="contactMail" hidden><h3 data-t>Lieber per E-Mail?</h3><p data-t>Schreib uns eine E-Mail – wir antworten so schnell wie möglich.</p><a class="btn grau k" id="contactMailLink" href="#" data-t>E-Mail schreiben</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="w">
+      <p class="wichtig"><span data-t>Telvo Player ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</span> <span data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</span></p>
+      <p class="nenn"><span data-t>Filme in den Bildern:</span> © Blender Foundation, <a href="https://studio.blender.org" rel="noopener">studio.blender.org</a>, Creative Commons BY. <span data-t>Bilder zugeschnitten.</span> <span data-t>Sender und Playlists sind Beispiele. Android, Google TV, Fire TV, Mac und Windows sind Marken ihrer Inhaber.</span></p>
+      <div class="fuss">
+        <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
+        <a href="impressum.html" data-t>Impressum</a>
+        <a href="datenschutz.html" data-t>Datenschutz</a>
+        <a href="nutzungsbedingungen.html" data-t>Nutzungsbedingungen</a>
+        <span>© 2026 Telvo Player</span>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
