@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-26T13:28:24.197Z",
+ "generated": "2026-12-27T13:39:47.706Z",
  "services": [
   {
    "id": "netflix",
@@ -168,7 +168,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -208,13 +208,6 @@
     },
     {
      "rank": 5,
-     "title": "Inception",
-     "season": "",
-     "tmdb": 27205,
-     "year": 2010
-    },
-    {
-     "rank": 6,
      "title": "Harry Potter und der Stein der Weisen",
      "season": "",
      "tmdb": 671,
@@ -224,17 +217,14 @@
      "year": 2001
     },
     {
-     "rank": 7,
-     "title": "Der Grinch",
+     "rank": 6,
+     "title": "Inception",
      "season": "",
-     "tmdb": 8871,
-     "aka": [
-      "How the Grinch Stole Christmas"
-     ],
-     "year": 2000
+     "tmdb": 27205,
+     "year": 2010
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Geklaute Weihnachten",
      "season": "",
      "tmdb": 1137888,
@@ -242,6 +232,16 @@
       "The Man with the Bag"
      ],
      "year": 2026
+    },
+    {
+     "rank": 8,
+     "title": "Der Grinch",
+     "season": "",
+     "tmdb": 8871,
+     "aka": [
+      "How the Grinch Stole Christmas"
+     ],
+     "year": 2000
     },
     {
      "rank": 9,
@@ -332,17 +332,20 @@
     },
     {
      "rank": 9,
-     "title": "Reacher",
+     "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
-     "tmdb": 108978,
-     "year": 2022
+     "tmdb": 34307,
+     "aka": [
+      "Shameless"
+     ],
+     "year": 2011
     },
     {
      "rank": 10,
-     "title": "Tatort",
+     "title": "Goliath",
      "season": "",
-     "tmdb": 3034,
-     "year": 1970
+     "tmdb": 67384,
+     "year": 2016
     }
    ]
   },
@@ -350,7 +353,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -383,16 +386,6 @@
     },
     {
      "rank": 4,
-     "title": "Marvel's The Avengers",
-     "season": "",
-     "tmdb": 24428,
-     "aka": [
-      "The Avengers"
-     ],
-     "year": 2012
-    },
-    {
-     "rank": 5,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -400,6 +393,16 @@
       "Home Alone 2: Lost in New York"
      ],
      "year": 1992
+    },
+    {
+     "rank": 5,
+     "title": "Marvel's The Avengers",
+     "season": "",
+     "tmdb": 24428,
+     "aka": [
+      "The Avengers"
+     ],
+     "year": 2012
     },
     {
      "rank": 6,
@@ -410,13 +413,23 @@
     },
     {
      "rank": 7,
-     "title": "The Fantastic 4: First Steps",
+     "title": "Der Grinch",
      "season": "",
-     "tmdb": 617126,
-     "year": 2025
+     "tmdb": 8871,
+     "aka": [
+      "How the Grinch Stole Christmas"
+     ],
+     "year": 2000
     },
     {
      "rank": 8,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
+    },
+    {
+     "rank": 9,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -426,21 +439,11 @@
      "year": 2001
     },
     {
-     "rank": 9,
-     "title": "Spider-Man: No Way Home",
-     "season": "",
-     "tmdb": 634649,
-     "year": 2021
-    },
-    {
      "rank": 10,
-     "title": "Der Grinch",
+     "title": "The Fantastic 4: First Steps",
      "season": "",
-     "tmdb": 8871,
-     "aka": [
-      "How the Grinch Stole Christmas"
-     ],
-     "year": 2000
+     "tmdb": 617126,
+     "year": 2025
     }
    ],
    "series": [
@@ -494,17 +497,17 @@
     },
     {
      "rank": 7,
-     "title": "Only Murders in the Building",
-     "season": "",
-     "tmdb": 107113,
-     "year": 2021
-    },
-    {
-     "rank": 8,
      "title": "Criminal Minds",
      "season": "",
      "tmdb": 4057,
      "year": 2005
+    },
+    {
+     "rank": 8,
+     "title": "Only Murders in the Building",
+     "season": "",
+     "tmdb": 107113,
+     "year": 2021
     },
     {
      "rank": 9,
@@ -532,7 +535,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -558,34 +561,37 @@
     },
     {
      "rank": 3,
+     "title": "Disclosure Day – Der Tag der Wahrheit",
+     "season": "",
+     "tmdb": 1275779,
+     "aka": [
+      "Disclosure Day"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 4,
      "title": "Michael",
      "season": "",
      "tmdb": 936075,
      "year": 2026
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "Forrest Gump",
      "season": "",
      "tmdb": 13,
      "year": 1994
     },
     {
-     "rank": 5,
-     "title": "Gladiator",
-     "season": "",
-     "tmdb": 98,
-     "year": 2000
-    },
-    {
      "rank": 6,
-     "title": "Der Super Mario Galaxy Film",
+     "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
-     "tmdb": 1226863,
+     "tmdb": 1419406,
      "aka": [
-      "The Super Mario Galaxy Movie"
+      "捕风追影"
      ],
-     "year": 2026
+     "year": 2025
     },
     {
      "rank": 7,
@@ -599,26 +605,13 @@
     },
     {
      "rank": 8,
-     "title": "Schindlers Liste",
+     "title": "Gladiator",
      "season": "",
-     "tmdb": 424,
-     "aka": [
-      "Schindler's List"
-     ],
-     "year": 1993
+     "tmdb": 98,
+     "year": 2000
     },
     {
      "rank": 9,
-     "title": "Shadow Chase - Im Netz der Diebe",
-     "season": "",
-     "tmdb": 1419406,
-     "aka": [
-      "捕风追影"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 10,
      "title": "Herz aus Stahl",
      "season": "",
      "tmdb": 228150,
@@ -626,6 +619,16 @@
       "Fury"
      ],
      "year": 2014
+    },
+    {
+     "rank": 10,
+     "title": "Der Super Mario Galaxy Film",
+     "season": "",
+     "tmdb": 1226863,
+     "aka": [
+      "The Super Mario Galaxy Movie"
+     ],
+     "year": 2026
     }
    ],
    "series": [
@@ -689,24 +692,24 @@
     },
     {
      "rank": 8,
-     "title": "The Gilded Age",
-     "season": "",
-     "tmdb": 81723,
-     "year": 2022
-    },
-    {
-     "rank": 9,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Teen Titans Go!",
      "season": "",
      "tmdb": 45140,
      "year": 2013
+    },
+    {
+     "rank": 10,
+     "title": "Chicago Fire",
+     "season": "",
+     "tmdb": 44006,
+     "year": 2012
     }
    ]
   },
@@ -714,7 +717,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -841,16 +844,6 @@
     },
     {
      "rank": 5,
-     "title": "Dexter: Wiedererwachen",
-     "season": "",
-     "tmdb": 259909,
-     "aka": [
-      "Dexter: Resurrection"
-     ],
-     "year": 2025
-    },
-    {
-     "rank": 6,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -858,6 +851,16 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
+    },
+    {
+     "rank": 6,
+     "title": "Dexter: Wiedererwachen",
+     "season": "",
+     "tmdb": 259909,
+     "aka": [
+      "Dexter: Resurrection"
+     ],
+     "year": 2025
     },
     {
      "rank": 7,
@@ -868,13 +871,20 @@
     },
     {
      "rank": 8,
+     "title": "Goliath",
+     "season": "",
+     "tmdb": 67384,
+     "year": 2016
+    },
+    {
+     "rank": 9,
      "title": "South Park",
      "season": "",
      "tmdb": 2190,
      "year": 1997
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "MobLand: Familie bis aufs Blut",
      "season": "",
      "tmdb": 247718,
@@ -882,13 +892,6 @@
       "MobLand"
      ],
      "year": 2025
-    },
-    {
-     "rank": 10,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
     }
    ]
   },
@@ -896,7 +899,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -999,17 +1002,17 @@
     },
     {
      "rank": 2,
-     "title": "Gute Zeiten, schlechte Zeiten",
-     "season": "",
-     "tmdb": 13945,
-     "year": 1992
-    },
-    {
-     "rank": 3,
      "title": "Law & Order",
      "season": "",
      "tmdb": 549,
      "year": 1990
+    },
+    {
+     "rank": 3,
+     "title": "Gute Zeiten, schlechte Zeiten",
+     "season": "",
+     "tmdb": 13945,
+     "year": 1992
     },
     {
      "rank": 4,
@@ -1043,6 +1046,23 @@
     },
     {
      "rank": 7,
+     "title": "Super Wings",
+     "season": "",
+     "tmdb": 71026,
+     "aka": [
+      "출동! 슈퍼윙스"
+     ],
+     "year": 2014
+    },
+    {
+     "rank": 8,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
+    },
+    {
+     "rank": 9,
      "title": "Yu-Gi-Oh!",
      "season": "",
      "tmdb": 902,
@@ -1052,7 +1072,7 @@
      "year": 2000
     },
     {
-     "rank": 8,
+     "rank": 10,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -1060,23 +1080,6 @@
       "PAW Patrol"
      ],
      "year": 2013
-    },
-    {
-     "rank": 9,
-     "title": "JUJUTSU KAISEN",
-     "season": "",
-     "tmdb": 95479,
-     "aka": [
-      "呪術廻戦"
-     ],
-     "year": 2020
-    },
-    {
-     "rank": 10,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
     }
    ]
   }
