@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-27T13:39:47.706Z",
+ "generated": "2026-12-28T16:59:08.374Z",
  "services": [
   {
    "id": "netflix",
@@ -168,7 +168,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -181,13 +181,23 @@
     },
     {
      "rank": 2,
+     "title": "Harry Potter und der Stein der Weisen",
+     "season": "",
+     "tmdb": 671,
+     "aka": [
+      "Harry Potter and the Philosopher's Stone"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 3,
      "title": "Dune",
      "season": "",
      "tmdb": 438631,
      "year": 2021
     },
     {
-     "rank": 3,
+     "rank": 4,
      "title": "Krieg der Welten",
      "season": "",
      "tmdb": 755898,
@@ -197,7 +207,7 @@
      "year": 2025
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "Der Astronaut – Project Hail Mary",
      "season": "",
      "tmdb": 687163,
@@ -205,16 +215,6 @@
       "Project Hail Mary"
      ],
      "year": 2026
-    },
-    {
-     "rank": 5,
-     "title": "Harry Potter und der Stein der Weisen",
-     "season": "",
-     "tmdb": 671,
-     "aka": [
-      "Harry Potter and the Philosopher's Stone"
-     ],
-     "year": 2001
     },
     {
      "rank": 6,
@@ -225,6 +225,16 @@
     },
     {
      "rank": 7,
+     "title": "Der Herr der Ringe - Die Gefährten",
+     "season": "",
+     "tmdb": 120,
+     "aka": [
+      "The Lord of the Rings: The Fellowship of the Ring"
+     ],
+     "year": 2001
+    },
+    {
+     "rank": 8,
      "title": "Geklaute Weihnachten",
      "season": "",
      "tmdb": 1137888,
@@ -234,7 +244,7 @@
      "year": 2026
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -242,16 +252,6 @@
       "How the Grinch Stole Christmas"
      ],
      "year": 2000
-    },
-    {
-     "rank": 9,
-     "title": "Der Herr der Ringe - Die Gefährten",
-     "season": "",
-     "tmdb": 120,
-     "aka": [
-      "The Lord of the Rings: The Fellowship of the Ring"
-     ],
-     "year": 2001
     },
     {
      "rank": 10,
@@ -295,23 +295,6 @@
     },
     {
      "rank": 5,
-     "title": "From",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
-    },
-    {
-     "rank": 6,
-     "title": "Bones - Die Knochenjägerin",
-     "season": "",
-     "tmdb": 1911,
-     "aka": [
-      "Bones"
-     ],
-     "year": 2005
-    },
-    {
-     "rank": 7,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -321,7 +304,38 @@
      "year": 1997
     },
     {
+     "rank": 6,
+     "title": "From",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 7,
+     "title": "Goliath",
+     "season": "",
+     "tmdb": 67384,
+     "year": 2016
+    },
+    {
      "rank": 8,
+     "title": "Bones - Die Knochenjägerin",
+     "season": "",
+     "tmdb": 1911,
+     "aka": [
+      "Bones"
+     ],
+     "year": 2005
+    },
+    {
+     "rank": 9,
+     "title": "Tatort",
+     "season": "",
+     "tmdb": 3034,
+     "year": 1970
+    },
+    {
+     "rank": 10,
      "title": "Dr. House",
      "season": "",
      "tmdb": 1408,
@@ -329,23 +343,6 @@
       "House"
      ],
      "year": 2004
-    },
-    {
-     "rank": 9,
-     "title": "Shameless - Nicht ganz nüchtern",
-     "season": "",
-     "tmdb": 34307,
-     "aka": [
-      "Shameless"
-     ],
-     "year": 2011
-    },
-    {
-     "rank": 10,
-     "title": "Goliath",
-     "season": "",
-     "tmdb": 67384,
-     "year": 2016
     }
    ]
   },
@@ -353,7 +350,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -413,6 +410,23 @@
     },
     {
      "rank": 7,
+     "title": "Spider-Man: No Way Home",
+     "season": "",
+     "tmdb": 634649,
+     "year": 2021
+    },
+    {
+     "rank": 8,
+     "title": "Stirb langsam",
+     "season": "",
+     "tmdb": 562,
+     "aka": [
+      "Die Hard"
+     ],
+     "year": 1988
+    },
+    {
+     "rank": 9,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -422,14 +436,7 @@
      "year": 2000
     },
     {
-     "rank": 8,
-     "title": "Spider-Man: No Way Home",
-     "season": "",
-     "tmdb": 634649,
-     "year": 2021
-    },
-    {
-     "rank": 9,
+     "rank": 10,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -437,13 +444,6 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
-    },
-    {
-     "rank": 10,
-     "title": "The Fantastic 4: First Steps",
-     "season": "",
-     "tmdb": 617126,
-     "year": 2025
     }
    ],
    "series": [
@@ -466,13 +466,6 @@
     },
     {
      "rank": 3,
-     "title": "Grey's Anatomy",
-     "season": "",
-     "tmdb": 1416,
-     "year": 2005
-    },
-    {
-     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -482,18 +475,25 @@
      "year": 2003
     },
     {
-     "rank": 5,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
-     "rank": 6,
+     "rank": 4,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
+    },
+    {
+     "rank": 5,
+     "title": "Grey's Anatomy",
+     "season": "",
+     "tmdb": 1416,
+     "year": 2005
+    },
+    {
+     "rank": 6,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
     },
     {
      "rank": 7,
@@ -535,12 +535,22 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
+     "title": "Obsession – Du sollst mich lieben",
+     "season": "",
+     "tmdb": 1339713,
+     "aka": [
+      "Obsession"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 2,
      "title": "Der Grinch",
      "season": "",
      "tmdb": 8871,
@@ -548,16 +558,6 @@
       "How the Grinch Stole Christmas"
      ],
      "year": 2000
-    },
-    {
-     "rank": 2,
-     "title": "Liebe braucht keine Ferien",
-     "season": "",
-     "tmdb": 1581,
-     "aka": [
-      "The Holiday"
-     ],
-     "year": 2006
     },
     {
      "rank": 3,
@@ -571,27 +571,27 @@
     },
     {
      "rank": 4,
+     "title": "Liebe braucht keine Ferien",
+     "season": "",
+     "tmdb": 1581,
+     "aka": [
+      "The Holiday"
+     ],
+     "year": 2006
+    },
+    {
+     "rank": 5,
      "title": "Michael",
      "season": "",
      "tmdb": 936075,
      "year": 2026
     },
     {
-     "rank": 5,
+     "rank": 6,
      "title": "Forrest Gump",
      "season": "",
      "tmdb": 13,
      "year": 1994
-    },
-    {
-     "rank": 6,
-     "title": "Shadow Chase - Im Netz der Diebe",
-     "season": "",
-     "tmdb": 1419406,
-     "aka": [
-      "捕风追影"
-     ],
-     "year": 2025
     },
     {
      "rank": 7,
@@ -605,13 +605,6 @@
     },
     {
      "rank": 8,
-     "title": "Gladiator",
-     "season": "",
-     "tmdb": 98,
-     "year": 2000
-    },
-    {
-     "rank": 9,
      "title": "Herz aus Stahl",
      "season": "",
      "tmdb": 228150,
@@ -621,14 +614,24 @@
      "year": 2014
     },
     {
-     "rank": 10,
-     "title": "Der Super Mario Galaxy Film",
+     "rank": 9,
+     "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
-     "tmdb": 1226863,
+     "tmdb": 1419406,
      "aka": [
-      "The Super Mario Galaxy Movie"
+      "捕风追影"
      ],
-     "year": 2026
+     "year": 2025
+    },
+    {
+     "rank": 10,
+     "title": "Schindlers Liste",
+     "season": "",
+     "tmdb": 424,
+     "aka": [
+      "Schindler's List"
+     ],
+     "year": 1993
     }
    ],
    "series": [
@@ -648,16 +651,6 @@
     },
     {
      "rank": 3,
-     "title": "Die fantastische Welt von Gumball",
-     "season": "",
-     "tmdb": 37606,
-     "aka": [
-      "The Amazing World of Gumball"
-     ],
-     "year": 2011
-    },
-    {
-     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -667,11 +660,21 @@
      "year": 2003
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
+    },
+    {
+     "rank": 5,
+     "title": "Die fantastische Welt von Gumball",
+     "season": "",
+     "tmdb": 37606,
+     "aka": [
+      "The Amazing World of Gumball"
+     ],
+     "year": 2011
     },
     {
      "rank": 6,
@@ -685,17 +688,17 @@
     },
     {
      "rank": 7,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
-    },
-    {
-     "rank": 8,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
+    },
+    {
+     "rank": 8,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
     },
     {
      "rank": 9,
@@ -717,7 +720,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -733,13 +736,6 @@
     },
     {
      "rank": 2,
-     "title": "Pulp Fiction",
-     "season": "",
-     "tmdb": 680,
-     "year": 1994
-    },
-    {
-     "rank": 3,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -747,6 +743,13 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
+    },
+    {
+     "rank": 3,
+     "title": "Pulp Fiction",
+     "season": "",
+     "tmdb": 680,
+     "year": 1994
     },
     {
      "rank": 4,
@@ -764,13 +767,6 @@
     },
     {
      "rank": 6,
-     "title": "X",
-     "season": "",
-     "tmdb": 760104,
-     "year": 2022
-    },
-    {
-     "rank": 7,
      "title": "Der Pate - Teil II",
      "season": "",
      "tmdb": 240,
@@ -780,7 +776,7 @@
      "year": 1974
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Die Truman Show",
      "season": "",
      "tmdb": 37165,
@@ -790,17 +786,14 @@
      "year": 1998
     },
     {
-     "rank": 9,
-     "title": "Léon - Der Profi",
+     "rank": 8,
+     "title": "X",
      "season": "",
-     "tmdb": 101,
-     "aka": [
-      "Léon"
-     ],
-     "year": 1994
+     "tmdb": 760104,
+     "year": 2022
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Der Soldat James Ryan",
      "season": "",
      "tmdb": 857,
@@ -808,6 +801,16 @@
       "Saving Private Ryan"
      ],
      "year": 1998
+    },
+    {
+     "rank": 10,
+     "title": "Léon - Der Profi",
+     "season": "",
+     "tmdb": 101,
+     "aka": [
+      "Léon"
+     ],
+     "year": 1994
     }
    ],
    "series": [
@@ -830,17 +833,17 @@
     },
     {
      "rank": 3,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
-    },
-    {
-     "rank": 4,
      "title": "From",
      "season": "",
      "tmdb": 124364,
      "year": 2022
+    },
+    {
+     "rank": 4,
+     "title": "Goliath",
+     "season": "",
+     "tmdb": 67384,
+     "year": 2016
     },
     {
      "rank": 5,
@@ -854,13 +857,10 @@
     },
     {
      "rank": 6,
-     "title": "Dexter: Wiedererwachen",
+     "title": "Tulsa King",
      "season": "",
-     "tmdb": 259909,
-     "aka": [
-      "Dexter: Resurrection"
-     ],
-     "year": 2025
+     "tmdb": 153312,
+     "year": 2022
     },
     {
      "rank": 7,
@@ -871,10 +871,13 @@
     },
     {
      "rank": 8,
-     "title": "Goliath",
+     "title": "Dexter: Wiedererwachen",
      "season": "",
-     "tmdb": 67384,
-     "year": 2016
+     "tmdb": 259909,
+     "aka": [
+      "Dexter: Resurrection"
+     ],
+     "year": 2025
     },
     {
      "rank": 9,
@@ -885,13 +888,10 @@
     },
     {
      "rank": 10,
-     "title": "MobLand: Familie bis aufs Blut",
+     "title": "Blue Bloods",
      "season": "",
-     "tmdb": 247718,
-     "aka": [
-      "MobLand"
-     ],
-     "year": 2025
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -899,7 +899,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -963,16 +963,6 @@
     },
     {
      "rank": 8,
-     "title": "Der Polarexpress",
-     "season": "",
-     "tmdb": 5255,
-     "aka": [
-      "The Polar Express"
-     ],
-     "year": 2004
-    },
-    {
-     "rank": 9,
      "title": "Der Herr der Ringe - Die Rückkehr des Königs",
      "season": "",
      "tmdb": 122,
@@ -982,7 +972,7 @@
      "year": 2003
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Der Herr der Ringe - Die zwei Türme",
      "season": "",
      "tmdb": 121,
@@ -990,6 +980,16 @@
       "The Lord of the Rings: The Two Towers"
      ],
      "year": 2002
+    },
+    {
+     "rank": 10,
+     "title": "Der Polarexpress",
+     "season": "",
+     "tmdb": 5255,
+     "aka": [
+      "The Polar Express"
+     ],
+     "year": 2004
     }
    ],
    "series": [
@@ -1016,16 +1016,6 @@
     },
     {
      "rank": 4,
-     "title": "CSI - Den Tätern auf der Spur",
-     "season": "",
-     "tmdb": 1431,
-     "aka": [
-      "CSI: Crime Scene Investigation"
-     ],
-     "year": 2000
-    },
-    {
-     "rank": 5,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -1033,6 +1023,16 @@
       "ポケットモンスター"
      ],
      "year": 1997
+    },
+    {
+     "rank": 5,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
+     ],
+     "year": 2000
     },
     {
      "rank": 6,
@@ -1073,13 +1073,13 @@
     },
     {
      "rank": 10,
-     "title": "Paw Patrol: Helfer auf vier Pfoten",
+     "title": "JUJUTSU KAISEN",
      "season": "",
-     "tmdb": 57532,
+     "tmdb": 95479,
      "aka": [
-      "PAW Patrol"
+      "呪術廻戦"
      ],
-     "year": 2013
+     "year": 2020
     }
    ]
   }
