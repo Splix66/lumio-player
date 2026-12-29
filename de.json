@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-28T16:59:08.374Z",
+ "generated": "2026-12-29T15:15:00.291Z",
  "services": [
   {
    "id": "netflix",
@@ -168,7 +168,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -274,10 +274,13 @@
     },
     {
      "rank": 2,
-     "title": "The Mentalist",
+     "title": "Pokémon",
      "season": "",
-     "tmdb": 5920,
-     "year": 2008
+     "tmdb": 60572,
+     "aka": [
+      "ポケットモンスター"
+     ],
+     "year": 1997
     },
     {
      "rank": 3,
@@ -288,34 +291,31 @@
     },
     {
      "rank": 4,
+     "title": "The Mentalist",
+     "season": "",
+     "tmdb": 5920,
+     "year": 2008
+    },
+    {
+     "rank": 5,
+     "title": "Goliath",
+     "season": "",
+     "tmdb": 67384,
+     "year": 2016
+    },
+    {
+     "rank": 6,
      "title": "Supernatural",
      "season": "",
      "tmdb": 1622,
      "year": 2005
     },
     {
-     "rank": 5,
-     "title": "Pokémon",
-     "season": "",
-     "tmdb": 60572,
-     "aka": [
-      "ポケットモンスター"
-     ],
-     "year": 1997
-    },
-    {
-     "rank": 6,
+     "rank": 7,
      "title": "From",
      "season": "",
      "tmdb": 124364,
      "year": 2022
-    },
-    {
-     "rank": 7,
-     "title": "Goliath",
-     "season": "",
-     "tmdb": 67384,
-     "year": 2016
     },
     {
      "rank": 8,
@@ -350,7 +350,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -366,23 +366,13 @@
     },
     {
      "rank": 2,
-     "title": "Recep Ivedik 8 Teil 1",
-     "season": "",
-     "tmdb": 1584720,
-     "aka": [
-      "Recep İvedik 8 - Bölüm 1: Veresiye"
-     ],
-     "year": 2026
-    },
-    {
-     "rank": 3,
      "title": "Avengers: Infinity War",
      "season": "",
      "tmdb": 299536,
      "year": 2018
     },
     {
-     "rank": 4,
+     "rank": 3,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -392,7 +382,7 @@
      "year": 1992
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Marvel's The Avengers",
      "season": "",
      "tmdb": 24428,
@@ -402,41 +392,21 @@
      "year": 2012
     },
     {
-     "rank": 6,
+     "rank": 5,
      "title": "Avengers: Endgame",
      "season": "",
      "tmdb": 299534,
      "year": 2019
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
     },
     {
-     "rank": 8,
-     "title": "Stirb langsam",
-     "season": "",
-     "tmdb": 562,
-     "aka": [
-      "Die Hard"
-     ],
-     "year": 1988
-    },
-    {
-     "rank": 9,
-     "title": "Der Grinch",
-     "season": "",
-     "tmdb": 8871,
-     "aka": [
-      "How the Grinch Stole Christmas"
-     ],
-     "year": 2000
-    },
-    {
-     "rank": 10,
+     "rank": 7,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -444,6 +414,30 @@
       "The Lord of the Rings: The Fellowship of the Ring"
      ],
      "year": 2001
+    },
+    {
+     "rank": 8,
+     "title": "Recep Ivedik 8 Teil 1",
+     "season": "",
+     "tmdb": 1584720,
+     "aka": [
+      "Recep İvedik 8 - Bölüm 1: Veresiye"
+     ],
+     "year": 2026
+    },
+    {
+     "rank": 9,
+     "title": "Iron Man",
+     "season": "",
+     "tmdb": 1726,
+     "year": 2008
+    },
+    {
+     "rank": 10,
+     "title": "Toy Story 5",
+     "season": "",
+     "tmdb": 1084244,
+     "year": 2026
     }
    ],
    "series": [
@@ -483,17 +477,17 @@
     },
     {
      "rank": 5,
-     "title": "Grey's Anatomy",
-     "season": "",
-     "tmdb": 1416,
-     "year": 2005
-    },
-    {
-     "rank": 6,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
+    },
+    {
+     "rank": 6,
+     "title": "Grey's Anatomy",
+     "season": "",
+     "tmdb": 1416,
+     "year": 2005
     },
     {
      "rank": 7,
@@ -535,7 +529,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -551,16 +545,6 @@
     },
     {
      "rank": 2,
-     "title": "Der Grinch",
-     "season": "",
-     "tmdb": 8871,
-     "aka": [
-      "How the Grinch Stole Christmas"
-     ],
-     "year": 2000
-    },
-    {
-     "rank": 3,
      "title": "Disclosure Day – Der Tag der Wahrheit",
      "season": "",
      "tmdb": 1275779,
@@ -570,7 +554,24 @@
      "year": 2026
     },
     {
+     "rank": 3,
+     "title": "Michael",
+     "season": "",
+     "tmdb": 936075,
+     "year": 2026
+    },
+    {
      "rank": 4,
+     "title": "Der Grinch",
+     "season": "",
+     "tmdb": 8871,
+     "aka": [
+      "How the Grinch Stole Christmas"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 5,
      "title": "Liebe braucht keine Ferien",
      "season": "",
      "tmdb": 1581,
@@ -578,13 +579,6 @@
       "The Holiday"
      ],
      "year": 2006
-    },
-    {
-     "rank": 5,
-     "title": "Michael",
-     "season": "",
-     "tmdb": 936075,
-     "year": 2026
     },
     {
      "rank": 6,
@@ -595,16 +589,6 @@
     },
     {
      "rank": 7,
-     "title": "Der Hobbit - Die Schlacht der fünf Heere",
-     "season": "",
-     "tmdb": 122917,
-     "aka": [
-      "The Hobbit: The Battle of the Five Armies"
-     ],
-     "year": 2014
-    },
-    {
-     "rank": 8,
      "title": "Herz aus Stahl",
      "season": "",
      "tmdb": 228150,
@@ -614,7 +598,7 @@
      "year": 2014
     },
     {
-     "rank": 9,
+     "rank": 8,
      "title": "Shadow Chase - Im Netz der Diebe",
      "season": "",
      "tmdb": 1419406,
@@ -624,14 +608,21 @@
      "year": 2025
     },
     {
-     "rank": 10,
-     "title": "Schindlers Liste",
+     "rank": 9,
+     "title": "Der Hobbit - Die Schlacht der fünf Heere",
      "season": "",
-     "tmdb": 424,
+     "tmdb": 122917,
      "aka": [
-      "Schindler's List"
+      "The Hobbit: The Battle of the Five Armies"
      ],
-     "year": 1993
+     "year": 2014
+    },
+    {
+     "rank": 10,
+     "title": "Gladiator",
+     "season": "",
+     "tmdb": 98,
+     "year": 2000
     }
    ],
    "series": [
@@ -651,6 +642,16 @@
     },
     {
      "rank": 3,
+     "title": "Die fantastische Welt von Gumball",
+     "season": "",
+     "tmdb": 37606,
+     "aka": [
+      "The Amazing World of Gumball"
+     ],
+     "year": 2011
+    },
+    {
+     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -660,21 +661,11 @@
      "year": 2003
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
-    },
-    {
-     "rank": 5,
-     "title": "Die fantastische Welt von Gumball",
-     "season": "",
-     "tmdb": 37606,
-     "aka": [
-      "The Amazing World of Gumball"
-     ],
-     "year": 2011
     },
     {
      "rank": 6,
@@ -695,24 +686,24 @@
     },
     {
      "rank": 8,
-     "title": "Blue Bloods",
-     "season": "",
-     "tmdb": 32692,
-     "year": 2010
-    },
-    {
-     "rank": 9,
      "title": "Teen Titans Go!",
      "season": "",
      "tmdb": 45140,
      "year": 2013
     },
     {
-     "rank": 10,
+     "rank": 9,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
+    },
+    {
+     "rank": 10,
+     "title": "Blue Bloods",
+     "season": "",
+     "tmdb": 32692,
+     "year": 2010
     }
    ]
   },
@@ -720,7 +711,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -736,6 +727,13 @@
     },
     {
      "rank": 2,
+     "title": "Pulp Fiction",
+     "season": "",
+     "tmdb": 680,
+     "year": 1994
+    },
+    {
+     "rank": 3,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -743,13 +741,6 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
-    },
-    {
-     "rank": 3,
-     "title": "Pulp Fiction",
-     "season": "",
-     "tmdb": 680,
-     "year": 1994
     },
     {
      "rank": 4,
@@ -804,13 +795,10 @@
     },
     {
      "rank": 10,
-     "title": "Léon - Der Profi",
+     "title": "Good Will Hunting",
      "season": "",
-     "tmdb": 101,
-     "aka": [
-      "Léon"
-     ],
-     "year": 1994
+     "tmdb": 489,
+     "year": 1997
     }
    ],
    "series": [
@@ -826,27 +814,34 @@
     },
     {
      "rank": 2,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 3,
-     "title": "From",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
-    },
-    {
-     "rank": 4,
      "title": "Goliath",
      "season": "",
      "tmdb": 67384,
      "year": 2016
     },
     {
+     "rank": 3,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
+    },
+    {
+     "rank": 4,
+     "title": "From",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
      "rank": 5,
+     "title": "Tulsa King",
+     "season": "",
+     "tmdb": 153312,
+     "year": 2022
+    },
+    {
+     "rank": 6,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -854,13 +849,6 @@
       "CSI: Crime Scene Investigation"
      ],
      "year": 2000
-    },
-    {
-     "rank": 6,
-     "title": "Tulsa King",
-     "season": "",
-     "tmdb": 153312,
-     "year": 2022
     },
     {
      "rank": 7,
@@ -888,10 +876,13 @@
     },
     {
      "rank": 10,
-     "title": "Blue Bloods",
+     "title": "MobLand: Familie bis aufs Blut",
      "season": "",
-     "tmdb": 32692,
-     "year": 2010
+     "tmdb": 247718,
+     "aka": [
+      "MobLand"
+     ],
+     "year": 2025
     }
    ]
   },
@@ -899,7 +890,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -983,13 +974,13 @@
     },
     {
      "rank": 10,
-     "title": "Der Polarexpress",
+     "title": "Sieben",
      "season": "",
-     "tmdb": 5255,
+     "tmdb": 807,
      "aka": [
-      "The Polar Express"
+      "Se7en"
      ],
-     "year": 2004
+     "year": 1995
     }
    ],
    "series": [
@@ -1009,13 +1000,6 @@
     },
     {
      "rank": 3,
-     "title": "Gute Zeiten, schlechte Zeiten",
-     "season": "",
-     "tmdb": 13945,
-     "year": 1992
-    },
-    {
-     "rank": 4,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -1023,6 +1007,13 @@
       "ポケットモンスター"
      ],
      "year": 1997
+    },
+    {
+     "rank": 4,
+     "title": "Gute Zeiten, schlechte Zeiten",
+     "season": "",
+     "tmdb": 13945,
+     "year": 1992
     },
     {
      "rank": 5,
@@ -1036,16 +1027,6 @@
     },
     {
      "rank": 6,
-     "title": "Shameless - Nicht ganz nüchtern",
-     "season": "",
-     "tmdb": 34307,
-     "aka": [
-      "Shameless"
-     ],
-     "year": 2011
-    },
-    {
-     "rank": 7,
      "title": "Super Wings",
      "season": "",
      "tmdb": 71026,
@@ -1055,14 +1036,7 @@
      "year": 2014
     },
     {
-     "rank": 8,
-     "title": "CSI: Miami",
-     "season": "",
-     "tmdb": 1620,
-     "year": 2002
-    },
-    {
-     "rank": 9,
+     "rank": 7,
      "title": "Yu-Gi-Oh!",
      "season": "",
      "tmdb": 902,
@@ -1072,14 +1046,31 @@
      "year": 2000
     },
     {
-     "rank": 10,
-     "title": "JUJUTSU KAISEN",
+     "rank": 8,
+     "title": "Shameless - Nicht ganz nüchtern",
      "season": "",
-     "tmdb": 95479,
+     "tmdb": 34307,
      "aka": [
-      "呪術廻戦"
+      "Shameless"
      ],
-     "year": 2020
+     "year": 2011
+    },
+    {
+     "rank": 9,
+     "title": "CSI: Miami",
+     "season": "",
+     "tmdb": 1620,
+     "year": 2002
+    },
+    {
+     "rank": 10,
+     "title": "Naruto",
+     "season": "",
+     "tmdb": 46260,
+     "aka": [
+      "ナルト"
+     ],
+     "year": 2002
     }
    ]
   }
