@@ -1,29 +1,29 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2026-12-29T15:15:00.291Z",
+ "generated": "2026-12-30T14:33:25.394Z",
  "services": [
   {
    "id": "netflix",
    "name": "Netflix",
    "period": "week",
-   "week": "2026-12-20",
+   "week": "2026-12-27",
    "source": "Netflix Top 10 (offiziell)",
    "separate": true,
    "movies": [
     {
      "rank": 1,
-     "title": "Proxies",
+     "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
      "season": "",
-     "wd": "Q142082562",
-     "de": "Im Namen der Anderen",
+     "tmdb": 1457866,
      "year": 2026
     },
     {
      "rank": 2,
-     "title": "Bad Day",
+     "title": "Proxies",
      "season": "",
-     "wd": "Q136410908",
+     "wd": "Q142082562",
+     "de": "Im Namen der Anderen",
      "year": 2026
     },
     {
@@ -36,6 +36,18 @@
     },
     {
      "rank": 4,
+     "title": "Dr. Seuss' The Grinch",
+     "season": ""
+    },
+    {
+     "rank": 5,
+     "title": "Bad Day",
+     "season": "",
+     "wd": "Q136410908",
+     "year": 2026
+    },
+    {
+     "rank": 6,
      "title": "Mission: Impossible - The Final Reckoning",
      "season": "",
      "wd": "Q61876374",
@@ -47,40 +59,7 @@
      "year": 2025
     },
     {
-     "rank": 5,
-     "title": "Die Ältern",
-     "season": "",
-     "tmdb": 1373956,
-     "year": 2026
-    },
-    {
-     "rank": 6,
-     "title": "Permafrost",
-     "season": ""
-    },
-    {
      "rank": 7,
-     "title": "Spider-Man: Brand New Day",
-     "season": "",
-     "wd": "Q113244935",
-     "year": 2026,
-     "tmdb": 969681
-    },
-    {
-     "rank": 8,
-     "title": "Dr. Seuss' The Grinch",
-     "season": ""
-    },
-    {
-     "rank": 9,
-     "title": "Kandahar",
-     "season": "",
-     "wd": "Q785496",
-     "de": "Reise nach Kandahar",
-     "year": 2001
-    },
-    {
-     "rank": 10,
      "title": "Insidious: Out of the Further",
      "season": "",
      "wd": "Q136311783",
@@ -91,11 +70,40 @@
      ],
      "year": 2026,
      "tmdb": 1291595
+    },
+    {
+     "rank": 8,
+     "title": "Spider-Man: Brand New Day",
+     "season": "",
+     "wd": "Q113244935",
+     "year": 2026,
+     "tmdb": 969681
+    },
+    {
+     "rank": 9,
+     "title": "Ray Gunn",
+     "season": "",
+     "wd": "Q126722991",
+     "year": 2026,
+     "tmdb": 940009
+    },
+    {
+     "rank": 10,
+     "title": "Trust",
+     "season": ""
     }
    ],
    "series": [
     {
      "rank": 1,
+     "title": "Emily in Paris",
+     "season": "Emily in Paris: Season 6",
+     "wd": "Q64584978",
+     "tmdb": 82596,
+     "year": 2020
+    },
+    {
+     "rank": 2,
      "title": "The Murder of JonBenét Ramsey",
      "season": "The Murder of JonBenét Ramsey: Limited Series",
      "wd": "Q134437778",
@@ -103,43 +111,7 @@
      "year": 2026
     },
     {
-     "rank": 2,
-     "title": "Pride and Prejudice",
-     "season": "Pride and Prejudice: Limited Series",
-     "tmdb": 288672,
-     "de": "Stolz und Vorurteil",
-     "year": 2026
-    },
-    {
      "rank": 3,
-     "title": "Trinity",
-     "season": "Trinity: Season 1",
-     "wd": "Q136031855",
-     "tmdb": 294607,
-     "year": 2026
-    },
-    {
-     "rank": 4,
-     "title": "Grifters",
-     "season": "Grifters: Season 1",
-     "wd": "Q140695807",
-     "tmdb": 336108,
-     "de": "Rauls - Die Scammer",
-     "year": 2026,
-     "aka": [
-      "Rauls"
-     ]
-    },
-    {
-     "rank": 5,
-     "title": "From",
-     "season": "From: Season 1",
-     "wd": "Q107072432",
-     "tmdb": 124364,
-     "year": 2022
-    },
-    {
-     "rank": 6,
      "title": "Hide and See!",
      "season": "Hide and See!: Limited Series",
      "wd": "Q142919170",
@@ -151,16 +123,46 @@
      ]
     },
     {
-     "rank": 7,
+     "rank": 4,
      "title": "The Cage",
      "season": "The Cage: Season 2",
      "wd": "Q114356166"
     },
     {
-     "rank": 10,
-     "title": "The Body",
-     "season": "The Body: Season 1",
-     "wd": "Q137794773"
+     "rank": 5,
+     "title": "From",
+     "season": "From: Season 1",
+     "wd": "Q107072432",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 6,
+     "title": "Trinity",
+     "season": "Trinity: Season 1",
+     "wd": "Q136031855",
+     "tmdb": 294607,
+     "year": 2026
+    },
+    {
+     "rank": 7,
+     "title": "Pride and Prejudice",
+     "season": "Pride and Prejudice: Limited Series",
+     "tmdb": 288672,
+     "de": "Stolz und Vorurteil",
+     "year": 2026
+    },
+    {
+     "rank": 8,
+     "title": "The Åre Murders",
+     "season": "The Åre Murders: Season 1",
+     "wd": "Q116679728",
+     "tmdb": 224021,
+     "de": "Die Åre-Morde",
+     "year": 2025,
+     "aka": [
+      "Åremorden"
+     ]
     }
    ]
   },
@@ -168,7 +170,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -245,23 +247,23 @@
     },
     {
      "rank": 9,
-     "title": "Der Grinch",
+     "title": "Harry Potter und die Kammer des Schreckens",
      "season": "",
-     "tmdb": 8871,
+     "tmdb": 672,
      "aka": [
-      "How the Grinch Stole Christmas"
+      "Harry Potter and the Chamber of Secrets"
      ],
-     "year": 2000
+     "year": 2002
     },
     {
      "rank": 10,
-     "title": "Tatsächlich... Liebe",
+     "title": "Harry Potter und der Gefangene von Askaban",
      "season": "",
-     "tmdb": 508,
+     "tmdb": 673,
      "aka": [
-      "Love Actually"
+      "Harry Potter and the Prisoner of Azkaban"
      ],
-     "year": 2003
+     "year": 2004
     }
    ],
    "series": [
@@ -284,38 +286,38 @@
     },
     {
      "rank": 3,
-     "title": "The Rookie",
-     "season": "",
-     "tmdb": 79744,
-     "year": 2018
-    },
-    {
-     "rank": 4,
-     "title": "The Mentalist",
-     "season": "",
-     "tmdb": 5920,
-     "year": 2008
-    },
-    {
-     "rank": 5,
      "title": "Goliath",
      "season": "",
      "tmdb": 67384,
      "year": 2016
     },
     {
-     "rank": 6,
-     "title": "Supernatural",
+     "rank": 4,
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 1622,
-     "year": 2005
+     "tmdb": 79744,
+     "year": 2018
     },
     {
-     "rank": 7,
+     "rank": 5,
+     "title": "The Mentalist",
+     "season": "",
+     "tmdb": 5920,
+     "year": 2008
+    },
+    {
+     "rank": 6,
      "title": "From",
      "season": "",
      "tmdb": 124364,
      "year": 2022
+    },
+    {
+     "rank": 7,
+     "title": "Supernatural",
+     "season": "",
+     "tmdb": 1622,
+     "year": 2005
     },
     {
      "rank": 8,
@@ -329,13 +331,6 @@
     },
     {
      "rank": 9,
-     "title": "Tatort",
-     "season": "",
-     "tmdb": 3034,
-     "year": 1970
-    },
-    {
-     "rank": 10,
      "title": "Dr. House",
      "season": "",
      "tmdb": 1408,
@@ -343,6 +338,16 @@
       "House"
      ],
      "year": 2004
+    },
+    {
+     "rank": 10,
+     "title": "Shameless - Nicht ganz nüchtern",
+     "season": "",
+     "tmdb": 34307,
+     "aka": [
+      "Shameless"
+     ],
+     "year": 2011
     }
    ]
   },
@@ -350,7 +355,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -400,13 +405,20 @@
     },
     {
      "rank": 6,
+     "title": "Iron Man",
+     "season": "",
+     "tmdb": 1726,
+     "year": 2008
+    },
+    {
+     "rank": 7,
      "title": "Spider-Man: No Way Home",
      "season": "",
      "tmdb": 634649,
      "year": 2021
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Der Herr der Ringe - Die Gefährten",
      "season": "",
      "tmdb": 120,
@@ -416,27 +428,20 @@
      "year": 2001
     },
     {
-     "rank": 8,
+     "rank": 9,
+     "title": "Toy Story 5",
+     "season": "",
+     "tmdb": 1084244,
+     "year": 2026
+    },
+    {
+     "rank": 10,
      "title": "Recep Ivedik 8 Teil 1",
      "season": "",
      "tmdb": 1584720,
      "aka": [
       "Recep İvedik 8 - Bölüm 1: Veresiye"
      ],
-     "year": 2026
-    },
-    {
-     "rank": 9,
-     "title": "Iron Man",
-     "season": "",
-     "tmdb": 1726,
-     "year": 2008
-    },
-    {
-     "rank": 10,
-     "title": "Toy Story 5",
-     "season": "",
-     "tmdb": 1084244,
      "year": 2026
     }
    ],
@@ -450,16 +455,20 @@
     },
     {
      "rank": 2,
-     "title": "Die Simpsons",
+     "title": "Only Murders in the Building",
      "season": "",
-     "tmdb": 456,
-     "aka": [
-      "The Simpsons"
-     ],
-     "year": 1989
+     "tmdb": 107113,
+     "year": 2021
     },
     {
      "rank": 3,
+     "title": "The Rookie",
+     "season": "",
+     "tmdb": 79744,
+     "year": 2018
+    },
+    {
+     "rank": 4,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -469,39 +478,35 @@
      "year": 2003
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "Family Guy",
      "season": "",
      "tmdb": 1434,
      "year": 1999
     },
     {
-     "rank": 5,
-     "title": "The Rookie",
+     "rank": 6,
+     "title": "Die Simpsons",
      "season": "",
-     "tmdb": 79744,
-     "year": 2018
+     "tmdb": 456,
+     "aka": [
+      "The Simpsons"
+     ],
+     "year": 1989
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Grey's Anatomy",
      "season": "",
      "tmdb": 1416,
      "year": 2005
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Criminal Minds",
      "season": "",
      "tmdb": 4057,
      "year": 2005
-    },
-    {
-     "rank": 8,
-     "title": "Only Murders in the Building",
-     "season": "",
-     "tmdb": 107113,
-     "year": 2021
     },
     {
      "rank": 9,
@@ -515,13 +520,13 @@
     },
     {
      "rank": 10,
-     "title": "Bones - Die Knochenjägerin",
+     "title": "Yu-Gi-Oh!",
      "season": "",
-     "tmdb": 1911,
+     "tmdb": 902,
      "aka": [
-      "Bones"
+      "遊☆戯☆王デュエルモンスターズ"
      ],
-     "year": 2005
+     "year": 2000
     }
    ]
   },
@@ -529,7 +534,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -589,13 +594,10 @@
     },
     {
      "rank": 7,
-     "title": "Herz aus Stahl",
+     "title": "Gladiator",
      "season": "",
-     "tmdb": 228150,
-     "aka": [
-      "Fury"
-     ],
-     "year": 2014
+     "tmdb": 98,
+     "year": 2000
     },
     {
      "rank": 8,
@@ -609,20 +611,23 @@
     },
     {
      "rank": 9,
-     "title": "Der Hobbit - Die Schlacht der fünf Heere",
+     "title": "Schindlers Liste",
      "season": "",
-     "tmdb": 122917,
+     "tmdb": 424,
      "aka": [
-      "The Hobbit: The Battle of the Five Armies"
+      "Schindler's List"
      ],
-     "year": 2014
+     "year": 1993
     },
     {
      "rank": 10,
-     "title": "Gladiator",
+     "title": "Herz aus Stahl",
      "season": "",
-     "tmdb": 98,
-     "year": 2000
+     "tmdb": 228150,
+     "aka": [
+      "Fury"
+     ],
+     "year": 2014
     }
    ],
    "series": [
@@ -642,13 +647,10 @@
     },
     {
      "rank": 3,
-     "title": "Die fantastische Welt von Gumball",
+     "title": "The Rookie",
      "season": "",
-     "tmdb": 37606,
-     "aka": [
-      "The Amazing World of Gumball"
-     ],
-     "year": 2011
+     "tmdb": 79744,
+     "year": 2018
     },
     {
      "rank": 4,
@@ -662,10 +664,13 @@
     },
     {
      "rank": 5,
-     "title": "The Rookie",
+     "title": "Die fantastische Welt von Gumball",
      "season": "",
-     "tmdb": 79744,
-     "year": 2018
+     "tmdb": 37606,
+     "aka": [
+      "The Amazing World of Gumball"
+     ],
+     "year": 2011
     },
     {
      "rank": 6,
@@ -679,24 +684,24 @@
     },
     {
      "rank": 7,
+     "title": "Chicago Fire",
+     "season": "",
+     "tmdb": 44006,
+     "year": 2012
+    },
+    {
+     "rank": 8,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Teen Titans Go!",
      "season": "",
      "tmdb": 45140,
      "year": 2013
-    },
-    {
-     "rank": 9,
-     "title": "Chicago Fire",
-     "season": "",
-     "tmdb": 44006,
-     "year": 2012
     },
     {
      "rank": 10,
@@ -711,7 +716,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -734,6 +739,13 @@
     },
     {
      "rank": 3,
+     "title": "Forrest Gump",
+     "season": "",
+     "tmdb": 13,
+     "year": 1994
+    },
+    {
+     "rank": 4,
      "title": "Avatar Aang: Der Herr der Elemente",
      "season": "",
      "tmdb": 980431,
@@ -741,13 +753,6 @@
       "Avatar Aang: The Last Airbender"
      ],
      "year": 2026
-    },
-    {
-     "rank": 4,
-     "title": "Forrest Gump",
-     "season": "",
-     "tmdb": 13,
-     "year": 1994
     },
     {
      "rank": 5,
@@ -785,6 +790,16 @@
     },
     {
      "rank": 9,
+     "title": "Léon - Der Profi",
+     "season": "",
+     "tmdb": 101,
+     "aka": [
+      "Léon"
+     ],
+     "year": 1994
+    },
+    {
+     "rank": 10,
      "title": "Der Soldat James Ryan",
      "season": "",
      "tmdb": 857,
@@ -792,18 +807,18 @@
       "Saving Private Ryan"
      ],
      "year": 1998
-    },
-    {
-     "rank": 10,
-     "title": "Good Will Hunting",
-     "season": "",
-     "tmdb": 489,
-     "year": 1997
     }
    ],
    "series": [
     {
      "rank": 1,
+     "title": "Goliath",
+     "season": "",
+     "tmdb": 67384,
+     "year": 2016
+    },
+    {
+     "rank": 2,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -811,13 +826,6 @@
       "NCIS"
      ],
      "year": 2003
-    },
-    {
-     "rank": 2,
-     "title": "Goliath",
-     "season": "",
-     "tmdb": 67384,
-     "year": 2016
     },
     {
      "rank": 3,
@@ -890,7 +898,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -986,20 +994,6 @@
    "series": [
     {
      "rank": 1,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 2,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
-    },
-    {
-     "rank": 3,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -1009,24 +1003,21 @@
      "year": 1997
     },
     {
+     "rank": 2,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
+    },
+    {
+     "rank": 3,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
      "rank": 4,
-     "title": "Gute Zeiten, schlechte Zeiten",
-     "season": "",
-     "tmdb": 13945,
-     "year": 1992
-    },
-    {
-     "rank": 5,
-     "title": "CSI - Den Tätern auf der Spur",
-     "season": "",
-     "tmdb": 1431,
-     "aka": [
-      "CSI: Crime Scene Investigation"
-     ],
-     "year": 2000
-    },
-    {
-     "rank": 6,
      "title": "Super Wings",
      "season": "",
      "tmdb": 71026,
@@ -1036,12 +1027,29 @@
      "year": 2014
     },
     {
-     "rank": 7,
+     "rank": 5,
+     "title": "Gute Zeiten, schlechte Zeiten",
+     "season": "",
+     "tmdb": 13945,
+     "year": 1992
+    },
+    {
+     "rank": 6,
      "title": "Yu-Gi-Oh!",
      "season": "",
      "tmdb": 902,
      "aka": [
       "遊☆戯☆王デュエルモンスターズ"
+     ],
+     "year": 2000
+    },
+    {
+     "rank": 7,
+     "title": "CSI - Den Tätern auf der Spur",
+     "season": "",
+     "tmdb": 1431,
+     "aka": [
+      "CSI: Crime Scene Investigation"
      ],
      "year": 2000
     },
@@ -1057,10 +1065,13 @@
     },
     {
      "rank": 9,
-     "title": "CSI: Miami",
+     "title": "JUJUTSU KAISEN",
      "season": "",
-     "tmdb": 1620,
-     "year": 2002
+     "tmdb": 95479,
+     "aka": [
+      "呪術廻戦"
+     ],
+     "year": 2020
     },
     {
      "rank": 10,
