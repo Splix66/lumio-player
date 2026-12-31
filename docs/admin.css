@@ -115,6 +115,7 @@ button.kpi:hover { background: var(--f2); } button.kpi:focus-visible { outline-o
 .badge { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; } .badge .i { width: 1.1em; height: 1.1em; }
 .alt, table.data .sub.alt { color: var(--warn); }
 .badge.bad { color: var(--schlecht); } .badge.warn { color: var(--warn); } .badge.mute { color: var(--n); }
+.badge.test { align-self: center; padding: 3px 11px; border-radius: 99px; background: rgba(207, 195, 250, .16); color: #d9cffc; font-weight: 600; line-height: 1.35; }
 .row { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
 /* Übersicht: Versionen und Fehler */
@@ -144,10 +145,14 @@ table.data td.mono { font-weight: 600; white-space: nowrap; } table.data .sub { 
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 36px 20px; } .drawer-head h2 { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
 .drawer-body { padding: 8px 36px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 36px; } .drawer-body h3 { font-size: 1.25rem; margin-bottom: 14px; }
 .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 28px; } .kv dt { color: var(--n); } .kv dd { font-variant-numeric: tabular-nums; }
+.schalter { width: 100%; margin-top: 20px; padding: 16px 18px; justify-content: space-between; gap: 16px; border-radius: 16px; text-align: start; font-weight: 400; }
+.schalter b, .schalter small { display: block; } .schalter b { font-weight: 600; } .schalter small { margin-top: 3px; font-size: .9375rem; color: var(--n); }
+.schalter i { flex: none; width: 52px; height: 32px; padding: 3px; border-radius: 16px; background: #6d6a7d; transition: background .15s; } .schalter i::before { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.schalter[aria-checked="true"] i { background: #8d72dd; } .schalter[aria-checked="true"] i::before { transform: translateX(20px); }
 .plist li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--linie); } .plist .i { width: 24px; height: 24px; } .plist .t { flex: 1; min-width: 0; } .plist .t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .plist .t small { display: block; font-size: .9375rem; color: var(--n); }
 .danger-zone { border-top: 1px solid var(--linie); padding-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; } .danger-zone p { color: var(--n); }
 .toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 16px; background: var(--f3); padding: 14px 26px; border-radius: 28px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; z-index: 60; max-width: calc(100% - 32px); } .toast.on { opacity: 1; translate: -50% 0; }
-@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .toast, .schalter i, .schalter i::before { transition: none; } }
 
 @media (max-width: 1100px) {
   .kpis { grid-template-columns: repeat(3, 1fr); } .kpi:nth-child(n+4) { border-top: 1px solid var(--linie); } .kpi:nth-child(4) { border-inline-start: 0; }

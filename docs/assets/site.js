@@ -37,7 +37,7 @@
       'Alle Daten werden verschlüsselt übertragen. Abrufen kann sie nur, wer MAC-Adresse und KEY deines Geräts kennt. Nach 20 falschen Versuchen wird das Gerät für eine Stunde gesperrt.',
       'Gib MAC und KEY deshalb nicht an Fremde weiter.']],
     ['Woher bekomme ich Sender?', [
-      'Telvo Player ist nur der Player und enthält keine Sender oder Inhalte. Die Playlist bringst du selbst mit.']],
+      'Telvo ist nur der Player und enthält keine Sender oder Inhalte. Die Playlist bringst du selbst mit.']],
     ['In der App steht „Der Stream ist nicht erreichbar“', [
       'Geht nur ein einzelner Sender nicht, liegt es meist am Anbieter. Versuche es später noch einmal.',
       'Geht gar kein Sender, drücke in der App oben auf „Playlist aktualisieren“. Bei Xtream hilft oft auch ein anderes Format: Einstellungen → Erweitert → Live-Stream-Format, dort zwischen HLS und MPEG-TS wechseln.']],
@@ -99,6 +99,7 @@
     box.textContent = '';
     list.forEach(function (f, i) {
       var d = document.createElement('details');
+      d.setAttribute('name', 'faq');   // gleicher Name = der Browser hält immer nur eine Frage offen
       if (open[i]) d.open = true;
       var s = document.createElement('summary'); s.textContent = tr(f[0]);
       var a = document.createElement('div'); a.className = 'a';
@@ -407,8 +408,19 @@
       $('m3uFields').hidden = m !== 'm3u';
       $('xtFields').hidden = m !== 'xtream';
     }
-    $('modeM3u').addEventListener('click', function () { setMode('m3u'); });
-    $('modeXt').addEventListener('click', function () { setMode('xtream'); });
+    /* Ein M3U-Link mit Benutzername und Passwort wird als Xtream gespeichert (parseXtream). Damit man ihn trotzdem sehen und
+       ändern kann, zeigt der Reiter „M3U-Link“ die Xtream-Daten als Link, und umgekehrt (Erays Hinweis 26.12.2026). */
+    function mitHttp(srv) { srv = srv.trim().replace(/\/+$/, ''); return srv && !/^https?:\/\//i.test(srv) ? 'http://' + srv : srv; }
+    $('modeM3u').addEventListener('click', function () {
+      var srv = mitHttp($('server').value), u = $('user').value.trim(), p = $('pass').value, alt = $('url').value;
+      if (mode === 'xtream' && srv && u && p && (!alt || parseXtream(alt))) $('url').value = srv + '/get.php?username=' + encodeURIComponent(u) + '&password=' + encodeURIComponent(p) + '&type=m3u_plus';
+      setMode('m3u');
+    });
+    $('modeXt').addEventListener('click', function () {
+      var x = mode === 'm3u' && parseXtream($('url').value);
+      if (x) { $('server').value = x.server; $('user').value = x.username; $('pass').value = x.password; }
+      setMode('xtream');
+    });
     $('showPass').addEventListener('click', function () {
       var p = $('pass'); p.type = p.type === 'password' ? 'text' : 'password';
       this.textContent = tr(p.type === 'password' ? 'Anzeigen' : 'Verbergen');
@@ -462,9 +474,7 @@
       } else if (mode === 'm3u') {
         body.p_type = 'm3u'; body.p_url = $('url').value.trim();
       } else {
-        var srv = $('server').value.trim();
-        if (srv && !/^https?:\/\//i.test(srv)) srv = 'http://' + srv;
-        body.p_type = 'xtream'; body.p_server = srv.replace(/\/+$/, '');
+        body.p_type = 'xtream'; body.p_server = mitHttp($('server').value);
         body.p_username = $('user').value.trim(); body.p_password = $('pass').value;
       }
       // leerer Name beim Bearbeiten = alten Namen behalten (der Server macht das auch so); nur neue bekommen einen Standardnamen
@@ -555,6 +565,17 @@
       });
     });
   }
+
+  /* ---------- Knopf „Nach oben“: erscheint, sobald man einen Bildschirm weit unten ist ---------- */
+  var hoch = el('button', 'hoch');
+  hoch.type = 'button'; hoch.setAttribute('data-ta', ''); hoch.setAttribute('aria-label', 'Nach oben');
+  hoch.innerHTML = '<svg aria-hidden="true"><use href="assets/zeichen.svg#hoch"/></svg>';
+  hoch.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector('.marke').focus({ preventScroll: true });   // der Knopf verschwindet, die Tastatur macht oben weiter
+  });
+  addEventListener('scroll', function () { hoch.classList.toggle('on', scrollY > innerHeight); }, { passive: true });
+  document.body.appendChild(hoch);
 
   if ($('viewMain')) initPortal();
   if ($('viewKontakt')) initKontakt();

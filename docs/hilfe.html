@@ -31,12 +31,12 @@
   <header class="w kopf">
     <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>
     <nav aria-label="Hauptmenü">
-      <a href="funktionen.html" data-t>Funktionen</a>
+      <a href="./" data-t>Start</a>
       <a href="download.html" data-t>Download</a>
       <a href="playlist.html" data-t>Playlist</a>
-      <a href="hilfe.html" aria-current="page" data-t>Hilfe</a>
-      <a href="kontakt.html" data-t>Kontakt</a>
     </nav>
+    <a class="rund" href="hilfe.html" aria-current="page" data-ta aria-label="Hilfe"><svg aria-hidden="true"><use href="assets/zeichen.svg#frage"/></svg></a>
+    <a class="rund" href="kontakt.html" data-ta aria-label="Kontakt"><svg aria-hidden="true"><use href="assets/zeichen.svg#brief"/></svg></a>
     <div class="sprache" id="langPick">
       <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="fl" aria-hidden="true"><use href="assets/zeichen.svg#f-de"/></svg><svg class="pf" aria-hidden="true"><use href="assets/zeichen.svg#pfeil"/></svg></button>
       <ul id="langMenu" role="menu" aria-label="Sprache / Language" hidden></ul>
@@ -45,11 +45,13 @@
 
   <main>
 <div id="viewHelp">
-      <section class="w anfang"><h1 data-t>Hilfe</h1><p data-t>Antworten auf häufige Fragen – und wenn etwas nicht klappt, schreib uns direkt.</p></section>
+      <section class="w anfang"><h1 data-t>Hilfe und Funktionen</h1><p data-t>Antworten auf häufige Fragen und alles, was Telvo kann.</p>
+      <div class="wahl um"><a href="hilfe.html" aria-current="page" data-t>Hilfe</a><a href="funktionen.html" data-t>Funktionen</a></div>
+    </section>
       <div class="w fragen">
-        <div class="zwei"><h2 data-t>Einrichten</h2><div id="faq1"></div></div>
-        <div class="zwei"><h2 data-t>Wenn etwas nicht klappt</h2><div id="faq2"></div></div>
-        <div class="zwei"><h2 data-t>Gut zu wissen</h2><div id="faq3"></div></div>
+        <div><h2 data-t>Einrichten</h2><div id="faq1"></div></div>
+        <div><h2 data-t>Wenn etwas nicht klappt</h2><div id="faq2"></div></div>
+        <div><h2 data-t>Gut zu wissen</h2><div id="faq3"></div></div>
       </div>
       <div class="w abst" id="schreiben">
         <div class="feld lila zeile"><div><h2 data-t>Nichts Passendes dabei?</h2><p data-t>Schreib uns. Wir antworten dir per E-Mail.</p></div><a class="btn" href="kontakt.html" data-t>Kontakt aufnehmen</a></div>
@@ -59,7 +61,7 @@
 
   <footer>
     <div class="w">
-      <p class="wichtig"><span data-t>Telvo Player ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</span> <span data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</span></p>
+      <p class="wichtig"><span data-t>Telvo ist nur ein Player. Wir verkaufen keine Sender, Abos oder Pakete.</span> <span data-t>Nutze nur Inhalte, für die du eine Berechtigung hast.</span></p>
       <p class="nenn"><span data-t>Filme in den Bildern:</span> © Blender Foundation, <a href="https://studio.blender.org" rel="noopener">studio.blender.org</a>, Creative Commons BY. <span data-t>Bilder zugeschnitten.</span> <span data-t>Sender und Playlists sind Beispiele. Android, Google TV, Fire TV, Mac und Windows sind Marken ihrer Inhaber.</span></p>
       <div class="fuss">
         <a class="marke" href="./"><svg aria-hidden="true"><use href="assets/zeichen.svg#z"/></svg><span>Telvo <span>Player</span></span></a>

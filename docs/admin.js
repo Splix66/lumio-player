@@ -622,7 +622,14 @@
         mac.addEventListener('click', function () { openDevice(it.mac, mac); });
         angabe('Gerät', mac);
       }
-      if (it.mac_angabe) angabe('MAC laut Kunde', it.mac_angabe);   // vom Formular, nicht geprüft
+      if (it.mac_angabe) {   // vom Formular, nicht geprüft: nur anzeigen, nie in die Antwort übernehmen
+        angabe('MAC laut Kunde', it.mac_angabe);
+        var modell = document.createTextNode('wird gesucht …'); angabe('Modell laut MAC', modell);
+        api('admin_device', { p_mac: it.mac_angabe }).then(function (r) {
+          var dv = r.device;
+          modell.data = dv.modell ? modellName(dv.modell) + (dv.app_version ? ', App ' + dv.app_version : '') : 'noch nicht gemeldet';
+        }, function (err) { modell.data = err.message; });
+      }
       if (it.done && it.handled_at) angabe('Erledigt', fmtDateTime(it.handled_at) + (it.handled_by ? ' von ' + it.handled_by : ''));
       card.appendChild(dl);
       if (it.dateien) {
@@ -635,7 +642,7 @@
         var a = el('a', 'primary', 'Antworten'), ziel = 'mailto:' + mail + '?subject=' + encodeURIComponent('Telvo Player – ' + it.topic);
         a.href = ziel; a.rel = 'noopener'; tasten.appendChild(a);
       }
-      // Modell und Version nur bei Nachrichten aus der App: Die MAC im Formular ist ungeprüft und könnte einem anderen gehören
+      // In die Antwort kommen Modell und Version nur bei Nachrichten aus der App: Die MAC im Formular könnte einem anderen gehören
       if (it.mac) Promise.all([it.geraet || api('admin_device', { p_mac: it.mac }), ladeNeueste()]).then(function (r) {
         it.geraet = r[0]; var dv = r[0].device, neu = neuereVersion(dv);
         if (!dv.modell && !dv.app_version) return;
@@ -693,6 +700,7 @@
     var box = el('span', 'row');
     var locked = dv.locked_until && d(dv.locked_until) > new Date();
     function badge(cls, ic, text) { var b = el('span', 'badge ' + cls); if (ic) b.appendChild(icon(ic)); b.appendChild(el('span', null, text)); box.appendChild(b); }
+    if (dv.test) badge('test', null, 'Test');
     if (locked) badge('bad', 'lock', 'Gesperrt bis ' + TF.format(d(dv.locked_until)));
     else if (dv.fails > 0) badge('warn', null, dv.fails === 1 ? '1 Fehlversuch' : dv.fails + ' Fehlversuche');
     var since = dv.last_seen ? Date.now() - d(dv.last_seen).getTime() : Infinity;
@@ -707,7 +715,8 @@
     AFTSS: 'Fire TV Stick Lite oder HD (2024)', AFTKRT: 'Fire TV Stick 4K Max (2023)', AFTKM: 'Fire TV Stick 4K (2023)', AFTKA: 'Fire TV Stick 4K Max (2021)', AFTSSS: 'Fire TV Stick (2020)',
     AFTT: 'Fire TV Stick (2016–2019)', AFTMM: 'Fire TV Stick 4K (2018)', AFTN: 'Fire TV (2017)', AFTS: 'Fire TV (2015)', AFTM: 'Fire TV Stick (2014)', AFTB: 'Fire TV (2014)',
     AFTGAZL: 'Fire TV Cube (2022)', AFTR: 'Fire TV Cube (2019)', AFTA: 'Fire TV Cube (2018)', AEOSY: 'Echo Show 21', AEOCY: 'Echo Show 15 (2024)', AEOHY: 'Echo Show 15 (2021)' };
-  function modellName(m) { return !m ? '–' : MODELLE.hasOwnProperty(m) ? MODELLE[m] : /^AFT/.test(m) ? 'Fire TV (' + m + ')' : m; }
+  var EMULATOR = /^(sdk_|android sdk |aosp )|emulator/i;   // wie lumio_testgeraet in server/testgeraete-2026-12.sql
+  function modellName(m) { return !m ? '–' : EMULATOR.test(m) ? 'Emulator' : MODELLE.hasOwnProperty(m) ? MODELLE[m] : /^AFT/.test(m) ? 'Fire TV (' + m + ')' : m; }
   // Neueste veröffentlichte Version je Ausgabe, dieselbe Quelle wie die Update-Prüfung der App. Ohne Antwort wird nichts markiert.
   var NEUESTE = {}, neueste = null;
   function ladeNeueste() {
@@ -738,7 +747,11 @@
       if (req !== Devices.req) return;
       if (!more) clear(rows);
       Devices.offset += r.items.length;
-      $('deviceInfo').textContent = r.total === 1 ? '1 Gerät' : num(r.total) + ' Geräte';
+      // r.test fehlt, solange server/testgeraete-2026-12.sql nicht eingespielt ist
+      document.querySelector('[data-dfilter=test]').hidden = r.test == null;
+      var nurTest = Devices.filter === 'test', kunden = r.total - (nurTest ? 0 : r.test || 0);
+      $('deviceInfo').textContent = (kunden === 1 ? '1 ' : num(kunden) + ' ') + (nurTest ? 'Testgerät' : 'Gerät') + (kunden === 1 ? '' : 'e') +
+        (!nurTest && r.test ? r.test === 1 ? '. 1 Testgerät zählt nicht mit.' : '. ' + num(r.test) + ' Testgeräte zählen nicht mit.' : '');
       if (!r.total) { var tr = el('tr'), td = el('td', 'empty', 'Keine Geräte gefunden.'); td.colSpan = 6; tr.appendChild(td); rows.appendChild(tr); }
       r.items.forEach(function (dv) {
         var tr = el('tr', 'click');
@@ -796,6 +809,7 @@
     row('Sperre', dv.locked_until && d(dv.locked_until) > new Date() ? 'bis ' + fmtDateTime(dv.locked_until) : 'keine');
     kv.style.marginTop = '1rem';
     sec1.appendChild(kv);
+    if (dv.test != null) sec1.appendChild(testSchalter(dv, top));
     body.appendChild(sec1);
     if (r.premium !== undefined) body.appendChild(premiumTeil(dv.mac, r.premium));   // undefined: Datenbank-Update fehlt
     if (r.fehler && r.fehler.length) {
@@ -877,6 +891,23 @@
     dz.appendChild(acts);
     dz.appendChild(el('p', null, 'Löschen entfernt das Gerät mit allen online gespeicherten Playlists und Support-Nachrichten. Beim nächsten Abgleich verschwinden diese Playlists auch auf dem Gerät des Kunden. Meldet sich das Gerät wieder, wird es neu (leer) angelegt.'));
     body.appendChild(dz);
+  }
+  function testSchalter(dv, top) {
+    var b = el('button', 'schalter'), t = el('span');
+    b.type = 'button'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(dv.test));
+    t.appendChild(el('b', null, 'Testgerät')); t.appendChild(el('small', null, 'Zählt in der Übersicht nicht mit.'));
+    b.appendChild(t); b.appendChild(el('i'));
+    b.addEventListener('click', function () {
+      var an = !dv.test;
+      b.disabled = true;
+      api('admin_testgeraet', { p_mac: dv.mac, p_an: an }).then(function () {
+        dv.test = an; b.disabled = false; b.setAttribute('aria-checked', String(an)); b.focus();
+        top.replaceChild(statusBadges(dv), top.firstChild);
+        loaded.overview = false;
+        if (!$('tab-devices').hidden) loadDevices();
+      }, function (err) { b.disabled = false; toast(err.message); });
+    });
+    return b;
   }
   function premiumTeil(mac, p) {
     var sec = el('section'), da = p && d(p.bis) > new Date(), monate = 12;
@@ -1022,7 +1053,7 @@
   /* ---------------- Protokoll ---------------- */
   var ACTIONS = {
     support_done: 'Support erledigt', support_reopen: 'Support wieder geöffnet', support_note: 'Support-Notiz gespeichert',
-    device_unlock: 'Gerätesperre aufgehoben', device_delete: 'Gerät gelöscht', hinweis_senden: 'Hinweis gesendet', hinweis_beenden: 'Hinweis beendet',
+    device_unlock: 'Gerätesperre aufgehoben', device_delete: 'Gerät gelöscht', test_an: 'Als Testgerät markiert', test_aus: 'Kein Testgerät mehr', hinweis_senden: 'Hinweis gesendet', hinweis_beenden: 'Hinweis beendet',
     premium_verlaengern: 'Premium verlängert', premium_sperren: 'Premium gesperrt', premium_entsperren: 'Premium entsperrt', premium_uebertragen: 'Premium übertragen'
   };
   var Log = { offset: 0 };
@@ -1088,6 +1119,8 @@
     }
     // ein paar Geräte „gerade online“ (Kachel und grüner Punkt), ohne die übrigen Zufallsdaten zu verschieben
     [0, 1, 2].forEach(function (n) { devices[n * 7].last_seen = iso(now - (20 + n * 40) * 1000); });
+    devices[7].modell = 'sdk_gphone_x86_64'; devices[14].test = true;   // ein Emulator und ein markiertes Gerät
+    function istTest(x) { return x.test != null ? x.test : EMULATOR.test(x.modell || ''); }
     var premium = {}, hinweise = [{ id: 'h0', titel: 'Wartung heute Abend', text: 'Beispieltext', ziel: 'alle', werte: [], created_at: iso(now - 6 * DAY), aktiv: false, gesehen: 112 }];
     premium[devices[0].mac] = { bis: iso(now + 78 * DAY), uebertragen: 1, gesperrt: false };
     function passt(x, z, w) { return !!x.app_version && (z === 'alle' || z === 'alt' && x.app_version < w[0] || z === 'art' && w.indexOf(x.art) >= 0 || z === 'mac' && w.indexOf(x.mac) >= 0); }
@@ -1106,7 +1139,7 @@
       support.push({ id: 's' + (++id), mac: dv2.mac, topic: pick(TOPICS), message: pick(TEXTS), contact: rnd() < 0.7 ? 'kunde' + (k + 1) + '@example.com' : null,
         created_at: iso(t0), done: done, admin_note: null, handled_at: done ? iso(t0 + rnd() * DAY) : null, handled_by: done ? 'demo@example.com' : null });
     }
-    support.push({ id: 's' + (++id), mac: null, name: 'Beispiel Person', mac_angabe: 'AA:BB:CC:DD:EE:0C', dateien: 2, topic: 'Problem', message: 'Beispieltext aus dem Kontaktformular mit zwei Anhängen.', contact: 'person@example.com',
+    support.push({ id: 's' + (++id), mac: null, name: 'Beispiel Person', mac_angabe: devices[1].mac, dateien: 2, topic: 'Problem', message: 'Beispieltext aus dem Kontaktformular mit zwei Anhängen.', contact: 'person@example.com',
       created_at: iso(now), done: false, admin_note: null, handled_at: null, handled_by: null });
     function me() { return (Auth.s && Auth.s.email) || 'demo@example.com'; }
     function addLog(action, target, detail) { log.unshift({ id: ++id, admin_email: me(), action: action, target: target, detail: detail || null, at: iso(Date.now()) }); }
@@ -1115,21 +1148,21 @@
     var fns = {
       admin_whoami: function () { return { ok: true, email: me() }; },
       admin_stats: function () {
-        var t = Date.now(), daily = [];
+        var t = Date.now(), daily = [], devs = devices.filter(function (x) { return !istTest(x); }), pls = playlists.filter(function (p) { return !istTest(find(p.mac)); });
         for (var i = 13; i >= 0; i--) {
           var day = new Date(); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() - i);
           var next = day.getTime() + DAY;
-          daily.push({ day: iso(day.getTime()).slice(0, 10), n: devices.filter(function (x) { var c = d(x.created_at).getTime(); return c >= day.getTime() && c < next; }).length });
+          daily.push({ day: iso(day.getTime()).slice(0, 10), n: devs.filter(function (x) { var c = d(x.created_at).getTime(); return c >= day.getTime() && c < next; }).length });
         }
-        return { ok: true, devices: devices.length,
-          online: devices.filter(function (x) { return t - d(x.last_seen) < 3 * 60 * 1000; }).length,
-          active1h: devices.filter(function (x) { return t - d(x.last_seen) < 3600 * 1000; }).length,
-          active1: devices.filter(function (x) { return t - d(x.last_seen) < DAY; }).length,
-          active7: devices.filter(function (x) { return t - d(x.last_seen) < 7 * DAY; }).length,
-          new7: devices.filter(function (x) { return t - d(x.created_at) < 7 * DAY; }).length,
-          locked: devices.filter(function (x) { return x.locked_until && d(x.locked_until) > t; }).length,
-          playlists: playlists.length, xtream: playlists.filter(function (p) { return p.type === 'xtream'; }).length,
-          m3u: playlists.filter(function (p) { return p.type === 'm3u'; }).length,
+        return { ok: true, devices: devs.length,
+          online: devs.filter(function (x) { return t - d(x.last_seen) < 3 * 60 * 1000; }).length,
+          active1h: devs.filter(function (x) { return t - d(x.last_seen) < 3600 * 1000; }).length,
+          active1: devs.filter(function (x) { return t - d(x.last_seen) < DAY; }).length,
+          active7: devs.filter(function (x) { return t - d(x.last_seen) < 7 * DAY; }).length,
+          new7: devs.filter(function (x) { return t - d(x.created_at) < 7 * DAY; }).length,
+          locked: devs.filter(function (x) { return x.locked_until && d(x.locked_until) > t; }).length,
+          playlists: pls.length, xtream: pls.filter(function (p) { return p.type === 'xtream'; }).length,
+          m3u: pls.filter(function (p) { return p.type === 'm3u'; }).length,
           supportOpen: support.filter(function (s) { return !s.done; }).length,
           support7: support.filter(function (s) { return t - d(s.created_at) < 7 * DAY; }).length, daily: daily };
       },
@@ -1155,18 +1188,20 @@
         var list = devices.filter(function (x) {
           return (!q || x.mac.replace(/:/g, '').indexOf(q) >= 0) &&
             (f === 'all' || (f === 'online' && t - d(x.last_seen) < 3 * 60 * 1000) || (f === 'active' && t - d(x.last_seen) < 7 * DAY) || (f === 'inactive' && t - d(x.last_seen) >= 30 * DAY) ||
-             (f === 'locked' && ((x.locked_until && d(x.locked_until) > t) || x.fails > 0)));
+             (f === 'locked' && ((x.locked_until && d(x.locked_until) > t) || x.fails > 0)) || (f === 'test' && istTest(x)));
         }).sort(function (a, b2) { return d(b2.last_seen) - d(a.last_seen); }).map(function (x) {
-          return { mac: x.mac, created_at: x.created_at, last_seen: x.last_seen, fails: x.fails, locked_until: x.locked_until, modell: x.modell, app_version: x.app_version,
+          return { mac: x.mac, created_at: x.created_at, last_seen: x.last_seen, fails: x.fails, locked_until: x.locked_until, modell: x.modell, app_version: x.app_version, test: istTest(x),
             playlists: playlists.filter(function (p) { return p.mac === x.mac; }).length,
             support_open: support.filter(function (s) { return s.mac === x.mac && !s.done; }).length };
         });
-        return { ok: true, total: list.length, items: page(list, b, 50) };
+        return { ok: true, total: list.length, test: list.filter(function (x) { return x.test; }).length, items: page(list, b, 50) };
       },
+      admin_testgeraet: function (b) { find(b.p_mac).test = b.p_an; addLog(b.p_an ? 'test_an' : 'test_aus', b.p_mac); return { ok: true }; },
       admin_device: function (b) {
         var x = find(b.p_mac);
         if (!x) return { ok: false, error: 'Gerät nicht gefunden.' };
-        return { ok: true, device: x, premium: premium[x.mac] || null,
+        var dv = JSON.parse(JSON.stringify(x)); dv.test = istTest(x);
+        return { ok: true, device: dv, premium: premium[x.mac] || null,
           fehler: devices.indexOf(x) % 4 ? [] : [{ w: 'Wiedergabe', m: 'Sender antwortet nicht (Zeitüberschreitung)', version: x.app_version, n: 3, last_seen: iso(now - 4e6) }, { w: 'TV-Player', m: 'Format wird vom Gerät nicht unterstützt', version: x.app_version, n: 1, last_seen: iso(now - 2 * DAY) }],
           playlists: playlists.filter(function (p) { return p.mac === x.mac; }),
           support: support.filter(function (s) { return s.mac === x.mac; }).map(function (s) { return { id: s.id, topic: s.topic, created_at: s.created_at, done: s.done }; }) };
@@ -1188,7 +1223,7 @@
         return { ok: true };
       },
       admin_versionen: function () {
-        var z = {}; devices.forEach(function (x) { if (now - d(x.last_seen) < 30 * DAY) z[x.app_version || ''] = (z[x.app_version || ''] || 0) + 1; });
+        var z = {}; devices.forEach(function (x) { if (!istTest(x) && now - d(x.last_seen) < 30 * DAY) z[x.app_version || ''] = (z[x.app_version || ''] || 0) + 1; });
         return { ok: true, items: Object.keys(z).sort().reverse().map(function (v) { return { version: v || null, n: z[v] }; }) };
       },
       admin_errors: function () { return { ok: true, items: [{ w: 'Wiedergabe', m: 'Sender antwortet nicht (Zeitüberschreitung)', version: '1.15.31', devices: 12 }, { w: 'TV-Player', m: 'Format wird vom Gerät nicht unterstützt', version: '1.15.30', devices: 5 }, { w: 'Programmführer', m: 'Datei vom Anbieter ist unvollständig', version: '1.15.31', devices: 1 }] }; },
