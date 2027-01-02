@@ -1,7 +1,7 @@
 {
  "v": 1,
  "country": "DE",
- "generated": "2027-01-01T15:10:56.371Z",
+ "generated": "2027-01-02T13:55:32.176Z",
  "services": [
   {
    "id": "netflix",
@@ -170,7 +170,7 @@
    "id": "prime",
    "name": "Prime Video",
    "period": "popular",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -287,6 +287,13 @@
     },
     {
      "rank": 4,
+     "title": "The Mentalist",
+     "season": "",
+     "tmdb": 5920,
+     "year": 2008
+    },
+    {
+     "rank": 5,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -294,13 +301,6 @@
       "ポケットモンスター"
      ],
      "year": 1997
-    },
-    {
-     "rank": 5,
-     "title": "The Mentalist",
-     "season": "",
-     "tmdb": 5920,
-     "year": 2008
     },
     {
      "rank": 6,
@@ -318,6 +318,13 @@
     },
     {
      "rank": 8,
+     "title": "Reacher",
+     "season": "",
+     "tmdb": 108978,
+     "year": 2022
+    },
+    {
+     "rank": 9,
      "title": "Bones - Die Knochenjägerin",
      "season": "",
      "tmdb": 1911,
@@ -327,21 +334,14 @@
      "year": 2005
     },
     {
-     "rank": 9,
-     "title": "JUJUTSU KAISEN",
-     "season": "",
-     "tmdb": 95479,
-     "aka": [
-      "呪術廻戦"
-     ],
-     "year": 2020
-    },
-    {
      "rank": 10,
-     "title": "Reacher",
+     "title": "Dr. House",
      "season": "",
-     "tmdb": 108978,
-     "year": 2022
+     "tmdb": 1408,
+     "aka": [
+      "House"
+     ],
+     "year": 2004
     }
    ]
   },
@@ -349,7 +349,7 @@
    "id": "disney",
    "name": "Disney+",
    "period": "popular",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -379,6 +379,13 @@
     },
     {
      "rank": 4,
+     "title": "Avengers: Endgame",
+     "season": "",
+     "tmdb": 299534,
+     "year": 2019
+    },
+    {
+     "rank": 5,
      "title": "Marvel's The Avengers",
      "season": "",
      "tmdb": 24428,
@@ -388,7 +395,7 @@
      "year": 2012
     },
     {
-     "rank": 5,
+     "rank": 6,
      "title": "Kevin – Allein in New York",
      "season": "",
      "tmdb": 772,
@@ -396,13 +403,6 @@
       "Home Alone 2: Lost in New York"
      ],
      "year": 1992
-    },
-    {
-     "rank": 6,
-     "title": "Avengers: Endgame",
-     "season": "",
-     "tmdb": 299534,
-     "year": 2019
     },
     {
      "rank": 7,
@@ -430,33 +430,36 @@
     },
     {
      "rank": 10,
-     "title": "Shang-Chi and the Legend of the Ten Rings",
+     "title": "Recep Ivedik 8 Teil 1",
      "season": "",
-     "tmdb": 566525,
-     "year": 2021
+     "tmdb": 1584720,
+     "aka": [
+      "Recep İvedik 8 - Bölüm 1: Veresiye"
+     ],
+     "year": 2026
     }
    ],
    "series": [
     {
      "rank": 1,
-     "title": "Law & Order: Special Victims Unit",
-     "season": "",
-     "tmdb": 2734,
-     "year": 1999
-    },
-    {
-     "rank": 2,
      "title": "The Rookie",
      "season": "",
      "tmdb": 79744,
      "year": 2018
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "Only Murders in the Building",
      "season": "",
      "tmdb": 107113,
      "year": 2021
+    },
+    {
+     "rank": 3,
+     "title": "Law & Order: Special Victims Unit",
+     "season": "",
+     "tmdb": 2734,
+     "year": 1999
     },
     {
      "rank": 4,
@@ -522,7 +525,7 @@
    "id": "wow",
    "name": "WOW",
    "period": "popular",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -624,10 +627,10 @@
    "series": [
     {
      "rank": 1,
-     "title": "Law & Order: Special Victims Unit",
+     "title": "Law & Order",
      "season": "",
-     "tmdb": 2734,
-     "year": 1999
+     "tmdb": 549,
+     "year": 1990
     },
     {
      "rank": 2,
@@ -638,10 +641,10 @@
     },
     {
      "rank": 3,
-     "title": "Law & Order",
+     "title": "Law & Order: Special Victims Unit",
      "season": "",
-     "tmdb": 549,
-     "year": 1990
+     "tmdb": 2734,
+     "year": 1999
     },
     {
      "rank": 4,
@@ -665,27 +668,34 @@
     },
     {
      "rank": 6,
+     "title": "Teen Titans Go!",
+     "season": "",
+     "tmdb": 45140,
+     "year": 2013
+    },
+    {
+     "rank": 7,
      "title": "Chicago Fire",
      "season": "",
      "tmdb": 44006,
      "year": 2012
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "The Blacklist",
      "season": "",
      "tmdb": 46952,
      "year": 2013
     },
     {
-     "rank": 8,
-     "title": "S.W.A.T.",
+     "rank": 9,
+     "title": "Danny Phantom",
      "season": "",
-     "tmdb": 71790,
-     "year": 2017
+     "tmdb": 2309,
+     "year": 2004
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
      "tmdb": 57532,
@@ -693,13 +703,6 @@
       "PAW Patrol"
      ],
      "year": 2013
-    },
-    {
-     "rank": 10,
-     "title": "Grimm",
-     "season": "",
-     "tmdb": 39351,
-     "year": 2011
     }
    ]
   },
@@ -707,7 +710,7 @@
    "id": "paramount",
    "name": "Paramount+",
    "period": "popular",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -810,6 +813,13 @@
     },
     {
      "rank": 2,
+     "title": "From",
+     "season": "",
+     "tmdb": 124364,
+     "year": 2022
+    },
+    {
+     "rank": 3,
      "title": "Navy CIS",
      "season": "",
      "tmdb": 4614,
@@ -819,25 +829,18 @@
      "year": 2003
     },
     {
-     "rank": 3,
-     "title": "From",
-     "season": "",
-     "tmdb": 124364,
-     "year": 2022
-    },
-    {
      "rank": 4,
-     "title": "Criminal Minds",
-     "season": "",
-     "tmdb": 4057,
-     "year": 2005
-    },
-    {
-     "rank": 5,
      "title": "Dexter",
      "season": "",
      "tmdb": 1405,
      "year": 2006
+    },
+    {
+     "rank": 5,
+     "title": "Criminal Minds",
+     "season": "",
+     "tmdb": 4057,
+     "year": 2005
     },
     {
      "rank": 6,
@@ -848,6 +851,16 @@
     },
     {
      "rank": 7,
+     "title": "Dexter: Wiedererwachen",
+     "season": "",
+     "tmdb": 259909,
+     "aka": [
+      "Dexter: Resurrection"
+     ],
+     "year": 2025
+    },
+    {
+     "rank": 8,
      "title": "CSI - Den Tätern auf der Spur",
      "season": "",
      "tmdb": 1431,
@@ -857,7 +870,7 @@
      "year": 2000
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "MobLand: Familie bis aufs Blut",
      "season": "",
      "tmdb": 247718,
@@ -867,21 +880,11 @@
      "year": 2025
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "South Park",
      "season": "",
      "tmdb": 2190,
      "year": 1997
-    },
-    {
-     "rank": 10,
-     "title": "Dexter: Wiedererwachen",
-     "season": "",
-     "tmdb": 259909,
-     "aka": [
-      "Dexter: Resurrection"
-     ],
-     "year": 2025
     }
    ]
   },
@@ -889,7 +892,7 @@
    "id": "rtlplus",
    "name": "RTL+",
    "period": "popular",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "TMDB (Beliebtheit)",
    "separate": true,
    "movies": [
@@ -982,13 +985,20 @@
    "series": [
     {
      "rank": 1,
+     "title": "Law & Order",
+     "season": "",
+     "tmdb": 549,
+     "year": 1990
+    },
+    {
+     "rank": 2,
      "title": "Law & Order: Special Victims Unit",
      "season": "",
      "tmdb": 2734,
      "year": 1999
     },
     {
-     "rank": 2,
+     "rank": 3,
      "title": "Pokémon",
      "season": "",
      "tmdb": 60572,
@@ -996,13 +1006,6 @@
       "ポケットモンスター"
      ],
      "year": 1997
-    },
-    {
-     "rank": 3,
-     "title": "Law & Order",
-     "season": "",
-     "tmdb": 549,
-     "year": 1990
     },
     {
      "rank": 4,
@@ -1046,6 +1049,16 @@
     },
     {
      "rank": 8,
+     "title": "Naruto Shippuden",
+     "season": "",
+     "tmdb": 31910,
+     "aka": [
+      "ナルト 疾風伝"
+     ],
+     "year": 2007
+    },
+    {
+     "rank": 9,
      "title": "Naruto",
      "season": "",
      "tmdb": 46260,
@@ -1055,21 +1068,14 @@
      "year": 2002
     },
     {
-     "rank": 9,
-     "title": "Gute Zeiten, schlechte Zeiten",
-     "season": "",
-     "tmdb": 13945,
-     "year": 1992
-    },
-    {
      "rank": 10,
-     "title": "Naruto Shippuden",
+     "title": "Paw Patrol: Helfer auf vier Pfoten",
      "season": "",
-     "tmdb": 31910,
+     "tmdb": 57532,
      "aka": [
-      "ナルト 疾風伝"
+      "PAW Patrol"
      ],
-     "year": 2007
+     "year": 2013
     }
    ]
   }
